@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Programming for Beginners — Complete Tutorial | GlobalStudentHub</title>
+<meta name="description" content="Complete Python beginner tutorial: variables, data types, loops, functions, lists, dictionaries, file handling, error handling, and mini projects with code.">
+<meta name="keywords" content="Python tutorial beginners, Python basics, learn Python, Python for students, Python variables, Python loops, Python functions, Python projects">
+<meta property="og:title" content="Python Programming for Beginners — Complete Tutorial | GlobalStudentHub">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root{--primary:#0d47a1;--accent:#ff6f00}
+body{font-family:'Segoe UI',sans-serif;background:#f5f5f5;color:#222;margin:0}
+nav{background:#0d47a1;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:0.9em;padding:4px 8px;border-radius:4px}
+nav a:hover{background:rgba(255,255,255,0.2)}
+.hero{background:linear-gradient(135deg,#0d47a1,#1976d2);color:#fff;padding:40px 24px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:2em}
+.container{max-width:1100px;margin:0 auto;padding:24px 16px}
+.section{background:#fff;border-radius:8px;padding:24px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.section h2{color:#0d47a1;border-bottom:3px solid #ff6f00;padding-bottom:8px;margin-top:0}
+.section h3{color:#333;margin-top:20px}
+pre{background:#1e1e1e;color:#d4d4d4;padding:16px;border-radius:8px;overflow-x:auto;font-size:0.88em;line-height:1.6;margin:10px 0}
+.kw{color:#569cd6}
+.str{color:#ce9178}
+.cmt{color:#6a9955}
+.fn{color:#dcdcaa}
+.num{color:#b5cea8}
+.cl{color:#4ec9b0}
+.bi{color:#9cdcfe}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:0.88em}
+th{background:#0d47a1;color:#fff;padding:8px 10px;text-align:left}
+td{padding:7px 10px;border-bottom:1px solid #eee}
+tr:nth-child(even) td{background:#e3f2fd}
+.key-fact{background:#e3f2fd;border-left:4px solid #0d47a1;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.tip{background:#e8f5e9;border-left:4px solid #2e7d32;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.warn{background:#fff3e0;border-left:4px solid #e65100;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:0.8em;font-weight:bold;margin:2px}
+.badge-blue{background:#bbdefb;color:#0d47a1}
+.badge-green{background:#c8e6c9;color:#1b5e20}
+.badge-orange{background:#ffe0b2;color:#e65100}
+.toc{background:#f5f5f5;border:1px solid #ddd;border-radius:8px;padding:16px 20px;margin-bottom:20px}
+.toc h3{margin:0 0 10px;color:#0d47a1}
+.toc ol{margin:0;padding-left:20px}
+.toc li{margin:4px 0}
+.toc a{color:#1565c0;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="index.html">&#128187; Coding</a>
+  <a href="algorithms.html">&#128260; Algorithms</a>
+  <a href="html-css.html">&#127760; HTML &amp; CSS</a>
+  <a href="data-structures.html">&#128220; Data Structures</a>
+</nav>
+<div class="hero">
+  <h1>&#128013; Python Programming for Beginners</h1>
+  <p>Complete Tutorial — Variables, Loops, Functions, Projects &amp; More</p>
+</div>
+<div class="container">
+
+  <div class="toc">
+    <h3>Table of Contents</h3>
+    <ol>
+      <li><a href="#what-is-python">What is Python?</a></li>
+      <li><a href="#install">Installing Python / Online Tools</a></li>
+      <li><a href="#hello-world">First Program: Hello, World!</a></li>
+      <li><a href="#variables">Variables</a></li>
+      <li><a href="#data-types">Data Types</a></li>
+      <li><a href="#input-output">Input / Output</a></li>
+      <li><a href="#operators">Operators</a></li>
+      <li><a href="#conditionals">Conditional Statements</a></li>
+      <li><a href="#loops">Loops</a></li>
+      <li><a href="#lists">Lists</a></li>
+      <li><a href="#functions">Functions</a></li>
+      <li><a href="#strings">Strings</a></li>
+      <li><a href="#dictionaries">Dictionaries</a></li>
+      <li><a href="#files">File Handling</a></li>
+      <li><a href="#errors">Error Handling</a></li>
+      <li><a href="#modules">Modules</a></li>
+      <li><a href="#projects">Mini Projects</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. What is Python -->
+  <div class="section" id="what-is-python">
+    <h2>1. What is Python? Why Learn It?</h2>
+    <p>Python is a high-level, interpreted, general-purpose programming language created by <strong>Guido van Rossum</strong> and first released in 1991. Its design philosophy emphasizes code readability and simplicity.</p>
+    <div class="grid2">
+      <div>
+        <h3>Why Python is Popular</h3>
+        <ul>
+          <li><strong>Easy to read</strong> — syntax resembles plain English</li>
+          <li><strong>Versatile</strong> — web dev, data science, AI, automation, scripting</li>
+          <li><strong>Huge ecosystem</strong> — 400,000+ packages on PyPI</li>
+          <li><strong>In-demand</strong> — top language in job market for years</li>
+          <li><strong>Free &amp; open source</strong> — runs on Windows, Mac, Linux</li>
+          <li><strong>Great community</strong> — massive documentation and forums</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What Python Is Used For</h3>
+        <ul>
+          <li>&#129302; Artificial Intelligence &amp; Machine Learning (TensorFlow, PyTorch)</li>
+          <li>&#128202; Data Science &amp; Analytics (pandas, NumPy, matplotlib)</li>
+          <li>&#127760; Web Development (Django, Flask, FastAPI)</li>
+          <li>&#129351; Automation &amp; Scripting</li>
+          <li>&#128268; APIs &amp; Backend Services</li>
+          <li>&#129514; Scientific Computing &amp; Research</li>
+        </ul>
+      </div>
+    </div>
+    <div class="key-fact">
+      <strong>Fun Fact:</strong> Python is the #1 most popular programming language according to the TIOBE Index and Stack Overflow Developer Survey (2023-2024). Companies like Google, Netflix, Instagram, Spotify, and NASA use Python.
+    </div>
+  </div>
+
+  <!-- 2. Installing Python -->
+  <div class="section" id="install">
+    <h2>2. Installing Python / Using Online Tools</h2>
+    <div class="grid2">
+      <div>
+        <h3>Option A: Install Python Locally</h3>
+        <ol>
+          <li>Go to <strong>python.org/downloads</strong></li>
+          <li>Download the latest version (3.12+)</li>
+          <li>Run the installer — check "Add Python to PATH"</li>
+          <li>Open terminal/command prompt</li>
+          <li>Type <code>python --version</code> to verify</li>
+          <li>Run Python: type <code>python</code> for interactive mode</li>
+          <li>Run a file: <code>python myfile.py</code></li>
+        </ol>
+        <h3>Recommended Code Editors</h3>
+        <ul>
+          <li><strong>VS Code</strong> (free, with Python extension) — best for beginners</li>
+          <li><strong>PyCharm</strong> (free Community edition) — full IDE</li>
+          <li><strong>Thonny</strong> — great for absolute beginners</li>
+          <li><strong>IDLE</strong> — comes bundled with Python</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Option B: Use Python Online (No Install)</h3>
+        <table>
+          <tr><th>Platform</th><th>Best For</th></tr>
+          <tr><td><strong>Replit.com</strong></td><td>General coding, shareable projects</td></tr>
+          <tr><td><strong>Google Colab</strong></td><td>Data science, free GPU, Jupyter notebooks</td></tr>
+          <tr><td><strong>Python.org/shell</strong></td><td>Quick experiments, no login needed</td></tr>
+          <tr><td><strong>Programiz Online</strong></td><td>Beginner-friendly, clean UI</td></tr>
+          <tr><td><strong>Trinket.io</strong></td><td>Education, embedding code</td></tr>
+          <tr><td><strong>Jupyter.org/try</strong></td><td>Interactive notebooks</td></tr>
+        </table>
+        <div class="tip"><strong>Tip:</strong> For this tutorial, use Replit.com or Google Colab so you can run code immediately without any setup.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Hello World -->
+  <div class="section" id="hello-world">
+    <h2>3. First Program: print("Hello, World!")</h2>
+    <p>Every programming course starts with Hello World. In Python, it is just one line:</p>
+<pre><span class="fn">print</span>(<span class="str">"Hello, World!"</span>)</pre>
+    <p>Output:</p>
+<pre>Hello, World!</pre>
+    <p>Let's expand this to understand more:</p>
+<pre><span class="cmt"># This is a comment — Python ignores anything after #</span>
+
+<span class="fn">print</span>(<span class="str">"Hello, World!"</span>)          <span class="cmt"># prints text to screen</span>
+<span class="fn">print</span>(<span class="str">"My name is Alice"</span>)
+<span class="fn">print</span>(<span class="num">42</span>)                         <span class="cmt"># prints a number</span>
+<span class="fn">print</span>(<span class="num">3.14</span>)                        <span class="cmt"># prints a decimal</span>
+<span class="fn">print</span>(<span class="str">"2 + 2 ="</span>, <span class="num">2</span> + <span class="num">2</span>)           <span class="cmt"># prints multiple items</span>
+<span class="fn">print</span>()                           <span class="cmt"># prints a blank line</span></pre>
+    <div class="key-fact">
+      <strong>Python vs other languages:</strong> In Java you need <code>public static void main(String[] args) { System.out.println("Hello"); }</code>. Python needs just one line. This simplicity is why Python is the most popular beginner language.
+    </div>
+  </div>
+
+  <!-- 4. Variables -->
+  <div class="section" id="variables">
+    <h2>4. Variables — Naming Rules, snake_case, Dynamic Typing</h2>
+    <p>A variable is a named container that stores a value in memory. In Python you don't need to declare types.</p>
+<pre><span class="cmt"># Creating variables</span>
+<span class="bi">name</span> = <span class="str">"Alice"</span>
+<span class="bi">age</span> = <span class="num">20</span>
+<span class="bi">height</span> = <span class="num">1.65</span>
+<span class="bi">is_student</span> = <span class="kw">True</span>
+
+<span class="fn">print</span>(<span class="bi">name</span>, <span class="bi">age</span>, <span class="bi">height</span>, <span class="bi">is_student</span>)</pre>
+
+    <h3>Naming Rules (MUST follow)</h3>
+    <table>
+      <tr><th>Rule</th><th>Valid</th><th>Invalid</th></tr>
+      <tr><td>Start with letter or underscore</td><td>name, _count</td><td>1name, 9x</td></tr>
+      <tr><td>Only letters, digits, underscores</td><td>user_name2</td><td>user-name, user name</td></tr>
+      <tr><td>Case-sensitive</td><td>Name ≠ name ≠ NAME</td><td>—</td></tr>
+      <tr><td>No Python keywords</td><td>my_if, class_name</td><td>if, class, for, while</td></tr>
+    </table>
+
+    <h3>Naming Conventions (Best Practice)</h3>
+<pre><span class="cmt"># snake_case: use underscores between words — Python standard</span>
+<span class="bi">first_name</span> = <span class="str">"Alice"</span>
+<span class="bi">user_age</span> = <span class="num">25</span>
+<span class="bi">total_price</span> = <span class="num">99.99</span>
+
+<span class="cmt"># UPPER_CASE: for constants (values that don't change)</span>
+<span class="bi">MAX_SIZE</span> = <span class="num">100</span>
+<span class="bi">PI</span> = <span class="num">3.14159</span>
+
+<span class="cmt"># CamelCase: for class names (covered in OOP)</span>
+<span class="kw">class</span> <span class="cl">StudentRecord</span>:
+    <span class="kw">pass</span></pre>
+
+    <h3>Dynamic Typing</h3>
+    <p>Python is dynamically typed — a variable can change its type at runtime:</p>
+<pre><span class="bi">x</span> = <span class="num">10</span>           <span class="cmt"># x is an int</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="bi">x</span>))   <span class="cmt"># &lt;class 'int'&gt;</span>
+
+<span class="bi">x</span> = <span class="str">"hello"</span>     <span class="cmt"># now x is a str — completely valid in Python</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="bi">x</span>))   <span class="cmt"># &lt;class 'str'&gt;</span>
+
+<span class="bi">x</span> = <span class="num">3.14</span>         <span class="cmt"># now x is a float</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="bi">x</span>))   <span class="cmt"># &lt;class 'float'&gt;</span>
+
+<span class="cmt"># Multiple assignment</span>
+<span class="bi">a</span>, <span class="bi">b</span>, <span class="bi">c</span> = <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>
+<span class="bi">x</span> = <span class="bi">y</span> = <span class="bi">z</span> = <span class="num">0</span>    <span class="cmt"># all set to 0</span></pre>
+    <div class="warn"><strong>Caution:</strong> While Python allows changing a variable's type, doing so in real programs can cause bugs. Good practice is to keep variables consistent in type.</div>
+  </div>
+
+  <!-- 5. Data Types -->
+  <div class="section" id="data-types">
+    <h2>5. Data Types — int, float, str, bool, None</h2>
+    <table>
+      <tr><th>Type</th><th>Description</th><th>Example</th></tr>
+      <tr><td><code>int</code></td><td>Whole numbers (no decimal)</td><td>42, -7, 0, 1000000</td></tr>
+      <tr><td><code>float</code></td><td>Decimal / floating point numbers</td><td>3.14, -0.5, 2.0, 1e-5</td></tr>
+      <tr><td><code>str</code></td><td>Text — sequence of characters</td><td>"hello", 'world', """multi-line"""</td></tr>
+      <tr><td><code>bool</code></td><td>True or False only</td><td>True, False</td></tr>
+      <tr><td><code>None</code></td><td>Represents "no value" / null</td><td>None</td></tr>
+    </table>
+<pre><span class="cmt"># Checking types with type()</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="num">42</span>))         <span class="cmt"># &lt;class 'int'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="num">3.14</span>))       <span class="cmt"># &lt;class 'float'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="str">"hello"</span>))    <span class="cmt"># &lt;class 'str'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="kw">True</span>))        <span class="cmt"># &lt;class 'bool'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="kw">None</span>))        <span class="cmt"># &lt;class 'NoneType'&gt;</span></pre>
+
+    <h3>Type Conversion</h3>
+<pre><span class="cmt"># int() — convert to integer</span>
+<span class="fn">print</span>(<span class="fn">int</span>(<span class="str">"42"</span>))       <span class="cmt"># 42  (string to int)</span>
+<span class="fn">print</span>(<span class="fn">int</span>(<span class="num">3.9</span>))        <span class="cmt"># 3   (float to int — truncates, not rounds)</span>
+<span class="fn">print</span>(<span class="fn">int</span>(<span class="kw">True</span>))        <span class="cmt"># 1</span>
+<span class="fn">print</span>(<span class="fn">int</span>(<span class="kw">False</span>))       <span class="cmt"># 0</span>
+
+<span class="cmt"># float() — convert to float</span>
+<span class="fn">print</span>(<span class="fn">float</span>(<span class="str">"3.14"</span>))   <span class="cmt"># 3.14</span>
+<span class="fn">print</span>(<span class="fn">float</span>(<span class="num">5</span>))         <span class="cmt"># 5.0</span>
+
+<span class="cmt"># str() — convert to string</span>
+<span class="fn">print</span>(<span class="fn">str</span>(<span class="num">100</span>))          <span class="cmt"># "100"</span>
+<span class="fn">print</span>(<span class="fn">str</span>(<span class="num">3.14</span>))        <span class="cmt"># "3.14"</span>
+<span class="fn">print</span>(<span class="fn">str</span>(<span class="kw">True</span>))         <span class="cmt"># "True"</span>
+
+<span class="cmt"># bool() — convert to boolean</span>
+<span class="fn">print</span>(<span class="fn">bool</span>(<span class="num">0</span>))            <span class="cmt"># False  (0 is falsy)</span>
+<span class="fn">print</span>(<span class="fn">bool</span>(<span class="num">1</span>))            <span class="cmt"># True</span>
+<span class="fn">print</span>(<span class="fn">bool</span>(<span class="str">""</span>))           <span class="cmt"># False  (empty string is falsy)</span>
+<span class="fn">print</span>(<span class="fn">bool</span>(<span class="str">"hello"</span>))     <span class="cmt"># True</span>
+<span class="fn">print</span>(<span class="fn">bool</span>(<span class="kw">None</span>))         <span class="cmt"># False</span>
+
+<span class="cmt"># Common mistake: adding string + number</span>
+<span class="bi">age</span> = <span class="num">20</span>
+<span class="cmt"># print("I am " + age)          # ERROR: can't add str + int</span>
+<span class="fn">print</span>(<span class="str">"I am "</span> + <span class="fn">str</span>(<span class="bi">age</span>))        <span class="cmt"># Correct: "I am 20"</span></pre>
+  </div>
+
+  <!-- 6. Input / Output -->
+  <div class="section" id="input-output">
+    <h2>6. Input / Output — input(), print(), f-strings</h2>
+<pre><span class="cmt"># Basic input — always returns a string</span>
+<span class="bi">name</span> = <span class="fn">input</span>(<span class="str">"Enter your name: "</span>)
+<span class="fn">print</span>(<span class="str">"Hello,"</span>, <span class="bi">name</span>)
+
+<span class="cmt"># Convert input to number</span>
+<span class="bi">age</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter your age: "</span>))
+<span class="bi">height</span> = <span class="fn">float</span>(<span class="fn">input</span>(<span class="str">"Enter height in meters: "</span>))
+<span class="fn">print</span>(<span class="str">"You are"</span>, <span class="bi">age</span>, <span class="str">"years old and"</span>, <span class="bi">height</span>, <span class="str">"m tall"</span>)</pre>
+
+    <h3>print() Options</h3>
+<pre><span class="cmt"># sep — separator between items (default is space)</span>
+<span class="fn">print</span>(<span class="str">"a"</span>, <span class="str">"b"</span>, <span class="str">"c"</span>)             <span class="cmt"># a b c</span>
+<span class="fn">print</span>(<span class="str">"a"</span>, <span class="str">"b"</span>, <span class="str">"c"</span>, sep=<span class="str">"-"</span>)    <span class="cmt"># a-b-c</span>
+<span class="fn">print</span>(<span class="str">"a"</span>, <span class="str">"b"</span>, <span class="str">"c"</span>, sep=<span class="str">""</span>)     <span class="cmt"># abc</span>
+
+<span class="cmt"># end — what to print at end (default is newline \n)</span>
+<span class="fn">print</span>(<span class="str">"Hello"</span>, end=<span class="str">" "</span>)
+<span class="fn">print</span>(<span class="str">"World"</span>)                    <span class="cmt"># Hello World (on one line)</span>
+
+<span class="fn">print</span>(<span class="str">"Loading"</span>, end=<span class="str">"..."</span>)
+<span class="fn">print</span>(<span class="str">"done!"</span>)                    <span class="cmt"># Loading...done!</span></pre>
+
+    <h3>f-strings (Formatted String Literals) — Python 3.6+</h3>
+    <p>f-strings are the modern, preferred way to embed variables in strings. Put <code>f</code> before the quote and use <code>{}</code> to insert values.</p>
+<pre><span class="bi">name</span> = <span class="str">"Alice"</span>
+<span class="bi">age</span> = <span class="num">20</span>
+<span class="bi">score</span> = <span class="num">95.678</span>
+
+<span class="cmt"># Basic f-string</span>
+<span class="fn">print</span>(<span class="str">f"My name is <span class="bi">{name}</span> and I am <span class="bi">{age}</span> years old."</span>)
+
+<span class="cmt"># Expressions inside {}</span>
+<span class="fn">print</span>(<span class="str">f"Next year I will be <span class="bi">{age + 1}</span>."</span>)
+<span class="fn">print</span>(<span class="str">f"5 * 6 = <span class="bi">{5 * 6}</span>"</span>)
+
+<span class="cmt"># Format numbers</span>
+<span class="fn">print</span>(<span class="str">f"Score: <span class="bi">{score:.2f}</span>"</span>)      <span class="cmt"># Score: 95.68  (2 decimal places)</span>
+<span class="fn">print</span>(<span class="str">f"Score: <span class="bi">{score:.0f}</span>"</span>)      <span class="cmt"># Score: 96     (0 decimal places)</span>
+
+<span class="cmt"># Width and alignment</span>
+<span class="fn">print</span>(<span class="str">f"<span class="bi">{name:&lt;15}</span>|"</span>)            <span class="cmt"># "Alice          |"  (left-align, width 15)</span>
+<span class="fn">print</span>(<span class="str">f"<span class="bi">{name:&gt;15}</span>|"</span>)            <span class="cmt"># "          Alice|"  (right-align)</span>
+<span class="fn">print</span>(<span class="str">f"<span class="bi">{name:^15}</span>|"</span>)            <span class="cmt"># "     Alice     |"  (center)</span>
+
+<span class="cmt"># Thousands separator</span>
+<span class="bi">population</span> = <span class="num">8000000000</span>
+<span class="fn">print</span>(<span class="str">f"World population: <span class="bi">{population:,}</span>"</span>)  <span class="cmt"># 8,000,000,000</span></pre>
+  </div>
+
+  <!-- 7. Operators -->
+  <div class="section" id="operators">
+    <h2>7. Operators</h2>
+    <div class="grid2">
+      <div>
+        <h3>Arithmetic Operators</h3>
+        <table>
+          <tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+          <tr><td><code>+</code></td><td>Addition</td><td>5 + 3</td><td>8</td></tr>
+          <tr><td><code>-</code></td><td>Subtraction</td><td>5 - 3</td><td>2</td></tr>
+          <tr><td><code>*</code></td><td>Multiplication</td><td>5 * 3</td><td>15</td></tr>
+          <tr><td><code>/</code></td><td>Division (float)</td><td>7 / 2</td><td>3.5</td></tr>
+          <tr><td><code>//</code></td><td>Floor division (int)</td><td>7 // 2</td><td>3</td></tr>
+          <tr><td><code>%</code></td><td>Modulo (remainder)</td><td>7 % 2</td><td>1</td></tr>
+          <tr><td><code>**</code></td><td>Exponentiation</td><td>2 ** 8</td><td>256</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Comparison Operators</h3>
+        <table>
+          <tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+          <tr><td><code>==</code></td><td>Equal to</td><td>5 == 5</td><td>True</td></tr>
+          <tr><td><code>!=</code></td><td>Not equal to</td><td>5 != 3</td><td>True</td></tr>
+          <tr><td><code>&gt;</code></td><td>Greater than</td><td>5 &gt; 3</td><td>True</td></tr>
+          <tr><td><code>&lt;</code></td><td>Less than</td><td>5 &lt; 3</td><td>False</td></tr>
+          <tr><td><code>&gt;=</code></td><td>Greater or equal</td><td>5 &gt;= 5</td><td>True</td></tr>
+          <tr><td><code>&lt;=</code></td><td>Less or equal</td><td>3 &lt;= 5</td><td>True</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h3>Logical Operators</h3>
+        <table>
+          <tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+          <tr><td><code>and</code></td><td>Both must be True</td><td>True and False</td><td>False</td></tr>
+          <tr><td><code>or</code></td><td>At least one True</td><td>True or False</td><td>True</td></tr>
+          <tr><td><code>not</code></td><td>Flip True/False</td><td>not True</td><td>False</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Assignment Operators</h3>
+        <table>
+          <tr><th>Operator</th><th>Same As</th><th>Example</th></tr>
+          <tr><td><code>=</code></td><td>assign</td><td>x = 5</td></tr>
+          <tr><td><code>+=</code></td><td>x = x + n</td><td>x += 3</td></tr>
+          <tr><td><code>-=</code></td><td>x = x - n</td><td>x -= 1</td></tr>
+          <tr><td><code>*=</code></td><td>x = x * n</td><td>x *= 2</td></tr>
+          <tr><td><code>/=</code></td><td>x = x / n</td><td>x /= 4</td></tr>
+          <tr><td><code>//=</code></td><td>x = x // n</td><td>x //= 2</td></tr>
+          <tr><td><code>**=</code></td><td>x = x ** n</td><td>x **= 3</td></tr>
+          <tr><td><code>%=</code></td><td>x = x % n</td><td>x %= 5</td></tr>
+        </table>
+      </div>
+    </div>
+<pre><span class="cmt"># Modulo (%) is very useful — check even/odd</span>
+<span class="bi">num</span> = <span class="num">17</span>
+<span class="fn">print</span>(<span class="bi">num</span> % <span class="num">2</span>)   <span class="cmt"># 1 → odd (remainder 1 when dividing by 2)</span>
+
+<span class="bi">num</span> = <span class="num">20</span>
+<span class="fn">print</span>(<span class="bi">num</span> % <span class="num">2</span>)   <span class="cmt"># 0 → even</span>
+
+<span class="cmt"># Operator precedence: same as math (PEMDAS/BODMAS)</span>
+<span class="bi">result</span> = <span class="num">2</span> + <span class="num">3</span> * <span class="num">4</span>    <span class="cmt"># 14 (not 20) — * before +</span>
+<span class="bi">result</span> = (<span class="num">2</span> + <span class="num">3</span>) * <span class="num">4</span>  <span class="cmt"># 20 — parentheses first</span></pre>
+  </div>
+
+  <!-- 8. Conditionals -->
+  <div class="section" id="conditionals">
+    <h2>8. Conditional Statements (if / elif / else)</h2>
+    <p>Conditionals let your program make decisions. Python uses indentation (4 spaces) to define code blocks — NO curly braces.</p>
+<pre><span class="cmt"># Basic if/elif/else</span>
+<span class="bi">age</span> = <span class="num">20</span>
+
+<span class="kw">if</span> <span class="bi">age</span> &lt; <span class="num">13</span>:
+    <span class="fn">print</span>(<span class="str">"Child"</span>)
+<span class="kw">elif</span> <span class="bi">age</span> &lt; <span class="num">18</span>:
+    <span class="fn">print</span>(<span class="str">"Teenager"</span>)
+<span class="kw">elif</span> <span class="bi">age</span> &lt; <span class="num">65</span>:
+    <span class="fn">print</span>(<span class="str">"Adult"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Senior"</span>)</pre>
+
+    <h3>Example 1: Grade Calculator</h3>
+<pre><span class="bi">score</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter score (0-100): "</span>))
+
+<span class="kw">if</span> <span class="bi">score</span> &gt;= <span class="num">90</span>:
+    <span class="bi">grade</span> = <span class="str">"A"</span>
+<span class="kw">elif</span> <span class="bi">score</span> &gt;= <span class="num">80</span>:
+    <span class="bi">grade</span> = <span class="str">"B"</span>
+<span class="kw">elif</span> <span class="bi">score</span> &gt;= <span class="num">70</span>:
+    <span class="bi">grade</span> = <span class="str">"C"</span>
+<span class="kw">elif</span> <span class="bi">score</span> &gt;= <span class="num">60</span>:
+    <span class="bi">grade</span> = <span class="str">"D"</span>
+<span class="kw">else</span>:
+    <span class="bi">grade</span> = <span class="str">"F"</span>
+
+<span class="fn">print</span>(<span class="str">f"Grade: <span class="bi">{grade}</span>"</span>)</pre>
+
+    <h3>Example 2: Even or Odd</h3>
+<pre><span class="bi">num</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter a number: "</span>))
+<span class="kw">if</span> <span class="bi">num</span> % <span class="num">2</span> == <span class="num">0</span>:
+    <span class="fn">print</span>(<span class="str">f"<span class="bi">{num}</span> is even"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">f"<span class="bi">{num}</span> is odd"</span>)</pre>
+
+    <h3>Example 3: Login System</h3>
+<pre><span class="bi">username</span> = <span class="fn">input</span>(<span class="str">"Username: "</span>)
+<span class="bi">password</span> = <span class="fn">input</span>(<span class="str">"Password: "</span>)
+
+<span class="kw">if</span> <span class="bi">username</span> == <span class="str">"admin"</span> <span class="kw">and</span> <span class="bi">password</span> == <span class="str">"secret123"</span>:
+    <span class="fn">print</span>(<span class="str">"Login successful! Welcome, admin."</span>)
+<span class="kw">elif</span> <span class="bi">username</span> == <span class="str">"admin"</span>:
+    <span class="fn">print</span>(<span class="str">"Wrong password."</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"User not found."</span>)</pre>
+
+    <h3>Example 4: Nested Conditionals</h3>
+<pre><span class="bi">temperature</span> = <span class="fn">float</span>(<span class="fn">input</span>(<span class="str">"Enter temperature (°C): "</span>))
+<span class="bi">is_raining</span> = <span class="fn">input</span>(<span class="str">"Is it raining? (yes/no): "</span>).lower() == <span class="str">"yes"</span>
+
+<span class="kw">if</span> <span class="bi">temperature</span> &gt; <span class="num">25</span>:
+    <span class="kw">if</span> <span class="bi">is_raining</span>:
+        <span class="fn">print</span>(<span class="str">"Warm but rainy — bring an umbrella!"</span>)
+    <span class="kw">else</span>:
+        <span class="fn">print</span>(<span class="str">"Great day! Go outside."</span>)
+<span class="kw">elif</span> <span class="bi">temperature</span> &gt; <span class="num">10</span>:
+    <span class="kw">if</span> <span class="bi">is_raining</span>:
+        <span class="fn">print</span>(<span class="str">"Cool and rainy — jacket + umbrella."</span>)
+    <span class="kw">else</span>:
+        <span class="fn">print</span>(<span class="str">"Cool — light jacket recommended."</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Cold! Bundle up."</span>)</pre>
+
+    <h3>Example 5: Ternary (One-line Conditional)</h3>
+<pre><span class="cmt"># value_if_true if condition else value_if_false</span>
+<span class="bi">age</span> = <span class="num">20</span>
+<span class="bi">status</span> = <span class="str">"adult"</span> <span class="kw">if</span> <span class="bi">age</span> &gt;= <span class="num">18</span> <span class="kw">else</span> <span class="str">"minor"</span>
+<span class="fn">print</span>(<span class="bi">status</span>)   <span class="cmt"># adult</span>
+
+<span class="bi">x</span> = <span class="num">-5</span>
+<span class="bi">abs_x</span> = <span class="bi">x</span> <span class="kw">if</span> <span class="bi">x</span> &gt;= <span class="num">0</span> <span class="kw">else</span> -<span class="bi">x</span>
+<span class="fn">print</span>(<span class="bi">abs_x</span>)   <span class="cmt"># 5</span></pre>
+  </div>
+
+  <!-- 9. Loops -->
+  <div class="section" id="loops">
+    <h2>9. Loops — for, while, break, continue, pass</h2>
+    <h3>for Loop with range()</h3>
+<pre><span class="cmt"># range(stop) — 0 to stop-1</span>
+<span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
+    <span class="fn">print</span>(<span class="bi">i</span>)   <span class="cmt"># prints 0 1 2 3 4</span>
+
+<span class="cmt"># range(start, stop) — start to stop-1</span>
+<span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):
+    <span class="fn">print</span>(<span class="bi">i</span>)   <span class="cmt"># prints 1 2 3 4 5</span>
+
+<span class="cmt"># range(start, stop, step) — count by step</span>
+<span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">0</span>, <span class="num">20</span>, <span class="num">5</span>):
+    <span class="fn">print</span>(<span class="bi">i</span>)   <span class="cmt"># prints 0 5 10 15</span>
+
+<span class="cmt"># Count backwards</span>
+<span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>, <span class="num">0</span>, -<span class="num">1</span>):
+    <span class="fn">print</span>(<span class="bi">i</span>)   <span class="cmt"># prints 10 9 8 7 ... 1</span></pre>
+
+    <h3>Iterating Over Lists</h3>
+<pre><span class="bi">fruits</span> = [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"cherry"</span>, <span class="str">"date"</span>]
+
+<span class="cmt"># Simple iteration</span>
+<span class="kw">for</span> <span class="bi">fruit</span> <span class="kw">in</span> <span class="bi">fruits</span>:
+    <span class="fn">print</span>(<span class="bi">fruit</span>)
+
+<span class="cmt"># With index using enumerate()</span>
+<span class="kw">for</span> <span class="bi">index</span>, <span class="bi">fruit</span> <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="bi">fruits</span>):
+    <span class="fn">print</span>(<span class="str">f"<span class="bi">{index}</span>: <span class="bi">{fruit}</span>"</span>)
+<span class="cmt"># 0: apple</span>
+<span class="cmt"># 1: banana  etc.</span>
+
+<span class="cmt"># enumerate with start index</span>
+<span class="kw">for</span> <span class="bi">i</span>, <span class="bi">fruit</span> <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="bi">fruits</span>, start=<span class="num">1</span>):
+    <span class="fn">print</span>(<span class="str">f"<span class="bi">{i}</span>. <span class="bi">{fruit}</span>"</span>)
+<span class="cmt"># 1. apple   2. banana   etc.</span></pre>
+
+    <h3>while Loop</h3>
+<pre><span class="cmt"># Count from 1 to 5</span>
+<span class="bi">count</span> = <span class="num">1</span>
+<span class="kw">while</span> <span class="bi">count</span> &lt;= <span class="num">5</span>:
+    <span class="fn">print</span>(<span class="bi">count</span>)
+    <span class="bi">count</span> += <span class="num">1</span>
+
+<span class="cmt"># Sum until user enters 0</span>
+<span class="bi">total</span> = <span class="num">0</span>
+<span class="kw">while</span> <span class="kw">True</span>:
+    <span class="bi">num</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter number (0 to stop): "</span>))
+    <span class="kw">if</span> <span class="bi">num</span> == <span class="num">0</span>:
+        <span class="kw">break</span>
+    <span class="bi">total</span> += <span class="bi">num</span>
+<span class="fn">print</span>(<span class="str">f"Total: <span class="bi">{total}</span>"</span>)</pre>
+
+    <h3>break, continue, pass</h3>
+<pre><span class="cmt"># break — exit the loop immediately</span>
+<span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>):
+    <span class="kw">if</span> <span class="bi">i</span> == <span class="num">5</span>:
+        <span class="kw">break</span>       <span class="cmt"># stop when i reaches 5</span>
+    <span class="fn">print</span>(<span class="bi">i</span>)        <span class="cmt"># prints 0 1 2 3 4</span>
+
+<span class="cmt"># continue — skip current iteration, move to next</span>
+<span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>):
+    <span class="kw">if</span> <span class="bi">i</span> % <span class="num">2</span> == <span class="num">0</span>:
+        <span class="kw">continue</span>    <span class="cmt"># skip even numbers</span>
+    <span class="fn">print</span>(<span class="bi">i</span>)        <span class="cmt"># prints 1 3 5 7 9</span>
+
+<span class="cmt"># pass — do nothing (placeholder)</span>
+<span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
+    <span class="kw">pass</span>            <span class="cmt"># valid empty loop (used in unfinished code)</span>
+
+<span class="cmt"># Nested loops — multiplication table</span>
+<span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">4</span>):
+    <span class="kw">for</span> <span class="bi">j</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">4</span>):
+        <span class="fn">print</span>(<span class="str">f"<span class="bi">{i}</span>x<span class="bi">{j}</span>=<span class="bi">{i*j}</span>"</span>, end=<span class="str">"  "</span>)
+    <span class="fn">print</span>()  <span class="cmt"># newline after each row</span></pre>
+  </div>
+
+  <!-- 10. Lists -->
+  <div class="section" id="lists">
+    <h2>10. Lists — Methods, Slicing, List Comprehensions</h2>
+    <p>Lists are the most used data structure in Python. They are ordered, mutable, and can hold any type.</p>
+<pre><span class="cmt"># Creating lists</span>
+<span class="bi">numbers</span> = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>]
+<span class="bi">fruits</span> = [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"cherry"</span>]
+<span class="bi">mixed</span> = [<span class="num">1</span>, <span class="str">"hello"</span>, <span class="num">3.14</span>, <span class="kw">True</span>, <span class="kw">None</span>]  <span class="cmt"># lists can hold mixed types</span>
+<span class="bi">empty</span> = []
+
+<span class="cmt"># Accessing elements (index starts at 0)</span>
+<span class="fn">print</span>(<span class="bi">fruits</span>[<span class="num">0</span>])    <span class="cmt"># "apple"</span>
+<span class="fn">print</span>(<span class="bi">fruits</span>[<span class="num">1</span>])    <span class="cmt"># "banana"</span>
+<span class="fn">print</span>(<span class="bi">fruits</span>[-<span class="num">1</span>])   <span class="cmt"># "cherry" (last item)</span>
+<span class="fn">print</span>(<span class="bi">fruits</span>[-<span class="num">2</span>])   <span class="cmt"># "banana" (second to last)</span></pre>
+
+    <h3>All List Methods</h3>
+    <table>
+      <tr><th>Method</th><th>Description</th><th>Example</th></tr>
+      <tr><td><code>append(x)</code></td><td>Add x to end</td><td>fruits.append("mango")</td></tr>
+      <tr><td><code>insert(i, x)</code></td><td>Insert x at index i</td><td>fruits.insert(1, "grape")</td></tr>
+      <tr><td><code>extend(list)</code></td><td>Add all items from another list</td><td>fruits.extend(["kiwi","lime"])</td></tr>
+      <tr><td><code>remove(x)</code></td><td>Remove first occurrence of x</td><td>fruits.remove("apple")</td></tr>
+      <tr><td><code>pop(i)</code></td><td>Remove &amp; return item at index i</td><td>fruits.pop(0)</td></tr>
+      <tr><td><code>pop()</code></td><td>Remove &amp; return last item</td><td>fruits.pop()</td></tr>
+      <tr><td><code>clear()</code></td><td>Remove all items</td><td>fruits.clear()</td></tr>
+      <tr><td><code>index(x)</code></td><td>Return index of first x</td><td>fruits.index("banana")</td></tr>
+      <tr><td><code>count(x)</code></td><td>Count occurrences of x</td><td>fruits.count("apple")</td></tr>
+      <tr><td><code>sort()</code></td><td>Sort in place (ascending)</td><td>numbers.sort()</td></tr>
+      <tr><td><code>sort(reverse=True)</code></td><td>Sort descending</td><td>numbers.sort(reverse=True)</td></tr>
+      <tr><td><code>reverse()</code></td><td>Reverse in place</td><td>fruits.reverse()</td></tr>
+      <tr><td><code>copy()</code></td><td>Return shallow copy</td><td>new = fruits.copy()</td></tr>
+      <tr><td><code>len(list)</code></td><td>Number of items</td><td>len(fruits)</td></tr>
+    </table>
+
+    <h3>Slicing</h3>
+<pre><span class="bi">nums</span> = [<span class="num">0</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>, <span class="num">7</span>, <span class="num">8</span>, <span class="num">9</span>]
+
+<span class="fn">print</span>(<span class="bi">nums</span>[<span class="num">2</span>:<span class="num">5</span>])      <span class="cmt"># [2, 3, 4]         — index 2 to 4</span>
+<span class="fn">print</span>(<span class="bi">nums</span>[:<span class="num">4</span>])       <span class="cmt"># [0, 1, 2, 3]      — from start to index 3</span>
+<span class="fn">print</span>(<span class="bi">nums</span>[<span class="num">6</span>:])       <span class="cmt"># [6, 7, 8, 9]      — from index 6 to end</span>
+<span class="fn">print</span>(<span class="bi">nums</span>[::2])      <span class="cmt"># [0, 2, 4, 6, 8]   — every 2nd item</span>
+<span class="fn">print</span>(<span class="bi">nums</span>[::-<span class="num">1</span>])     <span class="cmt"># [9, 8, 7, ..., 0] — reversed</span>
+<span class="fn">print</span>(<span class="bi">nums</span>[<span class="num">1</span>:<span class="num">8</span>:<span class="num">2</span>])    <span class="cmt"># [1, 3, 5, 7]      — start:stop:step</span></pre>
+
+    <h3>List Comprehensions</h3>
+    <p>A concise way to create lists from existing iterables:</p>
+<pre><span class="cmt"># Syntax: [expression for item in iterable if condition]</span>
+
+<span class="cmt"># Squares of 0-9</span>
+<span class="bi">squares</span> = [<span class="bi">x</span>**<span class="num">2</span> <span class="kw">for</span> <span class="bi">x</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>)]
+<span class="fn">print</span>(<span class="bi">squares</span>)   <span class="cmt"># [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]</span>
+
+<span class="cmt"># Only even numbers</span>
+<span class="bi">evens</span> = [<span class="bi">x</span> <span class="kw">for</span> <span class="bi">x</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">20</span>) <span class="kw">if</span> <span class="bi">x</span> % <span class="num">2</span> == <span class="num">0</span>]
+<span class="fn">print</span>(<span class="bi">evens</span>)     <span class="cmt"># [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]</span>
+
+<span class="cmt"># Uppercase all fruits</span>
+<span class="bi">fruits</span> = [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"cherry"</span>]
+<span class="bi">upper</span> = [<span class="bi">f</span>.<span class="fn">upper</span>() <span class="kw">for</span> <span class="bi">f</span> <span class="kw">in</span> <span class="bi">fruits</span>]
+<span class="fn">print</span>(<span class="bi">upper</span>)     <span class="cmt"># ['APPLE', 'BANANA', 'CHERRY']</span>
+
+<span class="cmt"># Filter list of numbers — keep only those > 10</span>
+<span class="bi">nums</span> = [<span class="num">5</span>, <span class="num">12</span>, <span class="num">3</span>, <span class="num">18</span>, <span class="num">7</span>, <span class="num">25</span>, <span class="num">2</span>]
+<span class="bi">big</span> = [<span class="bi">n</span> <span class="kw">for</span> <span class="bi">n</span> <span class="kw">in</span> <span class="bi">nums</span> <span class="kw">if</span> <span class="bi">n</span> > <span class="num">10</span>]
+<span class="fn">print</span>(<span class="bi">big</span>)       <span class="cmt"># [12, 18, 25]</span></pre>
+  </div>
+
+  <!-- 11. Functions -->
+  <div class="section" id="functions">
+    <h2>11. Functions — def, parameters, return, *args, **kwargs, lambda</h2>
+<pre><span class="cmt"># Basic function</span>
+<span class="kw">def</span> <span class="fn">greet</span>():
+    <span class="fn">print</span>(<span class="str">"Hello!"</span>)
+
+<span class="fn">greet</span>()   <span class="cmt"># call the function → prints "Hello!"</span>
+
+<span class="cmt"># Function with parameters</span>
+<span class="kw">def</span> <span class="fn">greet</span>(<span class="bi">name</span>):
+    <span class="fn">print</span>(<span class="str">f"Hello, <span class="bi">{name}</span>!"</span>)
+
+<span class="fn">greet</span>(<span class="str">"Alice"</span>)   <span class="cmt"># Hello, Alice!</span>
+<span class="fn">greet</span>(<span class="str">"Bob"</span>)     <span class="cmt"># Hello, Bob!</span>
+
+<span class="cmt"># Function with return value</span>
+<span class="kw">def</span> <span class="fn">add</span>(<span class="bi">a</span>, <span class="bi">b</span>):
+    <span class="kw">return</span> <span class="bi">a</span> + <span class="bi">b</span>
+
+<span class="bi">result</span> = <span class="fn">add</span>(<span class="num">3</span>, <span class="num">5</span>)
+<span class="fn">print</span>(<span class="bi">result</span>)   <span class="cmt"># 8</span>
+
+<span class="cmt"># Multiple return values</span>
+<span class="kw">def</span> <span class="fn">min_max</span>(<span class="bi">lst</span>):
+    <span class="kw">return</span> <span class="fn">min</span>(<span class="bi">lst</span>), <span class="fn">max</span>(<span class="bi">lst</span>)
+
+<span class="bi">lo</span>, <span class="bi">hi</span> = <span class="fn">min_max</span>([<span class="num">3</span>, <span class="num">1</span>, <span class="num">9</span>, <span class="num">5</span>])
+<span class="fn">print</span>(<span class="bi">lo</span>, <span class="bi">hi</span>)   <span class="cmt"># 1 9</span></pre>
+
+    <h3>Default Arguments</h3>
+<pre><span class="kw">def</span> <span class="fn">greet</span>(<span class="bi">name</span>, <span class="bi">greeting</span>=<span class="str">"Hello"</span>):
+    <span class="fn">print</span>(<span class="str">f"<span class="bi">{greeting}</span>, <span class="bi">{name}</span>!"</span>)
+
+<span class="fn">greet</span>(<span class="str">"Alice"</span>)              <span class="cmt"># Hello, Alice!  (uses default)</span>
+<span class="fn">greet</span>(<span class="str">"Bob"</span>, <span class="str">"Good morning"</span>) <span class="cmt"># Good morning, Bob!</span>
+
+<span class="kw">def</span> <span class="fn">power</span>(<span class="bi">base</span>, <span class="bi">exp</span>=<span class="num">2</span>):
+    <span class="kw">return</span> <span class="bi">base</span> ** <span class="bi">exp</span>
+
+<span class="fn">print</span>(<span class="fn">power</span>(<span class="num">5</span>))      <span class="cmt"># 25 (5^2)</span>
+<span class="fn">print</span>(<span class="fn">power</span>(<span class="num">5</span>, <span class="num">3</span>))   <span class="cmt"># 125 (5^3)</span></pre>
+
+    <h3>*args — Variable Number of Arguments</h3>
+<pre><span class="cmt"># *args collects extra positional arguments as a tuple</span>
+<span class="kw">def</span> <span class="fn">add_all</span>(*<span class="bi">numbers</span>):
+    <span class="kw">return</span> <span class="fn">sum</span>(<span class="bi">numbers</span>)
+
+<span class="fn">print</span>(<span class="fn">add_all</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>))          <span class="cmt"># 6</span>
+<span class="fn">print</span>(<span class="fn">add_all</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>))    <span class="cmt"># 15</span>
+<span class="fn">print</span>(<span class="fn">add_all</span>(<span class="num">10</span>, <span class="num">20</span>))            <span class="cmt"># 30</span>
+
+<span class="kw">def</span> <span class="fn">print_all</span>(*<span class="bi">items</span>):
+    <span class="kw">for</span> <span class="bi">item</span> <span class="kw">in</span> <span class="bi">items</span>:
+        <span class="fn">print</span>(<span class="bi">item</span>)</pre>
+
+    <h3>**kwargs — Keyword Arguments</h3>
+<pre><span class="cmt"># **kwargs collects extra keyword arguments as a dict</span>
+<span class="kw">def</span> <span class="fn">student_info</span>(**<span class="bi">details</span>):
+    <span class="kw">for</span> <span class="bi">key</span>, <span class="bi">value</span> <span class="kw">in</span> <span class="bi">details</span>.<span class="fn">items</span>():
+        <span class="fn">print</span>(<span class="str">f"<span class="bi">{key}</span>: <span class="bi">{value}</span>"</span>)
+
+<span class="fn">student_info</span>(name=<span class="str">"Alice"</span>, age=<span class="num">20</span>, grade=<span class="str">"A"</span>)
+<span class="cmt"># name: Alice</span>
+<span class="cmt"># age: 20</span>
+<span class="cmt"># grade: A</span></pre>
+
+    <h3>Lambda Functions</h3>
+<pre><span class="cmt"># lambda: anonymous one-line function</span>
+<span class="cmt"># Syntax: lambda parameters: expression</span>
+
+<span class="bi">square</span> = <span class="kw">lambda</span> <span class="bi">x</span>: <span class="bi">x</span>**<span class="num">2</span>
+<span class="fn">print</span>(<span class="fn">square</span>(<span class="num">5</span>))   <span class="cmt"># 25</span>
+
+<span class="bi">add</span> = <span class="kw">lambda</span> <span class="bi">a</span>, <span class="bi">b</span>: <span class="bi">a</span> + <span class="bi">b</span>
+<span class="fn">print</span>(<span class="fn">add</span>(<span class="num">3</span>, <span class="num">7</span>))   <span class="cmt"># 10</span>
+
+<span class="cmt"># Most useful with sorted(), filter(), map()</span>
+<span class="bi">students</span> = [(<span class="str">"Alice"</span>, <span class="num">85</span>), (<span class="str">"Bob"</span>, <span class="num">92</span>), (<span class="str">"Carol"</span>, <span class="num">78</span>)]
+<span class="bi">sorted_students</span> = <span class="fn">sorted</span>(<span class="bi">students</span>, key=<span class="kw">lambda</span> <span class="bi">s</span>: <span class="bi">s</span>[<span class="num">1</span>], reverse=<span class="kw">True</span>)
+<span class="fn">print</span>(<span class="bi">sorted_students</span>)
+<span class="cmt"># [('Bob', 92), ('Alice', 85), ('Carol', 78)]</span></pre>
+  </div>
+
+  <!-- 12. Strings -->
+  <div class="section" id="strings">
+    <h2>12. Strings — All Important Methods</h2>
+<pre><span class="bi">s</span> = <span class="str">"  Hello, World!  "</span>
+
+<span class="cmt"># Case methods</span>
+<span class="fn">print</span>(<span class="bi">s</span>.<span class="fn">upper</span>())          <span class="cmt"># "  HELLO, WORLD!  "</span>
+<span class="fn">print</span>(<span class="bi">s</span>.<span class="fn">lower</span>())          <span class="cmt"># "  hello, world!  "</span>
+<span class="fn">print</span>(<span class="bi">s</span>.<span class="fn">title</span>())          <span class="cmt"># "  Hello, World!  "</span>
+<span class="fn">print</span>(<span class="bi">s</span>.<span class="fn">capitalize</span>())    <span class="cmt"># "  hello, world!  " → only first char upper</span>
+<span class="fn">print</span>(<span class="bi">s</span>.<span class="fn">swapcase</span>())      <span class="cmt"># swap upper↔lower</span>
+
+<span class="cmt"># Whitespace methods</span>
+<span class="fn">print</span>(<span class="bi">s</span>.<span class="fn">strip</span>())          <span class="cmt"># "Hello, World!"    — remove both ends</span>
+<span class="fn">print</span>(<span class="bi">s</span>.<span class="fn">lstrip</span>())         <span class="cmt"># "Hello, World!  " — remove left</span>
+<span class="fn">print</span>(<span class="bi">s</span>.<span class="fn">rstrip</span>())         <span class="cmt"># "  Hello, World!" — remove right</span>
+
+<span class="cmt"># Search methods</span>
+<span class="bi">text</span> = <span class="str">"Hello, World!"</span>
+<span class="fn">print</span>(<span class="bi">text</span>.<span class="fn">find</span>(<span class="str">"World"</span>))    <span class="cmt"># 7  (index of first match, -1 if not found)</span>
+<span class="fn">print</span>(<span class="bi">text</span>.<span class="fn">index</span>(<span class="str">"World"</span>))   <span class="cmt"># 7  (like find but raises error if not found)</span>
+<span class="fn">print</span>(<span class="bi">text</span>.<span class="fn">count</span>(<span class="str">"l"</span>))       <span class="cmt"># 3  (count occurrences)</span>
+<span class="fn">print</span>(<span class="bi">text</span>.<span class="fn">startswith</span>(<span class="str">"Hello"</span>))  <span class="cmt"># True</span>
+<span class="fn">print</span>(<span class="bi">text</span>.<span class="fn">endswith</span>(<span class="str">"!"</span>))       <span class="cmt"># True</span>
+<span class="fn">print</span>(<span class="str">"world"</span> <span class="kw">in</span> <span class="bi">text</span>)          <span class="cmt"># False (case-sensitive)</span>
+<span class="fn">print</span>(<span class="str">"World"</span> <span class="kw">in</span> <span class="bi">text</span>)          <span class="cmt"># True</span>
+
+<span class="cmt"># Modify methods (strings are immutable — these return new strings)</span>
+<span class="fn">print</span>(<span class="bi">text</span>.<span class="fn">replace</span>(<span class="str">"World"</span>, <span class="str">"Python"</span>))  <span class="cmt"># "Hello, Python!"</span>
+<span class="fn">print</span>(<span class="bi">text</span>.<span class="fn">replace</span>(<span class="str">"l"</span>, <span class="str">"L"</span>, <span class="num">2</span>))       <span class="cmt"># replace max 2 occurrences</span>
+
+<span class="cmt"># Split and join</span>
+<span class="bi">sentence</span> = <span class="str">"apple,banana,cherry,date"</span>
+<span class="bi">words</span> = <span class="bi">sentence</span>.<span class="fn">split</span>(<span class="str">","</span>)    <span class="cmt"># ['apple', 'banana', 'cherry', 'date']</span>
+<span class="fn">print</span>(<span class="bi">words</span>)
+
+<span class="bi">joined</span> = <span class="str">" - "</span>.<span class="fn">join</span>(<span class="bi">words</span>)       <span class="cmt"># "apple - banana - cherry - date"</span>
+<span class="fn">print</span>(<span class="bi">joined</span>)
+
+<span class="cmt"># Check content</span>
+<span class="fn">print</span>(<span class="str">"abc123"</span>.<span class="fn">isalnum</span>())   <span class="cmt"># True  — letters and digits only</span>
+<span class="fn">print</span>(<span class="str">"hello"</span>.<span class="fn">isalpha</span>())    <span class="cmt"># True  — letters only</span>
+<span class="fn">print</span>(<span class="str">"12345"</span>.<span class="fn">isdigit</span>())    <span class="cmt"># True  — digits only</span>
+<span class="fn">print</span>(<span class="str">"hello"</span>.<span class="fn">islower</span>())    <span class="cmt"># True</span>
+<span class="fn">print</span>(<span class="str">"HELLO"</span>.<span class="fn">isupper</span>())    <span class="cmt"># True</span>
+<span class="fn">print</span>(<span class="str">"   "</span>.<span class="fn">isspace</span>())       <span class="cmt"># True</span></pre>
+  </div>
+
+  <!-- 13. Dictionaries -->
+  <div class="section" id="dictionaries">
+    <h2>13. Dictionaries — Creation, Access, Iteration, Methods</h2>
+    <p>Dictionaries store key-value pairs. Keys must be unique and immutable (strings, numbers, tuples).</p>
+<pre><span class="cmt"># Creating dictionaries</span>
+<span class="bi">student</span> = {
+    <span class="str">"name"</span>: <span class="str">"Alice"</span>,
+    <span class="str">"age"</span>: <span class="num">20</span>,
+    <span class="str">"grade"</span>: <span class="str">"A"</span>,
+    <span class="str">"courses"</span>: [<span class="str">"Math"</span>, <span class="str">"Physics"</span>, <span class="str">"CS"</span>]
+}
+
+<span class="cmt"># Accessing values</span>
+<span class="fn">print</span>(<span class="bi">student</span>[<span class="str">"name"</span>])          <span class="cmt"># "Alice"</span>
+<span class="fn">print</span>(<span class="bi">student</span>.<span class="fn">get</span>(<span class="str">"age"</span>))       <span class="cmt"># 20  (safer — returns None if not found)</span>
+<span class="fn">print</span>(<span class="bi">student</span>.<span class="fn">get</span>(<span class="str">"gpa"</span>, <span class="num">0.0</span>))  <span class="cmt"># 0.0 (default value if key missing)</span>
+
+<span class="cmt"># Adding and updating</span>
+<span class="bi">student</span>[<span class="str">"gpa"</span>] = <span class="num">3.8</span>            <span class="cmt"># add new key</span>
+<span class="bi">student</span>[<span class="str">"age"</span>] = <span class="num">21</span>             <span class="cmt"># update existing key</span>
+
+<span class="cmt"># Deleting</span>
+<span class="kw">del</span> <span class="bi">student</span>[<span class="str">"grade"</span>]            <span class="cmt"># delete key</span>
+<span class="bi">removed</span> = <span class="bi">student</span>.<span class="fn">pop</span>(<span class="str">"gpa"</span>)   <span class="cmt"># remove and return value</span>
+
+<span class="cmt"># Check if key exists</span>
+<span class="fn">print</span>(<span class="str">"name"</span> <span class="kw">in</span> <span class="bi">student</span>)         <span class="cmt"># True</span>
+<span class="fn">print</span>(<span class="str">"score"</span> <span class="kw">in</span> <span class="bi">student</span>)        <span class="cmt"># False</span></pre>
+
+    <h3>Iterating Over Dictionaries</h3>
+<pre><span class="bi">scores</span> = {<span class="str">"Alice"</span>: <span class="num">92</span>, <span class="str">"Bob"</span>: <span class="num">85</span>, <span class="str">"Carol"</span>: <span class="num">78</span>, <span class="str">"Dave"</span>: <span class="num">96</span>}
+
+<span class="cmt"># Loop over keys</span>
+<span class="kw">for</span> <span class="bi">name</span> <span class="kw">in</span> <span class="bi">scores</span>:
+    <span class="fn">print</span>(<span class="bi">name</span>)
+
+<span class="cmt"># Loop over values</span>
+<span class="kw">for</span> <span class="bi">score</span> <span class="kw">in</span> <span class="bi">scores</span>.<span class="fn">values</span>():
+    <span class="fn">print</span>(<span class="bi">score</span>)
+
+<span class="cmt"># Loop over key-value pairs</span>
+<span class="kw">for</span> <span class="bi">name</span>, <span class="bi">score</span> <span class="kw">in</span> <span class="bi">scores</span>.<span class="fn">items</span>():
+    <span class="fn">print</span>(<span class="str">f"<span class="bi">{name}</span>: <span class="bi">{score}</span>"</span>)
+
+<span class="cmt"># Dictionary comprehension</span>
+<span class="bi">passed</span> = {<span class="bi">name</span>: <span class="bi">score</span> <span class="kw">for</span> <span class="bi">name</span>, <span class="bi">score</span> <span class="kw">in</span> <span class="bi">scores</span>.<span class="fn">items</span>() <span class="kw">if</span> <span class="bi">score</span> &gt;= <span class="num">80</span>}
+<span class="fn">print</span>(<span class="bi">passed</span>)   <span class="cmt"># {'Alice': 92, 'Bob': 85, 'Dave': 96}</span></pre>
+  </div>
+
+  <!-- 14. File Handling -->
+  <div class="section" id="files">
+    <h2>14. File Handling — open, read, write, with statement</h2>
+<pre><span class="cmt"># Writing to a file</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"greeting.txt"</span>, <span class="str">"w"</span>) <span class="kw">as</span> <span class="bi">f</span>:
+    <span class="bi">f</span>.<span class="fn">write</span>(<span class="str">"Hello, World!\n"</span>)
+    <span class="bi">f</span>.<span class="fn">write</span>(<span class="str">"This is a test.\n"</span>)
+<span class="cmt"># File is automatically closed after the with block</span>
+
+<span class="cmt"># Reading entire file</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"greeting.txt"</span>, <span class="str">"r"</span>) <span class="kw">as</span> <span class="bi">f</span>:
+    <span class="bi">content</span> = <span class="bi">f</span>.<span class="fn">read</span>()
+    <span class="fn">print</span>(<span class="bi">content</span>)
+
+<span class="cmt"># Reading line by line</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"greeting.txt"</span>, <span class="str">"r"</span>) <span class="kw">as</span> <span class="bi">f</span>:
+    <span class="kw">for</span> <span class="bi">line</span> <span class="kw">in</span> <span class="bi">f</span>:
+        <span class="fn">print</span>(<span class="bi">line</span>.<span class="fn">strip</span>())   <span class="cmt"># strip() removes trailing newline</span>
+
+<span class="cmt"># Reading all lines into a list</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"greeting.txt"</span>, <span class="str">"r"</span>) <span class="kw">as</span> <span class="bi">f</span>:
+    <span class="bi">lines</span> = <span class="bi">f</span>.<span class="fn">readlines</span>()   <span class="cmt"># ['Hello, World!\n', 'This is a test.\n']</span>
+
+<span class="cmt"># Appending to file (doesn't overwrite)</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"greeting.txt"</span>, <span class="str">"a"</span>) <span class="kw">as</span> <span class="bi">f</span>:
+    <span class="bi">f</span>.<span class="fn">write</span>(<span class="str">"Appended line.\n"</span>)</pre>
+
+    <table>
+      <tr><th>Mode</th><th>Description</th></tr>
+      <tr><td><code>"r"</code></td><td>Read (default). Error if file doesn't exist.</td></tr>
+      <tr><td><code>"w"</code></td><td>Write. Creates file if not exists. Overwrites if exists.</td></tr>
+      <tr><td><code>"a"</code></td><td>Append. Creates file if not exists. Adds to end.</td></tr>
+      <tr><td><code>"x"</code></td><td>Exclusive create. Error if file already exists.</td></tr>
+      <tr><td><code>"r+"</code></td><td>Read and write.</td></tr>
+      <tr><td><code>"rb"</code></td><td>Read binary (for images, PDFs, etc.)</td></tr>
+      <tr><td><code>"wb"</code></td><td>Write binary.</td></tr>
+    </table>
+  </div>
+
+  <!-- 15. Error Handling -->
+  <div class="section" id="errors">
+    <h2>15. Error Handling — try / except / finally</h2>
+<pre><span class="cmt"># Basic try/except</span>
+<span class="kw">try</span>:
+    <span class="bi">num</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter a number: "</span>))
+    <span class="fn">print</span>(<span class="num">10</span> / <span class="bi">num</span>)
+<span class="kw">except</span> <span class="cl">ValueError</span>:
+    <span class="fn">print</span>(<span class="str">"That's not a valid number!"</span>)
+<span class="kw">except</span> <span class="cl">ZeroDivisionError</span>:
+    <span class="fn">print</span>(<span class="str">"Can't divide by zero!"</span>)
+
+<span class="cmt"># Catch any exception</span>
+<span class="kw">try</span>:
+    <span class="bi">result</span> = <span class="num">10</span> / <span class="num">0</span>
+<span class="kw">except</span> <span class="cl">Exception</span> <span class="kw">as</span> <span class="bi">e</span>:
+    <span class="fn">print</span>(<span class="str">f"An error occurred: <span class="bi">{e}</span>"</span>)
+
+<span class="cmt"># try/except/else/finally</span>
+<span class="kw">try</span>:
+    <span class="bi">f</span> = <span class="fn">open</span>(<span class="str">"data.txt"</span>, <span class="str">"r"</span>)
+    <span class="bi">content</span> = <span class="bi">f</span>.<span class="fn">read</span>()
+<span class="kw">except</span> <span class="cl">FileNotFoundError</span>:
+    <span class="fn">print</span>(<span class="str">"File not found!"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"File read successfully:"</span>, <span class="bi">content</span>)
+    <span class="cmt"># else block runs only if NO exception occurred</span>
+<span class="kw">finally</span>:
+    <span class="fn">print</span>(<span class="str">"This always runs (cleanup code)"</span>)
+    <span class="cmt"># finally always runs, used for cleanup</span>
+
+<span class="cmt"># Raising exceptions</span>
+<span class="kw">def</span> <span class="fn">get_positive</span>(<span class="bi">n</span>):
+    <span class="kw">if</span> <span class="bi">n</span> &lt;= <span class="num">0</span>:
+        <span class="kw">raise</span> <span class="cl">ValueError</span>(<span class="str">f"Expected positive number, got <span class="bi">{n}</span>"</span>)
+    <span class="kw">return</span> <span class="bi">n</span></pre>
+
+    <table>
+      <tr><th>Exception</th><th>When it occurs</th></tr>
+      <tr><td><code>ValueError</code></td><td>Wrong type of value (e.g., int("abc"))</td></tr>
+      <tr><td><code>TypeError</code></td><td>Wrong type in operation (e.g., 1 + "a")</td></tr>
+      <tr><td><code>ZeroDivisionError</code></td><td>Division by zero</td></tr>
+      <tr><td><code>IndexError</code></td><td>List index out of range</td></tr>
+      <tr><td><code>KeyError</code></td><td>Dictionary key not found</td></tr>
+      <tr><td><code>FileNotFoundError</code></td><td>File doesn't exist</td></tr>
+      <tr><td><code>NameError</code></td><td>Variable not defined</td></tr>
+      <tr><td><code>AttributeError</code></td><td>Attribute/method doesn't exist</td></tr>
+    </table>
+  </div>
+
+  <!-- 16. Modules -->
+  <div class="section" id="modules">
+    <h2>16. Modules — import math, random, datetime</h2>
+<pre><span class="cmt"># math module</span>
+<span class="kw">import</span> <span class="bi">math</span>
+
+<span class="fn">print</span>(<span class="bi">math</span>.pi)              <span class="cmt"># 3.141592653589793</span>
+<span class="fn">print</span>(<span class="bi">math</span>.<span class="fn">sqrt</span>(<span class="num">16</span>))       <span class="cmt"># 4.0</span>
+<span class="fn">print</span>(<span class="bi">math</span>.<span class="fn">ceil</span>(<span class="num">4.2</span>))      <span class="cmt"># 5  (round up)</span>
+<span class="fn">print</span>(<span class="bi">math</span>.<span class="fn">floor</span>(<span class="num">4.9</span>))     <span class="cmt"># 4  (round down)</span>
+<span class="fn">print</span>(<span class="bi">math</span>.<span class="fn">pow</span>(<span class="num">2</span>, <span class="num">10</span>))     <span class="cmt"># 1024.0</span>
+<span class="fn">print</span>(<span class="bi">math</span>.<span class="fn">log</span>(<span class="num">100</span>, <span class="num">10</span>))   <span class="cmt"># 2.0  (log base 10 of 100)</span>
+<span class="fn">print</span>(<span class="bi">math</span>.<span class="fn">sin</span>(<span class="bi">math</span>.pi/<span class="num">2</span>)) <span class="cmt"># 1.0</span>
+<span class="fn">print</span>(<span class="bi">math</span>.<span class="fn">factorial</span>(<span class="num">5</span>))   <span class="cmt"># 120</span>
+<span class="fn">print</span>(<span class="bi">math</span>.<span class="fn">gcd</span>(<span class="num">48</span>, <span class="num">18</span>))    <span class="cmt"># 6</span></pre>
+
+<pre><span class="cmt"># random module</span>
+<span class="kw">import</span> <span class="bi">random</span>
+
+<span class="fn">print</span>(<span class="bi">random</span>.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">10</span>))      <span class="cmt"># random int from 1 to 10 inclusive</span>
+<span class="fn">print</span>(<span class="bi">random</span>.<span class="fn">random</span>())              <span class="cmt"># random float: 0.0 to 1.0</span>
+<span class="fn">print</span>(<span class="bi">random</span>.<span class="fn">uniform</span>(<span class="num">1.5</span>, <span class="num">5.5</span>))    <span class="cmt"># random float in range</span>
+
+<span class="bi">colors</span> = [<span class="str">"red"</span>, <span class="str">"green"</span>, <span class="str">"blue"</span>, <span class="str">"yellow"</span>]
+<span class="fn">print</span>(<span class="bi">random</span>.<span class="fn">choice</span>(<span class="bi">colors</span>))       <span class="cmt"># pick one random item</span>
+<span class="fn">print</span>(<span class="bi">random</span>.<span class="fn">sample</span>(<span class="bi">colors</span>, <span class="num">2</span>))    <span class="cmt"># pick 2 unique items</span>
+<span class="bi">random</span>.<span class="fn">shuffle</span>(<span class="bi">colors</span>)             <span class="cmt"># shuffle list in place</span></pre>
+
+<pre><span class="cmt"># datetime module</span>
+<span class="kw">from</span> <span class="bi">datetime</span> <span class="kw">import</span> <span class="bi">datetime</span>, <span class="bi">date</span>, <span class="bi">timedelta</span>
+
+<span class="bi">now</span> = <span class="fn">datetime</span>.<span class="fn">now</span>()
+<span class="fn">print</span>(<span class="bi">now</span>)                              <span class="cmt"># 2024-01-15 14:30:00.123456</span>
+<span class="fn">print</span>(<span class="bi">now</span>.<span class="fn">strftime</span>(<span class="str">"%Y-%m-%d"</span>))        <span class="cmt"># 2024-01-15</span>
+<span class="fn">print</span>(<span class="bi">now</span>.<span class="fn">strftime</span>(<span class="str">"%d/%m/%Y %H:%M"</span>)) <span class="cmt"># 15/01/2024 14:30</span>
+
+<span class="bi">today</span> = <span class="fn">date</span>.<span class="fn">today</span>()
+<span class="fn">print</span>(<span class="bi">today</span>)                            <span class="cmt"># 2024-01-15</span>
+
+<span class="bi">week_later</span> = <span class="bi">today</span> + <span class="fn">timedelta</span>(days=<span class="num">7</span>)
+<span class="fn">print</span>(<span class="bi">week_later</span>)                       <span class="cmt"># 2024-01-22</span>
+
+<span class="cmt"># Parse string to datetime</span>
+<span class="bi">birthday</span> = <span class="fn">datetime</span>.<span class="fn">strptime</span>(<span class="str">"2000-06-15"</span>, <span class="str">"%Y-%m-%d"</span>)
+<span class="bi">age</span> = (<span class="bi">today</span> - <span class="bi">birthday</span>.<span class="fn">date</span>()).days // <span class="num">365</span>
+<span class="fn">print</span>(<span class="str">f"Age: <span class="bi">{age}</span> years"</span>)</pre>
+  </div>
+
+  <!-- 17. Mini Projects -->
+  <div class="section" id="projects">
+    <h2>17. Mini Projects</h2>
+
+    <h3>Project 1: Number Guessing Game</h3>
+<pre><span class="kw">import</span> <span class="bi">random</span>
+
+<span class="kw">def</span> <span class="fn">number_guessing_game</span>():
+    <span class="bi">secret</span> = <span class="bi">random</span>.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">100</span>)
+    <span class="bi">attempts</span> = <span class="num">0</span>
+    <span class="bi">max_attempts</span> = <span class="num">7</span>
+
+    <span class="fn">print</span>(<span class="str">"=== Number Guessing Game ==="</span>)
+    <span class="fn">print</span>(<span class="str">f"I'm thinking of a number between 1 and 100."</span>)
+    <span class="fn">print</span>(<span class="str">f"You have <span class="bi">{max_attempts}</span> attempts."</span>)
+
+    <span class="kw">while</span> <span class="bi">attempts</span> &lt; <span class="bi">max_attempts</span>:
+        <span class="bi">attempts</span> += <span class="num">1</span>
+        <span class="kw">try</span>:
+            <span class="bi">guess</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">f"Attempt <span class="bi">{attempts}</span>/<span class="bi">{max_attempts}</span>: "</span>))
+        <span class="kw">except</span> <span class="cl">ValueError</span>:
+            <span class="fn">print</span>(<span class="str">"Please enter a valid integer."</span>)
+            <span class="bi">attempts</span> -= <span class="num">1</span>
+            <span class="kw">continue</span>
+
+        <span class="kw">if</span> <span class="bi">guess</span> == <span class="bi">secret</span>:
+            <span class="fn">print</span>(<span class="str">f"Correct! You won in <span class="bi">{attempts}</span> attempt(s)!"</span>)
+            <span class="kw">return</span>
+        <span class="kw">elif</span> <span class="bi">guess</span> &lt; <span class="bi">secret</span>:
+            <span class="fn">print</span>(<span class="str">"Too low! Try higher."</span>)
+        <span class="kw">else</span>:
+            <span class="fn">print</span>(<span class="str">"Too high! Try lower."</span>)
+
+        <span class="bi">remaining</span> = <span class="bi">max_attempts</span> - <span class="bi">attempts</span>
+        <span class="kw">if</span> <span class="bi">remaining</span> > <span class="num">0</span>:
+            <span class="fn">print</span>(<span class="str">f"<span class="bi">{remaining}</span> attempts remaining."</span>)
+
+    <span class="fn">print</span>(<span class="str">f"Game over! The number was <span class="bi">{secret}</span>."</span>)
+
+<span class="fn">number_guessing_game</span>()</pre>
+
+    <h3>Project 2: Simple Calculator</h3>
+<pre><span class="kw">def</span> <span class="fn">calculator</span>():
+    <span class="fn">print</span>(<span class="str">"=== Simple Calculator ==="</span>)
+    <span class="fn">print</span>(<span class="str">"Operations: + - * / // % **"</span>)
+
+    <span class="kw">while</span> <span class="kw">True</span>:
+        <span class="kw">try</span>:
+            <span class="bi">expr</span> = <span class="fn">input</span>(<span class="str">"Enter expression (or 'quit'): "</span>).<span class="fn">strip</span>()
+            <span class="kw">if</span> <span class="bi">expr</span>.<span class="fn">lower</span>() <span class="kw">in</span> (<span class="str">"quit"</span>, <span class="str">"q"</span>, <span class="str">"exit"</span>):
+                <span class="fn">print</span>(<span class="str">"Goodbye!"</span>)
+                <span class="kw">break</span>
+
+            <span class="cmt"># Parse: "number operator number"</span>
+            <span class="bi">parts</span> = <span class="bi">expr</span>.<span class="fn">split</span>()
+            <span class="kw">if</span> <span class="fn">len</span>(<span class="bi">parts</span>) != <span class="num">3</span>:
+                <span class="fn">print</span>(<span class="str">"Format: number operator number (e.g. 5 + 3)"</span>)
+                <span class="kw">continue</span>
+
+            <span class="bi">a</span>, <span class="bi">op</span>, <span class="bi">b</span> = <span class="fn">float</span>(<span class="bi">parts</span>[<span class="num">0</span>]), <span class="bi">parts</span>[<span class="num">1</span>], <span class="fn">float</span>(<span class="bi">parts</span>[<span class="num">2</span>])
+
+            <span class="kw">if</span> <span class="bi">op</span> == <span class="str">"+"</span>:    <span class="bi">result</span> = <span class="bi">a</span> + <span class="bi">b</span>
+            <span class="kw">elif</span> <span class="bi">op</span> == <span class="str">"-"</span>:  <span class="bi">result</span> = <span class="bi">a</span> - <span class="bi">b</span>
+            <span class="kw">elif</span> <span class="bi">op</span> == <span class="str">"*"</span>:  <span class="bi">result</span> = <span class="bi">a</span> * <span class="bi">b</span>
+            <span class="kw">elif</span> <span class="bi">op</span> == <span class="str">"/"</span>:  <span class="bi">result</span> = <span class="bi">a</span> / <span class="bi">b</span>
+            <span class="kw">elif</span> <span class="bi">op</span> == <span class="str">"//"</span>: <span class="bi">result</span> = <span class="bi">a</span> // <span class="bi">b</span>
+            <span class="kw">elif</span> <span class="bi">op</span> == <span class="str">"%"</span>:  <span class="bi">result</span> = <span class="bi">a</span> % <span class="bi">b</span>
+            <span class="kw">elif</span> <span class="bi">op</span> == <span class="str">"**"</span>: <span class="bi">result</span> = <span class="bi">a</span> ** <span class="bi">b</span>
+            <span class="kw">else</span>:
+                <span class="fn">print</span>(<span class="str">f"Unknown operator: <span class="bi">{op}</span>"</span>)
+                <span class="kw">continue</span>
+
+            <span class="fn">print</span>(<span class="str">f"= <span class="bi">{result:g}</span>"</span>)   <span class="cmt"># :g removes trailing zeros</span>
+
+        <span class="kw">except</span> <span class="cl">ZeroDivisionError</span>:
+            <span class="fn">print</span>(<span class="str">"Error: Division by zero!"</span>)
+        <span class="kw">except</span> <span class="cl">ValueError</span>:
+            <span class="fn">print</span>(<span class="str">"Error: Invalid numbers."</span>)
+
+<span class="fn">calculator</span>()</pre>
+
+    <h3>Project 3: Word Counter</h3>
+<pre><span class="kw">def</span> <span class="fn">word_counter</span>(<span class="bi">text</span>):
+    <span class="kw">if</span> <span class="kw">not</span> <span class="bi">text</span>.<span class="fn">strip</span>():
+        <span class="fn">print</span>(<span class="str">"No text provided."</span>)
+        <span class="kw">return</span>
+
+    <span class="bi">words</span> = <span class="bi">text</span>.<span class="fn">lower</span>().<span class="fn">split</span>()
+    <span class="bi">word_count</span> = {}
+
+    <span class="kw">for</span> <span class="bi">word</span> <span class="kw">in</span> <span class="bi">words</span>:
+        <span class="cmt"># Remove punctuation</span>
+        <span class="bi">clean_word</span> = <span class="str">""</span>.<span class="fn">join</span>(<span class="bi">c</span> <span class="kw">for</span> <span class="bi">c</span> <span class="kw">in</span> <span class="bi">word</span> <span class="kw">if</span> <span class="bi">c</span>.<span class="fn">isalpha</span>())
+        <span class="kw">if</span> <span class="bi">clean_word</span>:
+            <span class="bi">word_count</span>[<span class="bi">clean_word</span>] = <span class="bi">word_count</span>.<span class="fn">get</span>(<span class="bi">clean_word</span>, <span class="num">0</span>) + <span class="num">1</span>
+
+    <span class="cmt"># Sort by frequency (most common first)</span>
+    <span class="bi">sorted_words</span> = <span class="fn">sorted</span>(<span class="bi">word_count</span>.<span class="fn">items</span>(), key=<span class="kw">lambda</span> <span class="bi">x</span>: <span class="bi">x</span>[<span class="num">1</span>], reverse=<span class="kw">True</span>)
+
+    <span class="fn">print</span>(<span class="str">f"\nTotal words: <span class="bi">{len(words)}</span>"</span>)
+    <span class="fn">print</span>(<span class="str">f"Unique words: <span class="bi">{len(word_count)}</span>"</span>)
+    <span class="fn">print</span>(<span class="str">f"Total characters: <span class="bi">{len(text)}</span>"</span>)
+    <span class="fn">print</span>(<span class="str">"\nTop 10 most common words:"</span>)
+    <span class="kw">for</span> <span class="bi">word</span>, <span class="bi">count</span> <span class="kw">in</span> <span class="bi">sorted_words</span>[:<span class="num">10</span>]:
+        <span class="bi">bar</span> = <span class="str">"#"</span> * <span class="bi">count</span>
+        <span class="fn">print</span>(<span class="str">f"  <span class="bi">{word:15}</span> <span class="bi">{count:3}</span> <span class="bi">{bar}</span>"</span>)
+
+<span class="bi">sample_text</span> = <span class="str">"""
+To be or not to be that is the question
+Whether tis nobler in the mind to suffer
+The slings and arrows of outrageous fortune
+Or to take arms against a sea of troubles
+"""</span>
+<span class="fn">word_counter</span>(<span class="bi">sample_text</span>)</pre>
+
+    <h3>Project 4: To-Do List</h3>
+<pre><span class="kw">def</span> <span class="fn">todo_app</span>():
+    <span class="bi">tasks</span> = []
+
+    <span class="kw">def</span> <span class="fn">show_tasks</span>():
+        <span class="kw">if</span> <span class="kw">not</span> <span class="bi">tasks</span>:
+            <span class="fn">print</span>(<span class="str">"No tasks yet!"</span>)
+            <span class="kw">return</span>
+        <span class="fn">print</span>(<span class="str">"\n=== Your Tasks ==="</span>)
+        <span class="kw">for</span> <span class="bi">i</span>, <span class="bi">task</span> <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="bi">tasks</span>, <span class="num">1</span>):
+            <span class="bi">status</span> = <span class="str">"[X]"</span> <span class="kw">if</span> <span class="bi">task</span>[<span class="str">"done"</span>] <span class="kw">else</span> <span class="str">"[ ]"</span>
+            <span class="fn">print</span>(<span class="str">f"<span class="bi">{i}</span>. <span class="bi">{status}</span> <span class="bi">{task['title']}</span>"</span>)
+
+    <span class="fn">print</span>(<span class="str">"=== To-Do List App ==="</span>)
+    <span class="fn">print</span>(<span class="str">"Commands: add, done, delete, list, quit"</span>)
+
+    <span class="kw">while</span> <span class="kw">True</span>:
+        <span class="bi">cmd</span> = <span class="fn">input</span>(<span class="str">"\n&gt; "</span>).<span class="fn">strip</span>().<span class="fn">lower</span>()
+
+        <span class="kw">if</span> <span class="bi">cmd</span> == <span class="str">"add"</span>:
+            <span class="bi">title</span> = <span class="fn">input</span>(<span class="str">"Task title: "</span>).<span class="fn">strip</span>()
+            <span class="kw">if</span> <span class="bi">title</span>:
+                <span class="bi">tasks</span>.<span class="fn">append</span>({<span class="str">"title"</span>: <span class="bi">title</span>, <span class="str">"done"</span>: <span class="kw">False</span>})
+                <span class="fn">print</span>(<span class="str">f"Added: '<span class="bi">{title}</span>'"</span>)
+
+        <span class="kw">elif</span> <span class="bi">cmd</span> == <span class="str">"done"</span>:
+            <span class="fn">show_tasks</span>()
+            <span class="kw">try</span>:
+                <span class="bi">n</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Task number: "</span>)) - <span class="num">1</span>
+                <span class="bi">tasks</span>[<span class="bi">n</span>][<span class="str">"done"</span>] = <span class="kw">True</span>
+                <span class="fn">print</span>(<span class="str">f"Marked as done: '<span class="bi">{tasks[n]['title']}</span>'"</span>)
+            <span class="kw">except</span> (<span class="cl">ValueError</span>, <span class="cl">IndexError</span>):
+                <span class="fn">print</span>(<span class="str">"Invalid task number."</span>)
+
+        <span class="kw">elif</span> <span class="bi">cmd</span> == <span class="str">"delete"</span>:
+            <span class="fn">show_tasks</span>()
+            <span class="kw">try</span>:
+                <span class="bi">n</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Delete task number: "</span>)) - <span class="num">1</span>
+                <span class="bi">removed</span> = <span class="bi">tasks</span>.<span class="fn">pop</span>(<span class="bi">n</span>)
+                <span class="fn">print</span>(<span class="str">f"Deleted: '<span class="bi">{removed['title']}</span>'"</span>)
+            <span class="kw">except</span> (<span class="cl">ValueError</span>, <span class="cl">IndexError</span>):
+                <span class="fn">print</span>(<span class="str">"Invalid task number."</span>)
+
+        <span class="kw">elif</span> <span class="bi">cmd</span> == <span class="str">"list"</span>:
+            <span class="fn">show_tasks</span>()
+
+        <span class="kw">elif</span> <span class="bi">cmd</span> <span class="kw">in</span> (<span class="str">"quit"</span>, <span class="str">"q"</span>, <span class="str">"exit"</span>):
+            <span class="bi">done_count</span> = <span class="fn">sum</span>(<span class="num">1</span> <span class="kw">for</span> <span class="bi">t</span> <span class="kw">in</span> <span class="bi">tasks</span> <span class="kw">if</span> <span class="bi">t</span>[<span class="str">"done"</span>])
+            <span class="fn">print</span>(<span class="str">f"Goodbye! Completed <span class="bi">{done_count}</span>/<span class="bi">{len(tasks)}</span> tasks."</span>)
+            <span class="kw">break</span>
+        <span class="kw">else</span>:
+            <span class="fn">print</span>(<span class="str">"Unknown command. Try: add, done, delete, list, quit"</span>)
+
+<span class="fn">todo_app</span>()</pre>
+
+    <div class="tip">
+      <strong>Next Steps:</strong> After mastering these basics, explore:
+      <ul>
+        <li><strong>Object-Oriented Programming</strong> — classes, objects, inheritance</li>
+        <li><strong>List/Dict/Set comprehensions</strong> — advanced patterns</li>
+        <li><strong>Python libraries</strong> — requests (web), pandas (data), Flask (web apps)</li>
+        <li><strong>Virtual environments</strong> — venv, pip for package management</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+<footer style="background:#1a1a2e;color:#aaa;text-align:center;padding:20px;margin-top:40px;font-size:0.85em;">
+  <p>GlobalStudentHub &mdash; Free Study Resources for Students Worldwide</p>
+  <p><a href="../index.html" style="color:#90caf9;">Home</a> &middot; <a href="index.html" style="color:#90caf9;">Coding Hub</a> &middot; <a href="algorithms.html" style="color:#90caf9;">Algorithms</a> &middot; <a href="data-structures.html" style="color:#90caf9;">Data Structures</a></p>
+</footer>
+</body>
+</html>

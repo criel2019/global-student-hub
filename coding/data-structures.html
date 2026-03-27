@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Structures Explained — Arrays, Linked Lists, Trees, Hash Tables | GlobalStudentHub</title>
+<meta name="description" content="Complete data structures guide: Arrays, Linked Lists, Stacks, Queues, Hash Tables, Binary Trees, Heaps, Graphs — with Python code and Big O analysis.">
+<meta name="keywords" content="data structures, linked list, stack queue, binary search tree, hash table, graph BFS DFS, heap, Python data structures, Big O complexity">
+<meta property="og:title" content="Data Structures Explained | GlobalStudentHub">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root{--primary:#0d47a1;--accent:#ff6f00}
+body{font-family:'Segoe UI',sans-serif;background:#f5f5f5;color:#222;margin:0}
+nav{background:#0d47a1;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:0.9em;padding:4px 8px;border-radius:4px}
+nav a:hover{background:rgba(255,255,255,0.2)}
+.hero{background:linear-gradient(135deg,#0d47a1,#1976d2);color:#fff;padding:40px 24px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:2em}
+.container{max-width:1100px;margin:0 auto;padding:24px 16px}
+.section{background:#fff;border-radius:8px;padding:24px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.section h2{color:#0d47a1;border-bottom:3px solid #ff6f00;padding-bottom:8px;margin-top:0}
+.section h3{color:#333;margin-top:20px}
+pre{background:#1e1e1e;color:#d4d4d4;padding:16px;border-radius:8px;overflow-x:auto;font-size:0.88em;line-height:1.6;margin:10px 0}
+.kw{color:#569cd6}
+.str{color:#ce9178}
+.cmt{color:#6a9955}
+.fn{color:#dcdcaa}
+.num{color:#b5cea8}
+.cl{color:#4ec9b0}
+.bi{color:#9cdcfe}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:0.88em}
+th{background:#0d47a1;color:#fff;padding:8px 10px;text-align:left}
+td{padding:7px 10px;border-bottom:1px solid #eee}
+tr:nth-child(even) td{background:#e3f2fd}
+.key-fact{background:#e3f2fd;border-left:4px solid #0d47a1;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.tip{background:#e8f5e9;border-left:4px solid #2e7d32;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.warn{background:#fff3e0;border-left:4px solid #e65100;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.complexity{display:inline-block;padding:2px 8px;border-radius:12px;font-weight:bold;font-size:0.85em;margin:2px}
+.o1{background:#c8e6c9;color:#1b5e20}
+.olog{background:#dcedc8;color:#33691e}
+.on{background:#fff9c4;color:#f57f17}
+.onlog{background:#ffe0b2;color:#e65100}
+.on2{background:#ffccbc;color:#bf360c}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.toc{background:#f5f5f5;border:1px solid #ddd;border-radius:8px;padding:16px 20px;margin-bottom:20px}
+.toc h3{margin:0 0 10px;color:#0d47a1}
+.toc ol{margin:0;padding-left:20px;columns:2}
+.toc li{margin:4px 0}
+.toc a{color:#1565c0;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* ASCII art diagrams */
+.diagram{background:#f8f9fa;border:1px solid #ddd;border-radius:6px;padding:12px 16px;font-family:monospace;font-size:0.9em;margin:10px 0;overflow-x:auto;white-space:pre;line-height:1.5}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.toc ol{columns:1}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="index.html">&#128187; Coding</a>
+  <a href="algorithms.html">&#128260; Algorithms</a>
+</nav>
+<div class="hero">
+  <h1>&#128220; Data Structures Explained</h1>
+  <p>Arrays &bull; Linked Lists &bull; Stacks &bull; Queues &bull; Hash Tables &bull; Trees &bull; Heaps &bull; Graphs</p>
+</div>
+<div class="container">
+
+  <div class="toc">
+    <h3>Table of Contents</h3>
+    <ol>
+      <li><a href="#what-are-ds">What Are Data Structures?</a></li>
+      <li><a href="#arrays">Arrays / Lists</a></li>
+      <li><a href="#linked-lists">Linked Lists</a></li>
+      <li><a href="#stacks">Stacks (LIFO)</a></li>
+      <li><a href="#queues">Queues (FIFO)</a></li>
+      <li><a href="#hash-tables">Hash Tables</a></li>
+      <li><a href="#binary-trees">Binary Trees &amp; BST</a></li>
+      <li><a href="#heaps">Heaps</a></li>
+      <li><a href="#graphs">Graphs</a></li>
+      <li><a href="#big-o-table">Big O Comparison Table</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. What Are Data Structures -->
+  <div class="section" id="what-are-ds">
+    <h2>1. What Are Data Structures? Why Do They Matter?</h2>
+    <p>A <strong>data structure</strong> is a way of organizing and storing data in memory so that it can be accessed and modified efficiently. Choosing the right data structure can be the difference between a program that runs in 1 second and one that takes an hour.</p>
+    <div class="grid2">
+      <div>
+        <h3>Bad Choice Example</h3>
+        <ul>
+          <li>Searching a sorted list using linear search: O(n) — checks every element</li>
+          <li>For 1,000,000 records: up to 1,000,000 comparisons</li>
+          <li>Binary search tree: O(log n) — only 20 comparisons!</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Choosing the Right Structure</h3>
+        <table>
+          <tr><th>Need</th><th>Best Structure</th></tr>
+          <tr><td>Fast lookup by key</td><td>Hash Table (dict)</td></tr>
+          <tr><td>Ordered search</td><td>BST or sorted array</td></tr>
+          <tr><td>LIFO (undo/redo)</td><td>Stack</td></tr>
+          <tr><td>FIFO (task queue)</td><td>Queue</td></tr>
+          <tr><td>Priority ordering</td><td>Heap</td></tr>
+          <tr><td>Network/graph paths</td><td>Graph + BFS/DFS</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Arrays -->
+  <div class="section" id="arrays">
+    <h2>2. Arrays / Lists</h2>
+    <p>An array (called <code>list</code> in Python) stores elements in <strong>contiguous memory blocks</strong>. Each element has an index starting at 0.</p>
+
+    <div class="diagram">Memory layout of [10, 20, 30, 40, 50]:
+
+  Index:    0     1     2     3     4
+         +-----+-----+-----+-----+-----+
+  Value: | 10  | 20  | 30  | 40  | 50  |
+         +-----+-----+-----+-----+-----+
+  Addr:  1000  1008  1016  1024  1032   (8 bytes each for int)
+
+  arr[2] = Memory[1000 + 2×8] = Memory[1016] = 30  → O(1) access!</div>
+
+    <h3>Time Complexities</h3>
+    <table>
+      <tr><th>Operation</th><th>Time</th><th>Why</th></tr>
+      <tr><td>Access by index (arr[i])</td><td><span class="complexity o1">O(1)</span></td><td>Direct memory address calculation</td></tr>
+      <tr><td>Search (unsorted)</td><td><span class="complexity on">O(n)</span></td><td>Must check every element</td></tr>
+      <tr><td>Search (sorted + binary)</td><td><span class="complexity olog">O(log n)</span></td><td>Halve search space each step</td></tr>
+      <tr><td>Insert at end (append)</td><td><span class="complexity o1">O(1)</span> amortized</td><td>Occasional resize is O(n) but rare</td></tr>
+      <tr><td>Insert at index i</td><td><span class="complexity on">O(n)</span></td><td>Must shift n-i elements right</td></tr>
+      <tr><td>Delete by index</td><td><span class="complexity on">O(n)</span></td><td>Must shift elements left</td></tr>
+      <tr><td>Delete last (pop)</td><td><span class="complexity o1">O(1)</span></td><td>Just decrement size</td></tr>
+    </table>
+
+<pre><span class="cmt"># Python list (dynamic array) operations</span>
+<span class="bi">arr</span> = [<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">50</span>]
+
+<span class="cmt"># Access — O(1)</span>
+<span class="fn">print</span>(<span class="bi">arr</span>[<span class="num">2</span>])          <span class="cmt"># 30</span>
+<span class="fn">print</span>(<span class="bi">arr</span>[-<span class="num">1</span>])         <span class="cmt"># 50 (last element)</span>
+
+<span class="cmt"># Append — O(1) amortized</span>
+<span class="bi">arr</span>.<span class="fn">append</span>(<span class="num">60</span>)         <span class="cmt"># [10, 20, 30, 40, 50, 60]</span>
+
+<span class="cmt"># Insert at index — O(n)</span>
+<span class="bi">arr</span>.<span class="fn">insert</span>(<span class="num">1</span>, <span class="num">15</span>)       <span class="cmt"># [10, 15, 20, 30, 40, 50, 60]</span>
+
+<span class="cmt"># Delete — O(n)</span>
+<span class="bi">arr</span>.<span class="fn">pop</span>(<span class="num">1</span>)              <span class="cmt"># removes index 1 (15)</span>
+<span class="bi">arr</span>.<span class="fn">remove</span>(<span class="num">30</span>)          <span class="cmt"># removes first occurrence of 30</span>
+
+<span class="cmt"># Search — O(n)</span>
+<span class="fn">print</span>(<span class="num">40</span> <span class="kw">in</span> <span class="bi">arr</span>)        <span class="cmt"># True</span>
+<span class="fn">print</span>(<span class="bi">arr</span>.<span class="fn">index</span>(<span class="num">40</span>))    <span class="cmt"># returns index</span>
+
+<span class="cmt"># 2D array (matrix)</span>
+<span class="bi">matrix</span> = [
+    [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>],
+    [<span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>],
+    [<span class="num">7</span>, <span class="num">8</span>, <span class="num">9</span>]
+]
+<span class="fn">print</span>(<span class="bi">matrix</span>[<span class="num">1</span>][<span class="num">2</span>])      <span class="cmt"># 6  (row 1, col 2)</span></pre>
+  </div>
+
+  <!-- 3. Linked Lists -->
+  <div class="section" id="linked-lists">
+    <h2>3. Linked Lists</h2>
+    <p>A linked list is a chain of <strong>nodes</strong>. Each node holds data and a pointer to the next node. Nodes are NOT stored in contiguous memory.</p>
+
+    <div class="diagram">Singly Linked List: 10 → 20 → 30 → 40 → None
+
+  +------+------+    +------+------+    +------+------+    +------+------+
+  | data | next | →  | data | next | →  | data | next | →  | data | None |
+  |  10  |  *───┼──→ |  20  |  *───┼──→ |  30  |  *───┼──→ |  40  |      |
+  +------+------+    +------+------+    +------+------+    +------+------+
+     ↑
+   HEAD
+
+Doubly Linked List:
+  None ← 10 ↔ 20 ↔ 30 ↔ 40 → None
+  (each node has prev AND next pointer)</div>
+
+<pre><span class="kw">class</span> <span class="cl">Node</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="bi">self</span>, <span class="bi">data</span>):
+        <span class="bi">self</span>.data = <span class="bi">data</span>
+        <span class="bi">self</span>.<span class="fn">next</span> = <span class="kw">None</span>
+
+<span class="kw">class</span> <span class="cl">LinkedList</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="bi">self</span>):
+        <span class="bi">self</span>.head = <span class="kw">None</span>
+
+    <span class="kw">def</span> <span class="fn">append</span>(<span class="bi">self</span>, <span class="bi">data</span>):
+        <span class="cmt">"""Add to end — O(n)"""</span>
+        <span class="bi">new_node</span> = <span class="cl">Node</span>(<span class="bi">data</span>)
+        <span class="kw">if</span> <span class="bi">self</span>.head <span class="kw">is</span> <span class="kw">None</span>:
+            <span class="bi">self</span>.head = <span class="bi">new_node</span>
+            <span class="kw">return</span>
+        <span class="bi">current</span> = <span class="bi">self</span>.head
+        <span class="kw">while</span> <span class="bi">current</span>.<span class="fn">next</span>:
+            <span class="bi">current</span> = <span class="bi">current</span>.<span class="fn">next</span>
+        <span class="bi">current</span>.<span class="fn">next</span> = <span class="bi">new_node</span>
+
+    <span class="kw">def</span> <span class="fn">prepend</span>(<span class="bi">self</span>, <span class="bi">data</span>):
+        <span class="cmt">"""Add to front — O(1)"""</span>
+        <span class="bi">new_node</span> = <span class="cl">Node</span>(<span class="bi">data</span>)
+        <span class="bi">new_node</span>.<span class="fn">next</span> = <span class="bi">self</span>.head
+        <span class="bi">self</span>.head = <span class="bi">new_node</span>
+
+    <span class="kw">def</span> <span class="fn">delete</span>(<span class="bi">self</span>, <span class="bi">data</span>):
+        <span class="cmt">"""Delete first node with given data — O(n)"""</span>
+        <span class="kw">if</span> <span class="bi">self</span>.head <span class="kw">is</span> <span class="kw">None</span>:
+            <span class="kw">return</span>
+        <span class="kw">if</span> <span class="bi">self</span>.head.data == <span class="bi">data</span>:
+            <span class="bi">self</span>.head = <span class="bi">self</span>.head.<span class="fn">next</span>
+            <span class="kw">return</span>
+        <span class="bi">current</span> = <span class="bi">self</span>.head
+        <span class="kw">while</span> <span class="bi">current</span>.<span class="fn">next</span>:
+            <span class="kw">if</span> <span class="bi">current</span>.<span class="fn">next</span>.data == <span class="bi">data</span>:
+                <span class="bi">current</span>.<span class="fn">next</span> = <span class="bi">current</span>.<span class="fn">next</span>.<span class="fn">next</span>
+                <span class="kw">return</span>
+            <span class="bi">current</span> = <span class="bi">current</span>.<span class="fn">next</span>
+
+    <span class="kw">def</span> <span class="fn">search</span>(<span class="bi">self</span>, <span class="bi">data</span>):
+        <span class="cmt">"""Search for data — O(n)"""</span>
+        <span class="bi">current</span> = <span class="bi">self</span>.head
+        <span class="kw">while</span> <span class="bi">current</span>:
+            <span class="kw">if</span> <span class="bi">current</span>.data == <span class="bi">data</span>:
+                <span class="kw">return</span> <span class="kw">True</span>
+            <span class="bi">current</span> = <span class="bi">current</span>.<span class="fn">next</span>
+        <span class="kw">return</span> <span class="kw">False</span>
+
+    <span class="kw">def</span> <span class="fn">display</span>(<span class="bi">self</span>):
+        <span class="bi">elements</span> = []
+        <span class="bi">current</span> = <span class="bi">self</span>.head
+        <span class="kw">while</span> <span class="bi">current</span>:
+            <span class="bi">elements</span>.<span class="fn">append</span>(<span class="fn">str</span>(<span class="bi">current</span>.data))
+            <span class="bi">current</span> = <span class="bi">current</span>.<span class="fn">next</span>
+        <span class="fn">print</span>(<span class="str">" → "</span>.<span class="fn">join</span>(<span class="bi">elements</span>) + <span class="str">" → None"</span>)
+
+<span class="cmt"># Test</span>
+<span class="bi">ll</span> = <span class="cl">LinkedList</span>()
+<span class="bi">ll</span>.<span class="fn">append</span>(<span class="num">10</span>)
+<span class="bi">ll</span>.<span class="fn">append</span>(<span class="num">20</span>)
+<span class="bi">ll</span>.<span class="fn">append</span>(<span class="num">30</span>)
+<span class="bi">ll</span>.<span class="fn">prepend</span>(<span class="num">5</span>)
+<span class="bi">ll</span>.<span class="fn">display</span>()     <span class="cmt"># 5 → 10 → 20 → 30 → None</span>
+<span class="bi">ll</span>.<span class="fn">delete</span>(<span class="num">10</span>)
+<span class="bi">ll</span>.<span class="fn">display</span>()     <span class="cmt"># 5 → 20 → 30 → None</span></pre>
+
+    <table>
+      <tr><th>Operation</th><th>Linked List</th><th>Array</th><th>Notes</th></tr>
+      <tr><td>Access by index</td><td><span class="complexity on">O(n)</span></td><td><span class="complexity o1">O(1)</span></td><td>Array wins — need to traverse to index</td></tr>
+      <tr><td>Insert at front</td><td><span class="complexity o1">O(1)</span></td><td><span class="complexity on">O(n)</span></td><td>Linked list wins — just update head</td></tr>
+      <tr><td>Insert at end</td><td><span class="complexity on">O(n)</span></td><td><span class="complexity o1">O(1)</span> amort.</td><td>Array wins (unless we track tail)</td></tr>
+      <tr><td>Insert in middle</td><td><span class="complexity o1">O(1)</span> if you have pointer</td><td><span class="complexity on">O(n)</span></td><td>Linked list wins once you have node ptr</td></tr>
+      <tr><td>Memory</td><td>More (stores pointers)</td><td>Less (just data)</td><td>Each LL node: data + 8-byte pointer</td></tr>
+      <tr><td>Cache performance</td><td>Poor</td><td>Excellent</td><td>Array is contiguous — CPU cache-friendly</td></tr>
+    </table>
+    <div class="tip"><strong>Use linked lists when:</strong> Frequent insertions/deletions at the front or middle of a sequence. Implementing stacks, queues. Memory fragmentation is acceptable. Use arrays when: you need fast random access by index.</div>
+  </div>
+
+  <!-- 4. Stacks -->
+  <div class="section" id="stacks">
+    <h2>4. Stacks (LIFO — Last In, First Out)</h2>
+    <p>A stack is like a stack of plates: you can only add (push) or remove (pop) from the top. The last item added is the first one out.</p>
+
+    <div class="diagram">Stack operations:
+
+  push(1)   push(2)   push(3)   pop()     peek()
+  +---+     +---+     +---+     +---+     +---+
+  |   |     | 2 | ←top| 3 | ←top| 2 | ←top| 2 | ←top
+  | 1 |     | 1 |     | 2 |     | 1 |     | 1 |
+  +---+     +---+     +---+     +---+     +---+
+                               returns 3  returns 2 (no remove)</div>
+
+<pre><span class="kw">class</span> <span class="cl">Stack</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="bi">self</span>):
+        <span class="bi">self</span>.items = []
+
+    <span class="kw">def</span> <span class="fn">push</span>(<span class="bi">self</span>, <span class="bi">item</span>):
+        <span class="cmt">"""Add to top — O(1)"""</span>
+        <span class="bi">self</span>.items.<span class="fn">append</span>(<span class="bi">item</span>)
+
+    <span class="kw">def</span> <span class="fn">pop</span>(<span class="bi">self</span>):
+        <span class="cmt">"""Remove and return top — O(1)"""</span>
+        <span class="kw">if</span> <span class="bi">self</span>.<span class="fn">is_empty</span>():
+            <span class="kw">raise</span> <span class="cl">IndexError</span>(<span class="str">"Stack is empty"</span>)
+        <span class="kw">return</span> <span class="bi">self</span>.items.<span class="fn">pop</span>()
+
+    <span class="kw">def</span> <span class="fn">peek</span>(<span class="bi">self</span>):
+        <span class="cmt">"""View top without removing — O(1)"""</span>
+        <span class="kw">if</span> <span class="bi">self</span>.<span class="fn">is_empty</span>():
+            <span class="kw">raise</span> <span class="cl">IndexError</span>(<span class="str">"Stack is empty"</span>)
+        <span class="kw">return</span> <span class="bi">self</span>.items[-<span class="num">1</span>]
+
+    <span class="kw">def</span> <span class="fn">is_empty</span>(<span class="bi">self</span>):
+        <span class="kw">return</span> <span class="fn">len</span>(<span class="bi">self</span>.items) == <span class="num">0</span>
+
+    <span class="kw">def</span> <span class="fn">size</span>(<span class="bi">self</span>):
+        <span class="kw">return</span> <span class="fn">len</span>(<span class="bi">self</span>.items)</pre>
+
+    <h3>Real-World Use Case: Balanced Parentheses</h3>
+<pre><span class="kw">def</span> <span class="fn">is_balanced</span>(<span class="bi">s</span>):
+    <span class="cmt">"""Check if parentheses/brackets are balanced"""</span>
+    <span class="bi">stack</span> = []
+    <span class="bi">pairs</span> = {<span class="str">')'</span>: <span class="str">'('</span>, <span class="str">']'</span>: <span class="str">'['</span>, <span class="str">'}'</span>: <span class="str">'{'</span>}
+
+    <span class="kw">for</span> <span class="bi">char</span> <span class="kw">in</span> <span class="bi">s</span>:
+        <span class="kw">if</span> <span class="bi">char</span> <span class="kw">in</span> <span class="str">'([{'</span>:
+            <span class="bi">stack</span>.<span class="fn">append</span>(<span class="bi">char</span>)    <span class="cmt"># push opening bracket</span>
+        <span class="kw">elif</span> <span class="bi">char</span> <span class="kw">in</span> <span class="str">')]}'</span>:
+            <span class="kw">if</span> <span class="kw">not</span> <span class="bi">stack</span> <span class="kw">or</span> <span class="bi">stack</span>[-<span class="num">1</span>] != <span class="bi">pairs</span>[<span class="bi">char</span>]:
+                <span class="kw">return</span> <span class="kw">False</span>   <span class="cmt"># mismatched</span>
+            <span class="bi">stack</span>.<span class="fn">pop</span>()          <span class="cmt"># matching pair found</span>
+
+    <span class="kw">return</span> <span class="fn">len</span>(<span class="bi">stack</span>) == <span class="num">0</span>   <span class="cmt"># empty stack = all matched</span>
+
+<span class="fn">print</span>(<span class="fn">is_balanced</span>(<span class="str">"({[]})"</span>))     <span class="cmt"># True</span>
+<span class="fn">print</span>(<span class="fn">is_balanced</span>(<span class="str">"([)]"</span>))       <span class="cmt"># False</span>
+<span class="fn">print</span>(<span class="fn">is_balanced</span>(<span class="str">"((("</span>))         <span class="cmt"># False</span>
+<span class="fn">print</span>(<span class="fn">is_balanced</span>(<span class="str">"x*(y+z)"</span>))    <span class="cmt"># True</span></pre>
+
+    <div class="key-fact"><strong>Stack use cases:</strong> Browser back/forward history, undo/redo in editors, function call stack (recursion), expression evaluation, DFS graph traversal, HTML tag validation.</div>
+  </div>
+
+  <!-- 5. Queues -->
+  <div class="section" id="queues">
+    <h2>5. Queues (FIFO — First In, First Out)</h2>
+    <p>A queue is like a line at a store: the first person in is the first served. Add (enqueue) at the back, remove (dequeue) from the front.</p>
+
+    <div class="diagram">Queue operations:
+
+  enqueue(A)  enqueue(B)  enqueue(C)  dequeue()   dequeue()
+  FRONT         FRONT         FRONT       FRONT       FRONT
+  +---+         +---+---+     +---+---+---+  +---+---+  +---+
+  | A |  →      | A | B |  →  | A | B | C |  | B | C |  | C |
+  +---+         +---+---+     +---+---+---+  +---+---+  +---+
+       BACK          BACK             BACK        BACK       BACK
+                                          returns A   returns B</div>
+
+<pre><span class="kw">from</span> <span class="bi">collections</span> <span class="kw">import</span> <span class="bi">deque</span>   <span class="cmt"># use deque for O(1) operations on both ends</span>
+
+<span class="kw">class</span> <span class="cl">Queue</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="bi">self</span>):
+        <span class="bi">self</span>.items = <span class="fn">deque</span>()
+
+    <span class="kw">def</span> <span class="fn">enqueue</span>(<span class="bi">self</span>, <span class="bi">item</span>):
+        <span class="cmt">"""Add to back — O(1)"""</span>
+        <span class="bi">self</span>.items.<span class="fn">append</span>(<span class="bi">item</span>)
+
+    <span class="kw">def</span> <span class="fn">dequeue</span>(<span class="bi">self</span>):
+        <span class="cmt">"""Remove from front — O(1)"""</span>
+        <span class="kw">if</span> <span class="bi">self</span>.<span class="fn">is_empty</span>():
+            <span class="kw">raise</span> <span class="cl">IndexError</span>(<span class="str">"Queue is empty"</span>)
+        <span class="kw">return</span> <span class="bi">self</span>.items.<span class="fn">popleft</span>()   <span class="cmt"># O(1) with deque</span>
+
+    <span class="kw">def</span> <span class="fn">peek</span>(<span class="bi">self</span>):
+        <span class="cmt">"""View front — O(1)"""</span>
+        <span class="kw">return</span> <span class="bi">self</span>.items[<span class="num">0</span>]
+
+    <span class="kw">def</span> <span class="fn">is_empty</span>(<span class="bi">self</span>):
+        <span class="kw">return</span> <span class="fn">len</span>(<span class="bi">self</span>.items) == <span class="num">0</span>
+
+<span class="cmt"># Why NOT use a regular list for queue?</span>
+<span class="cmt"># list.pop(0) is O(n) — shifts all elements</span>
+<span class="cmt"># deque.popleft() is O(1) — doubly-linked list internally</span>
+
+<span class="cmt"># Priority Queue (heapq)</span>
+<span class="kw">import</span> <span class="bi">heapq</span>
+<span class="bi">pq</span> = []
+<span class="bi">heapq</span>.<span class="fn">heappush</span>(<span class="bi">pq</span>, (<span class="num">3</span>, <span class="str">"low priority"</span>))
+<span class="bi">heapq</span>.<span class="fn">heappush</span>(<span class="bi">pq</span>, (<span class="num">1</span>, <span class="str">"high priority"</span>))
+<span class="bi">heapq</span>.<span class="fn">heappush</span>(<span class="bi">pq</span>, (<span class="num">2</span>, <span class="str">"medium priority"</span>))
+<span class="fn">print</span>(<span class="bi">heapq</span>.<span class="fn">heappop</span>(<span class="bi">pq</span>))   <span class="cmt"># (1, 'high priority')</span>
+<span class="fn">print</span>(<span class="bi">heapq</span>.<span class="fn">heappop</span>(<span class="bi">pq</span>))   <span class="cmt"># (2, 'medium priority')</span></pre>
+
+    <div class="key-fact"><strong>Queue use cases:</strong> BFS graph traversal, task/job scheduling (OS process queues), print queues, message queues (Kafka, RabbitMQ), web server request handling.</div>
+  </div>
+
+  <!-- 6. Hash Tables -->
+  <div class="section" id="hash-tables">
+    <h2>6. Hash Tables</h2>
+    <p>A hash table (Python's <code>dict</code>) maps keys to values using a <strong>hash function</strong>. The hash function converts a key to an array index.</p>
+
+    <div class="diagram">Hash Table — storing ("apple", 5) and ("banana", 12):
+
+  hash("apple")  = 1523 % 8 = 3  → bucket 3
+  hash("banana") = 5891 % 8 = 5  → bucket 5
+
+  Buckets:
+  [0]: []
+  [1]: []
+  [2]: []
+  [3]: [("apple", 5)]
+  [4]: []
+  [5]: [("banana", 12)]
+  [6]: []
+  [7]: []
+
+  Lookup "apple" → hash("apple") = 3 → bucket 3 → found! O(1)</div>
+
+<pre><span class="cmt"># Python dict IS a hash table</span>
+<span class="bi">phone_book</span> = {}
+<span class="bi">phone_book</span>[<span class="str">"Alice"</span>] = <span class="str">"555-0101"</span>    <span class="cmt"># insert — O(1) avg</span>
+<span class="bi">phone_book</span>[<span class="str">"Bob"</span>]   = <span class="str">"555-0202"</span>
+<span class="bi">phone_book</span>[<span class="str">"Carol"</span>] = <span class="str">"555-0303"</span>
+
+<span class="fn">print</span>(<span class="bi">phone_book</span>[<span class="str">"Alice"</span>])          <span class="cmt"># "555-0101"  — O(1) avg lookup</span>
+<span class="fn">print</span>(<span class="str">"Bob"</span> <span class="kw">in</span> <span class="bi">phone_book</span>)          <span class="cmt"># True  — O(1) avg check</span>
+<span class="kw">del</span> <span class="bi">phone_book</span>[<span class="str">"Carol"</span>]            <span class="cmt"># delete — O(1) avg</span>
+
+<span class="cmt"># Use case 1: Count word frequencies</span>
+<span class="bi">text</span> = <span class="str">"the cat sat on the mat the cat"</span>
+<span class="bi">freq</span> = {}
+<span class="kw">for</span> <span class="bi">word</span> <span class="kw">in</span> <span class="bi">text</span>.<span class="fn">split</span>():
+    <span class="bi">freq</span>[<span class="bi">word</span>] = <span class="bi">freq</span>.<span class="fn">get</span>(<span class="bi">word</span>, <span class="num">0</span>) + <span class="num">1</span>
+<span class="fn">print</span>(<span class="bi">freq</span>)
+<span class="cmt"># {'the': 3, 'cat': 2, 'sat': 1, 'on': 1, 'mat': 1}</span>
+
+<span class="cmt"># Use case 2: Cache / memoization</span>
+<span class="bi">cache</span> = {}
+<span class="kw">def</span> <span class="fn">expensive_calculation</span>(<span class="bi">n</span>):
+    <span class="kw">if</span> <span class="bi">n</span> <span class="kw">in</span> <span class="bi">cache</span>:
+        <span class="kw">return</span> <span class="bi">cache</span>[<span class="bi">n</span>]
+    <span class="bi">result</span> = <span class="bi">n</span> ** <span class="num">2</span> + <span class="bi">n</span>   <span class="cmt"># pretend this is slow</span>
+    <span class="bi">cache</span>[<span class="bi">n</span>] = <span class="bi">result</span>
+    <span class="kw">return</span> <span class="bi">result</span>
+
+<span class="cmt"># Use case 3: Two Sum problem — find pair that sums to target</span>
+<span class="kw">def</span> <span class="fn">two_sum</span>(<span class="bi">nums</span>, <span class="bi">target</span>):
+    <span class="bi">seen</span> = {}
+    <span class="kw">for</span> <span class="bi">i</span>, <span class="bi">num</span> <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="bi">nums</span>):
+        <span class="bi">complement</span> = <span class="bi">target</span> - <span class="bi">num</span>
+        <span class="kw">if</span> <span class="bi">complement</span> <span class="kw">in</span> <span class="bi">seen</span>:
+            <span class="kw">return</span> [<span class="bi">seen</span>[<span class="bi">complement</span>], <span class="bi">i</span>]
+        <span class="bi">seen</span>[<span class="bi">num</span>] = <span class="bi">i</span>
+    <span class="kw">return</span> []
+
+<span class="fn">print</span>(<span class="fn">two_sum</span>([<span class="num">2</span>, <span class="num">7</span>, <span class="num">11</span>, <span class="num">15</span>], <span class="num">9</span>))   <span class="cmt"># [0, 1]  (2+7=9)</span></pre>
+
+    <h3>Collision Resolution</h3>
+    <p><strong>Collision:</strong> Two keys hash to the same bucket. Solutions:</p>
+    <table>
+      <tr><th>Method</th><th>Description</th><th>Python uses</th></tr>
+      <tr><td>Chaining</td><td>Each bucket holds a linked list of entries</td><td>Yes (originally)</td></tr>
+      <tr><td>Open Addressing</td><td>Find next empty bucket (linear probing, quadratic, double hash)</td><td>Modern Python dicts</td></tr>
+    </table>
+
+    <table>
+      <tr><th>Operation</th><th>Average</th><th>Worst</th><th>Notes</th></tr>
+      <tr><td>Insert</td><td><span class="complexity o1">O(1)</span></td><td><span class="complexity on">O(n)</span></td><td>Worst case: all keys collide</td></tr>
+      <tr><td>Lookup</td><td><span class="complexity o1">O(1)</span></td><td><span class="complexity on">O(n)</span></td><td>With good hash function: rarely worst</td></tr>
+      <tr><td>Delete</td><td><span class="complexity o1">O(1)</span></td><td><span class="complexity on">O(n)</span></td><td></td></tr>
+    </table>
+  </div>
+
+  <!-- 7. Binary Trees -->
+  <div class="section" id="binary-trees">
+    <h2>7. Binary Trees &amp; Binary Search Trees (BST)</h2>
+    <h3>Terminology</h3>
+    <div class="diagram">Binary Search Tree example:
+
+              8          ← Root (no parent)
+            /   \
+           3     10      ← Internal nodes
+          / \      \
+         1   6      14   ← 14 is a right child
+            / \    /
+           4   7  13     ← 4, 7, 13 are leaves (no children)
+
+  - Root: top node (8)
+  - Parent: node with children (8 is parent of 3 and 10)
+  - Child: node with a parent (3 and 10 are children of 8)
+  - Leaf: node with no children (1, 4, 7, 13)
+  - Height: longest path from root to leaf = 3
+  - Depth of node: distance from root (8→depth 0, 3→depth 1)
+  - BST property: left subtree &lt; node &lt; right subtree</div>
+
+<pre><span class="kw">class</span> <span class="cl">BSTNode</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="bi">self</span>, <span class="bi">val</span>):
+        <span class="bi">self</span>.val   = <span class="bi">val</span>
+        <span class="bi">self</span>.left  = <span class="kw">None</span>
+        <span class="bi">self</span>.right = <span class="kw">None</span>
+
+<span class="kw">class</span> <span class="cl">BST</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="bi">self</span>):
+        <span class="bi">self</span>.root = <span class="kw">None</span>
+
+    <span class="kw">def</span> <span class="fn">insert</span>(<span class="bi">self</span>, <span class="bi">val</span>):
+        <span class="bi">self</span>.root = <span class="bi">self</span>.<span class="fn">_insert</span>(<span class="bi">self</span>.root, <span class="bi">val</span>)
+
+    <span class="kw">def</span> <span class="fn">_insert</span>(<span class="bi">self</span>, <span class="bi">node</span>, <span class="bi">val</span>):
+        <span class="kw">if</span> <span class="bi">node</span> <span class="kw">is</span> <span class="kw">None</span>:
+            <span class="kw">return</span> <span class="cl">BSTNode</span>(<span class="bi">val</span>)
+        <span class="kw">if</span> <span class="bi">val</span> &lt; <span class="bi">node</span>.val:
+            <span class="bi">node</span>.left  = <span class="bi">self</span>.<span class="fn">_insert</span>(<span class="bi">node</span>.left, <span class="bi">val</span>)
+        <span class="kw">elif</span> <span class="bi">val</span> &gt; <span class="bi">node</span>.val:
+            <span class="bi">node</span>.right = <span class="bi">self</span>.<span class="fn">_insert</span>(<span class="bi">node</span>.right, <span class="bi">val</span>)
+        <span class="kw">return</span> <span class="bi">node</span>
+
+    <span class="kw">def</span> <span class="fn">search</span>(<span class="bi">self</span>, <span class="bi">val</span>):
+        <span class="kw">return</span> <span class="bi">self</span>.<span class="fn">_search</span>(<span class="bi">self</span>.root, <span class="bi">val</span>)
+
+    <span class="kw">def</span> <span class="fn">_search</span>(<span class="bi">self</span>, <span class="bi">node</span>, <span class="bi">val</span>):
+        <span class="kw">if</span> <span class="bi">node</span> <span class="kw">is</span> <span class="kw">None</span>:
+            <span class="kw">return</span> <span class="kw">False</span>
+        <span class="kw">if</span> <span class="bi">val</span> == <span class="bi">node</span>.val:
+            <span class="kw">return</span> <span class="kw">True</span>
+        <span class="kw">elif</span> <span class="bi">val</span> &lt; <span class="bi">node</span>.val:
+            <span class="kw">return</span> <span class="bi">self</span>.<span class="fn">_search</span>(<span class="bi">node</span>.left, <span class="bi">val</span>)
+        <span class="kw">else</span>:
+            <span class="kw">return</span> <span class="bi">self</span>.<span class="fn">_search</span>(<span class="bi">node</span>.right, <span class="bi">val</span>)
+
+<span class="cmt"># BST operations: O(log n) average, O(n) worst (unbalanced)</span></pre>
+
+    <h3>Tree Traversals</h3>
+<pre><span class="cmt"># Given tree:      4
+#                 / \
+#                2   6
+#               / \ / \
+#              1  3 5  7</span>
+
+<span class="kw">def</span> <span class="fn">inorder</span>(<span class="bi">node</span>, <span class="bi">result</span>=[]):
+    <span class="cmt">"""Left → Root → Right → gives SORTED order for BST"""</span>
+    <span class="kw">if</span> <span class="bi">node</span>:
+        <span class="fn">inorder</span>(<span class="bi">node</span>.left, <span class="bi">result</span>)
+        <span class="bi">result</span>.<span class="fn">append</span>(<span class="bi">node</span>.val)
+        <span class="fn">inorder</span>(<span class="bi">node</span>.right, <span class="bi">result</span>)
+    <span class="kw">return</span> <span class="bi">result</span>
+<span class="cmt"># Output: [1, 2, 3, 4, 5, 6, 7]  — sorted!</span>
+
+<span class="kw">def</span> <span class="fn">preorder</span>(<span class="bi">node</span>, <span class="bi">result</span>=[]):
+    <span class="cmt">"""Root → Left → Right → use for copying/serializing tree"""</span>
+    <span class="kw">if</span> <span class="bi">node</span>:
+        <span class="bi">result</span>.<span class="fn">append</span>(<span class="bi">node</span>.val)
+        <span class="fn">preorder</span>(<span class="bi">node</span>.left, <span class="bi">result</span>)
+        <span class="fn">preorder</span>(<span class="bi">node</span>.right, <span class="bi">result</span>)
+    <span class="kw">return</span> <span class="bi">result</span>
+<span class="cmt"># Output: [4, 2, 1, 3, 6, 5, 7]</span>
+
+<span class="kw">def</span> <span class="fn">postorder</span>(<span class="bi">node</span>, <span class="bi">result</span>=[]):
+    <span class="cmt">"""Left → Right → Root → use for deleting tree, calculating dir sizes"""</span>
+    <span class="kw">if</span> <span class="bi">node</span>:
+        <span class="fn">postorder</span>(<span class="bi">node</span>.left, <span class="bi">result</span>)
+        <span class="fn">postorder</span>(<span class="bi">node</span>.right, <span class="bi">result</span>)
+        <span class="bi">result</span>.<span class="fn">append</span>(<span class="bi">node</span>.val)
+    <span class="kw">return</span> <span class="bi">result</span>
+<span class="cmt"># Output: [1, 3, 2, 5, 7, 6, 4]</span>
+
+<span class="kw">def</span> <span class="fn">bfs_level_order</span>(<span class="bi">root</span>):
+    <span class="cmt">"""Breadth-First Search — level by level"""</span>
+    <span class="kw">if</span> <span class="kw">not</span> <span class="bi">root</span>:
+        <span class="kw">return</span> []
+    <span class="kw">from</span> <span class="bi">collections</span> <span class="kw">import</span> <span class="bi">deque</span>
+    <span class="bi">queue</span> = <span class="fn">deque</span>([<span class="bi">root</span>])
+    <span class="bi">result</span> = []
+    <span class="kw">while</span> <span class="bi">queue</span>:
+        <span class="bi">node</span> = <span class="bi">queue</span>.<span class="fn">popleft</span>()
+        <span class="bi">result</span>.<span class="fn">append</span>(<span class="bi">node</span>.val)
+        <span class="kw">if</span> <span class="bi">node</span>.left:
+            <span class="bi">queue</span>.<span class="fn">append</span>(<span class="bi">node</span>.left)
+        <span class="kw">if</span> <span class="bi">node</span>.right:
+            <span class="bi">queue</span>.<span class="fn">append</span>(<span class="bi">node</span>.right)
+    <span class="kw">return</span> <span class="bi">result</span>
+<span class="cmt"># Output: [4, 2, 6, 1, 3, 5, 7]  — level by level</span></pre>
+
+    <table>
+      <tr><th>Traversal</th><th>Order</th><th>Use Case</th></tr>
+      <tr><td>Inorder (LNR)</td><td>Left → Node → Right</td><td>Get BST nodes in sorted order</td></tr>
+      <tr><td>Preorder (NLR)</td><td>Node → Left → Right</td><td>Copy tree, prefix expression</td></tr>
+      <tr><td>Postorder (LRN)</td><td>Left → Right → Node</td><td>Delete tree, calc subtree sizes</td></tr>
+      <tr><td>Level-order (BFS)</td><td>Level by level</td><td>Shortest path, print by level</td></tr>
+    </table>
+  </div>
+
+  <!-- 8. Heaps -->
+  <div class="section" id="heaps">
+    <h2>8. Heaps</h2>
+    <p>A heap is a complete binary tree where every parent satisfies the heap property. In a <strong>min-heap</strong>, every parent is smaller than its children (root = minimum). In a <strong>max-heap</strong>, every parent is larger.</p>
+
+    <div class="diagram">Min-Heap:                    Max-Heap:
+           1                            9
+          / \                          / \
+         3   5                        8   7
+        / \ / \                      / \ /
+       6  4 9  8                    3  5 6
+
+  Root is ALWAYS the minimum         Root is ALWAYS the maximum
+  parent ≤ children                  parent ≥ children</div>
+
+<pre><span class="kw">import</span> <span class="bi">heapq</span>   <span class="cmt"># Python's heapq is a MIN-HEAP</span>
+
+<span class="cmt"># Create heap from list — O(n)</span>
+<span class="bi">nums</span> = [<span class="num">5</span>, <span class="num">1</span>, <span class="num">8</span>, <span class="num">3</span>, <span class="num">2</span>, <span class="num">9</span>, <span class="num">4</span>]
+<span class="bi">heapq</span>.<span class="fn">heapify</span>(<span class="bi">nums</span>)
+<span class="fn">print</span>(<span class="bi">nums</span>)      <span class="cmt"># [1, 2, 4, 3, 5, 9, 8] — heap-ordered</span>
+<span class="fn">print</span>(<span class="bi">nums</span>[<span class="num">0</span>])  <span class="cmt"># 1 — minimum always at index 0</span>
+
+<span class="cmt"># Push new element — O(log n)</span>
+<span class="bi">heapq</span>.<span class="fn">heappush</span>(<span class="bi">nums</span>, <span class="num">0</span>)
+<span class="fn">print</span>(<span class="bi">nums</span>[<span class="num">0</span>])  <span class="cmt"># 0 — new minimum</span>
+
+<span class="cmt"># Pop minimum — O(log n)</span>
+<span class="fn">print</span>(<span class="bi">heapq</span>.<span class="fn">heappop</span>(<span class="bi">nums</span>))  <span class="cmt"># 0</span>
+<span class="fn">print</span>(<span class="bi">heapq</span>.<span class="fn">heappop</span>(<span class="bi">nums</span>))  <span class="cmt"># 1</span>
+
+<span class="cmt"># Get n smallest/largest — O(n log k)</span>
+<span class="fn">print</span>(<span class="bi">heapq</span>.<span class="fn">nsmallest</span>(<span class="num">3</span>, <span class="bi">nums</span>))  <span class="cmt"># 3 smallest</span>
+<span class="fn">print</span>(<span class="bi">heapq</span>.<span class="fn">nlargest</span>(<span class="num">3</span>, <span class="bi">nums</span>))   <span class="cmt"># 3 largest</span>
+
+<span class="cmt"># MAX-HEAP: negate values (Python has only min-heap)</span>
+<span class="bi">max_heap</span> = []
+<span class="kw">for</span> <span class="bi">n</span> <span class="kw">in</span> [<span class="num">5</span>, <span class="num">1</span>, <span class="num">8</span>, <span class="num">3</span>, <span class="num">2</span>]:
+    <span class="bi">heapq</span>.<span class="fn">heappush</span>(<span class="bi">max_heap</span>, -<span class="bi">n</span>)   <span class="cmt"># negate to simulate max-heap</span>
+<span class="bi">max_val</span> = -<span class="bi">heapq</span>.<span class="fn">heappop</span>(<span class="bi">max_heap</span>)  <span class="cmt"># negate back</span>
+<span class="fn">print</span>(<span class="bi">max_val</span>)   <span class="cmt"># 8</span></pre>
+
+    <table>
+      <tr><th>Operation</th><th>Min-Heap</th><th>Notes</th></tr>
+      <tr><td>Get minimum (peek)</td><td><span class="complexity o1">O(1)</span></td><td>Always at root (index 0)</td></tr>
+      <tr><td>Insert</td><td><span class="complexity olog">O(log n)</span></td><td>Bubble up to maintain heap property</td></tr>
+      <tr><td>Extract minimum</td><td><span class="complexity olog">O(log n)</span></td><td>Remove root, bubble down</td></tr>
+      <tr><td>Build heap from array</td><td><span class="complexity on">O(n)</span></td><td>More efficient than n insertions</td></tr>
+    </table>
+    <div class="key-fact"><strong>Heap use cases:</strong> Priority queues (OS scheduling, Dijkstra's algorithm), heap sort, finding kth smallest/largest element, streaming median.</div>
+  </div>
+
+  <!-- 9. Graphs -->
+  <div class="section" id="graphs">
+    <h2>9. Graphs</h2>
+    <p>A graph consists of <strong>vertices</strong> (nodes) and <strong>edges</strong> (connections between nodes).</p>
+
+    <div class="diagram">Types:
+  Undirected: A --- B       Directed: A → B
+               |   |                  ↑   ↓
+               C --- D                C ← D
+
+  Weighted: A --(5)-- B     Unweighted: A --- B
+             |           |             |         |
+           (2)          (3)            C --- D
+             |           |
+             C --(8)-- D
+
+  Adjacency List (most common):          Adjacency Matrix:
+  A: [B, C]                              A B C D
+  B: [A, D]                           A [0 1 1 0]
+  C: [A, D]                           B [1 0 0 1]
+  D: [B, C]                           C [1 0 0 1]
+  Space: O(V+E)                        D [0 1 1 0]
+                                       Space: O(V²)</div>
+
+<pre><span class="cmt"># Graph represented as adjacency list</span>
+<span class="bi">graph</span> = {
+    <span class="str">"A"</span>: [<span class="str">"B"</span>, <span class="str">"C"</span>],
+    <span class="str">"B"</span>: [<span class="str">"A"</span>, <span class="str">"D"</span>, <span class="str">"E"</span>],
+    <span class="str">"C"</span>: [<span class="str">"A"</span>, <span class="str">"F"</span>],
+    <span class="str">"D"</span>: [<span class="str">"B"</span>],
+    <span class="str">"E"</span>: [<span class="str">"B"</span>, <span class="str">"F"</span>],
+    <span class="str">"F"</span>: [<span class="str">"C"</span>, <span class="str">"E"</span>]
+}
+
+<span class="cmt"># BFS — Breadth-First Search</span>
+<span class="cmt"># Explores level by level. Uses QUEUE. Finds SHORTEST PATH.</span>
+<span class="kw">from</span> <span class="bi">collections</span> <span class="kw">import</span> <span class="bi">deque</span>
+
+<span class="kw">def</span> <span class="fn">bfs</span>(<span class="bi">graph</span>, <span class="bi">start</span>):
+    <span class="bi">visited</span> = <span class="fn">set</span>()
+    <span class="bi">queue</span> = <span class="fn">deque</span>([<span class="bi">start</span>])
+    <span class="bi">visited</span>.<span class="fn">add</span>(<span class="bi">start</span>)
+    <span class="bi">order</span> = []
+
+    <span class="kw">while</span> <span class="bi">queue</span>:
+        <span class="bi">node</span> = <span class="bi">queue</span>.<span class="fn">popleft</span>()
+        <span class="bi">order</span>.<span class="fn">append</span>(<span class="bi">node</span>)
+
+        <span class="kw">for</span> <span class="bi">neighbor</span> <span class="kw">in</span> <span class="bi">graph</span>[<span class="bi">node</span>]:
+            <span class="kw">if</span> <span class="bi">neighbor</span> <span class="kw">not</span> <span class="kw">in</span> <span class="bi">visited</span>:
+                <span class="bi">visited</span>.<span class="fn">add</span>(<span class="bi">neighbor</span>)
+                <span class="bi">queue</span>.<span class="fn">append</span>(<span class="bi">neighbor</span>)
+
+    <span class="kw">return</span> <span class="bi">order</span>
+
+<span class="fn">print</span>(<span class="fn">bfs</span>(<span class="bi">graph</span>, <span class="str">"A"</span>))   <span class="cmt"># ['A', 'B', 'C', 'D', 'E', 'F']</span>
+
+<span class="cmt"># DFS — Depth-First Search</span>
+<span class="cmt"># Explores as deep as possible first. Uses STACK (or recursion).</span>
+<span class="kw">def</span> <span class="fn">dfs</span>(<span class="bi">graph</span>, <span class="bi">start</span>, <span class="bi">visited</span>=<span class="kw">None</span>):
+    <span class="kw">if</span> <span class="bi">visited</span> <span class="kw">is</span> <span class="kw">None</span>:
+        <span class="bi">visited</span> = <span class="fn">set</span>()
+    <span class="bi">visited</span>.<span class="fn">add</span>(<span class="bi">start</span>)
+    <span class="bi">order</span> = [<span class="bi">start</span>]
+    <span class="kw">for</span> <span class="bi">neighbor</span> <span class="kw">in</span> <span class="bi">graph</span>[<span class="bi">start</span>]:
+        <span class="kw">if</span> <span class="bi">neighbor</span> <span class="kw">not</span> <span class="kw">in</span> <span class="bi">visited</span>:
+            <span class="bi">order</span>.<span class="fn">extend</span>(<span class="fn">dfs</span>(<span class="bi">graph</span>, <span class="bi">neighbor</span>, <span class="bi">visited</span>))
+    <span class="kw">return</span> <span class="bi">order</span>
+
+<span class="fn">print</span>(<span class="fn">dfs</span>(<span class="bi">graph</span>, <span class="str">"A"</span>))    <span class="cmt"># ['A', 'B', 'D', 'E', 'F', 'C']</span>
+
+<span class="cmt"># BFS Shortest Path</span>
+<span class="kw">def</span> <span class="fn">shortest_path</span>(<span class="bi">graph</span>, <span class="bi">start</span>, <span class="bi">end</span>):
+    <span class="bi">queue</span> = <span class="fn">deque</span>([[<span class="bi">start</span>]])
+    <span class="bi">visited</span> = {<span class="bi">start</span>}
+
+    <span class="kw">while</span> <span class="bi">queue</span>:
+        <span class="bi">path</span> = <span class="bi">queue</span>.<span class="fn">popleft</span>()
+        <span class="bi">node</span> = <span class="bi">path</span>[-<span class="num">1</span>]
+        <span class="kw">if</span> <span class="bi">node</span> == <span class="bi">end</span>:
+            <span class="kw">return</span> <span class="bi">path</span>
+        <span class="kw">for</span> <span class="bi">neighbor</span> <span class="kw">in</span> <span class="bi">graph</span>[<span class="bi">node</span>]:
+            <span class="kw">if</span> <span class="bi">neighbor</span> <span class="kw">not</span> <span class="kw">in</span> <span class="bi">visited</span>:
+                <span class="bi">visited</span>.<span class="fn">add</span>(<span class="bi">neighbor</span>)
+                <span class="bi">queue</span>.<span class="fn">append</span>(<span class="bi">path</span> + [<span class="bi">neighbor</span>])
+    <span class="kw">return</span> <span class="kw">None</span>
+
+<span class="fn">print</span>(<span class="fn">shortest_path</span>(<span class="bi">graph</span>, <span class="str">"A"</span>, <span class="str">"F"</span>))  <span class="cmt"># ['A', 'C', 'F']</span></pre>
+
+    <table>
+      <tr><th></th><th>BFS</th><th>DFS</th></tr>
+      <tr><td>Data structure</td><td>Queue (deque)</td><td>Stack (recursion)</td></tr>
+      <tr><td>Explores</td><td>Level by level</td><td>As deep as possible</td></tr>
+      <tr><td>Shortest path?</td><td>Yes (unweighted)</td><td>No</td></tr>
+      <tr><td>Time complexity</td><td>O(V + E)</td><td>O(V + E)</td></tr>
+      <tr><td>Space complexity</td><td>O(V)</td><td>O(V) — call stack</td></tr>
+      <tr><td>Use cases</td><td>Shortest path, level-order, social network distance</td><td>Cycle detection, topological sort, maze solving</td></tr>
+    </table>
+  </div>
+
+  <!-- 10. Big O Table -->
+  <div class="section" id="big-o-table">
+    <h2>10. Big O Comparison — All Data Structures</h2>
+    <table>
+      <tr><th>Data Structure</th><th>Access</th><th>Search</th><th>Insert</th><th>Delete</th><th>Space</th></tr>
+      <tr>
+        <td><strong>Array</strong></td>
+        <td><span class="complexity o1">O(1)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Dynamic Array (list)</strong></td>
+        <td><span class="complexity o1">O(1)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity o1">O(1)*</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Singly Linked List</strong></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity o1">O(1)</span></td>
+        <td><span class="complexity o1">O(1)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Stack</strong></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity o1">O(1)</span></td>
+        <td><span class="complexity o1">O(1)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Queue</strong></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity o1">O(1)</span></td>
+        <td><span class="complexity o1">O(1)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Hash Table (dict)</strong></td>
+        <td>N/A</td>
+        <td><span class="complexity o1">O(1)*</span></td>
+        <td><span class="complexity o1">O(1)*</span></td>
+        <td><span class="complexity o1">O(1)*</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+      </tr>
+      <tr>
+        <td><strong>BST (balanced)</strong></td>
+        <td><span class="complexity olog">O(log n)</span></td>
+        <td><span class="complexity olog">O(log n)</span></td>
+        <td><span class="complexity olog">O(log n)</span></td>
+        <td><span class="complexity olog">O(log n)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+      </tr>
+      <tr>
+        <td><strong>BST (unbalanced)</strong></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Min/Max Heap</strong></td>
+        <td>N/A</td>
+        <td><span class="complexity on">O(n)</span></td>
+        <td><span class="complexity olog">O(log n)</span></td>
+        <td><span class="complexity olog">O(log n)</span></td>
+        <td><span class="complexity on">O(n)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Graph (adj. list)</strong></td>
+        <td>N/A</td>
+        <td><span class="complexity on">O(V+E)</span></td>
+        <td><span class="complexity o1">O(1)</span></td>
+        <td><span class="complexity on">O(E)</span></td>
+        <td><span class="complexity on">O(V+E)</span></td>
+      </tr>
+    </table>
+    <p style="font-size:0.85em;color:#666;">* = average case. O(n) worst case due to collisions or resizing.</p>
+
+    <div class="key-fact">
+      <strong>Quick Decision Guide:</strong>
+      <ul>
+        <li>Need fast lookup by key? → <strong>Hash Table (dict)</strong></li>
+        <li>Need ordered data with fast search? → <strong>Balanced BST (Python: sortedcontainers)</strong></li>
+        <li>Need fastest access by index? → <strong>Array / List</strong></li>
+        <li>Need LIFO (undo/redo)? → <strong>Stack</strong></li>
+        <li>Need FIFO (scheduling)? → <strong>Queue (deque)</strong></li>
+        <li>Need minimum or maximum quickly? → <strong>Heap (heapq)</strong></li>
+        <li>Modeling networks/paths? → <strong>Graph + BFS/DFS</strong></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+<footer style="background:#1a1a2e;color:#aaa;text-align:center;padding:20px;margin-top:40px;font-size:0.85em;">
+  <p>GlobalStudentHub &mdash; Free Study Resources for Students Worldwide</p>
+  <p><a href="../index.html" style="color:#90caf9;">Home</a> &middot; <a href="index.html" style="color:#90caf9;">Coding Hub</a> &middot; <a href="algorithms.html" style="color:#90caf9;">Algorithms</a></p>
+</footer>
+</body>
+</html>

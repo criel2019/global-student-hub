@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pythagorean Theorem — Proof, Formula &amp; Calculator | GlobalStudentHub</title>
+  <meta name="description" content="Complete guide to the Pythagorean Theorem: a²+b²=c², proofs, Pythagorean triples, distance formula, interactive calculator, and word problems.">
+  <meta name="keywords" content="pythagorean theorem, a squared plus b squared, right triangle calculator, hypotenuse formula, pythagorean triples">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;color:#212121;line-height:1.7}
+    .container{max-width:900px;margin:0 auto;padding:24px 16px}
+    h1{color:#1a237e;font-size:2em;margin-bottom:8px}
+    h2{color:#1a237e;font-size:1.4em;margin:32px 0 12px;border-bottom:2px solid #1a237e;padding-bottom:6px}
+    h3{color:#ff6f00;font-size:1.1em;margin:20px 0 8px}
+    p{margin-bottom:12px}
+    .formula-box{background:#e8eaf6;border:2px solid #1a237e;border-radius:8px;padding:18px 24px;text-align:center;font-size:1.3em;font-weight:700;margin:16px 0;color:#1a237e}
+    .example-box{background:#e8f5e9;border-left:4px solid #2e7d32;border-radius:0 6px 6px 0;padding:14px 18px;margin:14px 0}
+    .step-box{background:#f9f9f9;border-left:4px solid #1a237e;border-radius:0 6px 6px 0;padding:14px 18px;margin:10px 0}
+    .triangle-diagram{background:#fff;border:2px solid #1a237e;border-radius:8px;padding:20px;margin:16px 0;text-align:center;font-family:monospace;font-size:1em;line-height:1.6}
+    table{width:100%;border-collapse:collapse;margin:16px 0}
+    th{background:#1a237e;color:#fff;padding:10px 14px;text-align:center}
+    td{padding:9px 14px;border-bottom:1px solid #ddd;text-align:center}
+    tr:nth-child(even){background:#f0f0f0}
+    .calc-box{background:#fff;border:2px solid #1a237e;border-radius:10px;padding:24px;margin:20px 0}
+    .calc-box h3{color:#1a237e;margin-bottom:14px}
+    .calc-box label{display:block;margin:8px 0 4px;font-weight:600}
+    .calc-box input{padding:8px 12px;border:1px solid #aaa;border-radius:5px;font-size:1em;width:140px}
+    .calc-box button{background:#ff6f00;color:#fff;border:none;border-radius:6px;padding:10px 22px;font-size:1em;cursor:pointer;margin-top:12px}
+    .calc-box button:hover{background:#e65100}
+    .calc-result{margin-top:12px;font-size:1.1em;font-weight:700;color:#1a237e;min-height:28px}
+    .tab-buttons{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+    .tab-btn{background:#e8eaf6;border:2px solid #1a237e;border-radius:6px;padding:7px 16px;cursor:pointer;font-weight:600;color:#1a237e}
+    .tab-btn.active{background:#1a237e;color:#fff}
+    .tab-panel{display:none}
+    .tab-panel.active{display:block}
+    .practice-list{counter-reset:practice}
+    .practice-item{counter-increment:practice;background:#fff;border-radius:8px;padding:14px 18px;margin:10px 0;border:1px solid #ddd}
+    .practice-item::before{content:"Q" counter(practice) ". ";font-weight:700;color:#1a237e}
+    .answer{background:#e8f5e9;border-left:3px solid #2e7d32;padding:8px 12px;margin-top:10px;border-radius:0 4px 4px 0;font-size:.93em}
+    details summary{cursor:pointer;color:#2e7d32;font-weight:600}
+    .badge{display:inline-block;background:#ff6f00;color:#fff;border-radius:12px;padding:2px 10px;font-size:.82em;font-weight:700;margin-left:8px}
+    .note{background:#fff3e0;border-left:4px solid #ff6f00;padding:12px 16px;margin:12px 0;border-radius:0 6px 6px 0}
+    ul{margin:8px 0 8px 22px}
+    li{margin-bottom:5px}
+  </style>
+</head>
+<body>
+<nav style="background:#1a237e;padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+  <a href="../index.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">🏠 Home</a>
+  <a href="index.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">📐 Math Hub</a>
+  <a href="quadratic.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Quadratic</a>
+  <a href="trigonometry.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Trigonometry</a>
+  <a href="calculus.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Calculus</a>
+  <a href="statistics.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Statistics</a>
+</nav>
+
+<div class="container">
+  <h1>Pythagorean Theorem</h1>
+  <p style="color:#555;font-size:1.05em">The most famous theorem in geometry — with proofs, examples, interactive calculator, and practice problems.</p>
+
+  <!-- SECTION 1: THE THEOREM -->
+  <h2>1. The Theorem: a² + b² = c²</h2>
+  <p>In any <strong>right triangle</strong>, the square of the hypotenuse equals the sum of the squares of the other two sides.</p>
+
+  <div class="formula-box">a² + b² = c²</div>
+
+  <div class="triangle-diagram">
+    <pre style="display:inline-block;text-align:left;line-height:1.5">
+          C
+          |\
+          | \
+       b  |  \  c  (hypotenuse)
+          |   \
+          |    \
+          A-----B
+               a
+
+  Angle at A = 90° (right angle)
+  a = one leg (horizontal)
+  b = other leg (vertical)
+  c = hypotenuse (longest side, opposite the right angle)
+    </pre>
+  </div>
+
+  <p><strong>Key facts:</strong></p>
+  <ul>
+    <li>The hypotenuse <strong>c</strong> is always the side opposite the right angle</li>
+    <li>The hypotenuse is always the <strong>longest</strong> side</li>
+    <li>This only works for right triangles (one 90° angle)</li>
+    <li>If a² + b² = c², the triangle IS a right triangle</li>
+  </ul>
+
+  <!-- SECTION 2: FINDING THE HYPOTENUSE -->
+  <h2>2. Finding the Hypotenuse</h2>
+  <p>If you know both legs <strong>a</strong> and <strong>b</strong>, use: <strong>c = √(a² + b²)</strong></p>
+
+  <div class="example-box">
+    <h3>Example 1 — Classic 3-4-5</h3>
+    <p>A right triangle has legs a = 3 and b = 4. Find the hypotenuse.</p>
+    <div class="step-box">c² = a² + b²<br>c² = 3² + 4² = 9 + 16 = 25<br>c = √25 = <strong>5</strong></div>
+  </div>
+
+  <div class="example-box">
+    <h3>Example 2 — Non-integer answer</h3>
+    <p>A right triangle has legs a = 5 and b = 7. Find c.</p>
+    <div class="step-box">c² = 5² + 7² = 25 + 49 = 74<br>c = √74 ≈ <strong>8.602</strong></div>
+  </div>
+
+  <div class="example-box">
+    <h3>Example 3 — Larger numbers</h3>
+    <p>A right triangle has legs a = 9 and b = 40. Find c.</p>
+    <div class="step-box">c² = 9² + 40² = 81 + 1600 = 1681<br>c = √1681 = <strong>41</strong></div>
+  </div>
+
+  <!-- SECTION 3: FINDING A LEG -->
+  <h2>3. Finding a Leg</h2>
+  <p>If you know the hypotenuse <strong>c</strong> and one leg, rearrange: <strong>a = √(c² - b²)</strong></p>
+
+  <div class="formula-box">a = √(c² − b²) &nbsp;&nbsp;|&nbsp;&nbsp; b = √(c² − a²)</div>
+
+  <div class="example-box">
+    <h3>Example 4 — Find missing leg</h3>
+    <p>A right triangle has hypotenuse c = 13 and one leg a = 5. Find b.</p>
+    <div class="step-box">b² = c² - a²<br>b² = 13² - 5² = 169 - 25 = 144<br>b = √144 = <strong>12</strong></div>
+  </div>
+
+  <div class="example-box">
+    <h3>Example 5 — Decimal leg</h3>
+    <p>A right triangle has hypotenuse c = 10 and one leg b = 6. Find a.</p>
+    <div class="step-box">a² = c² - b²<br>a² = 100 - 36 = 64<br>a = √64 = <strong>8</strong></div>
+  </div>
+
+  <!-- SECTION 4: PYTHAGOREAN TRIPLES -->
+  <h2>4. Pythagorean Triples</h2>
+  <p>A <strong>Pythagorean triple</strong> is a set of three positive integers (a, b, c) that satisfy a² + b² = c². These give right triangles with whole-number sides.</p>
+
+  <table>
+    <tr><th>a</th><th>b</th><th>c</th><th>Verification</th><th>Type</th></tr>
+    <tr><td>3</td><td>4</td><td>5</td><td>9 + 16 = 25 ✓</td><td>Primitive</td></tr>
+    <tr><td>5</td><td>12</td><td>13</td><td>25 + 144 = 169 ✓</td><td>Primitive</td></tr>
+    <tr><td>8</td><td>15</td><td>17</td><td>64 + 225 = 289 ✓</td><td>Primitive</td></tr>
+    <tr><td>7</td><td>24</td><td>25</td><td>49 + 576 = 625 ✓</td><td>Primitive</td></tr>
+    <tr><td>20</td><td>21</td><td>29</td><td>400 + 441 = 841 ✓</td><td>Primitive</td></tr>
+    <tr><td>9</td><td>40</td><td>41</td><td>81 + 1600 = 1681 ✓</td><td>Primitive</td></tr>
+    <tr><td>11</td><td>60</td><td>61</td><td>121 + 3600 = 3721 ✓</td><td>Primitive</td></tr>
+    <tr><td>6</td><td>8</td><td>10</td><td>36 + 64 = 100 ✓</td><td>Multiple of 3-4-5</td></tr>
+    <tr><td>9</td><td>12</td><td>15</td><td>81 + 144 = 225 ✓</td><td>Multiple of 3-4-5</td></tr>
+    <tr><td>10</td><td>24</td><td>26</td><td>100 + 576 = 676 ✓</td><td>Multiple of 5-12-13</td></tr>
+    <tr><td>12</td><td>16</td><td>20</td><td>144 + 256 = 400 ✓</td><td>Multiple of 3-4-5</td></tr>
+    <tr><td>28</td><td>45</td><td>53</td><td>784 + 2025 = 2809 ✓</td><td>Primitive</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>How to generate Pythagorean triples:</strong> For any m &gt; n &gt; 0, the triple is:<br>
+    a = m² − n², &nbsp; b = 2mn, &nbsp; c = m² + n²<br>
+    Example: m=2, n=1 → a=3, b=4, c=5
+  </div>
+
+  <!-- SECTION 5: TWO PROOFS -->
+  <h2>5. Two Proofs of the Theorem</h2>
+
+  <h3>Proof 1 — Euclid's Proof (Geometric)</h3>
+  <div class="step-box">
+    <p>Euclid's proof (Book I, Proposition 47) uses area:</p>
+    <ol style="margin-left:20px">
+      <li>Draw a right triangle with sides a, b, c</li>
+      <li>Construct squares on each side: area a², area b², area c²</li>
+      <li>Draw a line from the right-angle vertex perpendicular to the hypotenuse, extending to the far side of the square on c</li>
+      <li>This divides the square on c into two rectangles</li>
+      <li>Show that one rectangle equals the square on a (using congruent triangles and a shear argument)</li>
+      <li>Show the other rectangle equals the square on b</li>
+      <li>Therefore: area(c²) = area(a²) + area(b²), so <strong>c² = a² + b²</strong></li>
+    </ol>
+  </div>
+
+  <h3>Proof 2 — Rearrangement Proof (Visual)</h3>
+  <div class="step-box">
+    <p>This elegant proof uses four copies of the same right triangle:</p>
+    <ol style="margin-left:20px">
+      <li>Take four identical right triangles with legs a, b and hypotenuse c</li>
+      <li><strong>Arrangement 1:</strong> Place all four triangles inside a large square of side (a + b), arranged in the corners. The uncovered area in the center is a square of side c, so area = c²</li>
+      <li><strong>Arrangement 2:</strong> Rearrange the same four triangles in the same large (a+b)² square, but now leaving two squares uncovered: one of side a (area a²) and one of side b (area b²)</li>
+      <li>Since both arrangements fill the same large square with the same four triangles, the leftover areas must be equal:</li>
+      <li><strong>c² = a² + b²</strong> ✓</li>
+    </ol>
+    <p style="margin-top:8px">The beauty: no algebra required, just the fact that four identical shapes rearranged leave different (but equal total) gaps.</p>
+  </div>
+
+  <!-- SECTION 6: DISTANCE FORMULA -->
+  <h2>6. Distance Formula — Pythagorean Theorem in Disguise</h2>
+  <p>The distance between two points (x₁, y₁) and (x₂, y₂) on a coordinate plane is:</p>
+
+  <div class="formula-box">d = √((x₂ − x₁)² + (y₂ − y₁)²)</div>
+
+  <p>This is just the Pythagorean theorem! The horizontal distance is Δx = x₂ − x₁ (leg a), the vertical distance is Δy = y₂ − y₁ (leg b), and the straight-line distance d is the hypotenuse c.</p>
+
+  <div class="example-box">
+    <h3>Example — Distance between two points</h3>
+    <p>Find the distance between A(1, 2) and B(4, 6).</p>
+    <div class="step-box">
+      Δx = 4 − 1 = 3 &nbsp; (leg a)<br>
+      Δy = 6 − 2 = 4 &nbsp; (leg b)<br>
+      d = √(3² + 4²) = √(9 + 16) = √25 = <strong>5</strong>
+    </div>
+    <p>This is exactly the 3-4-5 triple, now in coordinate form.</p>
+  </div>
+
+  <div class="example-box">
+    <h3>Example — Another distance</h3>
+    <p>Find the distance between P(−2, 3) and Q(4, −1).</p>
+    <div class="step-box">
+      Δx = 4 − (−2) = 6<br>
+      Δy = −1 − 3 = −4<br>
+      d = √(6² + (−4)²) = √(36 + 16) = √52 = 2√13 ≈ <strong>7.211</strong>
+    </div>
+  </div>
+
+  <!-- SECTION 7: INTERACTIVE CALCULATOR -->
+  <h2>7. Interactive Calculator</h2>
+  <div class="calc-box">
+    <h3>Pythagorean Theorem Calculator</h3>
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="switchTab('find-c')">Find Hypotenuse (c)</button>
+      <button class="tab-btn" onclick="switchTab('find-leg')">Find a Leg</button>
+      <button class="tab-btn" onclick="switchTab('distance')">Distance Formula</button>
+    </div>
+
+    <div id="find-c" class="tab-panel active">
+      <label>Leg a:</label>
+      <input type="number" id="fc-a" placeholder="e.g. 3" step="any">
+      <label>Leg b:</label>
+      <input type="number" id="fc-b" placeholder="e.g. 4" step="any">
+      <br>
+      <button onclick="calcHypotenuse()">Calculate c</button>
+      <div class="calc-result" id="fc-result"></div>
+    </div>
+
+    <div id="find-leg" class="tab-panel">
+      <label>Hypotenuse c:</label>
+      <input type="number" id="fl-c" placeholder="e.g. 13" step="any">
+      <label>Known leg (a or b):</label>
+      <input type="number" id="fl-known" placeholder="e.g. 5" step="any">
+      <br>
+      <button onclick="calcLeg()">Calculate missing leg</button>
+      <div class="calc-result" id="fl-result"></div>
+    </div>
+
+    <div id="distance" class="tab-panel">
+      <label>Point 1: x₁</label>
+      <input type="number" id="d-x1" placeholder="x₁" step="any">
+      <label>y₁</label>
+      <input type="number" id="d-y1" placeholder="y₁" step="any">
+      <label>Point 2: x₂</label>
+      <input type="number" id="d-x2" placeholder="x₂" step="any">
+      <label>y₂</label>
+      <input type="number" id="d-y2" placeholder="y₂" step="any">
+      <br>
+      <button onclick="calcDistance()">Calculate Distance</button>
+      <div class="calc-result" id="d-result"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 8: WORD PROBLEMS -->
+  <h2>8. Word Problems</h2>
+
+  <div class="example-box">
+    <h3>Problem 1 — Ladder against a wall</h3>
+    <p>A 10-foot ladder leans against a wall. The base of the ladder is 6 feet from the wall. How high up the wall does the ladder reach?</p>
+    <div class="step-box">
+      a = 6 ft (distance from wall), c = 10 ft (ladder = hypotenuse)<br>
+      b² = c² − a² = 100 − 36 = 64<br>
+      b = √64 = <strong>8 feet</strong>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Problem 2 — Diagonal of a rectangle</h3>
+    <p>A rectangle is 5 m wide and 12 m long. What is the length of the diagonal?</p>
+    <div class="step-box">
+      a = 5, b = 12<br>
+      c² = 25 + 144 = 169<br>
+      c = √169 = <strong>13 meters</strong>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Problem 3 — Ship navigation</h3>
+    <p>A ship travels 30 km due east, then 40 km due north. How far is the ship from its starting point?</p>
+    <div class="step-box">
+      a = 30, b = 40<br>
+      c² = 900 + 1600 = 2500<br>
+      c = √2500 = <strong>50 km</strong>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Problem 4 — Baseball diamond</h3>
+    <p>A baseball diamond is a square with 90 ft sides. How far is it from home plate to second base (diagonally)?</p>
+    <div class="step-box">
+      The diagonal of a 90×90 square:<br>
+      c² = 90² + 90² = 8100 + 8100 = 16200<br>
+      c = √16200 = 90√2 ≈ <strong>127.28 feet</strong>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Problem 5 — Screen diagonal</h3>
+    <p>A TV screen is 48 inches wide and 27 inches tall. What is the diagonal screen size?</p>
+    <div class="step-box">
+      a = 48, b = 27<br>
+      c² = 2304 + 729 = 3033<br>
+      c = √3033 ≈ <strong>55.07 inches</strong> (a "55-inch TV")
+    </div>
+  </div>
+
+  <!-- SECTION 9: 3D EXTENSION -->
+  <h2>9. The 3D Extension</h2>
+  <p>In three dimensions, the distance between point (x₁, y₁, z₁) and (x₂, y₂, z₂) extends the theorem:</p>
+
+  <div class="formula-box">d = √(a² + b² + c²) &nbsp;=&nbsp; √(Δx² + Δy² + Δz²)</div>
+
+  <div class="example-box">
+    <h3>Diagonal of a rectangular box</h3>
+    <p>A box is 3 m × 4 m × 12 m. What is the length of the space diagonal?</p>
+    <div class="step-box">
+      d = √(3² + 4² + 12²)<br>
+      d = √(9 + 16 + 144)<br>
+      d = √169 = <strong>13 meters</strong>
+    </div>
+    <p>Tip: First find the base diagonal: √(9+16) = 5, then use Pythagoras again: √(5² + 12²) = 13.</p>
+  </div>
+
+  <div class="note">
+    <strong>General pattern:</strong> Each extra dimension adds another squared term. In n dimensions: d = √(x₁² + x₂² + ... + xₙ²). This is the foundation of Euclidean distance in data science and machine learning.
+  </div>
+
+  <!-- SECTION 10: PRACTICE PROBLEMS -->
+  <h2>10. Practice Problems</h2>
+  <div class="practice-list">
+    <div class="practice-item">
+      Find the hypotenuse of a right triangle with legs a = 6 and b = 8.
+      <details><summary>Show Answer</summary>
+      <div class="answer">c² = 36 + 64 = 100 → c = <strong>10</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Find the hypotenuse when a = 7 and b = 24.
+      <details><summary>Show Answer</summary>
+      <div class="answer">c² = 49 + 576 = 625 → c = <strong>25</strong></div></details>
+    </div>
+    <div class="practice-item">
+      A right triangle has hypotenuse c = 17 and leg a = 8. Find leg b.
+      <details><summary>Show Answer</summary>
+      <div class="answer">b² = 289 − 64 = 225 → b = <strong>15</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Find the distance between (0, 0) and (3, 4).
+      <details><summary>Show Answer</summary>
+      <div class="answer">d = √(9 + 16) = √25 = <strong>5</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Is (5, 12, 13) a Pythagorean triple? Show verification.
+      <details><summary>Show Answer</summary>
+      <div class="answer">5² + 12² = 25 + 144 = 169 = 13² ✓ → <strong>Yes</strong></div></details>
+    </div>
+    <div class="practice-item">
+      A 25-foot rope is stretched from the top of a 20-foot pole to a stake in the ground. How far is the stake from the base of the pole?
+      <details><summary>Show Answer</summary>
+      <div class="answer">a² = 625 − 400 = 225 → a = <strong>15 feet</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Find the hypotenuse when a = 1 and b = 1.
+      <details><summary>Show Answer</summary>
+      <div class="answer">c = √2 ≈ <strong>1.414</strong></div></details>
+    </div>
+    <div class="practice-item">
+      A rectangle has diagonal 20 cm and width 12 cm. Find the length.
+      <details><summary>Show Answer</summary>
+      <div class="answer">length = √(400 − 144) = √256 = <strong>16 cm</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Find the distance between (−3, 1) and (5, 7).
+      <details><summary>Show Answer</summary>
+      <div class="answer">Δx = 8, Δy = 6 → d = √(64+36) = √100 = <strong>10</strong></div></details>
+    </div>
+    <div class="practice-item">
+      A box is 2 × 6 × 9. Find the space diagonal.
+      <details><summary>Show Answer</summary>
+      <div class="answer">d = √(4 + 36 + 81) = √121 = <strong>11</strong></div></details>
+    </div>
+  </div>
+
+  <p style="color:#888;font-size:.88em;margin-top:32px;text-align:center">GlobalStudentHub — Math Study Guides | Pythagorean Theorem</p>
+</div>
+
+<script>
+  function switchTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function round4(n) {
+    return Math.round(n * 10000) / 10000;
+  }
+
+  function calcHypotenuse() {
+    const a = parseFloat(document.getElementById('fc-a').value);
+    const b = parseFloat(document.getElementById('fc-b').value);
+    const res = document.getElementById('fc-result');
+    if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
+      res.textContent = 'Please enter positive values for a and b.';
+      res.style.color = '#c62828';
+      return;
+    }
+    const c = Math.sqrt(a * a + b * b);
+    res.innerHTML = `c = √(${a}² + ${b}²) = √${a*a + b*b} = <strong>${round4(c)}</strong>`;
+    res.style.color = '#1a237e';
+  }
+
+  function calcLeg() {
+    const c = parseFloat(document.getElementById('fl-c').value);
+    const known = parseFloat(document.getElementById('fl-known').value);
+    const res = document.getElementById('fl-result');
+    if (isNaN(c) || isNaN(known) || c <= 0 || known <= 0) {
+      res.textContent = 'Please enter positive values.';
+      res.style.color = '#c62828';
+      return;
+    }
+    if (known >= c) {
+      res.textContent = 'The leg must be smaller than the hypotenuse.';
+      res.style.color = '#c62828';
+      return;
+    }
+    const missing = Math.sqrt(c * c - known * known);
+    res.innerHTML = `Missing leg = √(${c}² − ${known}²) = √${c*c - known*known} = <strong>${round4(missing)}</strong>`;
+    res.style.color = '#1a237e';
+  }
+
+  function calcDistance() {
+    const x1 = parseFloat(document.getElementById('d-x1').value);
+    const y1 = parseFloat(document.getElementById('d-y1').value);
+    const x2 = parseFloat(document.getElementById('d-x2').value);
+    const y2 = parseFloat(document.getElementById('d-y2').value);
+    const res = document.getElementById('d-result');
+    if ([x1,y1,x2,y2].some(isNaN)) {
+      res.textContent = 'Please fill in all four coordinates.';
+      res.style.color = '#c62828';
+      return;
+    }
+    const dx = x2 - x1, dy = y2 - y1;
+    const d = Math.sqrt(dx*dx + dy*dy);
+    res.innerHTML = `d = √((${x2}−${x1})² + (${y2}−${y1})²) = √(${dx*dx}+${dy*dy}) = <strong>${round4(d)}</strong>`;
+    res.style.color = '#1a237e';
+  }
+</script>
+</body>
+</html>

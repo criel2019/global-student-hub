@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Solve Quadratic Equations — Step-by-Step Guide | GlobalStudentHub</title>
+<meta name="description" content="Complete guide to solving quadratic equations: factoring, quadratic formula, completing the square. Includes worked examples, practice problems, and a free online solver.">
+<meta name="keywords" content="how to solve quadratic equations, quadratic formula, factoring quadratics, completing the square, ax2+bx+c, discriminant, quadratic equation examples">
+<link rel="canonical" href="https://criel2019.github.io/global-student-hub/math/quadratic.html">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+body{font-family:'Segoe UI',sans-serif;background:#f5f5f5;color:#222;margin:0}
+nav{background:#1a237e;padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:0.88em;padding:4px 8px;border-radius:4px}
+nav a:hover{background:rgba(255,255,255,0.2)}
+.hero{background:linear-gradient(135deg,#1a237e,#283593);color:#fff;padding:36px 24px}
+.hero h1{margin:0 0 8px;font-size:1.9em}
+.hero p{margin:0;opacity:.9}
+.container{max-width:900px;margin:0 auto;padding:24px 16px}
+.card{background:#fff;border-radius:8px;padding:24px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{color:#1a237e;border-bottom:3px solid #ff6f00;padding-bottom:6px;margin-top:0}
+h3{color:#333;margin-top:18px}
+.formula-box{background:#e8eaf6;border:2px solid #1a237e;border-radius:8px;padding:16px;text-align:center;font-size:1.3em;font-weight:bold;margin:14px 0;color:#1a237e}
+.step{background:#f9f9f9;border-left:4px solid #1a237e;padding:12px 16px;margin:10px 0;border-radius:0 6px 6px 0}
+.step strong{color:#1a237e;display:block;margin-bottom:4px}
+.example{background:#e8f5e9;border-left:4px solid #2e7d32;padding:12px 16px;margin:10px 0;border-radius:0 6px 6px 0}
+.example strong{color:#1b5e20;display:block;margin-bottom:4px}
+.warning{background:#fff3e0;border-left:4px solid #ff6f00;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:#1a237e;color:#fff;padding:8px 12px;text-align:left}
+td{padding:8px 12px;border-bottom:1px solid #eee}
+tr:nth-child(even) td{background:#f5f5f5}
+.solver{background:#e8eaf6;padding:20px;border-radius:8px;margin:14px 0}
+.solver input{padding:10px;border:1px solid #ccc;border-radius:6px;width:80px;font-size:1em;text-align:center}
+.solver button{padding:10px 20px;background:#1a237e;color:#fff;border:none;border-radius:6px;font-size:1em;cursor:pointer;margin-left:8px}
+.solver button:hover{background:#283593}
+#solverResult{margin-top:12px;font-size:1.1em;font-weight:bold;color:#1a237e;min-height:24px}
+.method-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mtab{padding:8px 16px;border:2px solid #1a237e;border-radius:20px;cursor:pointer;font-size:0.9em;font-weight:bold;background:#fff;color:#1a237e}
+.mtab.active{background:#1a237e;color:#fff}
+.mpanel{display:none}
+.mpanel.active{display:block}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html">🏠 Home</a>
+  <a href="index.html">📐 Math Hub</a>
+  <a href="pythagorean.html">Pythagorean</a>
+  <a href="trigonometry.html">Trigonometry</a>
+  <a href="calculus.html">Calculus</a>
+  <a href="statistics.html">Statistics</a>
+</nav>
+<div class="hero">
+  <h1>📐 Solving Quadratic Equations</h1>
+  <p>3 methods explained with full step-by-step examples and a free solver</p>
+</div>
+<div class="container">
+
+<div class="card">
+<h2>What is a Quadratic Equation?</h2>
+<p>A <strong>quadratic equation</strong> is any equation that can be written in the standard form:</p>
+<div class="formula-box">ax² + bx + c = 0</div>
+<p>where <strong>a ≠ 0</strong>, and a, b, c are real numbers called <em>coefficients</em>.</p>
+<table>
+<tr><th>Term</th><th>Meaning</th><th>Example (3x² − 5x + 2 = 0)</th></tr>
+<tr><td><strong>a</strong></td><td>Coefficient of x²</td><td>a = 3</td></tr>
+<tr><td><strong>b</strong></td><td>Coefficient of x</td><td>b = −5</td></tr>
+<tr><td><strong>c</strong></td><td>Constant term</td><td>c = 2</td></tr>
+</table>
+<p>A quadratic equation always has exactly <strong>2 solutions</strong> (roots), which may be:</p>
+<ul>
+  <li>Two distinct real roots (most common)</li>
+  <li>One repeated real root (discriminant = 0)</li>
+  <li>Two complex (imaginary) roots (discriminant &lt; 0)</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🔢 Free Quadratic Equation Solver</h2>
+<div class="solver">
+  <p style="margin:0 0 12px;font-weight:bold">Enter coefficients for ax² + bx + c = 0:</p>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <span>a =</span><input type="number" id="sa" value="1">
+    <span>b =</span><input type="number" id="sb" value="-5">
+    <span>c =</span><input type="number" id="sc" value="6">
+    <button onclick="solveQuad()">Solve</button>
+  </div>
+  <div id="solverResult"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Method 1: Factoring</h2>
+<p>Factoring works when the quadratic can be written as a product of two binomials: <strong>(x − r₁)(x − r₂) = 0</strong></p>
+<p><strong>Best for:</strong> Simple quadratics with integer roots</p>
+
+<div class="method-tabs">
+  <div class="mtab active" onclick="showM(0,this)">Standard (a=1)</div>
+  <div class="mtab" onclick="showM(1,this)">When a≠1</div>
+</div>
+
+<div class="mpanel active" id="m0">
+<h3>When a = 1: x² + bx + c = 0</h3>
+<p>Find two numbers that <strong>multiply to c</strong> and <strong>add to b</strong>.</p>
+<div class="example">
+<strong>Example: x² − 7x + 12 = 0</strong>
+<div class="step"><strong>Step 1:</strong> Find two numbers that multiply to 12 and add to −7.<br>→ Pairs: (−3)(−4) = 12 ✓ and (−3) + (−4) = −7 ✓</div>
+<div class="step"><strong>Step 2:</strong> Write as factors: (x − 3)(x − 4) = 0</div>
+<div class="step"><strong>Step 3:</strong> Set each factor to zero: x − 3 = 0 → x = 3 | x − 4 = 0 → x = 4</div>
+<p style="margin-top:8px">✅ <strong>Answer: x = 3 or x = 4</strong></p>
+</div>
+
+<div class="example">
+<strong>Example: x² + 5x − 14 = 0</strong>
+<p>Need: multiply to −14, add to +5 → Try (+7)(−2) = −14 ✓, 7+(−2) = 5 ✓</p>
+<p>→ (x + 7)(x − 2) = 0 → <strong>x = −7 or x = 2</strong></p>
+</div>
+</div>
+
+<div class="mpanel" id="m1">
+<h3>When a ≠ 1: ax² + bx + c = 0</h3>
+<p>Use the <strong>AC method</strong>: multiply a × c, find two numbers that multiply to (a×c) and add to b.</p>
+<div class="example">
+<strong>Example: 6x² + 7x − 3 = 0</strong>
+<div class="step"><strong>Step 1:</strong> a×c = 6×(−3) = −18. Find two numbers that multiply to −18 and add to 7.<br>→ 9 × (−2) = −18 ✓ and 9 + (−2) = 7 ✓</div>
+<div class="step"><strong>Step 2:</strong> Split middle term: 6x² + 9x − 2x − 3 = 0</div>
+<div class="step"><strong>Step 3:</strong> Factor by grouping: 3x(2x + 3) − 1(2x + 3) = 0</div>
+<div class="step"><strong>Step 4:</strong> (3x − 1)(2x + 3) = 0</div>
+<p>✅ <strong>x = 1/3 or x = −3/2</strong></p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Method 2: The Quadratic Formula</h2>
+<p><strong>Works for ALL quadratic equations.</strong> This is the most reliable method.</p>
+<div class="formula-box">x = (−b ± √(b² − 4ac)) / 2a</div>
+
+<h3>The Discriminant (b² − 4ac)</h3>
+<table>
+<tr><th>Value of b²−4ac</th><th>Type of Solutions</th><th>Number of Solutions</th></tr>
+<tr><td>b²−4ac &gt; 0</td><td>Two distinct real roots</td><td>2</td></tr>
+<tr><td>b²−4ac = 0</td><td>One repeated real root</td><td>1 (double root)</td></tr>
+<tr><td>b²−4ac &lt; 0</td><td>Two complex (imaginary) roots</td><td>0 real solutions</td></tr>
+</table>
+
+<div class="example">
+<strong>Example 1: 2x² − 4x − 6 = 0</strong>
+<div class="step"><strong>Identify:</strong> a = 2, b = −4, c = −6</div>
+<div class="step"><strong>Discriminant:</strong> b²−4ac = (−4)²−4(2)(−6) = 16+48 = 64</div>
+<div class="step"><strong>Apply formula:</strong> x = (4 ± √64) / 4 = (4 ± 8) / 4</div>
+<div class="step"><strong>Two solutions:</strong> x = (4+8)/4 = 3 and x = (4−8)/4 = −1</div>
+<p>✅ <strong>x = 3 or x = −1</strong></p>
+</div>
+
+<div class="example">
+<strong>Example 2: x² − 6x + 9 = 0</strong>
+<div class="step">a=1, b=−6, c=9 → Discriminant = 36−36 = 0 (one repeated root)</div>
+<div class="step">x = 6/2 = 3</div>
+<p>✅ <strong>x = 3 (double root)</strong></p>
+</div>
+
+<div class="example">
+<strong>Example 3: x² + 2x + 5 = 0</strong>
+<div class="step">a=1, b=2, c=5 → Discriminant = 4−20 = −16 &lt; 0</div>
+<div class="step">x = (−2 ± √(−16))/2 = (−2 ± 4i)/2 = −1 ± 2i</div>
+<p>✅ <strong>x = −1+2i or x = −1−2i</strong> (complex roots)</p>
+</div>
+</div>
+
+<div class="card">
+<h2>Method 3: Completing the Square</h2>
+<p>Converts ax² + bx + c = 0 into the form (x + h)² = k, then takes square roots.</p>
+<div class="example">
+<strong>Example: x² + 6x + 5 = 0</strong>
+<div class="step"><strong>Step 1:</strong> Move constant: x² + 6x = −5</div>
+<div class="step"><strong>Step 2:</strong> Take half of b, square it: (6/2)² = 9. Add to both sides: x² + 6x + 9 = −5 + 9 = 4</div>
+<div class="step"><strong>Step 3:</strong> Factor left side: (x + 3)² = 4</div>
+<div class="step"><strong>Step 4:</strong> Square root both sides: x + 3 = ±2</div>
+<div class="step"><strong>Step 5:</strong> x = −3 + 2 = −1 or x = −3 − 2 = −5</div>
+<p>✅ <strong>x = −1 or x = −5</strong></p>
+</div>
+</div>
+
+<div class="card">
+<h2>Choosing the Right Method</h2>
+<table>
+<tr><th>Situation</th><th>Best Method</th><th>Why</th></tr>
+<tr><td>Integer roots, small numbers</td><td>Factoring</td><td>Fastest when it works</td></tr>
+<tr><td>Any quadratic (especially messy)</td><td>Quadratic Formula</td><td>Always works, never fails</td></tr>
+<tr><td>Finding vertex form, deriving formula</td><td>Completing the Square</td><td>Reveals parabola vertex</td></tr>
+<tr><td>Exam — don't know which to use</td><td>Quadratic Formula</td><td>Guaranteed to work</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Practice Problems</h2>
+<table>
+<tr><th>#</th><th>Equation</th><th>Answer</th></tr>
+<tr><td>1</td><td>x² − 9 = 0</td><td>x = 3 or x = −3</td></tr>
+<tr><td>2</td><td>x² − 5x + 6 = 0</td><td>x = 2 or x = 3</td></tr>
+<tr><td>3</td><td>2x² + 7x + 3 = 0</td><td>x = −1/2 or x = −3</td></tr>
+<tr><td>4</td><td>x² − 4x + 4 = 0</td><td>x = 2 (double root)</td></tr>
+<tr><td>5</td><td>3x² − 12 = 0</td><td>x = 2 or x = −2</td></tr>
+<tr><td>6</td><td>x² + x − 12 = 0</td><td>x = 3 or x = −4</td></tr>
+<tr><td>7</td><td>4x² − 4x + 1 = 0</td><td>x = 1/2 (double root)</td></tr>
+<tr><td>8</td><td>x² + 4 = 0</td><td>x = ±2i (complex)</td></tr>
+<tr><td>9</td><td>2x² − 5x − 12 = 0</td><td>x = 4 or x = −3/2</td></tr>
+<tr><td>10</td><td>x² − 10x + 25 = 0</td><td>x = 5 (double root)</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Word Problems Using Quadratics</h2>
+<div class="example">
+<strong>Problem:</strong> A rectangular garden has a length 3m more than its width. Area = 40m². Find the dimensions.
+<div class="step">Let width = x. Then length = x + 3. Area: x(x+3) = 40</div>
+<div class="step">x² + 3x − 40 = 0</div>
+<div class="step">Factoring: (x + 8)(x − 5) = 0 → x = 5 (reject negative)</div>
+<p>✅ <strong>Width = 5m, Length = 8m</strong></p>
+</div>
+<div class="example">
+<strong>Problem:</strong> A ball is thrown upward. Height h = −5t² + 20t + 2. When does it hit the ground?
+<div class="step">Set h = 0: −5t² + 20t + 2 = 0 → 5t² − 20t − 2 = 0</div>
+<div class="step">t = (20 ± √(400 + 40)) / 10 = (20 ± √440) / 10 ≈ (20 ± 20.98) / 10</div>
+<p>✅ <strong>t ≈ 4.1 seconds</strong> (reject negative value)</p>
+</div>
+</div>
+
+</div>
+
+<script>
+function solveQuad() {
+  const a = parseFloat(document.getElementById('sa').value);
+  const b = parseFloat(document.getElementById('sb').value);
+  const c = parseFloat(document.getElementById('sc').value);
+  const disc = b*b - 4*a*c;
+  let result = '';
+  if (a === 0) { result = 'Error: a cannot be 0'; }
+  else if (disc > 0) {
+    const x1 = (-b + Math.sqrt(disc)) / (2*a);
+    const x2 = (-b - Math.sqrt(disc)) / (2*a);
+    result = `Discriminant = ${disc} (two real roots)<br>x₁ = ${Math.round(x1*10000)/10000}, x₂ = ${Math.round(x2*10000)/10000}`;
+  } else if (disc === 0) {
+    const x = -b / (2*a);
+    result = `Discriminant = 0 (one double root)<br>x = ${Math.round(x*10000)/10000}`;
+  } else {
+    const real = -b/(2*a);
+    const imag = Math.sqrt(-disc)/(2*a);
+    result = `Discriminant = ${disc} (complex roots)<br>x₁ = ${Math.round(real*10000)/10000} + ${Math.round(imag*10000)/10000}i<br>x₂ = ${Math.round(real*10000)/10000} − ${Math.round(imag*10000)/10000}i`;
+  }
+  document.getElementById('solverResult').innerHTML = result;
+}
+function showM(idx, tab) {
+  document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.mpanel').forEach(p=>p.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById('m'+idx).classList.add('active');
+}
+</script>
+</body>
+</html>

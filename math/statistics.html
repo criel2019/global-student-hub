@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mean, Median, Mode, Standard Deviation — Statistics Study Guide | GlobalStudentHub</title>
+  <meta name="description" content="Complete statistics guide: mean, median, mode, standard deviation, variance, normal distribution, z-scores, correlation, regression, and probability basics.">
+  <meta name="keywords" content="mean median mode, standard deviation formula, statistics for students, how to calculate variance, normal distribution, statistics problems">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;color:#212121;line-height:1.75}
+    .container{max-width:920px;margin:0 auto;padding:24px 16px}
+    h1{color:#1a237e;font-size:2em;margin-bottom:8px}
+    h2{color:#1a237e;font-size:1.4em;margin:32px 0 12px;border-bottom:2px solid #1a237e;padding-bottom:6px}
+    h3{color:#ff6f00;font-size:1.1em;margin:18px 0 8px}
+    p{margin-bottom:12px}
+    .formula-box{background:#e8eaf6;border:2px solid #1a237e;border-radius:8px;padding:16px 24px;text-align:center;font-size:1.25em;font-weight:700;margin:14px 0;color:#1a237e}
+    .example-box{background:#e8f5e9;border-left:4px solid #2e7d32;border-radius:0 6px 6px 0;padding:14px 18px;margin:14px 0}
+    .step-box{background:#f9f9f9;border-left:4px solid #1a237e;border-radius:0 6px 6px 0;padding:14px 18px;margin:10px 0}
+    .note{background:#fff3e0;border-left:4px solid #ff6f00;padding:12px 16px;margin:12px 0;border-radius:0 6px 6px 0}
+    table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.93em}
+    th{background:#1a237e;color:#fff;padding:9px 10px;text-align:center}
+    td{padding:8px 10px;border-bottom:1px solid #ddd;text-align:center}
+    tr:nth-child(even){background:#f0f0f0}
+    .calc-box{background:#fff;border:2px solid #1a237e;border-radius:10px;padding:22px;margin:20px 0}
+    .calc-box label{display:block;margin:8px 0 4px;font-weight:600}
+    .calc-box input,.calc-box textarea{padding:8px 12px;border:1px solid #aaa;border-radius:5px;font-size:1em;width:100%}
+    .calc-box button{background:#ff6f00;color:#fff;border:none;border-radius:6px;padding:10px 22px;font-size:1em;cursor:pointer;margin-top:10px}
+    .calc-box button:hover{background:#e65100}
+    .calc-result{margin-top:14px;font-size:1em;color:#1a237e;background:#e8eaf6;padding:14px;border-radius:6px;display:none}
+    .practice-list{counter-reset:practice}
+    .practice-item{counter-increment:practice;background:#fff;border-radius:8px;padding:13px 17px;margin:9px 0;border:1px solid #ddd}
+    .practice-item::before{content:"Q" counter(practice) ". ";font-weight:700;color:#1a237e}
+    .answer{background:#e8f5e9;border-left:3px solid #2e7d32;padding:8px 12px;margin-top:8px;border-radius:0 4px 4px 0;font-size:.92em}
+    details summary{cursor:pointer;color:#2e7d32;font-weight:600}
+    ul{margin:8px 0 8px 22px}
+    li{margin-bottom:5px}
+    .bell-curve{background:#e8eaf6;border-radius:8px;padding:18px;margin:14px 0;text-align:center;font-family:monospace;font-size:.9em}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:600px){.grid-2{grid-template-columns:1fr}}
+    .sigma-table{border:2px solid #1a237e;border-radius:8px;overflow:hidden}
+    .sigma-table td,.sigma-table th{border:1px solid #c5cae9}
+  </style>
+</head>
+<body>
+<nav style="background:#1a237e;padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+  <a href="../index.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">🏠 Home</a>
+  <a href="index.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">📐 Math Hub</a>
+  <a href="quadratic.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Quadratic</a>
+  <a href="trigonometry.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Trigonometry</a>
+  <a href="calculus.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Calculus</a>
+  <a href="statistics.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Statistics</a>
+</nav>
+
+<div class="container">
+  <h1>Statistics — Complete Study Guide</h1>
+  <p style="color:#555;font-size:1.05em">Mean, median, mode, standard deviation, normal distribution, z-scores, correlation, and probability.</p>
+
+  <!-- SECTION 1: CENTRAL TENDENCY -->
+  <h2>1. Measures of Central Tendency</h2>
+
+  <h3>Mean (Average) — x̄ = Σx / n</h3>
+  <div class="formula-box">x̄ = (x₁ + x₂ + ... + xₙ) / n = Σx / n</div>
+
+  <div class="example-box">
+    <h3>Example 1</h3>
+    <p>Dataset: [4, 7, 9, 2, 8]. Find the mean.</p>
+    <div class="step-box">x̄ = (4+7+9+2+8) / 5 = 30 / 5 = <strong>6</strong></div>
+  </div>
+  <div class="example-box">
+    <h3>Example 2</h3>
+    <p>Test scores: [72, 85, 91, 68, 74, 88]. Find the mean.</p>
+    <div class="step-box">x̄ = (72+85+91+68+74+88) / 6 = 478 / 6 ≈ <strong>79.67</strong></div>
+  </div>
+  <div class="example-box">
+    <h3>Example 3 — Weighted mean</h3>
+    <p>Homework (weight 20%): 85, Midterm (weight 35%): 78, Final (weight 45%): 92. Find weighted mean.</p>
+    <div class="step-box">x̄ = 0.20×85 + 0.35×78 + 0.45×92<br>= 17 + 27.3 + 41.4 = <strong>85.7</strong></div>
+  </div>
+
+  <h3>Median — Middle Value</h3>
+  <p>Sort the data first, then:</p>
+  <ul>
+    <li><strong>Odd n:</strong> median = middle value (position (n+1)/2)</li>
+    <li><strong>Even n:</strong> median = average of the two middle values</li>
+  </ul>
+
+  <div class="example-box">
+    <h3>Example — Odd n</h3>
+    <p>Dataset: [3, 7, 2, 9, 5] → Sorted: [2, 3, 5, 7, 9]. n=5.</p>
+    <div class="step-box">Middle position = (5+1)/2 = 3rd value = <strong>5</strong></div>
+  </div>
+  <div class="example-box">
+    <h3>Example — Even n</h3>
+    <p>Dataset: [4, 8, 1, 6, 9, 3] → Sorted: [1, 3, 4, 6, 8, 9]. n=6.</p>
+    <div class="step-box">Middle two values = 4th and 5th = 4 and 6. Median = (4+6)/2 = <strong>5</strong></div>
+  </div>
+
+  <h3>Mode — Most Frequent Value</h3>
+  <div class="example-box">
+    <h3>Examples</h3>
+    <div class="step-box">
+      [2, 3, 3, 5, 7] → Mode = <strong>3</strong> (unimodal)<br>
+      [1, 2, 2, 5, 5, 8] → Mode = <strong>2 and 5</strong> (bimodal)<br>
+      [4, 6, 8, 10] → <strong>No mode</strong> (all appear once)
+    </div>
+  </div>
+
+  <h3>When to Use Each Measure</h3>
+  <table>
+    <tr><th>Measure</th><th>Best used when</th><th>Avoid when</th></tr>
+    <tr><td>Mean</td><td>Symmetric data, no extreme outliers</td><td>Data has strong outliers or skew</td></tr>
+    <tr><td>Median</td><td>Skewed data, outliers present (income, home prices)</td><td>Rarely inappropriate</td></tr>
+    <tr><td>Mode</td><td>Categorical data, most popular item</td><td>Continuous data (rarely repeats)</td></tr>
+  </table>
+
+  <!-- SECTION 2: SPREAD -->
+  <h2>2. Measures of Spread</h2>
+
+  <h3>Range</h3>
+  <div class="formula-box">Range = Maximum − Minimum</div>
+  <div class="example-box">
+    <p>Dataset: [5, 12, 3, 19, 8]. Range = 19 − 3 = <strong>16</strong></p>
+  </div>
+
+  <h3>Interquartile Range (IQR)</h3>
+  <div class="formula-box">IQR = Q3 − Q1</div>
+  <p>Quartiles divide sorted data into four equal parts. Q1 = 25th percentile, Q2 = median (50th), Q3 = 75th percentile.</p>
+
+  <div class="example-box">
+    <h3>Example — Finding IQR</h3>
+    <p>Dataset: [2, 4, 6, 8, 10, 12, 14, 16]</p>
+    <div class="step-box">
+      n = 8. Median (Q2) = (8+10)/2 = 9<br>
+      Lower half: [2, 4, 6, 8] → Q1 = (4+6)/2 = <strong>5</strong><br>
+      Upper half: [10, 12, 14, 16] → Q3 = (12+14)/2 = <strong>13</strong><br>
+      IQR = 13 − 5 = <strong>8</strong>
+    </div>
+  </div>
+
+  <h3>Variance (σ²) and Standard Deviation (σ)</h3>
+  <div class="formula-box" style="font-size:1.1em">
+    Population: σ² = Σ(x − x̄)² / n &nbsp;&nbsp;&nbsp; σ = √(Σ(x − x̄)² / n)<br>
+    Sample: s² = Σ(x − x̄)² / (n−1) &nbsp;&nbsp;&nbsp; s = √(Σ(x − x̄)² / (n−1))
+  </div>
+
+  <div class="example-box">
+    <h3>Full Worked Example — Dataset: [2, 4, 4, 4, 5, 5, 7, 9]</h3>
+    <div class="step-box">
+      <strong>Step 1: Calculate the mean</strong><br>
+      x̄ = (2+4+4+4+5+5+7+9) / 8 = 40 / 8 = <strong>5</strong><br><br>
+      <strong>Step 2: Find each deviation (x − x̄) and square it</strong><br>
+      <table style="margin:8px 0;font-size:.9em">
+        <tr><th>x</th><th>x − x̄</th><th>(x − x̄)²</th></tr>
+        <tr><td>2</td><td>2 − 5 = −3</td><td>9</td></tr>
+        <tr><td>4</td><td>4 − 5 = −1</td><td>1</td></tr>
+        <tr><td>4</td><td>4 − 5 = −1</td><td>1</td></tr>
+        <tr><td>4</td><td>4 − 5 = −1</td><td>1</td></tr>
+        <tr><td>5</td><td>5 − 5 = 0</td><td>0</td></tr>
+        <tr><td>5</td><td>5 − 5 = 0</td><td>0</td></tr>
+        <tr><td>7</td><td>7 − 5 = 2</td><td>4</td></tr>
+        <tr><td>9</td><td>9 − 5 = 4</td><td>16</td></tr>
+        <tr><td><strong>Σ = 40</strong></td><td>—</td><td><strong>Σ = 32</strong></td></tr>
+      </table>
+      <strong>Step 3: Divide by n</strong><br>
+      σ² = 32 / 8 = <strong>4</strong><br><br>
+      <strong>Step 4: Take square root</strong><br>
+      σ = √4 = <strong>2</strong><br><br>
+      The standard deviation is 2. Most values fall within 5 ± 2 = [3, 7].
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Population vs Sample SD:</strong> Use population SD (divide by n) when you have ALL the data. Use sample SD (divide by n−1) when your dataset is a sample from a larger population. The n−1 correction (Bessel's correction) prevents underestimating variability.
+  </div>
+
+  <!-- SECTION 3: NORMAL DISTRIBUTION -->
+  <h2>3. Normal Distribution</h2>
+
+  <div class="bell-curve">
+    <pre style="display:inline-block">
+        .____.
+      ./      \.
+    ./          \.
+  ./              \.
+./                  \.___
+|  -3σ  -2σ  -1σ  μ  +1σ  +2σ  +3σ  |
+
+     68% within ±1σ
+     ←————————————→
+           95% within ±2σ
+     ←——————————————————→
+                 99.7% within ±3σ
+     ←————————————————————————————→
+    </pre>
+  </div>
+
+  <h3>Properties of the Normal Distribution</h3>
+  <ul>
+    <li>Symmetric about the mean μ</li>
+    <li>Mean = Median = Mode</li>
+    <li>Bell-shaped curve</li>
+    <li>Total area under the curve = 1 (100%)</li>
+    <li>Described by two parameters: mean μ and standard deviation σ</li>
+  </ul>
+
+  <h3>The 68-95-99.7 Empirical Rule</h3>
+  <table class="sigma-table">
+    <tr><th>Range</th><th>% of data</th><th>Interpretation</th></tr>
+    <tr><td>μ ± 1σ</td><td>≈ 68.27%</td><td>About 2 in 3 values</td></tr>
+    <tr><td>μ ± 2σ</td><td>≈ 95.45%</td><td>About 19 in 20 values</td></tr>
+    <tr><td>μ ± 3σ</td><td>≈ 99.73%</td><td>Almost all values</td></tr>
+  </table>
+
+  <div class="example-box">
+    <h3>Example — Empirical Rule</h3>
+    <p>Test scores follow a normal distribution with μ = 70, σ = 10.</p>
+    <div class="step-box">
+      68% of students scored between 60 and 80 (70 ± 10)<br>
+      95% of students scored between 50 and 90 (70 ± 20)<br>
+      99.7% of students scored between 40 and 100 (70 ± 30)<br>
+      A score of 90: that's 2σ above mean — better than ≈ 97.7%
+    </div>
+  </div>
+
+  <h3>Z-Score Formula</h3>
+  <div class="formula-box">z = (x − μ) / σ</div>
+  <p>The z-score tells you how many standard deviations a value is from the mean. z = 0 means AT the mean; z = +2 means 2σ above the mean.</p>
+
+  <div class="example-box">
+    <h3>Z-Score Examples</h3>
+    <div class="step-box">
+      Distribution: μ = 100, σ = 15 (IQ scores)<br><br>
+      <strong>Example 1:</strong> x = 115 → z = (115−100)/15 = 15/15 = <strong>+1.0</strong> (1 SD above average)<br>
+      <strong>Example 2:</strong> x = 70 → z = (70−100)/15 = −30/15 = <strong>−2.0</strong> (2 SD below average)<br>
+      <strong>Example 3:</strong> x = 130 → z = (130−100)/15 = 30/15 = <strong>+2.0</strong> (top ~2.3%)
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Using z-scores for percentiles:</strong> z = +1.0 corresponds to about the 84th percentile. z = +2.0 ≈ 97.7th percentile. z = −1.5 ≈ 6.7th percentile. Use a z-table or calculator for exact values.
+  </div>
+
+  <!-- SECTION 4: DATA VISUALIZATION -->
+  <h2>4. Data Visualization</h2>
+
+  <h3>Histograms</h3>
+  <div class="step-box">
+    A histogram shows the frequency distribution of continuous data. The x-axis shows value ranges (bins), the y-axis shows count or frequency. The bars touch each other (unlike bar charts). Shape reveals distribution type: symmetric = normal, tail to right = positively skewed, tail to left = negatively skewed.
+  </div>
+
+  <h3>Box Plots (Box-and-Whisker)</h3>
+  <div class="step-box">
+    A box plot shows: minimum, Q1, median (Q2), Q3, maximum (the "five-number summary").<br>
+    The box spans Q1 to Q3 (the IQR). The line inside the box = median. The "whiskers" extend to min and max (or to 1.5×IQR, with outliers shown as dots).
+  </div>
+
+  <h3>Skewness</h3>
+  <table>
+    <tr><th>Shape</th><th>Tail direction</th><th>Relationship</th><th>Example</th></tr>
+    <tr><td>Symmetric (Normal)</td><td>No tail</td><td>Mean = Median = Mode</td><td>Heights, test scores</td></tr>
+    <tr><td>Positively skewed</td><td>Tail to the right</td><td>Mean &gt; Median &gt; Mode</td><td>Income, home prices</td></tr>
+    <tr><td>Negatively skewed</td><td>Tail to the left</td><td>Mean &lt; Median &lt; Mode</td><td>Exam scores with high cutoff</td></tr>
+  </table>
+
+  <!-- SECTION 5: CORRELATION AND REGRESSION -->
+  <h2>5. Correlation and Linear Regression</h2>
+
+  <h3>Pearson Correlation Coefficient (r)</h3>
+  <div class="formula-box" style="font-size:1.05em">r = Σ[(xᵢ − x̄)(yᵢ − ȳ)] / √[Σ(xᵢ − x̄)² × Σ(yᵢ − ȳ)²]</div>
+
+  <table>
+    <tr><th>r value</th><th>Interpretation</th></tr>
+    <tr><td>r = 1.0</td><td>Perfect positive linear relationship</td></tr>
+    <tr><td>r = 0.7 to 0.9</td><td>Strong positive relationship</td></tr>
+    <tr><td>r = 0.4 to 0.6</td><td>Moderate positive relationship</td></tr>
+    <tr><td>r = 0.1 to 0.3</td><td>Weak positive relationship</td></tr>
+    <tr><td>r ≈ 0</td><td>No linear relationship</td></tr>
+    <tr><td>r = −0.1 to −0.9</td><td>Negative relationships (same magnitudes)</td></tr>
+    <tr><td>r = −1.0</td><td>Perfect negative linear relationship</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Correlation ≠ Causation!</strong> Two variables can be strongly correlated without one causing the other. Always consider confounding variables and use experiments to establish causation.
+  </div>
+
+  <h3>Linear Regression: y = mx + b</h3>
+  <div class="step-box">
+    The regression line minimizes the sum of squared residuals (least squares method).<br><br>
+    Slope: m = r × (σ_y / σ_x)<br>
+    Intercept: b = ȳ − m×x̄<br><br>
+    The R² value (coefficient of determination) tells you what fraction of the variance in y is explained by x. R² = 0.80 means 80% of the variation is explained by the model.
+  </div>
+
+  <!-- SECTION 6: PROBABILITY BASICS -->
+  <h2>6. Probability Basics</h2>
+
+  <div class="formula-box">P(A) = Number of favorable outcomes / Total outcomes &nbsp;&nbsp; 0 ≤ P(A) ≤ 1</div>
+
+  <h3>Probability Rules</h3>
+  <div class="grid-2">
+    <div class="step-box">
+      <strong>AND (Intersection):</strong><br>
+      Independent: P(A and B) = P(A) × P(B)<br>
+      Dependent: P(A and B) = P(A) × P(B|A)
+    </div>
+    <div class="step-box">
+      <strong>OR (Union):</strong><br>
+      Mutually exclusive: P(A or B) = P(A) + P(B)<br>
+      General: P(A or B) = P(A) + P(B) − P(A∩B)
+    </div>
+  </div>
+  <div class="formula-box" style="font-size:1.05em">Complement: P(A') = 1 − P(A)</div>
+
+  <div class="example-box">
+    <h3>Probability Examples</h3>
+    <div class="step-box">
+      <strong>Single die:</strong> P(rolling a 4) = 1/6<br>
+      <strong>Complement:</strong> P(not rolling a 4) = 1 − 1/6 = 5/6<br>
+      <strong>OR:</strong> P(rolling 1 or 6) = 1/6 + 1/6 = 2/6 = 1/3<br>
+      <strong>AND (two dice):</strong> P(both show 6) = 1/6 × 1/6 = 1/36<br>
+      <strong>Drawing a card:</strong> P(ace or king) = 4/52 + 4/52 = 8/52 = 2/13
+    </div>
+  </div>
+
+  <!-- SECTION 7: INTERACTIVE CALCULATOR -->
+  <h2>7. Interactive Statistics Calculator</h2>
+  <div class="calc-box">
+    <h3>Dataset Statistics Calculator</h3>
+    <label>Enter your dataset (comma-separated numbers):</label>
+    <input type="text" id="stat-data" placeholder="e.g. 2, 4, 4, 4, 5, 5, 7, 9">
+    <button onclick="calcStats()">Calculate All Statistics</button>
+    <div class="calc-result" id="stat-result"></div>
+  </div>
+
+  <!-- SECTION 8: PRACTICE PROBLEMS -->
+  <h2>8. Practice Problems</h2>
+  <div class="practice-list">
+    <div class="practice-item">
+      Find the mean of: 15, 22, 8, 31, 19, 25.
+      <details><summary>Show Answer</summary>
+      <div class="answer">Mean = (15+22+8+31+19+25)/6 = 120/6 = <strong>20</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Find the median of: 3, 7, 1, 9, 4, 6, 2.
+      <details><summary>Show Answer</summary>
+      <div class="answer">Sorted: [1,2,3,4,6,7,9]. n=7, middle = 4th value = <strong>4</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Find the mode of: 5, 3, 7, 3, 5, 5, 8, 3.
+      <details><summary>Show Answer</summary>
+      <div class="answer">3 appears 3 times, 5 appears 3 times. Bimodal: <strong>3 and 5</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Dataset: [10, 20, 30, 40, 50]. Calculate the population standard deviation.
+      <details><summary>Show Answer</summary>
+      <div class="answer">Mean = 30. Deviations²: 400, 100, 0, 100, 400. Sum = 1000. σ² = 200. σ = √200 = 10√2 ≈ <strong>14.14</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Test scores: μ = 75, σ = 8. What is the z-score of a student who scored 91?
+      <details><summary>Show Answer</summary>
+      <div class="answer">z = (91−75)/8 = 16/8 = <strong>+2.0</strong> — This student scored 2 standard deviations above average.</div></details>
+    </div>
+    <div class="practice-item">
+      A normal distribution has μ = 50, σ = 5. What percentage of data falls between 40 and 60?
+      <details><summary>Show Answer</summary>
+      <div class="answer">40 = μ − 2σ and 60 = μ + 2σ. By the empirical rule, ≈ <strong>95.45%</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Find the IQR of: [3, 5, 7, 10, 12, 15, 17, 20].
+      <details><summary>Show Answer</summary>
+      <div class="answer">n=8. Q1 = (5+7)/2 = 6. Q3 = (15+17)/2 = 16. IQR = 16 − 6 = <strong>10</strong></div></details>
+    </div>
+    <div class="practice-item">
+      r = −0.85. Interpret this correlation.
+      <details><summary>Show Answer</summary>
+      <div class="answer">Strong negative linear relationship — as x increases, y tends to decrease substantially.</div></details>
+    </div>
+    <div class="practice-item">
+      P(rolling an even number on a die) = ?
+      <details><summary>Show Answer</summary>
+      <div class="answer">Even numbers: 2, 4, 6 → 3 favorable out of 6 total. P = 3/6 = <strong>1/2 = 0.5</strong></div></details>
+    </div>
+    <div class="practice-item">
+      If P(rain) = 0.3 and P(wind) = 0.4 (independent), find P(rain AND wind).
+      <details><summary>Show Answer</summary>
+      <div class="answer">P(rain and wind) = 0.3 × 0.4 = <strong>0.12</strong></div></details>
+    </div>
+    <div class="practice-item">
+      A bag has 4 red and 6 blue balls. What is P(not red)?
+      <details><summary>Show Answer</summary>
+      <div class="answer">P(red) = 4/10 = 0.4. P(not red) = 1 − 0.4 = <strong>0.6</strong></div></details>
+    </div>
+    <div class="practice-item">
+      The heights of 1000 people have mean 170 cm and SD 10 cm. Approximately how many people are between 160 and 180 cm?
+      <details><summary>Show Answer</summary>
+      <div class="answer">160 = μ−σ, 180 = μ+σ. About 68% of 1000 = <strong>680 people</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Dataset: [2, 2, 3, 4, 100]. Which measure of center is most appropriate, and why?
+      <details><summary>Show Answer</summary>
+      <div class="answer"><strong>Median</strong> (= 3). The outlier 100 drastically inflates the mean to 22.2, which doesn't represent the typical value.</div></details>
+    </div>
+    <div class="practice-item">
+      If the sample standard deviation of [5, 10, 15] is needed, find it.
+      <details><summary>Show Answer</summary>
+      <div class="answer">Mean = 10. Deviations²: 25, 0, 25. Sum = 50. s² = 50/(3−1) = 25. s = <strong>5</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Convert z = 1.5 to a percentile (approximate).
+      <details><summary>Show Answer</summary>
+      <div class="answer">z = 1.5 corresponds to approximately the <strong>93.3rd percentile</strong> — meaning about 93.3% of data falls below this value in a normal distribution.</div></details>
+    </div>
+  </div>
+
+  <p style="color:#888;font-size:.88em;margin-top:32px;text-align:center">GlobalStudentHub — Math Study Guides | Statistics</p>
+</div>
+
+<script>
+  function calcStats() {
+    const raw = document.getElementById('stat-data').value;
+    const res = document.getElementById('stat-result');
+    const nums = raw.split(',').map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
+    if (nums.length < 2) {
+      res.style.display = 'block';
+      res.innerHTML = '<span style="color:#c62828">Please enter at least 2 numbers.</span>';
+      return;
+    }
+    nums.sort((a, b) => a - b);
+    const n = nums.length;
+
+    // Mean
+    const mean = nums.reduce((a, b) => a + b, 0) / n;
+
+    // Median
+    let median;
+    if (n % 2 === 1) {
+      median = nums[Math.floor(n / 2)];
+    } else {
+      median = (nums[n / 2 - 1] + nums[n / 2]) / 2;
+    }
+
+    // Mode
+    const freq = {};
+    nums.forEach(x => { freq[x] = (freq[x] || 0) + 1; });
+    const maxF = Math.max(...Object.values(freq));
+    const modes = Object.keys(freq).filter(k => freq[k] === maxF).map(Number);
+    const modeStr = maxF === 1 ? 'No mode' : modes.join(', ');
+
+    // Range
+    const range = nums[n - 1] - nums[0];
+
+    // Q1 Q3 IQR
+    function quartile(arr, q) {
+      const pos = (arr.length - 1) * q;
+      const base = Math.floor(pos);
+      const rest = pos - base;
+      if (arr[base + 1] !== undefined) {
+        return arr[base] + rest * (arr[base + 1] - arr[base]);
+      } else {
+        return arr[base];
+      }
+    }
+    const q1 = quartile(nums, 0.25);
+    const q3 = quartile(nums, 0.75);
+    const iqr = q3 - q1;
+
+    // Population SD
+    const variance = nums.reduce((acc, x) => acc + Math.pow(x - mean, 2), 0) / n;
+    const sd = Math.sqrt(variance);
+
+    // Sample SD
+    const sVariance = nums.reduce((acc, x) => acc + Math.pow(x - mean, 2), 0) / (n - 1);
+    const ssd = Math.sqrt(sVariance);
+
+    const r = v => Math.round(v * 10000) / 10000;
+
+    res.style.display = 'block';
+    res.innerHTML = `
+      <strong>Dataset (sorted):</strong> [${nums.join(', ')}]<br>
+      <strong>n =</strong> ${n}<br><br>
+      <strong>Mean (x̄):</strong> ${r(mean)}<br>
+      <strong>Median:</strong> ${r(median)}<br>
+      <strong>Mode:</strong> ${modeStr}<br><br>
+      <strong>Min:</strong> ${nums[0]} &nbsp; <strong>Max:</strong> ${nums[n-1]} &nbsp; <strong>Range:</strong> ${r(range)}<br>
+      <strong>Q1:</strong> ${r(q1)} &nbsp; <strong>Q3:</strong> ${r(q3)} &nbsp; <strong>IQR:</strong> ${r(iqr)}<br><br>
+      <strong>Population Variance (σ²):</strong> ${r(variance)}<br>
+      <strong>Population Std Dev (σ):</strong> ${r(sd)}<br>
+      <strong>Sample Std Dev (s):</strong> ${r(ssd)}
+    `;
+  }
+</script>
+</body>
+</html>

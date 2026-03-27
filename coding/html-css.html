@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML &amp; CSS Web Development Basics — Complete Beginner Guide | GlobalStudentHub</title>
+<meta name="description" content="Complete HTML and CSS beginner guide: HTML tags, CSS selectors, Box Model, Flexbox, CSS Grid, responsive design, and a full portfolio example.">
+<meta name="keywords" content="HTML tutorial, CSS tutorial, HTML CSS beginner, flexbox guide, CSS grid, responsive design, web development basics, HTML forms, semantic HTML">
+<meta property="og:title" content="HTML & CSS Web Development Basics | GlobalStudentHub">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root{--primary:#0d47a1;--accent:#ff6f00}
+body{font-family:'Segoe UI',sans-serif;background:#f5f5f5;color:#222;margin:0}
+nav{background:#0d47a1;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:0.9em;padding:4px 8px;border-radius:4px}
+nav a:hover{background:rgba(255,255,255,0.2)}
+.hero{background:linear-gradient(135deg,#0d47a1,#1976d2);color:#fff;padding:40px 24px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:2em}
+.container{max-width:1100px;margin:0 auto;padding:24px 16px}
+.section{background:#fff;border-radius:8px;padding:24px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.section h2{color:#0d47a1;border-bottom:3px solid #ff6f00;padding-bottom:8px;margin-top:0}
+.section h3{color:#333;margin-top:20px}
+pre{background:#1e1e1e;color:#d4d4d4;padding:16px;border-radius:8px;overflow-x:auto;font-size:0.88em;line-height:1.6;margin:10px 0}
+.tag{color:#4ec9b0}
+.attr{color:#9cdcfe}
+.val{color:#ce9178}
+.cmt{color:#6a9955}
+.prop{color:#9cdcfe}
+.pval{color:#ce9178}
+.sel{color:#d7ba7d}
+.kw{color:#569cd6}
+.num{color:#b5cea8}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:0.88em}
+th{background:#0d47a1;color:#fff;padding:8px 10px;text-align:left}
+td{padding:7px 10px;border-bottom:1px solid #eee}
+tr:nth-child(even) td{background:#e3f2fd}
+.key-fact{background:#e3f2fd;border-left:4px solid #0d47a1;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.tip{background:#e8f5e9;border-left:4px solid #2e7d32;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.warn{background:#fff3e0;border-left:4px solid #e65100;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.toc{background:#f5f5f5;border:1px solid #ddd;border-radius:8px;padding:16px 20px;margin-bottom:20px}
+.toc h3{margin:0 0 10px;color:#0d47a1}
+.toc ol{margin:0;padding-left:20px}
+.toc li{margin:4px 0}
+.toc a{color:#1565c0;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* Box model diagram */
+.box-model-demo{width:320px;margin:0 auto;font-size:0.85em;text-align:center}
+.box-margin{background:#f8cecc;padding:20px;border:2px dashed #b85450}
+.box-border{background:#fff2cc;padding:16px;border:8px solid #d6b656}
+.box-padding{background:#d5e8d4;padding:16px}
+.box-content{background:#dae8fc;padding:12px;border:1px solid #6c8ebf;font-weight:bold}
+.box-label{font-size:0.75em;color:#666;margin:2px 0}
+/* Flexbox demo */
+.flex-demo{background:#e3f2fd;padding:8px;border-radius:6px;display:flex;gap:6px;margin:8px 0}
+.flex-item{background:#0d47a1;color:#fff;padding:8px 12px;border-radius:4px;font-size:0.85em;text-align:center;min-width:40px}
+/* Preview box */
+.preview{border:2px solid #ddd;border-radius:8px;padding:16px;margin:12px 0;background:#fafafa}
+.preview-label{font-size:0.75em;color:#888;margin-bottom:8px;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:1fr}.box-model-demo{width:100%}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="index.html">&#128187; Coding</a>
+</nav>
+<div class="hero">
+  <h1>&#127760; HTML &amp; CSS Web Development</h1>
+  <p>Complete Beginner Guide — Tags, Selectors, Flexbox, Grid, Responsive Design</p>
+</div>
+<div class="container">
+
+  <div class="toc">
+    <h3>Table of Contents</h3>
+    <ol>
+      <li><a href="#intro">What is HTML? What is CSS?</a></li>
+      <li><a href="#html-fundamentals">HTML Fundamentals</a></li>
+      <li><a href="#html-tables">Tables</a></li>
+      <li><a href="#html-forms">Forms</a></li>
+      <li><a href="#semantic-html">Semantic HTML5</a></li>
+      <li><a href="#css-fundamentals">CSS Fundamentals</a></li>
+      <li><a href="#box-model">Box Model</a></li>
+      <li><a href="#flexbox">Flexbox</a></li>
+      <li><a href="#css-grid">CSS Grid</a></li>
+      <li><a href="#responsive">Responsive Design</a></li>
+      <li><a href="#portfolio">Full Portfolio Example</a></li>
+      <li><a href="#bugs">Common CSS Bugs</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. Intro -->
+  <div class="section" id="intro">
+    <h2>1. What is HTML? What is CSS? How They Work Together</h2>
+    <div class="grid3">
+      <div>
+        <h3>HTML</h3>
+        <p><strong>HyperText Markup Language</strong> — defines the <em>structure</em> and <em>content</em> of a webpage. It uses tags to mark up text as headings, paragraphs, links, images, etc.</p>
+        <p>HTML is the <strong>skeleton</strong> of a webpage.</p>
+      </div>
+      <div>
+        <h3>CSS</h3>
+        <p><strong>Cascading Style Sheets</strong> — defines the <em>visual appearance</em> of HTML elements. Controls colors, fonts, spacing, layout, animations.</p>
+        <p>CSS is the <strong>skin and clothes</strong> of a webpage.</p>
+      </div>
+      <div>
+        <h3>JavaScript</h3>
+        <p>Adds <em>interactivity</em> — buttons that do things, dynamic content, form validation, animations. (Not covered in this guide.)</p>
+        <p>JavaScript is the <strong>muscles</strong> of a webpage.</p>
+      </div>
+    </div>
+    <div class="key-fact">
+      <strong>How they work together:</strong> HTML provides elements (headings, paragraphs, buttons). CSS selects those elements and styles them (make this heading blue, 32px, bold). Every website you visit uses these three technologies.
+    </div>
+  </div>
+
+  <!-- 2. HTML Fundamentals -->
+  <div class="section" id="html-fundamentals">
+    <h2>2. HTML Fundamentals</h2>
+    <h3>Basic Document Structure</h3>
+<pre><span class="tag">&lt;!DOCTYPE html&gt;</span>                    <span class="cmt">&lt;!-- tells browser: this is HTML5 --&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"en"</span><span class="tag">&gt;</span>                   <span class="cmt">&lt;!-- root element --&gt;</span>
+  <span class="tag">&lt;head&gt;</span>                            <span class="cmt">&lt;!-- metadata (not visible on page) --&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>         <span class="cmt">&lt;!-- character encoding --&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span> <span class="attr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>My Page Title<span class="tag">&lt;/title&gt;</span>    <span class="cmt">&lt;!-- shown in browser tab --&gt;</span>
+    <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span> <span class="attr">href</span>=<span class="val">"style.css"</span><span class="tag">&gt;</span>  <span class="cmt">&lt;!-- link CSS file --&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>                            <span class="cmt">&lt;!-- all visible content goes here --&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>Hello, World!<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span>This is a paragraph.<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+
+    <h3>Essential Tags</h3>
+    <table>
+      <tr><th>Tag</th><th>Purpose</th><th>Example</th></tr>
+      <tr><td><code>&lt;h1&gt; – &lt;h6&gt;</code></td><td>Headings (h1=largest, h6=smallest)</td><td><code>&lt;h1&gt;Main Title&lt;/h1&gt;</code></td></tr>
+      <tr><td><code>&lt;p&gt;</code></td><td>Paragraph of text</td><td><code>&lt;p&gt;Some text.&lt;/p&gt;</code></td></tr>
+      <tr><td><code>&lt;div&gt;</code></td><td>Block container (generic)</td><td><code>&lt;div class="card"&gt;...&lt;/div&gt;</code></td></tr>
+      <tr><td><code>&lt;span&gt;</code></td><td>Inline container</td><td><code>&lt;span style="color:red"&gt;red&lt;/span&gt;</code></td></tr>
+      <tr><td><code>&lt;a&gt;</code></td><td>Hyperlink</td><td><code>&lt;a href="https://example.com"&gt;Click&lt;/a&gt;</code></td></tr>
+      <tr><td><code>&lt;img&gt;</code></td><td>Image (self-closing)</td><td><code>&lt;img src="photo.jpg" alt="A photo"&gt;</code></td></tr>
+      <tr><td><code>&lt;ul&gt;</code></td><td>Unordered list (bullets)</td><td><code>&lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;</code></td></tr>
+      <tr><td><code>&lt;ol&gt;</code></td><td>Ordered list (numbers)</td><td><code>&lt;ol&gt;&lt;li&gt;Step 1&lt;/li&gt;&lt;/ol&gt;</code></td></tr>
+      <tr><td><code>&lt;li&gt;</code></td><td>List item</td><td>Inside &lt;ul&gt; or &lt;ol&gt;</td></tr>
+      <tr><td><code>&lt;br&gt;</code></td><td>Line break (self-closing)</td><td><code>Line 1&lt;br&gt;Line 2</code></td></tr>
+      <tr><td><code>&lt;hr&gt;</code></td><td>Horizontal rule (divider)</td><td><code>&lt;hr&gt;</code></td></tr>
+      <tr><td><code>&lt;strong&gt;</code></td><td>Bold text (semantic)</td><td><code>&lt;strong&gt;important&lt;/strong&gt;</code></td></tr>
+      <tr><td><code>&lt;em&gt;</code></td><td>Italic text (emphasis)</td><td><code>&lt;em&gt;emphasized&lt;/em&gt;</code></td></tr>
+      <tr><td><code>&lt;code&gt;</code></td><td>Inline code</td><td><code>&lt;code&gt;print()&lt;/code&gt;</code></td></tr>
+      <tr><td><code>&lt;pre&gt;</code></td><td>Preformatted text block</td><td>Preserves spaces and newlines</td></tr>
+    </table>
+
+    <h3>Links and Images</h3>
+<pre><span class="cmt">&lt;!-- External link (opens in new tab) --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"https://www.google.com"</span> <span class="attr">target</span>=<span class="val">"_blank"</span> <span class="attr">rel</span>=<span class="val">"noopener"</span><span class="tag">&gt;</span>Google<span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- Internal link --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"about.html"</span><span class="tag">&gt;</span>About Us<span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- Anchor link (jump to section on same page) --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"#contact"</span><span class="tag">&gt;</span>Go to Contact Section<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="val">"contact"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+
+<span class="cmt">&lt;!-- Email link --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"mailto:hello@example.com"</span><span class="tag">&gt;</span>Email Us<span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- Image --&gt;</span>
+<span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"photo.jpg"</span>
+     <span class="attr">alt</span>=<span class="val">"A description for screen readers and if image fails"</span>
+     <span class="attr">width</span>=<span class="val">"400"</span>
+     <span class="attr">height</span>=<span class="val">"300"</span>
+     <span class="attr">loading</span>=<span class="val">"lazy"</span><span class="tag">&gt;</span>    <span class="cmt">&lt;!-- lazy loading = better performance --&gt;</span>
+
+<span class="cmt">&lt;!-- Image as a link --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"home.html"</span><span class="tag">&gt;&lt;img</span> <span class="attr">src</span>=<span class="val">"logo.png"</span> <span class="attr">alt</span>=<span class="val">"Logo"</span><span class="tag">&gt;&lt;/a&gt;</span></pre>
+  </div>
+
+  <!-- 3. Tables -->
+  <div class="section" id="html-tables">
+    <h2>3. HTML Tables</h2>
+<pre><span class="tag">&lt;table&gt;</span>
+  <span class="tag">&lt;thead&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>                           <span class="cmt">&lt;!-- tr = table row --&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Name<span class="tag">&lt;/th&gt;</span>                 <span class="cmt">&lt;!-- th = table header (bold, centered) --&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Age<span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Score<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/thead&gt;</span>
+  <span class="tag">&lt;tbody&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Alice<span class="tag">&lt;/td&gt;</span>               <span class="cmt">&lt;!-- td = table data cell --&gt;</span>
+      <span class="tag">&lt;td&gt;</span>20<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>95<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Bob<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>22<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>88<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tbody&gt;</span>
+  <span class="tag">&lt;tfoot&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td</span> <span class="attr">colspan</span>=<span class="val">"2"</span><span class="tag">&gt;</span>Average<span class="tag">&lt;/td&gt;</span>  <span class="cmt">&lt;!-- colspan spans 2 columns --&gt;</span>
+      <span class="tag">&lt;td&gt;</span>91.5<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tfoot&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+    <div class="key-fact"><strong>Key attributes:</strong> <code>colspan="n"</code> — cell spans n columns. <code>rowspan="n"</code> — cell spans n rows. Always include <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code> for accessibility.</div>
+  </div>
+
+  <!-- 4. Forms -->
+  <div class="section" id="html-forms">
+    <h2>4. HTML Forms</h2>
+<pre><span class="tag">&lt;form</span> <span class="attr">action</span>=<span class="val">"/submit"</span> <span class="attr">method</span>=<span class="val">"post"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Text input --&gt;</span>
+  <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"name"</span><span class="tag">&gt;</span>Full Name:<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="attr">id</span>=<span class="val">"name"</span> <span class="attr">name</span>=<span class="val">"name"</span> <span class="attr">placeholder</span>=<span class="val">"John Doe"</span> <span class="attr">required</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Email input --&gt;</span>
+  <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"email"</span><span class="tag">&gt;</span>Email:<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"email"</span> <span class="attr">id</span>=<span class="val">"email"</span> <span class="attr">name</span>=<span class="val">"email"</span> <span class="attr">required</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Password input --&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"password"</span> <span class="attr">id</span>=<span class="val">"pwd"</span> <span class="attr">name</span>=<span class="val">"password"</span>
+         <span class="attr">minlength</span>=<span class="val">"8"</span> <span class="attr">required</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Number input --&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"number"</span> <span class="attr">name</span>=<span class="val">"age"</span> <span class="attr">min</span>=<span class="val">"1"</span> <span class="attr">max</span>=<span class="val">"120"</span> <span class="attr">step</span>=<span class="val">"1"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Date input --&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"date"</span> <span class="attr">name</span>=<span class="val">"birthday"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Checkbox --&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"checkbox"</span> <span class="attr">id</span>=<span class="val">"agree"</span> <span class="attr">name</span>=<span class="val">"agree"</span> <span class="attr">value</span>=<span class="val">"yes"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"agree"</span><span class="tag">&gt;</span>I agree to terms<span class="tag">&lt;/label&gt;</span>
+
+  <span class="cmt">&lt;!-- Radio buttons --&gt;</span>
+  <span class="tag">&lt;fieldset&gt;</span>
+    <span class="tag">&lt;legend&gt;</span>Gender:<span class="tag">&lt;/legend&gt;</span>
+    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"radio"</span> <span class="attr">name</span>=<span class="val">"gender"</span> <span class="attr">value</span>=<span class="val">"male"</span> <span class="attr">id</span>=<span class="val">"male"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"male"</span><span class="tag">&gt;</span>Male<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"radio"</span> <span class="attr">name</span>=<span class="val">"gender"</span> <span class="attr">value</span>=<span class="val">"female"</span> <span class="attr">id</span>=<span class="val">"female"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"female"</span><span class="tag">&gt;</span>Female<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;/fieldset&gt;</span>
+
+  <span class="cmt">&lt;!-- Select dropdown --&gt;</span>
+  <span class="tag">&lt;select</span> <span class="attr">name</span>=<span class="val">"country"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">""</span><span class="tag">&gt;</span>-- Select Country --<span class="tag">&lt;/option&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"us"</span><span class="tag">&gt;</span>United States<span class="tag">&lt;/option&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"uk"</span> <span class="attr">selected</span><span class="tag">&gt;</span>United Kingdom<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;/select&gt;</span>
+
+  <span class="cmt">&lt;!-- Textarea (multi-line text) --&gt;</span>
+  <span class="tag">&lt;textarea</span> <span class="attr">name</span>=<span class="val">"message"</span> <span class="attr">rows</span>=<span class="val">"4"</span> <span class="attr">cols</span>=<span class="val">"50"</span>
+            <span class="attr">placeholder</span>=<span class="val">"Your message..."</span><span class="tag">&gt;&lt;/textarea&gt;</span>
+
+  <span class="cmt">&lt;!-- File upload --&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"file"</span> <span class="attr">name</span>=<span class="val">"photo"</span> <span class="attr">accept</span>=<span class="val">"image/*"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Submit and Reset buttons --&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"submit"</span><span class="tag">&gt;</span>Submit Form<span class="tag">&lt;/button&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"reset"</span><span class="tag">&gt;</span>Clear All<span class="tag">&lt;/button&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"button"</span> <span class="attr">onclick</span>=<span class="val">"doSomething()"</span><span class="tag">&gt;</span>Custom Button<span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;/form&gt;</span></pre>
+  </div>
+
+  <!-- 5. Semantic HTML5 -->
+  <div class="section" id="semantic-html">
+    <h2>5. Semantic HTML5 Tags</h2>
+    <p>Semantic tags describe their meaning to browsers and developers — better for accessibility (screen readers) and SEO.</p>
+    <div class="grid2">
+      <div>
+<pre><span class="tag">&lt;header&gt;</span>
+  <span class="tag">&lt;nav&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"/"</span><span class="tag">&gt;</span>Home<span class="tag">&lt;/a&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"/about"</span><span class="tag">&gt;</span>About<span class="tag">&lt;/a&gt;</span>
+  <span class="tag">&lt;/nav&gt;</span>
+<span class="tag">&lt;/header&gt;</span>
+
+<span class="tag">&lt;main&gt;</span>
+  <span class="tag">&lt;article&gt;</span>
+    <span class="tag">&lt;h2&gt;</span>Blog Post Title<span class="tag">&lt;/h2&gt;</span>
+    <span class="tag">&lt;p&gt;</span>Post content...<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/article&gt;</span>
+
+  <span class="tag">&lt;aside&gt;</span>
+    <span class="tag">&lt;h3&gt;</span>Related Links<span class="tag">&lt;/h3&gt;</span>
+    <span class="tag">&lt;ul&gt;</span>...<span class="tag">&lt;/ul&gt;</span>
+  <span class="tag">&lt;/aside&gt;</span>
+<span class="tag">&lt;/main&gt;</span>
+
+<span class="tag">&lt;footer&gt;</span>
+  <span class="tag">&lt;p&gt;</span>&amp;copy; 2024 My Site<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/footer&gt;</span></pre>
+      </div>
+      <div>
+        <table>
+          <tr><th>Tag</th><th>Use for</th></tr>
+          <tr><td><code>&lt;header&gt;</code></td><td>Site/section header, logo, nav</td></tr>
+          <tr><td><code>&lt;nav&gt;</code></td><td>Navigation links</td></tr>
+          <tr><td><code>&lt;main&gt;</code></td><td>Main content (only one per page)</td></tr>
+          <tr><td><code>&lt;article&gt;</code></td><td>Independent content (blog post, news)</td></tr>
+          <tr><td><code>&lt;section&gt;</code></td><td>Group of related content</td></tr>
+          <tr><td><code>&lt;aside&gt;</code></td><td>Sidebar, related info</td></tr>
+          <tr><td><code>&lt;footer&gt;</code></td><td>Copyright, contact info</td></tr>
+          <tr><td><code>&lt;figure&gt;</code></td><td>Image + caption container</td></tr>
+          <tr><td><code>&lt;figcaption&gt;</code></td><td>Caption for figure</td></tr>
+          <tr><td><code>&lt;time&gt;</code></td><td>Date/time element</td></tr>
+          <tr><td><code>&lt;mark&gt;</code></td><td>Highlighted text</td></tr>
+          <tr><td><code>&lt;details&gt;</code></td><td>Collapsible content</td></tr>
+          <tr><td><code>&lt;summary&gt;</code></td><td>Visible heading of details</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. CSS Fundamentals -->
+  <div class="section" id="css-fundamentals">
+    <h2>6. CSS Fundamentals</h2>
+
+    <h3>How to Link CSS</h3>
+<pre><span class="cmt">&lt;!-- Method 1: External CSS (BEST — reusable) --&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span> <span class="attr">href</span>=<span class="val">"style.css"</span><span class="tag">&gt;</span>    <span class="cmt">&lt;!-- in &lt;head&gt; --&gt;</span>
+
+<span class="cmt">&lt;!-- Method 2: Internal CSS (for single pages) --&gt;</span>
+<span class="tag">&lt;style&gt;</span>
+  <span class="sel">body</span> { <span class="prop">background</span>: <span class="pval">#f0f0f0</span>; }
+<span class="tag">&lt;/style&gt;</span>                               <span class="cmt">&lt;!-- in &lt;head&gt; --&gt;</span>
+
+<span class="cmt">&lt;!-- Method 3: Inline CSS (avoid — hard to maintain) --&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">style</span>=<span class="val">"color: red; font-size: 18px;"</span><span class="tag">&gt;</span>Red text<span class="tag">&lt;/p&gt;</span></pre>
+
+    <h3>CSS Selectors</h3>
+<pre><span class="cmt">/* Element selector — targets all &lt;p&gt; tags */</span>
+<span class="sel">p</span> { <span class="prop">color</span>: <span class="pval">#333</span>; }
+
+<span class="cmt">/* Class selector — targets elements with class="card" */</span>
+<span class="sel">.card</span> { <span class="prop">background</span>: <span class="pval">white</span>; <span class="prop">border-radius</span>: <span class="pval">8px</span>; }
+
+<span class="cmt">/* ID selector — targets element with id="header" (unique!) */</span>
+<span class="sel">#header</span> { <span class="prop">background</span>: <span class="pval">#0d47a1</span>; }
+
+<span class="cmt">/* Descendant — targets &lt;p&gt; INSIDE .card */</span>
+<span class="sel">.card p</span> { <span class="prop">font-size</span>: <span class="pval">0.9em</span>; }
+
+<span class="cmt">/* Direct child — targets &lt;li&gt; that are direct children of &lt;ul&gt; */</span>
+<span class="sel">ul &gt; li</span> { <span class="prop">list-style</span>: <span class="pval">disc</span>; }
+
+<span class="cmt">/* Multiple selectors */</span>
+<span class="sel">h1, h2, h3</span> { <span class="prop">font-family</span>: <span class="pval">Arial, sans-serif</span>; }
+
+<span class="cmt">/* Pseudo-class — :hover, :focus, :nth-child */</span>
+<span class="sel">a:hover</span>              { <span class="prop">color</span>: <span class="pval">red</span>; <span class="prop">text-decoration</span>: <span class="pval">underline</span>; }
+<span class="sel">input:focus</span>          { <span class="prop">border-color</span>: <span class="pval">#0d47a1</span>; <span class="prop">outline</span>: <span class="pval">none</span>; }
+<span class="sel">li:nth-child(odd)</span>    { <span class="prop">background</span>: <span class="pval">#f5f5f5</span>; }
+<span class="sel">li:nth-child(2)</span>      { <span class="prop">font-weight</span>: <span class="pval">bold</span>; }
+<span class="sel">p:first-child</span>        { <span class="prop">margin-top</span>: <span class="pval">0</span>; }
+<span class="sel">p:last-child</span>         { <span class="prop">margin-bottom</span>: <span class="pval">0</span>; }
+
+<span class="cmt">/* Attribute selector */</span>
+<span class="sel">input[type="text"]</span>   { <span class="prop">border</span>: <span class="pval">1px solid #ccc</span>; }
+<span class="sel">a[href^="https"]</span>     { <span class="prop">color</span>: <span class="pval">green</span>; }  <span class="cmt">/* href starts with "https" */</span>
+
+<span class="cmt">/* Universal selector */</span>
+<span class="sel">*</span> { <span class="prop">box-sizing</span>: <span class="pval">border-box</span>; }  <span class="cmt">/* ALWAYS add this! */</span></pre>
+
+    <h3>Common CSS Properties</h3>
+<pre><span class="cmt">/* Typography */</span>
+<span class="sel">.text-example</span> {
+  <span class="prop">color</span>: <span class="pval">#333</span>;                    <span class="cmt">/* text color */</span>
+  <span class="prop">font-size</span>: <span class="pval">16px</span>;               <span class="cmt">/* text size (also: 1rem, 1.2em) */</span>
+  <span class="prop">font-family</span>: <span class="pval">'Arial', sans-serif</span>; <span class="cmt">/* font (fallback) */</span>
+  <span class="prop">font-weight</span>: <span class="pval">bold</span>;              <span class="cmt">/* or 100-900 */</span>
+  <span class="prop">font-style</span>: <span class="pval">italic</span>;
+  <span class="prop">line-height</span>: <span class="pval">1.6</span>;              <span class="cmt">/* line spacing (unitless = 1.6×font-size) */</span>
+  <span class="prop">text-align</span>: <span class="pval">center</span>;           <span class="cmt">/* left | right | center | justify */</span>
+  <span class="prop">text-decoration</span>: <span class="pval">none</span>;        <span class="cmt">/* underline | line-through */</span>
+  <span class="prop">text-transform</span>: <span class="pval">uppercase</span>;   <span class="cmt">/* lowercase | capitalize */</span>
+  <span class="prop">letter-spacing</span>: <span class="pval">0.05em</span>;
+}
+
+<span class="cmt">/* Background */</span>
+<span class="sel">.bg-example</span> {
+  <span class="prop">background-color</span>: <span class="pval">#f0f0f0</span>;
+  <span class="prop">background-image</span>: <span class="pval">url('image.jpg')</span>;
+  <span class="prop">background-size</span>: <span class="pval">cover</span>;         <span class="cmt">/* cover | contain | 100% */</span>
+  <span class="prop">background-position</span>: <span class="pval">center</span>;
+  <span class="prop">background-repeat</span>: <span class="pval">no-repeat</span>;
+  <span class="prop">background</span>: <span class="pval">linear-gradient(135deg, #0d47a1, #1976d2)</span>;
+}
+
+<span class="cmt">/* Display */</span>
+<span class="sel">.display-example</span> {
+  <span class="prop">display</span>: <span class="pval">block</span>;      <span class="cmt">/* full width, starts new line */</span>
+  <span class="prop">display</span>: <span class="pval">inline</span>;    <span class="cmt">/* fits content, no new line */</span>
+  <span class="prop">display</span>: <span class="pval">inline-block</span>; <span class="cmt">/* inline but can set width/height */</span>
+  <span class="prop">display</span>: <span class="pval">flex</span>;       <span class="cmt">/* flexbox container */</span>
+  <span class="prop">display</span>: <span class="pval">grid</span>;       <span class="cmt">/* grid container */</span>
+  <span class="prop">display</span>: <span class="pval">none</span>;       <span class="cmt">/* hide completely (takes no space) */</span>
+}</pre>
+  </div>
+
+  <!-- 7. Box Model -->
+  <div class="section" id="box-model">
+    <h2>7. CSS Box Model</h2>
+    <p>Every HTML element is a rectangular box made of four layers from inside to outside:</p>
+
+    <div class="box-model-demo">
+      <div class="box-margin">
+        <div class="box-label" style="color:#b85450;font-weight:bold;">MARGIN (outside — transparent)</div>
+        <div class="box-border">
+          <div class="box-label" style="color:#5a4500;font-weight:bold;">BORDER</div>
+          <div class="box-padding">
+            <div class="box-label" style="color:#2d5e26;font-weight:bold;">PADDING (inside space)</div>
+            <div class="box-content">CONTENT<br><small>(width × height)</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<pre><span class="sel">.box</span> {
+  <span class="cmt">/* Content size */</span>
+  <span class="prop">width</span>: <span class="pval">300px</span>;
+  <span class="prop">height</span>: <span class="pval">200px</span>;
+
+  <span class="cmt">/* Padding — space inside border (increases element size) */</span>
+  <span class="prop">padding</span>: <span class="pval">20px</span>;               <span class="cmt">/* all sides */</span>
+  <span class="prop">padding</span>: <span class="pval">10px 20px</span>;          <span class="cmt">/* top/bottom | left/right */</span>
+  <span class="prop">padding</span>: <span class="pval">10px 20px 15px 5px</span>; <span class="cmt">/* top | right | bottom | left (clockwise) */</span>
+  <span class="prop">padding-top</span>: <span class="pval">10px</span>;
+  <span class="prop">padding-right</span>: <span class="pval">20px</span>;
+
+  <span class="cmt">/* Border */</span>
+  <span class="prop">border</span>: <span class="pval">2px solid #0d47a1</span>;   <span class="cmt">/* width | style | color */</span>
+  <span class="prop">border</span>: <span class="pval">1px dashed red</span>;
+  <span class="prop">border-radius</span>: <span class="pval">8px</span>;           <span class="cmt">/* rounded corners */</span>
+  <span class="prop">border-radius</span>: <span class="pval">50%</span>;           <span class="cmt">/* circle! */</span>
+
+  <span class="cmt">/* Margin — space outside border */</span>
+  <span class="prop">margin</span>: <span class="pval">20px</span>;                 <span class="cmt">/* all sides */</span>
+  <span class="prop">margin</span>: <span class="pval">0 auto</span>;              <span class="cmt">/* center horizontally! */</span>
+  <span class="prop">margin-bottom</span>: <span class="pval">16px</span>;
+
+  <span class="cmt">/* IMPORTANT: box-sizing: border-box</span>
+<span class="cmt">     Makes width/height include padding and border.
+<span class="cmt">     Without it: 300px + 40px padding + 4px border = 344px total width!</span>
+<span class="cmt">     With it: total width = exactly 300px */</span>
+  <span class="prop">box-sizing</span>: <span class="pval">border-box</span>;      <span class="cmt">/* ALWAYS use this */</span>
+
+  <span class="cmt">/* Other common properties */</span>
+  <span class="prop">overflow</span>: <span class="pval">hidden</span>;           <span class="cmt">/* hide content that overflows */</span>
+  <span class="prop">overflow</span>: <span class="pval">scroll</span>;           <span class="cmt">/* add scrollbar */</span>
+  <span class="prop">opacity</span>: <span class="pval">0.8</span>;              <span class="cmt">/* 0=invisible, 1=fully visible */</span>
+  <span class="prop">box-shadow</span>: <span class="pval">0 2px 8px rgba(0,0,0,0.2)</span>;
+  <span class="prop">cursor</span>: <span class="pval">pointer</span>;
+}</pre>
+  </div>
+
+  <!-- 8. Flexbox -->
+  <div class="section" id="flexbox">
+    <h2>8. Flexbox — Complete Guide</h2>
+    <p>Flexbox is a one-dimensional layout system (row OR column). Applied to a container, it controls how its children (flex items) are arranged.</p>
+
+<pre><span class="cmt">/* Step 1: Make it a flex container */</span>
+<span class="sel">.container</span> {
+  <span class="prop">display</span>: <span class="pval">flex</span>;
+}</pre>
+
+    <h3>flex-direction — Main Axis Direction</h3>
+<pre><span class="prop">flex-direction</span>: <span class="pval">row</span>;             <span class="cmt">/* →  default: items in a row */</span>
+<span class="prop">flex-direction</span>: <span class="pval">row-reverse</span>;    <span class="cmt">/* ←  items in reverse row */</span>
+<span class="prop">flex-direction</span>: <span class="pval">column</span>;         <span class="cmt">/* ↓  items stacked vertically */</span>
+<span class="prop">flex-direction</span>: <span class="pval">column-reverse</span>; <span class="cmt">/* ↑  items stacked upward */</span></pre>
+
+    <h3>justify-content — Alignment Along Main Axis</h3>
+<pre><span class="prop">justify-content</span>: <span class="pval">flex-start</span>;    <span class="cmt">/* [A B C      ]  — start (default) */</span>
+<span class="prop">justify-content</span>: <span class="pval">flex-end</span>;      <span class="cmt">/* [      A B C]  — end */</span>
+<span class="prop">justify-content</span>: <span class="pval">center</span>;        <span class="cmt">/* [   A B C   ]  — center */</span>
+<span class="prop">justify-content</span>: <span class="pval">space-between</span>; <span class="cmt">/* [A    B    C]  — equal space between */</span>
+<span class="prop">justify-content</span>: <span class="pval">space-around</span>;  <span class="cmt">/* [ A  B  C  ]  — equal space around */</span>
+<span class="prop">justify-content</span>: <span class="pval">space-evenly</span>;  <span class="cmt">/* [ A  B  C  ]  — equal space everywhere */</span></pre>
+
+    <div class="preview">
+      <div class="preview-label">justify-content: space-between</div>
+      <div class="flex-demo" style="justify-content:space-between">
+        <div class="flex-item">A</div>
+        <div class="flex-item">B</div>
+        <div class="flex-item">C</div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="preview-label">justify-content: center</div>
+      <div class="flex-demo" style="justify-content:center">
+        <div class="flex-item">A</div>
+        <div class="flex-item">B</div>
+        <div class="flex-item">C</div>
+      </div>
+    </div>
+
+    <h3>align-items — Alignment Along Cross Axis</h3>
+<pre><span class="prop">align-items</span>: <span class="pval">stretch</span>;       <span class="cmt">/* items stretch to fill container height (default) */</span>
+<span class="prop">align-items</span>: <span class="pval">flex-start</span>;    <span class="cmt">/* items align to top */</span>
+<span class="prop">align-items</span>: <span class="pval">flex-end</span>;      <span class="cmt">/* items align to bottom */</span>
+<span class="prop">align-items</span>: <span class="pval">center</span>;        <span class="cmt">/* items centered vertically */</span>
+<span class="prop">align-items</span>: <span class="pval">baseline</span>;      <span class="cmt">/* items aligned by text baseline */</span></pre>
+
+    <h3>flex-wrap</h3>
+<pre><span class="prop">flex-wrap</span>: <span class="pval">nowrap</span>;   <span class="cmt">/* all items on one line (default, may overflow) */</span>
+<span class="prop">flex-wrap</span>: <span class="pval">wrap</span>;     <span class="cmt">/* items wrap to next line when needed */</span></pre>
+
+    <h3>Flex Item Properties</h3>
+<pre><span class="sel">.item</span> {
+  <span class="prop">flex-grow</span>: <span class="pval">1</span>;   <span class="cmt">/* how much item grows to fill remaining space */</span>
+                  <span class="cmt">/* 0=don't grow (default), 1=grow equally, 2=grow twice as much */</span>
+
+  <span class="prop">flex-shrink</span>: <span class="pval">1</span>; <span class="cmt">/* how much item shrinks when space is tight */</span>
+                  <span class="cmt">/* 0=don't shrink, 1=shrink equally (default) */</span>
+
+  <span class="prop">flex-basis</span>: <span class="pval">200px</span>; <span class="cmt">/* initial size before grow/shrink */</span>
+
+  <span class="prop">flex</span>: <span class="pval">1</span>;           <span class="cmt">/* shorthand: flex-grow:1, flex-shrink:1, flex-basis:0 */</span>
+  <span class="prop">flex</span>: <span class="pval">0 0 200px</span>;   <span class="cmt">/* fixed 200px width */</span>
+
+  <span class="prop">align-self</span>: <span class="pval">center</span>; <span class="cmt">/* override align-items for this item only */</span>
+  <span class="prop">order</span>: <span class="pval">2</span>;           <span class="cmt">/* change visual order (default 0) */</span>
+}</pre>
+
+    <h3>Common Flexbox Patterns</h3>
+<pre><span class="cmt">/* 1. Perfect centering — horizontally AND vertically */</span>
+<span class="sel">.center-everything</span> {
+  <span class="prop">display</span>: <span class="pval">flex</span>;
+  <span class="prop">justify-content</span>: <span class="pval">center</span>;
+  <span class="prop">align-items</span>: <span class="pval">center</span>;
+  <span class="prop">min-height</span>: <span class="pval">100vh</span>;    <span class="cmt">/* full viewport height */</span>
+}
+
+<span class="cmt">/* 2. Navigation bar with logo left, links right */</span>
+<span class="sel">.navbar</span> {
+  <span class="prop">display</span>: <span class="pval">flex</span>;
+  <span class="prop">justify-content</span>: <span class="pval">space-between</span>;
+  <span class="prop">align-items</span>: <span class="pval">center</span>;
+  <span class="prop">padding</span>: <span class="pval">0 20px</span>;
+}
+
+<span class="cmt">/* 3. Equal columns */</span>
+<span class="sel">.equal-cols</span> { <span class="prop">display</span>: <span class="pval">flex</span>; }
+<span class="sel">.equal-cols &gt; *</span> { <span class="prop">flex</span>: <span class="pval">1</span>; }
+
+<span class="cmt">/* 4. Card layout that wraps */</span>
+<span class="sel">.card-grid</span> {
+  <span class="prop">display</span>: <span class="pval">flex</span>;
+  <span class="prop">flex-wrap</span>: <span class="pval">wrap</span>;
+  <span class="prop">gap</span>: <span class="pval">16px</span>;
+}
+<span class="sel">.card</span> {
+  <span class="prop">flex</span>: <span class="pval">1 1 300px</span>;   <span class="cmt">/* grow, shrink, basis 300px */</span>
+}</pre>
+  </div>
+
+  <!-- 9. CSS Grid -->
+  <div class="section" id="css-grid">
+    <h2>9. CSS Grid</h2>
+    <p>CSS Grid is a two-dimensional layout system (rows AND columns simultaneously). Perfect for page layouts.</p>
+<pre><span class="cmt">/* Basic grid */</span>
+<span class="sel">.container</span> {
+  <span class="prop">display</span>: <span class="pval">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="pval">200px 200px 200px</span>;  <span class="cmt">/* 3 columns, each 200px */</span>
+  <span class="prop">grid-template-columns</span>: <span class="pval">1fr 2fr 1fr</span>;        <span class="cmt">/* fr = fraction of available space */</span>
+  <span class="prop">grid-template-columns</span>: <span class="pval">repeat(3, 1fr)</span>;     <span class="cmt">/* 3 equal columns */</span>
+  <span class="prop">grid-template-columns</span>: <span class="pval">repeat(auto-fill, minmax(250px, 1fr))</span>; <span class="cmt">/* responsive! */</span>
+
+  <span class="prop">grid-template-rows</span>: <span class="pval">100px auto 60px</span>;      <span class="cmt">/* header, main, footer */</span>
+
+  <span class="prop">gap</span>: <span class="pval">20px</span>;                                 <span class="cmt">/* gap between all cells */</span>
+  <span class="prop">column-gap</span>: <span class="pval">20px</span>;                          <span class="cmt">/* only between columns */</span>
+  <span class="prop">row-gap</span>: <span class="pval">10px</span>;                             <span class="cmt">/* only between rows */</span>
+}
+
+<span class="cmt">/* Grid item positioning */</span>
+<span class="sel">.header</span>  { <span class="prop">grid-column</span>: <span class="pval">1 / -1</span>; }          <span class="cmt">/* span all columns */</span>
+<span class="sel">.sidebar</span> { <span class="prop">grid-column</span>: <span class="pval">1</span>; <span class="prop">grid-row</span>: <span class="pval">2</span>; }  <span class="cmt">/* column 1, row 2 */</span>
+<span class="sel">.main</span>    { <span class="prop">grid-column</span>: <span class="pval">2 / 4</span>; }           <span class="cmt">/* span from column 2 to 4 */</span>
+<span class="sel">.big</span>     { <span class="prop">grid-column</span>: <span class="pval">span 2</span>; }          <span class="cmt">/* span 2 columns */</span>
+
+<span class="cmt">/* Named areas — most readable approach */</span>
+<span class="sel">.layout</span> {
+  <span class="prop">display</span>: <span class="pval">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="pval">200px 1fr</span>;
+  <span class="prop">grid-template-rows</span>: <span class="pval">60px 1fr 40px</span>;
+  <span class="prop">grid-template-areas</span>:
+    <span class="pval">"header  header"</span>
+    <span class="pval">"sidebar main"</span>
+    <span class="pval">"footer  footer"</span>;
+  <span class="prop">min-height</span>: <span class="pval">100vh</span>;
+}
+<span class="sel">.header</span>  { <span class="prop">grid-area</span>: <span class="pval">header</span>; }
+<span class="sel">.sidebar</span> { <span class="prop">grid-area</span>: <span class="pval">sidebar</span>; }
+<span class="sel">.main</span>    { <span class="prop">grid-area</span>: <span class="pval">main</span>; }
+<span class="sel">.footer</span>  { <span class="prop">grid-area</span>: <span class="pval">footer</span>; }</pre>
+  </div>
+
+  <!-- 10. Responsive Design -->
+  <div class="section" id="responsive">
+    <h2>10. Responsive Design</h2>
+    <p>Responsive design makes your website look good on all screen sizes — mobile, tablet, desktop.</p>
+
+    <h3>Mobile-First Approach (Best Practice)</h3>
+    <p>Write CSS for mobile first, then add media queries to override for larger screens.</p>
+
+<pre><span class="cmt">/* MOBILE-FIRST: Base styles for small screens */</span>
+<span class="sel">.container</span> {
+  <span class="prop">padding</span>: <span class="pval">16px</span>;
+  <span class="prop">width</span>: <span class="pval">100%</span>;
+}
+
+<span class="sel">.grid</span> {
+  <span class="prop">display</span>: <span class="pval">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="pval">1fr</span>;  <span class="cmt">/* 1 column on mobile */</span>
+  <span class="prop">gap</span>: <span class="pval">16px</span>;
+}
+
+<span class="cmt">/* Small phones (up to 576px): defaults above handle it */</span>
+
+<span class="cmt">/* Tablet: 576px and up */</span>
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="pval">576px</span>) {
+  <span class="sel">.grid</span> {
+    <span class="prop">grid-template-columns</span>: <span class="pval">repeat(2, 1fr)</span>;  <span class="cmt">/* 2 columns */</span>
+  }
+}
+
+<span class="cmt">/* Larger tablet / small desktop: 768px and up */</span>
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="pval">768px</span>) {
+  <span class="sel">.container</span> {
+    <span class="prop">max-width</span>: <span class="pval">900px</span>;
+    <span class="prop">margin</span>: <span class="pval">0 auto</span>;
+    <span class="prop">padding</span>: <span class="pval">24px 32px</span>;
+  }
+  <span class="sel">.grid</span> {
+    <span class="prop">grid-template-columns</span>: <span class="pval">repeat(3, 1fr)</span>;  <span class="cmt">/* 3 columns */</span>
+  }
+}
+
+<span class="cmt">/* Desktop: 1024px and up */</span>
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="pval">1024px</span>) {
+  <span class="sel">.container</span> {
+    <span class="prop">max-width</span>: <span class="pval">1200px</span>;
+    <span class="prop">padding</span>: <span class="pval">32px 48px</span>;
+  }
+}
+
+<span class="cmt">/* Large desktop: 1280px and up */</span>
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="pval">1280px</span>) {
+  <span class="sel">.grid</span> {
+    <span class="prop">grid-template-columns</span>: <span class="pval">repeat(4, 1fr)</span>;  <span class="cmt">/* 4 columns */</span>
+  }
+}
+
+<span class="cmt">/* Dark mode support */</span>
+<span class="kw">@media</span> (<span class="prop">prefers-color-scheme</span>: <span class="pval">dark</span>) {
+  <span class="sel">body</span> { <span class="prop">background</span>: <span class="pval">#111</span>; <span class="prop">color</span>: <span class="pval">#eee</span>; }
+}
+
+<span class="cmt">/* Print styles */</span>
+<span class="kw">@media</span> <span class="pval">print</span> {
+  <span class="sel">nav, footer, .ads</span> { <span class="prop">display</span>: <span class="pval">none</span>; }
+  <span class="sel">body</span> { <span class="prop">font-size</span>: <span class="pval">12pt</span>; }
+}</pre>
+
+    <table>
+      <tr><th>Breakpoint</th><th>Device</th><th>min-width</th></tr>
+      <tr><td>xs</td><td>Small phones</td><td>&lt; 576px (base styles)</td></tr>
+      <tr><td>sm</td><td>Phones (landscape)</td><td>576px</td></tr>
+      <tr><td>md</td><td>Tablets</td><td>768px</td></tr>
+      <tr><td>lg</td><td>Desktops</td><td>1024px</td></tr>
+      <tr><td>xl</td><td>Large desktops</td><td>1280px</td></tr>
+      <tr><td>2xl</td><td>Extra large</td><td>1536px</td></tr>
+    </table>
+  </div>
+
+  <!-- 11. Portfolio Example -->
+  <div class="section" id="portfolio">
+    <h2>11. Full Working Example: Personal Portfolio Page</h2>
+    <p>Complete HTML + CSS for a responsive personal portfolio page:</p>
+<pre><span class="cmt">&lt;!-- portfolio.html --&gt;</span>
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"en"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span> <span class="attr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Jane Doe — Web Developer<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;style&gt;</span>
+    <span class="sel">* </span>{ <span class="prop">box-sizing</span>: <span class="pval">border-box</span>; <span class="prop">margin</span>: <span class="pval">0</span>; <span class="prop">padding</span>: <span class="pval">0</span>; }
+    <span class="sel">body</span> { <span class="prop">font-family</span>: <span class="pval">'Segoe UI', Arial, sans-serif</span>; <span class="prop">color</span>: <span class="pval">#222</span>; }
+
+    <span class="cmt">/* Navigation */</span>
+    <span class="sel">nav</span> {
+      <span class="prop">background</span>: <span class="pval">#1a1a2e</span>;
+      <span class="prop">padding</span>: <span class="pval">0 24px</span>;
+      <span class="prop">display</span>: <span class="pval">flex</span>;
+      <span class="prop">justify-content</span>: <span class="pval">space-between</span>;
+      <span class="prop">align-items</span>: <span class="pval">center</span>;
+      <span class="prop">position</span>: <span class="pval">sticky</span>;
+      <span class="prop">top</span>: <span class="pval">0</span>;
+    }
+    <span class="sel">.logo</span> { <span class="prop">color</span>: <span class="pval">#fff</span>; <span class="prop">font-size</span>: <span class="pval">1.3em</span>; <span class="prop">font-weight</span>: <span class="pval">bold</span>; <span class="prop">padding</span>: <span class="pval">16px 0</span>; }
+    <span class="sel">.nav-links</span> { <span class="prop">display</span>: <span class="pval">flex</span>; <span class="prop">gap</span>: <span class="pval">24px</span>; <span class="prop">list-style</span>: <span class="pval">none</span>; }
+    <span class="sel">.nav-links a</span> { <span class="prop">color</span>: <span class="pval">#ccc</span>; <span class="prop">text-decoration</span>: <span class="pval">none</span>; }
+    <span class="sel">.nav-links a:hover</span> { <span class="prop">color</span>: <span class="pval">#fff</span>; }
+
+    <span class="cmt">/* Hero Section */</span>
+    <span class="sel">.hero</span> {
+      <span class="prop">background</span>: <span class="pval">linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)</span>;
+      <span class="prop">color</span>: <span class="pval">white</span>;
+      <span class="prop">text-align</span>: <span class="pval">center</span>;
+      <span class="prop">padding</span>: <span class="pval">80px 24px</span>;
+    }
+    <span class="sel">.hero h1</span> { <span class="prop">font-size</span>: <span class="pval">3em</span>; <span class="prop">margin-bottom</span>: <span class="pval">16px</span>; }
+    <span class="sel">.hero p</span>  { <span class="prop">font-size</span>: <span class="pval">1.2em</span>; <span class="prop">color</span>: <span class="pval">#90caf9</span>; <span class="prop">margin-bottom</span>: <span class="pval">32px</span>; }
+    <span class="sel">.btn</span> {
+      <span class="prop">display</span>: <span class="pval">inline-block</span>;
+      <span class="prop">background</span>: <span class="pval">#0d47a1</span>;
+      <span class="prop">color</span>: <span class="pval">white</span>;
+      <span class="prop">padding</span>: <span class="pval">12px 32px</span>;
+      <span class="prop">border-radius</span>: <span class="pval">6px</span>;
+      <span class="prop">text-decoration</span>: <span class="pval">none</span>;
+      <span class="prop">font-weight</span>: <span class="pval">bold</span>;
+      <span class="prop">transition</span>: <span class="pval">background 0.2s</span>;
+    }
+    <span class="sel">.btn:hover</span> { <span class="prop">background</span>: <span class="pval">#1565c0</span>; }
+
+    <span class="cmt">/* About Section */</span>
+    <span class="sel">.about</span> {
+      <span class="prop">max-width</span>: <span class="pval">900px</span>;
+      <span class="prop">margin</span>: <span class="pval">60px auto</span>;
+      <span class="prop">padding</span>: <span class="pval">0 24px</span>;
+      <span class="prop">display</span>: <span class="pval">grid</span>;
+      <span class="prop">grid-template-columns</span>: <span class="pval">1fr 2fr</span>;
+      <span class="prop">gap</span>: <span class="pval">40px</span>;
+      <span class="prop">align-items</span>: <span class="pval">center</span>;
+    }
+    <span class="sel">.about img</span> {
+      <span class="prop">width</span>: <span class="pval">100%</span>;
+      <span class="prop">border-radius</span>: <span class="pval">50%</span>;
+      <span class="prop">border</span>: <span class="pval">4px solid #0d47a1</span>;
+    }
+    <span class="sel">.about h2</span> { <span class="prop">color</span>: <span class="pval">#0d47a1</span>; <span class="prop">margin-bottom</span>: <span class="pval">12px</span>; }
+
+    <span class="cmt">/* Projects Grid */</span>
+    <span class="sel">.projects</span> {
+      <span class="prop">background</span>: <span class="pval">#f5f5f5</span>;
+      <span class="prop">padding</span>: <span class="pval">60px 24px</span>;
+    }
+    <span class="sel">.projects h2</span> { <span class="prop">text-align</span>: <span class="pval">center</span>; <span class="prop">margin-bottom</span>: <span class="pval">40px</span>; <span class="prop">font-size</span>: <span class="pval">2em</span>; }
+    <span class="sel">.cards</span> {
+      <span class="prop">display</span>: <span class="pval">grid</span>;
+      <span class="prop">grid-template-columns</span>: <span class="pval">repeat(auto-fit, minmax(280px, 1fr))</span>;
+      <span class="prop">gap</span>: <span class="pval">24px</span>;
+      <span class="prop">max-width</span>: <span class="pval">1100px</span>;
+      <span class="prop">margin</span>: <span class="pval">0 auto</span>;
+    }
+    <span class="sel">.card</span> {
+      <span class="prop">background</span>: <span class="pval">white</span>;
+      <span class="prop">border-radius</span>: <span class="pval">12px</span>;
+      <span class="prop">overflow</span>: <span class="pval">hidden</span>;
+      <span class="prop">box-shadow</span>: <span class="pval">0 4px 16px rgba(0,0,0,0.1)</span>;
+      <span class="prop">transition</span>: <span class="pval">transform 0.2s, box-shadow 0.2s</span>;
+    }
+    <span class="sel">.card:hover</span> {
+      <span class="prop">transform</span>: <span class="pval">translateY(-4px)</span>;
+      <span class="prop">box-shadow</span>: <span class="pval">0 8px 24px rgba(0,0,0,0.15)</span>;
+    }
+    <span class="sel">.card-img</span>  { <span class="prop">width</span>: <span class="pval">100%</span>; <span class="prop">height</span>: <span class="pval">180px</span>; <span class="prop">object-fit</span>: <span class="pval">cover</span>; }
+    <span class="sel">.card-body</span> { <span class="prop">padding</span>: <span class="pval">20px</span>; }
+    <span class="sel">.card h3</span>   { <span class="prop">margin-bottom</span>: <span class="pval">8px</span>; }
+    <span class="sel">.tag</span>       { <span class="prop">background</span>: <span class="pval">#e3f2fd</span>; <span class="prop">color</span>: <span class="pval">#0d47a1</span>; <span class="prop">padding</span>: <span class="pval">2px 8px</span>;
+                 <span class="prop">border-radius</span>: <span class="pval">12px</span>; <span class="prop">font-size</span>: <span class="pval">0.8em</span>; <span class="prop">margin-right</span>: <span class="pval">4px</span>; }
+
+    <span class="cmt">/* Contact Form */</span>
+    <span class="sel">.contact</span> {
+      <span class="prop">max-width</span>: <span class="pval">600px</span>;
+      <span class="prop">margin</span>: <span class="pval">60px auto</span>;
+      <span class="prop">padding</span>: <span class="pval">0 24px</span>;
+    }
+    <span class="sel">.contact h2</span> { <span class="prop">text-align</span>: <span class="pval">center</span>; <span class="prop">margin-bottom</span>: <span class="pval">32px</span>; }
+    <span class="sel">.form-group</span> { <span class="prop">margin-bottom</span>: <span class="pval">20px</span>; }
+    <span class="sel">.form-group label</span> { <span class="prop">display</span>: <span class="pval">block</span>; <span class="prop">margin-bottom</span>: <span class="pval">6px</span>; <span class="prop">font-weight</span>: <span class="pval">bold</span>; }
+    <span class="sel">.form-group input, .form-group textarea</span> {
+      <span class="prop">width</span>: <span class="pval">100%</span>;
+      <span class="prop">padding</span>: <span class="pval">10px 14px</span>;
+      <span class="prop">border</span>: <span class="pval">2px solid #ddd</span>;
+      <span class="prop">border-radius</span>: <span class="pval">6px</span>;
+      <span class="prop">font-size</span>: <span class="pval">1em</span>;
+    }
+    <span class="sel">.form-group input:focus, .form-group textarea:focus</span> {
+      <span class="prop">border-color</span>: <span class="pval">#0d47a1</span>; <span class="prop">outline</span>: <span class="pval">none</span>;
+    }
+
+    <span class="cmt">/* Footer */</span>
+    <span class="sel">footer</span> {
+      <span class="prop">background</span>: <span class="pval">#1a1a2e</span>; <span class="prop">color</span>: <span class="pval">#aaa</span>;
+      <span class="prop">text-align</span>: <span class="pval">center</span>; <span class="prop">padding</span>: <span class="pval">32px</span>;
+    }
+
+    <span class="cmt">/* Responsive: hide nav links on mobile */</span>
+    <span class="kw">@media</span> (<span class="prop">max-width</span>: <span class="pval">600px</span>) {
+      <span class="sel">.hero h1</span> { <span class="prop">font-size</span>: <span class="pval">2em</span>; }
+      <span class="sel">.about</span>   { <span class="prop">grid-template-columns</span>: <span class="pval">1fr</span>; <span class="prop">text-align</span>: <span class="pval">center</span>; }
+      <span class="sel">.about img</span> { <span class="prop">width</span>: <span class="pval">180px</span>; <span class="prop">margin</span>: <span class="pval">0 auto</span>; }
+      <span class="sel">.nav-links</span> { <span class="prop">display</span>: <span class="pval">none</span>; }
+    }
+  <span class="tag">&lt;/style&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+
+<span class="tag">&lt;nav&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"logo"</span><span class="tag">&gt;</span>Jane Doe<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;ul</span> <span class="attr">class</span>=<span class="val">"nav-links"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;li&gt;&lt;a</span> <span class="attr">href</span>=<span class="val">"#about"</span><span class="tag">&gt;</span>About<span class="tag">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="tag">&lt;li&gt;&lt;a</span> <span class="attr">href</span>=<span class="val">"#projects"</span><span class="tag">&gt;</span>Projects<span class="tag">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="tag">&lt;li&gt;&lt;a</span> <span class="attr">href</span>=<span class="val">"#contact"</span><span class="tag">&gt;</span>Contact<span class="tag">&lt;/a&gt;&lt;/li&gt;</span>
+  <span class="tag">&lt;/ul&gt;</span>
+<span class="tag">&lt;/nav&gt;</span>
+
+<span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="val">"hero"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h1&gt;</span>Hi, I'm Jane Doe<span class="tag">&lt;/h1&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Full-Stack Developer • Python • JavaScript • React<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"#projects"</span> <span class="attr">class</span>=<span class="val">"btn"</span><span class="tag">&gt;</span>View My Work<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;/section&gt;</span>
+
+<span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="val">"about"</span> <span class="attr">id</span>=<span class="val">"about"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"profile.jpg"</span> <span class="attr">alt</span>=<span class="val">"Jane Doe"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div&gt;</span>
+    <span class="tag">&lt;h2&gt;</span>About Me<span class="tag">&lt;/h2&gt;</span>
+    <span class="tag">&lt;p&gt;</span>I'm a web developer passionate about creating beautiful and functional websites.<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/section&gt;</span>
+
+<span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="val">"projects"</span> <span class="attr">id</span>=<span class="val">"projects"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h2&gt;</span>My Projects<span class="tag">&lt;/h2&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"cards"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"card"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;img</span> <span class="attr">class</span>=<span class="val">"card-img"</span> <span class="attr">src</span>=<span class="val">"project1.jpg"</span> <span class="attr">alt</span>=<span class="val">"Project 1"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"card-body"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;h3&gt;</span>E-commerce Site<span class="tag">&lt;/h3&gt;</span>
+        <span class="tag">&lt;p&gt;</span>Full-stack store with payments.<span class="tag">&lt;/p&gt;</span>
+        <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"tag"</span><span class="tag">&gt;</span>Python<span class="tag">&lt;/span&gt;</span>
+        <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"tag"</span><span class="tag">&gt;</span>Django<span class="tag">&lt;/span&gt;</span>
+      <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/section&gt;</span>
+
+<span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="val">"contact"</span> <span class="attr">id</span>=<span class="val">"contact"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h2&gt;</span>Contact Me<span class="tag">&lt;/h2&gt;</span>
+  <span class="tag">&lt;form&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"form-group"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;label&gt;</span>Name<span class="tag">&lt;/label&gt;</span>
+      <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="attr">placeholder</span>=<span class="val">"Your name"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"form-group"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;label&gt;</span>Email<span class="tag">&lt;/label&gt;</span>
+      <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"email"</span> <span class="attr">placeholder</span>=<span class="val">"your@email.com"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"form-group"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;label&gt;</span>Message<span class="tag">&lt;/label&gt;</span>
+      <span class="tag">&lt;textarea</span> <span class="attr">rows</span>=<span class="val">"5"</span> <span class="attr">placeholder</span>=<span class="val">"Your message..."</span><span class="tag">&gt;&lt;/textarea&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"submit"</span> <span class="attr">class</span>=<span class="val">"btn"</span><span class="tag">&gt;</span>Send Message<span class="tag">&lt;/button&gt;</span>
+  <span class="tag">&lt;/form&gt;</span>
+<span class="tag">&lt;/section&gt;</span>
+
+<span class="tag">&lt;footer&gt;</span>
+  <span class="tag">&lt;p&gt;</span>&amp;copy; 2024 Jane Doe. Made with HTML &amp;amp; CSS.<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/footer&gt;</span>
+
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+  </div>
+
+  <!-- 12. Common CSS Bugs -->
+  <div class="section" id="bugs">
+    <h2>12. Common CSS Bugs and Fixes</h2>
+    <table>
+      <tr><th>Bug</th><th>Cause</th><th>Fix</th></tr>
+      <tr><td>Element wider than expected</td><td>padding/border adds to width</td><td>Add <code>* { box-sizing: border-box; }</code></td></tr>
+      <tr><td>Can't center element horizontally</td><td>Element is inline or no width</td><td>Set <code>display: block; margin: 0 auto; width: ...</code></td></tr>
+      <tr><td>Margin collapses between elements</td><td>Vertical margins collapse between block elements</td><td>Use padding instead, or wrap in flex/grid container</td></tr>
+      <tr><td>Image has extra space below it</td><td>Images are inline — baseline alignment adds space</td><td>Set <code>img { display: block; }</code> or <code>vertical-align: bottom</code></td></tr>
+      <tr><td>Floated elements collapse parent</td><td>Parent doesn't contain floated children</td><td>Add <code>overflow: hidden</code> to parent, or use flexbox instead</td></tr>
+      <tr><td>z-index not working</td><td>Element has no position set</td><td>Add <code>position: relative</code> (or absolute/fixed)</td></tr>
+      <tr><td>100vh causes scrollbar on mobile</td><td>Browser UI (address bar) counted in viewport</td><td>Use <code>min-height: 100dvh</code> (dynamic viewport height)</td></tr>
+      <tr><td>Flexbox item won't shrink below content size</td><td>min-width: auto on flex items</td><td>Set <code>min-width: 0</code> on the flex item</td></tr>
+      <tr><td>Text overflows container</td><td>Long unbreakable strings (URLs, words)</td><td>Add <code>overflow-wrap: break-word; word-break: break-word;</code></td></tr>
+      <tr><td>CSS not updating</td><td>Browser caching old stylesheet</td><td>Hard refresh: Ctrl+Shift+R (Windows) / Cmd+Shift+R (Mac)</td></tr>
+      <tr><td>Selector not working</td><td>Specificity war — ID beats class beats element</td><td>Check specificity; avoid !important; restructure HTML</td></tr>
+      <tr><td>Font not loading</td><td>Wrong path or font not imported</td><td>Add Google Fonts link in &lt;head&gt; or check font file path</td></tr>
+    </table>
+  </div>
+
+</div>
+<footer style="background:#1a1a2e;color:#aaa;text-align:center;padding:20px;margin-top:40px;font-size:0.85em;">
+  <p>GlobalStudentHub &mdash; Free Study Resources for Students Worldwide</p>
+  <p><a href="../index.html" style="color:#90caf9;">Home</a> &middot; <a href="index.html" style="color:#90caf9;">Coding Hub</a></p>
+</footer>
+</body>
+</html>

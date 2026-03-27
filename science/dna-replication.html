@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNA Replication Steps Explained — Complete Guide | GlobalStudentHub</title>
+  <meta name="description" content="Complete DNA replication guide: semi-conservative model, key enzymes, step-by-step process, leading/lagging strand, Okazaki fragments, telomeres, and proofreading.">
+  <meta name="keywords" content="DNA replication steps, semi-conservative replication, DNA polymerase, Okazaki fragments, leading strand lagging strand, replication fork">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #e8eaf6; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #1b5e20; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .hero { background: linear-gradient(135deg, #1a237e 0%, #283593 60%, #3949ab 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #1a237e; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #ff6f00; padding-left: 12px; }
+    h3 { color: #283593; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .formula-box { background: #e8eaf6; border: 1.5px solid #7986cb; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-family: 'Courier New', monospace; font-size: 1.05em; }
+    .card { background: #fff; border-radius: 10px; padding: 22px 26px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #1a237e; }
+    .card-orange { border-top-color: #ff6f00; }
+    .card-blue { border-top-color: #0288d1; }
+    .card-green { border-top-color: #2e7d32; }
+    .card-red { border-top-color: #c62828; }
+    .step { display: flex; gap: 16px; align-items: flex-start; margin: 14px 0; background: #fff; padding: 14px 18px; border-radius: 8px; box-shadow: 0 1px 5px rgba(0,0,0,0.06); }
+    .step-num { background: #1a237e; color: #fff; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: .9em; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .95em; }
+    th { background: #1a237e; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #c5cae9; vertical-align: top; }
+    tr:nth-child(even) td { background: #f3f4fc; }
+    .highlight { background: #fff9c4; border-left: 4px solid #ff6f00; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    @media(max-width:640px){ .two-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: rgba(255,255,255,0.2); color: #fff; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+    .vocab-item { background: #fff; border-radius: 8px; padding: 12px 16px; border-left: 4px solid #3949ab; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .vocab-item strong { color: #1a237e; }
+    .diagram-box { background: #e8eaf6; border: 2px dashed #7986cb; border-radius: 10px; padding: 24px; font-family: monospace; font-size: .88em; margin: 20px 0; white-space: pre; overflow-x: auto; line-height: 1.8; }
+    @media(max-width:640px){ .vocab-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">🏠 Home</a>
+  <a href="index.html">⚗️ Science Hub</a>
+  <a href="physics.html">Physics</a>
+  <a href="chemistry.html">Chemistry</a>
+  <a href="biology.html">Biology</a>
+</nav>
+
+<div class="hero">
+  <h1>DNA Replication</h1>
+  <p>Semi-Conservative Model, Enzymes, Step-by-Step Process, Okazaki Fragments, Telomeres &amp; More</p>
+  <div style="margin-top:16px">
+    <span class="tag">Molecular Biology</span>
+    <span class="tag">Genetics</span>
+    <span class="tag">Cell Division</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- DNA STRUCTURE REVIEW -->
+  <h2>DNA Structure Review</h2>
+  <div class="card">
+    <h3>The Double Helix (Watson &amp; Crick, 1953)</h3>
+    <p>DNA (deoxyribonucleic acid) is the molecule that carries genetic information in all living organisms. Its structure was first correctly described by Watson and Crick in 1953, building on X-ray crystallography data from Rosalind Franklin and Maurice Wilkins.</p>
+    <ul>
+      <li><strong>Double helix:</strong> Two polynucleotide strands wound around each other in a right-handed spiral.</li>
+      <li><strong>Width:</strong> ~2 nm diameter; each complete turn = 3.4 nm (10 base pairs per turn).</li>
+      <li><strong>Backbone:</strong> Alternating deoxyribose sugar and phosphate groups form each strand's "backbone" (on the outside).</li>
+      <li><strong>Bases:</strong> Nitrogenous bases point inward, forming rungs of the ladder and holding the two strands together via hydrogen bonds.</li>
+    </ul>
+  </div>
+
+  <h3>Nucleotide Structure</h3>
+  <p>Each nucleotide consists of three components joined together:</p>
+  <ol>
+    <li><strong>Deoxyribose sugar</strong> — a 5-carbon (pentose) sugar (position 1' to 5')</li>
+    <li><strong>Phosphate group</strong> — attached to the 5' carbon</li>
+    <li><strong>Nitrogenous base</strong> — attached to the 1' carbon; one of four types</li>
+  </ol>
+
+  <h3>The Four Bases and Base-Pairing Rules (Chargaff's Rules)</h3>
+  <table>
+    <tr><th>Base</th><th>Type</th><th>Pairs With</th><th>H-bonds</th></tr>
+    <tr><td>Adenine (A)</td><td>Purine (2 rings)</td><td>Thymine (T)</td><td>2 hydrogen bonds</td></tr>
+    <tr><td>Thymine (T)</td><td>Pyrimidine (1 ring)</td><td>Adenine (A)</td><td>2 hydrogen bonds</td></tr>
+    <tr><td>Guanine (G)</td><td>Purine (2 rings)</td><td>Cytosine (C)</td><td>3 hydrogen bonds</td></tr>
+    <tr><td>Cytosine (C)</td><td>Pyrimidine (1 ring)</td><td>Guanine (G)</td><td>3 hydrogen bonds</td></tr>
+  </table>
+  <div class="highlight">
+    <strong>Chargaff's Rule:</strong> In any DNA sample, %A = %T and %G = %C. G-C pairs have 3 hydrogen bonds (stronger, harder to separate) while A-T pairs have only 2. DNA with high G-C content is more thermally stable.
+  </div>
+
+  <h3>Antiparallel Strands</h3>
+  <p>The two strands run in <strong>antiparallel</strong> directions: one strand runs 5'→3' and the other runs 3'→5'. The 5' end has a free phosphate group; the 3' end has a free hydroxyl (–OH) group. This polarity is critical for replication because DNA polymerase can only synthesise DNA in the <strong>5'→3' direction</strong>.</p>
+
+  <!-- OVERVIEW OF REPLICATION -->
+  <h2>Overview of DNA Replication</h2>
+  <div class="card card-orange">
+    <h3>Semi-Conservative Model</h3>
+    <p>DNA replication is <strong>semi-conservative</strong>: each of the two new double-stranded DNA molecules contains <strong>one original (parental) strand</strong> and <strong>one newly synthesised strand</strong>.</p>
+    <p>This was proven by the <strong>Meselson-Stahl experiment (1958)</strong>:</p>
+    <ol>
+      <li>E. coli were grown for many generations in heavy nitrogen medium (¹⁵N) so DNA was fully labelled heavy.</li>
+      <li>Transferred to light nitrogen (¹⁴N) medium; sampled after 1 and 2 generations.</li>
+      <li>DNA centrifuged in CsCl density gradient:
+        <ul>
+          <li>After 1 generation: ALL DNA at intermediate density (¹⁵N/¹⁴N hybrid) — rules out conservative model.</li>
+          <li>After 2 generations: 50% hybrid + 50% light DNA — confirms semi-conservative model.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+  <div class="highlight">
+    <strong>When does it occur?</strong> DNA replication occurs during the <strong>S phase (Synthesis phase)</strong> of the cell cycle, which is part of interphase. A human cell must replicate ~3 billion base pairs before dividing.
+  </div>
+
+  <!-- KEY ENZYMES -->
+  <h2>Key Enzymes and Proteins</h2>
+  <table>
+    <tr><th>Enzyme / Protein</th><th>Function</th></tr>
+    <tr><td><strong>Helicase</strong></td><td>Unwinds and unzips the double helix by breaking H-bonds between base pairs at the replication fork. Creates the "replication bubble."</td></tr>
+    <tr><td><strong>Topoisomerase</strong></td><td>Relieves torsional strain (supercoiling) ahead of the advancing replication fork by cutting and rejoining DNA strands. Prevents DNA from tangling.</td></tr>
+    <tr><td><strong>Single-Strand Binding Proteins (SSBPs)</strong></td><td>Bind to separated single-stranded DNA and hold the template strands apart, preventing them from re-annealing.</td></tr>
+    <tr><td><strong>Primase</strong></td><td>Synthesises a short RNA primer (3–10 nucleotides) complementary to the template strand. Provides the 3'–OH group that DNA polymerase requires to start synthesis.</td></tr>
+    <tr><td><strong>DNA Polymerase III (Pol III)</strong></td><td>Main replicative enzyme in prokaryotes. Adds new deoxyribonucleotides to the 3' end of the growing chain (5'→3' direction only). Also has 3'→5' proofreading exonuclease activity.</td></tr>
+    <tr><td><strong>DNA Polymerase I (Pol I)</strong></td><td>Removes RNA primers using its 5'→3' exonuclease activity and replaces them with DNA nucleotides.</td></tr>
+    <tr><td><strong>DNA Ligase</strong></td><td>Seals the remaining nicks (breaks) in the sugar-phosphate backbone between Okazaki fragments, creating a continuous strand. Catalyses phosphodiester bond formation.</td></tr>
+    <tr><td><strong>Sliding Clamp (PCNA in eukaryotes)</strong></td><td>Ring-shaped protein that encircles DNA and holds DNA Pol III on the template strand, increasing processivity.</td></tr>
+  </table>
+
+  <!-- STEP BY STEP -->
+  <h2>Step-by-Step Process of DNA Replication</h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div>
+      <strong>Initiation — Origin of Replication</strong><br>
+      Replication begins at specific sequences called <strong>origins of replication (ori)</strong>. Prokaryotes (e.g., E. coli) have a single origin (oriC). Eukaryotes have thousands of origins, allowing simultaneous replication from multiple points. Origin Recognition Complex (ORC) proteins recognise the ori sequence and recruit helicase.
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div>
+      <strong>Unwinding — Replication Fork Formation</strong><br>
+      <strong>Helicase</strong> breaks the hydrogen bonds between base pairs and unwinds the double helix, creating a <strong>replication fork</strong> (Y-shaped structure). Replication is <strong>bidirectional</strong> — two replication forks travel in opposite directions away from the origin. SSBPs stabilise the single-stranded regions, and topoisomerase relieves tension ahead.
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div>
+      <strong>Priming</strong><br>
+      <strong>Primase</strong> synthesises a short RNA primer (~10 nucleotides) complementary to the template strand at each replication point. This provides the free 3'–OH group that DNA polymerase III requires to add nucleotides. Without a primer, DNA polymerase cannot begin synthesis from scratch.
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div>
+      <strong>Elongation — DNA Synthesis</strong><br>
+      DNA Polymerase III adds free deoxyribonucleoside triphosphates (dNTPs) complementary to the template strand. Energy is released as two phosphate groups (pyrophosphate, PPᵢ) are cleaved from each incoming dNTP, driving the reaction forward. Synthesis proceeds only in the <strong>5'→3' direction</strong>:
+      <ul style="margin-top:8px">
+        <li><strong>Leading strand:</strong> Template runs 3'→5', so new strand is synthesised continuously toward the replication fork. Only one primer needed.</li>
+        <li><strong>Lagging strand:</strong> Template runs 5'→3', so synthesis must proceed away from the fork in short segments called <strong>Okazaki fragments</strong> (100–200 bp in eukaryotes; ~1,000–2,000 bp in prokaryotes). Multiple primers needed — one per fragment.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div>
+      <strong>Primer Removal &amp; Gap Filling</strong><br>
+      <strong>DNA Polymerase I</strong> removes each RNA primer using its 5'→3' exonuclease activity and fills the resulting gap with DNA nucleotides, synthesising in the 5'→3' direction using the adjacent Okazaki fragment as a primer. This leaves small nicks (breaks) between fragments.
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">6</div>
+    <div>
+      <strong>Ligation</strong><br>
+      <strong>DNA Ligase</strong> seals the nicks between adjacent DNA segments by forming phosphodiester bonds between the 3'–OH of one fragment and the 5'–phosphate of the next. On the lagging strand this joins all Okazaki fragments into a continuous strand.
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">7</div>
+    <div>
+      <strong>Termination</strong><br>
+      In prokaryotes (circular chromosome): replication forks meet on the opposite side of the circular chromosome; specific termination sequences (Ter) stop replication. In eukaryotes: forks from adjacent origins meet. Topoisomerase II decatenates (unlinks) the daughter chromosomes.
+    </div>
+  </div>
+
+  <!-- LEADING VS LAGGING -->
+  <h2>Leading Strand vs Lagging Strand</h2>
+  <table>
+    <tr><th>Feature</th><th>Leading Strand</th><th>Lagging Strand</th></tr>
+    <tr><td>Template direction</td><td>3'→5'</td><td>5'→3'</td></tr>
+    <tr><td>Synthesis direction</td><td>5'→3' (toward fork)</td><td>5'→3' (away from fork)</td></tr>
+    <tr><td>Type of synthesis</td><td>Continuous</td><td>Discontinuous (Okazaki fragments)</td></tr>
+    <tr><td>Number of primers</td><td>One (at origin)</td><td>Many (one per Okazaki fragment)</td></tr>
+    <tr><td>Okazaki fragments?</td><td>No</td><td>Yes (100–200 bp in eukaryotes)</td></tr>
+    <tr><td>Speed</td><td>Faster (continuous)</td><td>Slower (discontinuous)</td></tr>
+    <tr><td>DNA ligase needed?</td><td>No (no fragments to join)</td><td>Yes (joins Okazaki fragments)</td></tr>
+  </table>
+
+  <div class="diagram-box">
+REPLICATION FORK (bidirectional)
+                        ← Fork moves this way →
+5'────────────────────────────────────────────────3'  PARENTAL
+3'────────────────────────────────────────────────5'  STRANDS
+                         │
+              Origin of replication
+                         │
+LEFT FORK (moving left)           RIGHT FORK (moving right)
+
+Leading strand (top template 3'→5'):       5'─────────────────→  (continuous)
+Lagging strand (bottom template 5'→3'):   ←──── ←──── ←────       (Okazaki fragments)
+                                          frag3 frag2 frag1</div>
+
+  <!-- PROOFREADING -->
+  <h2>Proofreading and DNA Repair</h2>
+  <div class="card card-green">
+    <h3>Proofreading by DNA Polymerase III</h3>
+    <p>DNA Pol III has a built-in <strong>3'→5' exonuclease</strong> (proofreading) activity. After adding each nucleotide, it checks whether the base is correctly paired. If not, it excises the mismatched nucleotide and replaces it with the correct one.</p>
+    <ul>
+      <li>Initial error rate before proofreading: ~1 in 10⁵ base pairs</li>
+      <li>After proofreading: ~1 in 10⁷ base pairs</li>
+      <li>After mismatch repair: ~1 in 10⁹–10¹⁰ base pairs</li>
+    </ul>
+  </div>
+  <div class="card card-blue">
+    <h3>Mismatch Repair (MMR)</h3>
+    <p>After replication, <strong>MutS</strong> proteins scan for mismatches or distortions in the double helix. Once a mismatch is found, <strong>MutL</strong> and <strong>MutH</strong> coordinate excision of the incorrect nucleotide from the newly synthesised strand (identified by the absence of methylation). DNA polymerase fills in the gap, and ligase seals it.</p>
+    <p>Mutations in MMR genes (e.g., MLH1, MSH2) are associated with hereditary colorectal cancer (Lynch syndrome).</p>
+  </div>
+
+  <!-- TELOMERES -->
+  <h2>Telomeres and Telomerase</h2>
+  <div class="card card-red">
+    <h3>The End-Replication Problem</h3>
+    <p>The lagging strand synthesis requires an RNA primer at the very end of the chromosome. When this terminal primer is removed, the gap cannot be filled (there is no upstream 3'–OH to extend from). This means each round of replication shortens the chromosome at its ends.</p>
+  </div>
+  <div class="card">
+    <h3>Telomeres</h3>
+    <p>The ends of linear chromosomes are protected by <strong>telomeres</strong> — repetitive, non-coding DNA sequences. In humans: <strong>5'-TTAGGG-3'</strong> repeated thousands of times (~10,000 bp in young cells). Telomeres act as a "buffer" that gets shorter with each cell division, protecting coding genes.</p>
+    <p>Telomere-binding proteins (shelterin complex) form a protective cap structure (T-loop) that prevents chromosome ends from being recognised as DNA damage.</p>
+  </div>
+  <div class="card card-orange">
+    <h3>Telomerase</h3>
+    <p><strong>Telomerase</strong> is an enzyme complex (reverse transcriptase) that uses its own built-in RNA template to add telomere repeat sequences back to chromosome ends, counteracting shortening.</p>
+    <ul>
+      <li><strong>Active in:</strong> Germ cells (sperm and egg precursors), embryonic stem cells, adult stem cells → maintain telomere length.</li>
+      <li><strong>Inactive in:</strong> Most somatic (body) cells → telomeres shorten with each division.</li>
+      <li><strong>Hayflick limit:</strong> Normal somatic cells can only divide approximately 50–70 times before critically short telomeres trigger permanent cell cycle arrest (senescence) — the Hayflick limit.</li>
+      <li><strong>Cancer connection:</strong> ~85–90% of cancer cells reactivate telomerase → unlimited replication potential (immortalisation). Telomerase inhibitors are an active cancer research target.</li>
+    </ul>
+  </div>
+
+  <!-- PROKARYOTIC VS EUKARYOTIC -->
+  <h2>Prokaryotic vs Eukaryotic DNA Replication</h2>
+  <table>
+    <tr><th>Feature</th><th>Prokaryotic</th><th>Eukaryotic</th></tr>
+    <tr><td>Location</td><td>Cytoplasm (no nucleus)</td><td>Nucleus</td></tr>
+    <tr><td>Chromosome</td><td>Single, circular</td><td>Multiple, linear</td></tr>
+    <tr><td>Origins of replication</td><td>1 (oriC)</td><td>Thousands (multiple per chromosome)</td></tr>
+    <tr><td>Replication speed</td><td>~1,000 bp/second</td><td>~50–100 bp/second per polymerase (but compensated by multiple origins)</td></tr>
+    <tr><td>DNA polymerases</td><td>Pol I, II, III (main: Pol III)</td><td>Pol α, δ, ε (main: Pol δ, ε); plus Pol β for repair</td></tr>
+    <tr><td>Okazaki fragment size</td><td>~1,000–2,000 bp</td><td>~100–200 bp</td></tr>
+    <tr><td>Histones</td><td>No (nucleoid-associated proteins)</td><td>Yes (DNA wrapped around histones; chromatin must be unwound)</td></tr>
+    <tr><td>Telomeres</td><td>Not needed (circular chromosome)</td><td>Yes (linear chromosomes)</td></tr>
+    <tr><td>Time to replicate</td><td>~20–40 minutes (E. coli)</td><td>~8 hours (S phase in human cells)</td></tr>
+  </table>
+
+  <!-- CLINICAL CONNECTIONS -->
+  <h2>Clinical Connections</h2>
+  <div class="two-col">
+    <div class="card card-red">
+      <h3>Cancer</h3>
+      <p>Mutations in cell cycle checkpoint genes (e.g., p53, Rb) allow cells with DNA damage to continue dividing. Reactivation of telomerase provides unlimited replication potential. Many cancer drugs target DNA replication (e.g., cisplatin cross-links DNA; methotrexate inhibits nucleotide synthesis).</p>
+    </div>
+    <div class="card card-blue">
+      <h3>Antiviral Drugs</h3>
+      <p><strong>Nucleoside analogues</strong> mimic dNTPs and are incorporated into viral DNA, but lack the 3'–OH needed for chain extension, causing chain termination. Examples: acyclovir (herpes), zidovudine/AZT (HIV), remdesivir (COVID-19). Selective toxicity: viral polymerases have higher affinity for the drug than human polymerases.</p>
+    </div>
+  </div>
+  <div class="highlight">
+    <strong>PCR (Polymerase Chain Reaction):</strong> A laboratory technique that mimics DNA replication in vitro. Uses heat-stable Taq DNA polymerase, primers, and thermocycling to amplify specific DNA sequences exponentially. Fundamental to diagnostics, forensics, and molecular biology.
+  </div>
+
+  <!-- KEY VOCABULARY -->
+  <h2>Key Vocabulary — 20 Essential Terms</h2>
+  <div class="vocab-grid">
+    <div class="vocab-item"><strong>Replication fork</strong>: Y-shaped region where DNA helix is unwound and new strands are synthesised.</div>
+    <div class="vocab-item"><strong>Semi-conservative</strong>: Each new DNA has one parental strand + one new strand.</div>
+    <div class="vocab-item"><strong>Helicase</strong>: Enzyme that unwinds the double helix by breaking H-bonds.</div>
+    <div class="vocab-item"><strong>Primase</strong>: Enzyme that synthesises the RNA primer needed to start replication.</div>
+    <div class="vocab-item"><strong>RNA primer</strong>: Short RNA sequence providing 3'–OH start point for DNA polymerase.</div>
+    <div class="vocab-item"><strong>DNA Polymerase III</strong>: Main prokaryotic replicative polymerase; adds nucleotides 5'→3'.</div>
+    <div class="vocab-item"><strong>DNA Polymerase I</strong>: Removes RNA primers and replaces with DNA.</div>
+    <div class="vocab-item"><strong>DNA Ligase</strong>: Enzyme that seals nicks by forming phosphodiester bonds.</div>
+    <div class="vocab-item"><strong>Okazaki fragments</strong>: Short DNA segments synthesised on the lagging strand.</div>
+    <div class="vocab-item"><strong>Leading strand</strong>: Strand synthesised continuously toward the replication fork.</div>
+    <div class="vocab-item"><strong>Lagging strand</strong>: Strand synthesised discontinuously in fragments away from fork.</div>
+    <div class="vocab-item"><strong>Topoisomerase</strong>: Relieves supercoiling tension ahead of the replication fork.</div>
+    <div class="vocab-item"><strong>SSBPs</strong>: Single-strand binding proteins; keep template strands apart.</div>
+    <div class="vocab-item"><strong>Origin of replication (ori)</strong>: Specific DNA sequence where replication begins.</div>
+    <div class="vocab-item"><strong>Telomere</strong>: Repetitive DNA at chromosome ends (TTAGGG in humans).</div>
+    <div class="vocab-item"><strong>Telomerase</strong>: Enzyme that adds telomere repeats to chromosome ends.</div>
+    <div class="vocab-item"><strong>Proofreading</strong>: 3'→5' exonuclease activity of DNA Pol III corrects errors during synthesis.</div>
+    <div class="vocab-item"><strong>Mismatch repair</strong>: Post-replication repair mechanism that fixes base-pair mismatches.</div>
+    <div class="vocab-item"><strong>Hayflick limit</strong>: Maximum ~50–70 divisions for normal somatic cells before senescence.</div>
+    <div class="vocab-item"><strong>Meselson-Stahl experiment</strong>: Proved semi-conservative replication using ¹⁵N/¹⁴N density labelling.</div>
+  </div>
+
+</div>
+</body>
+</html>

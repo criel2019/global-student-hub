@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photosynthesis Explained — Light Reactions, Calvin Cycle &amp; More | GlobalStudentHub</title>
+  <meta name="description" content="Complete study guide for photosynthesis: light-dependent reactions, Calvin cycle, chloroplast structure, C3/C4/CAM plants, and factors affecting rate.">
+  <meta name="keywords" content="photosynthesis steps, light reaction dark reaction, chlorophyll, Calvin cycle, ATP NADPH, photosynthesis equation">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f8e9; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #1b5e20; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .hero { background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 60%, #388e3c 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #1b5e20; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #ff6f00; padding-left: 12px; }
+    h3 { color: #2e7d32; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .equation-box { background: #1b5e20; color: #fff; border-radius: 10px; padding: 24px 32px; text-align: center; font-size: 1.5em; font-weight: 700; letter-spacing: 1px; margin: 28px 0; box-shadow: 0 4px 18px rgba(27,94,32,0.25); }
+    .equation-box .label { font-size: .65em; font-weight: 400; margin-top: 8px; opacity: .85; display: block; }
+    .formula-box { background: #e8f5e9; border: 1.5px solid #81c784; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-family: 'Courier New', monospace; font-size: 1.05em; }
+    .card { background: #fff; border-radius: 10px; padding: 22px 26px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #1b5e20; }
+    .card-orange { border-top-color: #ff6f00; }
+    .card-teal { border-top-color: #00796b; }
+    .card-blue { border-top-color: #1565c0; }
+    .step { display: flex; gap: 16px; align-items: flex-start; margin: 14px 0; }
+    .step-num { background: #1b5e20; color: #fff; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: .9em; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .95em; }
+    th { background: #1b5e20; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #dcedc8; }
+    tr:nth-child(even) td { background: #f9fbe7; }
+    .highlight { background: #fff9c4; border-left: 4px solid #ff6f00; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    @media(max-width:640px){ .two-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #e8f5e9; color: #1b5e20; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .misconception { background: #fff3e0; border: 1.5px solid #ff6f00; border-radius: 8px; padding: 14px 18px; margin: 12px 0; }
+    .misconception strong { color: #e65100; }
+    .diagram-box { background: #e8f5e9; border: 2px dashed #81c784; border-radius: 10px; padding: 24px; text-align: center; font-family: monospace; font-size: .93em; margin: 20px 0; white-space: pre; overflow-x: auto; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">🏠 Home</a>
+  <a href="index.html">⚗️ Science Hub</a>
+  <a href="physics.html">Physics</a>
+  <a href="chemistry.html">Chemistry</a>
+  <a href="biology.html">Biology</a>
+</nav>
+
+<div class="hero">
+  <h1>Photosynthesis Explained</h1>
+  <p>Light Reactions, Calvin Cycle, C3/C4/CAM Plants &amp; Everything You Need to Know</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Biology</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Cell Biology</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Plants</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- OVERALL EQUATION -->
+  <h2>The Overall Equation of Photosynthesis</h2>
+  <div class="equation-box">
+    6CO₂ + 6H₂O + Light Energy → C₆H₁₂O₆ + 6O₂
+    <span class="label">Carbon dioxide + Water + Light energy → Glucose + Oxygen</span>
+  </div>
+  <p>This equation summarises the entire process: plants absorb carbon dioxide from the air and water from the soil, then use light energy to synthesise glucose (a sugar used for energy and growth) and release oxygen as a by-product. The process is actually far more complex internally, split into two main stages described below.</p>
+  <div class="highlight">
+    <strong>Key point:</strong> Photosynthesis is an <em>endothermic</em> (energy-absorbing) process — light energy is converted into chemical potential energy stored in glucose. It is the reverse of cellular respiration in broad terms.
+  </div>
+
+  <!-- WHERE IT HAPPENS -->
+  <h2>Where Does Photosynthesis Happen? — The Chloroplast</h2>
+  <div class="card">
+    <h3>Chloroplast Structure</h3>
+    <p>Photosynthesis occurs in <strong>chloroplasts</strong>, organelles found mainly in the mesophyll cells of plant leaves. Key structural components:</p>
+    <ul>
+      <li><strong>Outer membrane &amp; inner membrane:</strong> Double-membrane envelope that controls what enters and exits the chloroplast.</li>
+      <li><strong>Thylakoids:</strong> Flattened, disc-like membrane sacs stacked into columns. The thylakoid <em>membrane</em> is where the light-dependent reactions occur. It contains chlorophyll, photosystems, and the electron transport chain.</li>
+      <li><strong>Grana (singular: granum):</strong> Stacks of thylakoids, typically 10–20 thylakoids per granum. Connected to each other by lamellae (stroma lamellae). Grana maximise surface area for light absorption.</li>
+      <li><strong>Stroma:</strong> The fluid-filled space surrounding the thylakoids inside the chloroplast. Contains enzymes, DNA, ribosomes, and starch granules. The Calvin cycle (light-independent reactions) takes place here.</li>
+      <li><strong>Lumen (thylakoid lumen):</strong> The inner space inside a thylakoid. H⁺ ions accumulate here during the light reactions, creating a proton gradient used to make ATP.</li>
+    </ul>
+  </div>
+
+  <!-- LIGHT-DEPENDENT REACTIONS -->
+  <h2>Stage 1: Light-Dependent Reactions (Thylakoid Membrane)</h2>
+  <p>The light-dependent reactions require direct light. They occur on the <strong>thylakoid membrane</strong> and produce ATP, NADPH, and O₂.</p>
+
+  <h3>Chlorophyll and Light Absorption</h3>
+  <div class="card card-orange">
+    <p><strong>Chlorophyll</strong> is the primary pigment responsible for absorbing light. There are two main types in plants:</p>
+    <ul>
+      <li><strong>Chlorophyll a:</strong> Absorbs light mainly at 430 nm (blue-violet) and 662 nm (red). Directly involved in the light reactions. Appears blue-green.</li>
+      <li><strong>Chlorophyll b:</strong> Absorbs at 453 nm (blue) and 642 nm (red-orange). Acts as an accessory pigment, widening the range of absorbed wavelengths and passing energy to chlorophyll a. Appears yellow-green.</li>
+      <li><strong>Carotenoids (carotene + xanthophyll):</strong> Accessory pigments absorbing blue-green wavelengths (400–500 nm). Also protect against photooxidative damage.</li>
+    </ul>
+    <p>Plants appear <strong>green</strong> because chlorophyll reflects and transmits green wavelengths (~500–560 nm) rather than absorbing them.</p>
+  </div>
+
+  <h3>Photosystem II (PSII) — Water Splitting &amp; Electron Release</h3>
+  <div class="step"><div class="step-num">1</div><div>Light hits the <strong>P680 reaction centre</strong> (chlorophyll absorbing at 680 nm) in PSII. Electrons in chlorophyll are excited to a higher energy level.</div></div>
+  <div class="step"><div class="step-num">2</div><div><strong>Photolysis of water:</strong> 2H₂O → 4H⁺ + 4e⁻ + O₂. The excited electrons in P680 are replaced by electrons from water splitting. This is the source of all oxygen released during photosynthesis.</div></div>
+  <div class="step"><div class="step-num">3</div><div>Energised electrons leave PSII and enter the <strong>electron transport chain (ETC)</strong> — a series of protein carriers (plastoquinone, cytochrome b6f complex, plastocyanin).</div></div>
+
+  <div class="formula-box">2H₂O → 4H⁺ + 4e⁻ + O₂  (photolysis — occurs in PSII)</div>
+
+  <h3>Electron Transport Chain &amp; Proton Gradient</h3>
+  <p>As electrons flow along the ETC, they release energy. This energy is used to actively pump <strong>H⁺ ions (protons)</strong> from the stroma into the thylakoid lumen, creating a <strong>proton gradient</strong> (high [H⁺] in lumen, low in stroma).</p>
+
+  <h3>ATP Synthesis — Chemiosmosis</h3>
+  <p>The proton gradient drives H⁺ ions back through <strong>ATP synthase</strong> (also called CF₀CF₁ complex) from the lumen into the stroma — a process called <strong>chemiosmosis</strong>. The flow of protons through ATP synthase drives the phosphorylation of ADP + Pᵢ → <strong>ATP</strong>. This is called <strong>photophosphorylation</strong>.</p>
+
+  <h3>Photosystem I (PSI) — NADPH Production</h3>
+  <div class="step"><div class="step-num">4</div><div>Electrons arriving from the ETC enter <strong>PSI</strong>, which contains the <strong>P700 reaction centre</strong> (absorbs at 700 nm). Light re-energises these electrons.</div></div>
+  <div class="step"><div class="step-num">5</div><div>The re-energised electrons are passed to <strong>ferredoxin</strong>, then to <strong>NADP⁺ reductase</strong>, reducing NADP⁺ to <strong>NADPH</strong>.</div></div>
+
+  <div class="formula-box">NADP⁺ + H⁺ + 2e⁻ → NADPH  (occurs at PSI)</div>
+
+  <div class="card card-teal">
+    <h3>Products of Light-Dependent Reactions</h3>
+    <ul>
+      <li><strong>ATP</strong> — energy currency, used in the Calvin cycle</li>
+      <li><strong>NADPH</strong> — reducing agent, used in the Calvin cycle</li>
+      <li><strong>O₂</strong> — released as a by-product of water splitting (photolysis)</li>
+    </ul>
+  </div>
+
+  <!-- CALVIN CYCLE -->
+  <h2>Stage 2: Light-Independent Reactions — The Calvin Cycle (Stroma)</h2>
+  <p>Also called the <strong>dark reactions</strong> (though they do not require darkness — just do not directly require light), the Calvin cycle occurs in the <strong>stroma</strong> using the ATP and NADPH produced by the light reactions.</p>
+
+  <h3>Phase 1: Carbon Fixation</h3>
+  <div class="step"><div class="step-num">1</div><div><strong>CO₂ fixation:</strong> One molecule of CO₂ combines with one molecule of <strong>RuBP (ribulose-1,5-bisphosphate)</strong>, a 5-carbon compound. The enzyme <strong>RuBisCO</strong> (ribulose-1,5-bisphosphate carboxylase/oxygenase) catalyses this reaction. The unstable 6-carbon intermediate immediately splits into <strong>two 3-carbon molecules of 3-PGA</strong> (3-phosphoglycerate).</div></div>
+  <div class="formula-box">CO₂ + RuBP (C5)  →[RuBisCO]→  2 × 3-PGA (C3)</div>
+
+  <h3>Phase 2: Reduction</h3>
+  <div class="step"><div class="step-num">2</div><div>Each 3-PGA is phosphorylated by <strong>ATP</strong> and reduced by <strong>NADPH</strong> to produce <strong>G3P (glyceraldehyde-3-phosphate)</strong>, a 3-carbon sugar. This is the first carbohydrate produced in photosynthesis.</div></div>
+  <div class="formula-box">3-PGA + ATP + NADPH → G3P + ADP + NADP⁺ + Pᵢ</div>
+  <p>For every 3 CO₂ molecules that enter the cycle, 6 G3P are made. <strong>1 G3P leaves</strong> the cycle (net gain used to build glucose and other organic molecules); the remaining <strong>5 G3P</strong> are used to regenerate RuBP.</p>
+
+  <h3>Phase 3: Regeneration of RuBP</h3>
+  <div class="step"><div class="step-num">3</div><div>5 molecules of G3P use <strong>3 ATP</strong> to be rearranged and phosphorylated back into <strong>3 RuBP</strong> molecules (C5). This regeneration allows the cycle to continue.</div></div>
+  <div class="formula-box">5 G3P + 3 ATP → 3 RuBP + 3 ADP + 3 Pᵢ</div>
+
+  <div class="card card-orange">
+    <h3>Calvin Cycle — Overall Summary (per 3 CO₂)</h3>
+    <p><strong>Inputs:</strong> 3 CO₂, 9 ATP, 6 NADPH, 3 H₂O</p>
+    <p><strong>Outputs:</strong> 1 G3P (net), 9 ADP + 9 Pᵢ, 6 NADP⁺, 3 H₂O</p>
+    <p><strong>Two G3P molecules</strong> combine to eventually form one glucose (C₆H₁₂O₆). So <em>6 turns</em> of the Calvin cycle are needed per glucose molecule.</p>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <h2>Light Reactions vs Calvin Cycle — Comparison Table</h2>
+  <table>
+    <tr><th>Feature</th><th>Light-Dependent Reactions</th><th>Calvin Cycle (Light-Independent)</th></tr>
+    <tr><td>Location</td><td>Thylakoid membrane</td><td>Stroma of chloroplast</td></tr>
+    <tr><td>Requires light?</td><td>Yes, directly</td><td>Not directly (but needs ATP &amp; NADPH from light reactions)</td></tr>
+    <tr><td>Inputs</td><td>H₂O, ADP, NADP⁺, light</td><td>CO₂, ATP, NADPH</td></tr>
+    <tr><td>Outputs</td><td>ATP, NADPH, O₂</td><td>G3P (→ glucose), ADP, NADP⁺</td></tr>
+    <tr><td>Key enzymes</td><td>ATP synthase, NADP⁺ reductase</td><td>RuBisCO, phosphoglycerate kinase</td></tr>
+    <tr><td>Purpose</td><td>Convert light energy → chemical energy (ATP, NADPH)</td><td>Fix CO₂ into organic molecules using ATP &amp; NADPH</td></tr>
+  </table>
+
+  <!-- FACTORS AFFECTING RATE -->
+  <h2>Factors Affecting the Rate of Photosynthesis</h2>
+  <p>The rate of photosynthesis is controlled by <strong>limiting factors</strong> — whichever factor is in shortest supply will limit the overall rate.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Light Intensity</h3>
+      <p>As light intensity increases, rate of photosynthesis increases (more photons → more excitation of chlorophyll). However, above a saturation point, further increases have no effect — another factor becomes limiting. Graph shows a plateau.</p>
+    </div>
+    <div class="card">
+      <h3>CO₂ Concentration</h3>
+      <p>CO₂ is the substrate for the Calvin cycle. Increasing CO₂ (up to ~0.1%) increases the rate of photosynthesis as RuBisCO has more substrate. Normal atmospheric CO₂ (~0.04%) is often a limiting factor.</p>
+    </div>
+    <div class="card">
+      <h3>Temperature</h3>
+      <p>Affects enzyme activity (RuBisCO and others). Increasing temperature from 0°C–35°C roughly doubles the rate for every 10°C rise (Q10 rule). Above optimal (~35°C for most plants), enzymes denature and rate drops sharply. Light reactions are less temperature-sensitive.</p>
+    </div>
+    <div class="card">
+      <h3>Water Availability</h3>
+      <p>Water is a raw material for the light reactions (photolysis). Water stress causes stomata to close, reducing CO₂ entry. Severe water deficit reduces the rate significantly and can cause wilting.</p>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Compensation Point:</strong> The light intensity at which the rate of photosynthesis exactly equals the rate of respiration — net gas exchange = 0. Below this point, respiration exceeds photosynthesis (net CO₂ release). Above it, photosynthesis exceeds respiration (net CO₂ uptake and O₂ output). Shade plants have a lower compensation point than sun plants.
+  </div>
+
+  <!-- C3 C4 CAM -->
+  <h2>C3, C4, and CAM Plants</h2>
+  <p>Plants have evolved different strategies to deal with the problem of <strong>photorespiration</strong> — the wasteful process where RuBisCO binds O₂ instead of CO₂ (especially in hot, dry conditions).</p>
+
+  <table>
+    <tr><th>Type</th><th>First Product</th><th>Examples</th><th>CO₂ fixation location/time</th><th>Advantages</th></tr>
+    <tr><td><strong>C3</strong></td><td>3-PGA (3-carbon)</td><td>Wheat, rice, most trees</td><td>Mesophyll cells, daytime</td><td>Simple, efficient in cool/moist climates</td></tr>
+    <tr><td><strong>C4</strong></td><td>Oxaloacetate (4-carbon)</td><td>Corn (maize), sugarcane, sorghum</td><td>Mesophyll → bundle sheath cells</td><td>Minimises photorespiration; efficient in hot/sunny climates</td></tr>
+    <tr><td><strong>CAM</strong></td><td>Oxaloacetate → malate stored overnight</td><td>Cacti, agave, pineapple, succulents</td><td>CO₂ fixed at night, Calvin cycle in day</td><td>Stomata closed in day → water conservation; ideal for deserts</td></tr>
+  </table>
+
+  <div class="card card-blue">
+    <h3>C4 Mechanism — Key Details</h3>
+    <ul>
+      <li>CO₂ first fixed in <strong>mesophyll cells</strong> by enzyme <strong>PEP carboxylase</strong> (much higher affinity for CO₂ than RuBisCO, no O₂ fixation).</li>
+      <li>Forms <strong>oxaloacetate (OAA, 4C)</strong> → converted to <strong>malate</strong> → transported to <strong>bundle sheath cells</strong>.</li>
+      <li>In bundle sheath cells, malate releases CO₂ → enters the Calvin cycle normally via RuBisCO.</li>
+      <li>This CO₂ pump concentrates CO₂ around RuBisCO, effectively eliminating photorespiration.</li>
+    </ul>
+  </div>
+
+  <!-- PHOTOSYNTHESIS VS RESPIRATION TABLE -->
+  <h2>Photosynthesis vs Cellular Respiration — Comparison</h2>
+  <table>
+    <tr><th>Feature</th><th>Photosynthesis</th><th>Cellular Respiration</th></tr>
+    <tr><td>Purpose</td><td>Store energy in glucose</td><td>Release energy from glucose</td></tr>
+    <tr><td>Location</td><td>Chloroplasts (plants)</td><td>Cytoplasm + mitochondria</td></tr>
+    <tr><td>Reactants</td><td>CO₂ + H₂O + light energy</td><td>C₆H₁₂O₆ + O₂</td></tr>
+    <tr><td>Products</td><td>C₆H₁₂O₆ + O₂</td><td>CO₂ + H₂O + ATP</td></tr>
+    <tr><td>Gas exchange</td><td>Takes in CO₂, releases O₂</td><td>Takes in O₂, releases CO₂</td></tr>
+    <tr><td>Energy type</td><td>Endothermic (absorbs light)</td><td>Exothermic (releases chemical energy as ATP)</td></tr>
+    <tr><td>Occurs in</td><td>Plants, algae, cyanobacteria</td><td>All living organisms</td></tr>
+    <tr><td>Time</td><td>Requires light</td><td>Continuous (day and night)</td></tr>
+  </table>
+
+  <!-- LAB EXPERIMENT -->
+  <h2>Lab Experiments — Measuring Photosynthesis Rate</h2>
+  <div class="card">
+    <h3>Floating Leaf Disk Method (Most Common)</h3>
+    <ol>
+      <li>Cut leaf disks with a cork borer; use a syringe to remove air from leaf disks (they sink).</li>
+      <li>Place sinking disks in a sodium bicarbonate solution (CO₂ source) under a lamp.</li>
+      <li>As photosynthesis produces O₂, disks gradually float. Measure time for 50% of disks to float.</li>
+      <li>Vary light intensity, colour of light, CO₂ concentration, or temperature.</li>
+      <li><strong>Result:</strong> Higher light intensity → disks float faster → faster rate of photosynthesis.</li>
+    </ol>
+    <p><strong>Why NaHCO₃?</strong> It provides a constant supply of dissolved CO₂ so CO₂ concentration is not the limiting factor during the experiment.</p>
+  </div>
+  <div class="card card-orange">
+    <h3>Other Methods</h3>
+    <ul>
+      <li><strong>O₂ gas sensor:</strong> Sealed container with aquatic plant (e.g., Elodea/Cabomba), measure O₂ increase over time.</li>
+      <li><strong>Counting bubbles:</strong> Simple but inaccurate — count bubbles per minute from submerged aquatic plant.</li>
+      <li><strong>CO₂ uptake (IRGA):</strong> Infrared gas analyser measures decrease in CO₂ concentration.</li>
+      <li><strong>Chromatography:</strong> Separate and identify photosynthetic pigments from leaf extracts.</li>
+    </ul>
+  </div>
+
+  <!-- COMMON EXAM QUESTIONS -->
+  <h2>Common Exam Questions and Misconceptions</h2>
+
+  <div class="misconception">
+    <strong>Misconception 1:</strong> "Plants only photosynthesise during the day and only respire at night."<br>
+    <strong>Correction:</strong> Plants respire 24 hours a day. During the day, photosynthesis rate exceeds respiration, so there is a net uptake of CO₂. At night, only respiration occurs.
+  </div>
+  <div class="misconception">
+    <strong>Misconception 2:</strong> "The Calvin cycle is the 'dark reaction' so it happens in the dark."<br>
+    <strong>Correction:</strong> The Calvin cycle can occur in light or dark but depends on ATP and NADPH produced by light reactions. Without ongoing light, the ATP/NADPH supply runs out and the Calvin cycle stops.
+  </div>
+  <div class="misconception">
+    <strong>Misconception 3:</strong> "Oxygen produced in photosynthesis comes from CO₂."<br>
+    <strong>Correction:</strong> Confirmed by isotope labelling experiments — O₂ comes from <strong>water</strong> (photolysis in PSII), not from CO₂.
+  </div>
+  <div class="misconception">
+    <strong>Misconception 4:</strong> "Plants get their mass/energy from the soil."<br>
+    <strong>Correction:</strong> The majority of a plant's dry mass (~95%) comes from <strong>carbon from CO₂</strong> in the air, not from minerals or water in the soil.
+  </div>
+
+  <h3>Common Exam Questions</h3>
+  <ol>
+    <li><strong>Q:</strong> State the two stages of photosynthesis and where each occurs.<br><em>A: Light-dependent reactions (thylakoid membrane); light-independent reactions/Calvin cycle (stroma).</em></li>
+    <li><strong>Q:</strong> What is the role of NADPH in photosynthesis?<br><em>A: Electron and hydrogen carrier; provides reducing power to convert 3-PGA to G3P in the Calvin cycle.</em></li>
+    <li><strong>Q:</strong> Why does photosynthesis rate plateau at high light intensity?<br><em>A: Another factor becomes limiting (usually CO₂ concentration or temperature); all reaction centres are saturated.</em></li>
+    <li><strong>Q:</strong> What enzyme catalyses carbon fixation? Why is it important?<br><em>A: RuBisCO; it is the most abundant enzyme on Earth and responsible for fixing the majority of carbon on the planet.</em></li>
+    <li><strong>Q:</strong> Explain why C4 plants are more efficient than C3 plants in hot conditions.<br><em>A: PEP carboxylase in mesophyll cells concentrates CO₂ in bundle sheath cells around RuBisCO, preventing photorespiration.</em></li>
+  </ol>
+
+  <!-- SUMMARY DIAGRAM -->
+  <h2>Summary Diagram (Text-Based)</h2>
+  <div class="diagram-box">
+CHLOROPLAST
+─────────────────────────────────────────────────────────
+THYLAKOID MEMBRANE          │  STROMA
+                             │
+LIGHT REACTIONS              │  CALVIN CYCLE
+                             │
+H₂O  →[PSII/P680]           │  CO₂ + RuBP ──[RuBisCO]──→ 2 × 3-PGA
+  ↓   + LIGHT                │      ↑                           ↓
+ O₂ + H⁺ + e⁻               │      │                     ATP + NADPH
+      ↓                      │  3 RuBP ← 5 G3P               ↓
+   ETC (proton pump)         │      ↑         ←─────── G3P
+      ↓ (H⁺ gradient)        │      └─── ATP ──┘          ↓ (1 G3P NET)
+  ATP SYNTHASE → ATP         │                          GLUCOSE
+      ↓                      │
+[PSI/P700] + LIGHT           │
+      ↓                      │
+  NADP⁺ → NADPH              │
+                             │
+OUTPUTS: ATP, NADPH, O₂      │  OUTPUT: G3P → Glucose, starch, etc.
+─────────────────────────────────────────────────────────</div>
+
+  <div class="card" style="border-top:4px solid #ff6f00; margin-top:32px;">
+    <h3>Key Vocabulary Summary</h3>
+    <ul>
+      <li><strong>Photosynthesis:</strong> Process of converting light energy into chemical energy stored as glucose.</li>
+      <li><strong>Chlorophyll:</strong> Green pigment that absorbs light for photosynthesis.</li>
+      <li><strong>Thylakoid:</strong> Membrane-bound sac in chloroplast where light reactions occur.</li>
+      <li><strong>Stroma:</strong> Fluid interior of chloroplast; site of Calvin cycle.</li>
+      <li><strong>ATP (adenosine triphosphate):</strong> Universal energy currency of cells.</li>
+      <li><strong>NADPH:</strong> Electron/hydrogen carrier; reducing agent in Calvin cycle.</li>
+      <li><strong>Photolysis:</strong> Splitting of water by light energy in PSII.</li>
+      <li><strong>RuBisCO:</strong> Enzyme that fixes CO₂ onto RuBP in the Calvin cycle.</li>
+      <li><strong>G3P:</strong> Glyceraldehyde-3-phosphate; the first stable carbohydrate output of the Calvin cycle.</li>
+      <li><strong>RuBP:</strong> Ribulose-1,5-bisphosphate; the 5-carbon CO₂ acceptor molecule in the Calvin cycle.</li>
+      <li><strong>Chemiosmosis:</strong> Flow of H⁺ ions through ATP synthase to generate ATP.</li>
+      <li><strong>Photorespiration:</strong> Wasteful process where RuBisCO fixes O₂ instead of CO₂ (worse in hot conditions).</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>

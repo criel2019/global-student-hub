@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Probability and Combinatorics — Complete Guide with Examples | GlobalStudentHub</title>
+  <meta name="description" content="Complete probability guide: basic probability, independent/dependent events, conditional probability, Bayes' theorem, permutations, combinations, binomial distribution, and more.">
+  <meta name="keywords" content="probability rules, combinations permutations, how to calculate probability, conditional probability, binomial probability, nCr formula">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;color:#212121;line-height:1.75}
+    .container{max-width:920px;margin:0 auto;padding:24px 16px}
+    h1{color:#1a237e;font-size:2em;margin-bottom:8px}
+    h2{color:#1a237e;font-size:1.4em;margin:32px 0 12px;border-bottom:2px solid #1a237e;padding-bottom:6px}
+    h3{color:#ff6f00;font-size:1.1em;margin:18px 0 8px}
+    p{margin-bottom:12px}
+    .formula-box{background:#e8eaf6;border:2px solid #1a237e;border-radius:8px;padding:16px 24px;text-align:center;font-size:1.25em;font-weight:700;margin:14px 0;color:#1a237e}
+    .example-box{background:#e8f5e9;border-left:4px solid #2e7d32;border-radius:0 6px 6px 0;padding:14px 18px;margin:14px 0}
+    .step-box{background:#f9f9f9;border-left:4px solid #1a237e;border-radius:0 6px 6px 0;padding:14px 18px;margin:10px 0}
+    .note{background:#fff3e0;border-left:4px solid #ff6f00;padding:12px 16px;margin:12px 0;border-radius:0 6px 6px 0}
+    table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.93em}
+    th{background:#1a237e;color:#fff;padding:9px 10px;text-align:center}
+    td{padding:8px 10px;border-bottom:1px solid #ddd;text-align:center}
+    tr:nth-child(even){background:#f0f0f0}
+    .calc-box{background:#fff;border:2px solid #1a237e;border-radius:10px;padding:22px;margin:20px 0}
+    .calc-box label{display:block;margin:8px 0 4px;font-weight:600}
+    .calc-box input{padding:7px 11px;border:1px solid #aaa;border-radius:5px;font-size:1em;width:130px}
+    .calc-box button{background:#ff6f00;color:#fff;border:none;border-radius:6px;padding:10px 22px;font-size:1em;cursor:pointer;margin-top:10px;margin-right:8px}
+    .calc-box button:hover{background:#e65100}
+    .calc-result{margin-top:12px;font-size:1.05em;color:#1a237e;background:#e8eaf6;padding:12px;border-radius:6px;display:none}
+    .practice-list{counter-reset:practice}
+    .practice-item{counter-increment:practice;background:#fff;border-radius:8px;padding:13px 17px;margin:9px 0;border:1px solid #ddd}
+    .practice-item::before{content:"Q" counter(practice) ". ";font-weight:700;color:#1a237e}
+    .answer{background:#e8f5e9;border-left:3px solid #2e7d32;padding:8px 12px;margin-top:8px;border-radius:0 4px 4px 0;font-size:.92em}
+    details summary{cursor:pointer;color:#2e7d32;font-weight:600}
+    ul{margin:8px 0 8px 22px}
+    li{margin-bottom:5px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:600px){.grid-2{grid-template-columns:1fr}}
+    .tree-box{background:#fff;border:2px solid #1a237e;border-radius:8px;padding:16px;margin:14px 0;font-family:monospace;font-size:.93em;overflow-x:auto}
+    .venn-box{background:#e8eaf6;border-radius:8px;padding:16px;margin:14px 0;text-align:center}
+    .highlight{background:#fff176;padding:2px 6px;border-radius:3px}
+    .pv-table{border:2px solid #1a237e;border-radius:8px;overflow:hidden}
+    .pv-table th{background:#1a237e;color:#fff}
+    .pv-table td{border:1px solid #c5cae9}
+  </style>
+</head>
+<body>
+<nav style="background:#1a237e;padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+  <a href="../index.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">🏠 Home</a>
+  <a href="index.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">📐 Math Hub</a>
+  <a href="quadratic.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Quadratic</a>
+  <a href="trigonometry.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Trigonometry</a>
+  <a href="calculus.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Calculus</a>
+  <a href="statistics.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Statistics</a>
+</nav>
+
+<div class="container">
+  <h1>Probability &amp; Combinatorics</h1>
+  <p style="color:#555;font-size:1.05em">From basic probability rules to Bayes' Theorem, permutations, combinations, and real-world applications.</p>
+
+  <!-- SECTION 1: BASIC PROBABILITY -->
+  <h2>1. Basic Probability</h2>
+
+  <div class="formula-box">P(event) = Number of favorable outcomes / Total number of outcomes</div>
+
+  <h3>Key Vocabulary</h3>
+  <ul>
+    <li><strong>Experiment:</strong> any process with a random outcome (e.g., rolling a die)</li>
+    <li><strong>Sample space (S):</strong> the set of ALL possible outcomes</li>
+    <li><strong>Event (A):</strong> a subset of the sample space (one or more outcomes)</li>
+    <li><strong>Outcome:</strong> a single result of an experiment</li>
+  </ul>
+
+  <h3>Fundamental Rules</h3>
+  <div class="grid-2">
+    <div class="step-box">
+      P(impossible event) = 0<br>
+      P(certain event) = 1<br>
+      0 ≤ P(A) ≤ 1 for any event A<br>
+      Sum of all outcomes = 1
+    </div>
+    <div class="step-box">
+      Odds for A = P(A) / P(A')<br>
+      Odds against A = P(A') / P(A)<br>
+      Odds of 3:1 means P(A) = 3/4
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>5 Basic Examples</h3>
+    <div class="step-box">
+      <strong>Coin flip:</strong> S = {H, T}. P(Heads) = 1/2 = <strong>0.5</strong><br><br>
+      <strong>One die:</strong> S = {1,2,3,4,5,6}. P(rolling 3) = 1/6 ≈ <strong>0.167</strong><br><br>
+      <strong>Card from standard deck:</strong> P(Ace) = 4/52 = 1/13 ≈ <strong>0.077</strong><br><br>
+      <strong>Ball from bag:</strong> 3 red, 5 blue, 2 green (10 total). P(red) = 3/10 = <strong>0.3</strong><br><br>
+      <strong>Rolling prime:</strong> Primes on a die: {2, 3, 5}. P(prime) = 3/6 = <strong>1/2</strong>
+    </div>
+  </div>
+
+  <!-- SECTION 2: TYPES OF EVENTS -->
+  <h2>2. Types of Events</h2>
+
+  <h3>Independent Events</h3>
+  <div class="formula-box">P(A and B) = P(A) × P(B)</div>
+  <p>Two events are <strong>independent</strong> if the occurrence of one does not affect the probability of the other.</p>
+
+  <div class="example-box">
+    <h3>Independent Event Examples</h3>
+    <div class="step-box">
+      <strong>Two coin flips:</strong> P(H then H) = 1/2 × 1/2 = <strong>1/4</strong><br><br>
+      <strong>Roll a die and flip a coin:</strong> P(6 and heads) = 1/6 × 1/2 = <strong>1/12</strong><br><br>
+      <strong>Three dice all show 1:</strong> (1/6)³ = 1/216 ≈ <strong>0.0046</strong>
+    </div>
+  </div>
+
+  <h3>Dependent Events</h3>
+  <div class="formula-box">P(A and B) = P(A) × P(B|A)</div>
+  <p>P(B|A) means "probability of B GIVEN that A has occurred." When you draw without replacement, events are dependent.</p>
+
+  <div class="example-box">
+    <h3>Dependent Event Examples</h3>
+    <div class="step-box">
+      <strong>Draw 2 aces from a deck (no replacement):</strong><br>
+      P(1st ace) = 4/52. After removing one ace: P(2nd ace | 1st ace) = 3/51<br>
+      P(two aces) = 4/52 × 3/51 = 12/2652 = <strong>1/221 ≈ 0.0045</strong><br><br>
+      <strong>Bag: 3 red, 7 blue. Draw 2 red without replacement:</strong><br>
+      P = 3/10 × 2/9 = 6/90 = <strong>1/15</strong>
+    </div>
+  </div>
+
+  <h3>Mutually Exclusive Events</h3>
+  <div class="formula-box">P(A or B) = P(A) + P(B) &nbsp;&nbsp; [when A and B cannot both happen]</div>
+
+  <div class="example-box">
+    <div class="step-box">
+      <strong>Rolling a 2 or 5 on one die:</strong> P = 1/6 + 1/6 = <strong>2/6 = 1/3</strong><br>
+      <strong>Drawing a heart or a club:</strong> P = 13/52 + 13/52 = <strong>26/52 = 1/2</strong>
+    </div>
+  </div>
+
+  <h3>Non-Mutually Exclusive Events (Addition Rule)</h3>
+  <div class="formula-box">P(A or B) = P(A) + P(B) − P(A and B)</div>
+
+  <div class="example-box">
+    <h3>Example — Cards</h3>
+    <p>Drawing a card: P(King or Heart)?</p>
+    <div class="step-box">
+      P(King) = 4/52 &nbsp; P(Heart) = 13/52 &nbsp; P(King AND Heart) = 1/52 (King of Hearts)<br>
+      P(King or Heart) = 4/52 + 13/52 − 1/52 = <strong>16/52 = 4/13</strong>
+    </div>
+  </div>
+
+  <h3>Complementary Events</h3>
+  <div class="formula-box">P(A') = 1 − P(A)</div>
+
+  <div class="example-box">
+    <div class="step-box">
+      P(at least one head in 3 flips) = 1 − P(no heads) = 1 − (1/2)³ = 1 − 1/8 = <strong>7/8</strong><br>
+      P(at least one 6 in 4 rolls) = 1 − P(no 6) = 1 − (5/6)⁴ = 1 − 625/1296 = <strong>671/1296 ≈ 0.518</strong>
+    </div>
+  </div>
+
+  <!-- SECTION 3: CONDITIONAL PROBABILITY -->
+  <h2>3. Conditional Probability</h2>
+
+  <div class="formula-box">P(A|B) = P(A ∩ B) / P(B)</div>
+  <p>Read as: "the probability of A, given that B has already occurred."</p>
+
+  <div class="example-box">
+    <h3>Example — Cards</h3>
+    <p>A card is drawn. Given it is a face card (J, Q, K), what is the probability it's a Queen?</p>
+    <div class="step-box">
+      P(Queen ∩ face card) = P(Queen) = 4/52 (all queens are face cards)<br>
+      P(face card) = 12/52<br>
+      P(Queen | face card) = (4/52) / (12/52) = 4/12 = <strong>1/3</strong>
+    </div>
+  </div>
+
+  <h3>Bayes' Theorem</h3>
+  <div class="formula-box" style="font-size:1.05em">P(A|B) = P(B|A) × P(A) / P(B)</div>
+
+  <div class="example-box">
+    <h3>Medical Test Example (Bayes' Theorem)</h3>
+    <p>A disease affects 1% of the population. A test is 99% accurate (99% sensitivity, 99% specificity). You test positive. What is the probability you actually have the disease?</p>
+    <div class="step-box">
+      Let D = has disease, T+ = positive test.<br>
+      P(D) = 0.01, P(D') = 0.99<br>
+      P(T+|D) = 0.99 (true positive rate)<br>
+      P(T+|D') = 0.01 (false positive rate)<br><br>
+      P(T+) = P(T+|D)×P(D) + P(T+|D')×P(D')<br>
+      = 0.99×0.01 + 0.01×0.99 = 0.0099 + 0.0099 = 0.0198<br><br>
+      P(D|T+) = P(T+|D) × P(D) / P(T+)<br>
+      = (0.99 × 0.01) / 0.0198 = 0.0099 / 0.0198 = <strong>0.5 = 50%</strong><br><br>
+      <span style="color:#c62828">Surprising result: Even with a 99% accurate test, a positive result only means 50% chance of disease when the disease is rare (1%).</span>
+    </div>
+  </div>
+
+  <!-- SECTION 4: COUNTING METHODS -->
+  <h2>4. Counting Methods</h2>
+
+  <h3>Fundamental Counting Principle</h3>
+  <div class="formula-box">If there are m ways to do A and n ways to do B, then there are m × n ways to do both.</div>
+
+  <div class="example-box">
+    <div class="step-box">
+      Outfits: 4 shirts × 3 pants × 2 shoes = <strong>24 combinations</strong><br>
+      License plates (3 letters, 3 digits): 26³ × 10³ = 17,576,000 possible plates
+    </div>
+  </div>
+
+  <h3>Factorials</h3>
+  <div class="formula-box">n! = n × (n−1) × (n−2) × ... × 2 × 1 &nbsp;&nbsp; (0! = 1)</div>
+
+  <div class="example-box">
+    <div class="step-box">
+      0! = 1 (by definition)<br>
+      5! = 5×4×3×2×1 = <strong>120</strong><br>
+      7! = 7×6×5×4×3×2×1 = <strong>5040</strong><br>
+      10! = 3,628,800
+    </div>
+  </div>
+
+  <h3>Permutations — Order Matters</h3>
+  <div class="formula-box">P(n, r) = n! / (n − r)! &nbsp;&nbsp; "Choose r items from n, ORDER matters"</div>
+
+  <div class="example-box">
+    <h3>3 Permutation Examples</h3>
+    <div class="step-box">
+      <strong>Arrange 3 students from 10 for 1st, 2nd, 3rd prize:</strong><br>
+      P(10, 3) = 10! / 7! = 10×9×8 = <strong>720</strong><br><br>
+      <strong>4-digit PIN from digits 0-9 (no repeat):</strong><br>
+      P(10, 4) = 10!/6! = 10×9×8×7 = <strong>5,040</strong><br><br>
+      <strong>Arrange 5 books on a shelf:</strong><br>
+      P(5, 5) = 5! = <strong>120</strong>
+    </div>
+  </div>
+
+  <h3>Combinations — Order Does NOT Matter</h3>
+  <div class="formula-box">C(n, r) = n! / (r! × (n−r)!) &nbsp;&nbsp; also written as ⁿCᵣ or (n choose r)</div>
+
+  <div class="example-box">
+    <h3>3 Combination Examples</h3>
+    <div class="step-box">
+      <strong>Choose 3 students from 10 for a committee:</strong><br>
+      C(10, 3) = 10! / (3! × 7!) = (10×9×8)/(3×2×1) = 720/6 = <strong>120</strong><br><br>
+      <strong>Choose 2 toppings from 8 pizza toppings:</strong><br>
+      C(8, 2) = 8! / (2! × 6!) = (8×7)/2 = 56/2 = <strong>28</strong><br><br>
+      <strong>Lottery: pick 6 from 49:</strong><br>
+      C(49, 6) = 49! / (6! × 43!) = <strong>13,983,816</strong> possible combinations
+    </div>
+  </div>
+
+  <h3>Permutation vs Combination — When to Use Which</h3>
+  <table class="pv-table">
+    <tr><th>Use Permutation P(n,r)</th><th>Use Combination C(n,r)</th></tr>
+    <tr><td>Order matters</td><td>Order doesn't matter</td></tr>
+    <tr><td>Race: 1st, 2nd, 3rd places</td><td>Selecting a committee</td></tr>
+    <tr><td>Arranging letters in a word</td><td>Choosing lottery numbers</td></tr>
+    <tr><td>Creating a PIN code</td><td>Choosing pizza toppings</td></tr>
+    <tr><td>Seating people at a table</td><td>Selecting a team from players</td></tr>
+    <tr><td>Awarding different medals</td><td>Drawing hands in card games</td></tr>
+  </table>
+
+  <!-- SECTION 5: PROBABILITY DISTRIBUTIONS -->
+  <h2>5. Probability Distributions</h2>
+
+  <h3>Binomial Distribution</h3>
+  <div class="formula-box" style="font-size:1.05em">P(X = k) = C(n, k) × p^k × (1−p)^(n−k)</div>
+  <p>Use when: fixed number of trials n, each trial success/fail, probability p is constant, trials are independent.</p>
+
+  <div class="example-box">
+    <h3>Example — Coin flips</h3>
+    <p>Flip a fair coin 5 times. What is the probability of exactly 3 heads?</p>
+    <div class="step-box">
+      n = 5, k = 3, p = 0.5<br>
+      P(X=3) = C(5,3) × (0.5)³ × (0.5)²<br>
+      = 10 × 0.125 × 0.25<br>
+      = 10 × 0.03125<br>
+      = <strong>0.3125 = 31.25%</strong>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Example — Quality control</h3>
+    <p>A factory produces lightbulbs with 10% defect rate. In a batch of 8, what is P(exactly 2 defective)?</p>
+    <div class="step-box">
+      n = 8, k = 2, p = 0.1<br>
+      P(X=2) = C(8,2) × (0.1)² × (0.9)⁶<br>
+      = 28 × 0.01 × 0.531441<br>
+      = <strong>0.1488 ≈ 14.9%</strong>
+    </div>
+  </div>
+
+  <h3>Expected Value (Mean of a Distribution)</h3>
+  <div class="formula-box">E(X) = Σ [x × P(x)]</div>
+
+  <div class="example-box">
+    <h3>Example — Single die roll</h3>
+    <p>What is the expected value of rolling one fair die?</p>
+    <div class="step-box">
+      E(X) = 1×(1/6) + 2×(1/6) + 3×(1/6) + 4×(1/6) + 5×(1/6) + 6×(1/6)<br>
+      = (1+2+3+4+5+6) / 6<br>
+      = 21/6 = <strong>3.5</strong><br><br>
+      This means on average, each roll produces 3.5 (even though you can never roll 3.5!).
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Example — Lottery expected value</h3>
+    <p>A lottery ticket costs $2. Prize: $1,000,000 with probability 1/2,000,000. Find the expected value.</p>
+    <div class="step-box">
+      Win: profit = $1,000,000 − $2 = $999,998 with P = 1/2,000,000<br>
+      Lose: profit = −$2 with P = 1,999,999/2,000,000<br>
+      E = 999,998 × (1/2,000,000) + (−2) × (1,999,999/2,000,000)<br>
+      = 0.4999... − 1.9999... ≈ <strong>−$1.50</strong> (expected loss of $1.50 per ticket)
+    </div>
+  </div>
+
+  <!-- SECTION 6: TREE DIAGRAMS -->
+  <h2>6. Tree Diagrams</h2>
+
+  <div class="tree-box">
+    <strong>Example 1 — Two coin flips:</strong>
+    <pre style="margin-top:10px">
+Start
+├── Heads (1/2)
+│   ├── Heads (1/2) → HH: P = 1/4
+│   └── Tails (1/2) → HT: P = 1/4
+└── Tails (1/2)
+    ├── Heads (1/2) → TH: P = 1/4
+    └── Tails (1/2) → TT: P = 1/4
+
+Total: 4 outcomes, each equally likely (P = 1/4)
+P(at least one H) = 3/4
+    </pre>
+  </div>
+
+  <div class="tree-box">
+    <strong>Example 2 — Drawing from a bag without replacement (3R, 2B):</strong>
+    <pre style="margin-top:10px">
+Start (3R, 2B = 5 total)
+├── Red (3/5)
+│   ├── Red (2/4=1/2) → RR: P = 3/5 × 1/2 = 3/10
+│   └── Blue (2/4=1/2) → RB: P = 3/5 × 1/2 = 3/10
+└── Blue (2/5)
+    ├── Red (3/4)    → BR: P = 2/5 × 3/4 = 6/20 = 3/10
+    └── Blue (1/4)  → BB: P = 2/5 × 1/4 = 2/20 = 1/10
+
+P(same color) = P(RR) + P(BB) = 3/10 + 1/10 = 4/10 = 2/5
+    </pre>
+  </div>
+
+  <!-- SECTION 7: VENN DIAGRAMS -->
+  <h2>7. Venn Diagrams in Probability</h2>
+
+  <div class="venn-box">
+    <p style="font-size:1em;font-weight:600;margin-bottom:8px">Two-Circle Venn Diagram: A ∪ B</p>
+    <pre style="display:inline-block;font-family:monospace">
+  ┌──────────────────────────────┐  S (sample space)
+  │  ┌───────┐   ┌───────┐      │
+  │  │  A    │   │    B  │      │
+  │  │  only ├───┤  only │      │
+  │  │       │A∩B│       │      │
+  │  └───────┘   └───────┘      │
+  │          (neither)          │
+  └──────────────────────────────┘
+    </pre>
+    <p style="font-size:.9em;margin-top:8px">
+      P(A only) = P(A) − P(A∩B) &nbsp;&nbsp;|&nbsp;&nbsp;
+      P(A∪B) = P(A) + P(B) − P(A∩B) &nbsp;&nbsp;|&nbsp;&nbsp;
+      P(neither) = 1 − P(A∪B)
+    </p>
+  </div>
+
+  <div class="example-box">
+    <h3>Example — Sports survey</h3>
+    <p>In a class of 30: 18 play soccer (S), 12 play basketball (B), 5 play both. Find P(neither sport).</p>
+    <div class="step-box">
+      P(S) = 18/30 = 0.6 &nbsp; P(B) = 12/30 = 0.4 &nbsp; P(S∩B) = 5/30<br>
+      P(S or B) = 18/30 + 12/30 − 5/30 = 25/30 = 5/6<br>
+      P(neither) = 1 − 5/6 = <strong>1/6 ≈ 0.167</strong>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Example — Venn diagram from given data</h3>
+    <p>P(A) = 0.5, P(B) = 0.4, P(A∩B) = 0.2. Find P(A|B).</p>
+    <div class="step-box">
+      P(A|B) = P(A∩B) / P(B) = 0.2 / 0.4 = <strong>0.5</strong><br>
+      Interpretation: Knowing B occurred, A happens 50% of the time.
+    </div>
+  </div>
+
+  <!-- SECTION 8: REAL-WORLD APPLICATIONS -->
+  <h2>8. Real-World Applications</h2>
+
+  <h3>Weather Forecasting</h3>
+  <div class="step-box">
+    A "70% chance of rain" means: in similar atmospheric conditions, it rained 70% of the time historically. This is a frequentist probability based on large data samples from weather models.
+  </div>
+
+  <h3>Medical Testing</h3>
+  <div class="step-box">
+    Medical tests use sensitivity (P(positive | disease)) and specificity (P(negative | no disease)). Bayes' theorem adjusts for disease prevalence — rare diseases produce many false positives even with accurate tests (as shown in Section 3).
+  </div>
+
+  <h3>Card Games (Poker)</h3>
+  <div class="step-box">
+    P(Royal Flush) = 4 / C(52,5) = 4 / 2,598,960 ≈ 0.00000154 (about 1 in 650,000)<br>
+    P(any Flush) = (4 × C(13,5)) / C(52,5) = (4 × 1287) / 2,598,960 ≈ 0.00197 (about 0.2%)
+  </div>
+
+  <h3>Lottery Odds</h3>
+  <div class="step-box">
+    Pick 6 numbers from 49: C(49,6) = 13,983,816 combinations → P(jackpot) ≈ 1 in 14 million<br>
+    This is why expected value for most lottery tickets is negative — the house always wins on average.
+  </div>
+
+  <!-- SECTION 9: INTERACTIVE CALCULATOR -->
+  <h2>9. Interactive Probability Calculator</h2>
+  <div class="calc-box">
+    <h3>Combination &amp; Permutation Calculator</h3>
+    <label>n (total items):</label>
+    <input type="number" id="cp-n" placeholder="e.g. 10" min="0" step="1">
+    <label>r (items chosen):</label>
+    <input type="number" id="cp-r" placeholder="e.g. 3" min="0" step="1">
+    <br>
+    <button onclick="calcComb()">C(n,r) — Combination</button>
+    <button onclick="calcPerm()">P(n,r) — Permutation</button>
+    <div class="calc-result" id="cp-result"></div>
+
+    <hr style="margin:18px 0;border:none;border-top:1px solid #ddd">
+    <h3>Coin Flip Probability</h3>
+    <label>Number of flips (n):</label>
+    <input type="number" id="coin-n" placeholder="e.g. 5" min="1" step="1">
+    <label>Exactly k heads:</label>
+    <input type="number" id="coin-k" placeholder="e.g. 3" min="0" step="1">
+    <br>
+    <button onclick="calcCoin()">Calculate P(exactly k heads)</button>
+    <div class="calc-result" id="coin-result"></div>
+
+    <hr style="margin:18px 0;border:none;border-top:1px solid #ddd">
+    <h3>Dice Probability</h3>
+    <label>Roll <input type="number" id="dice-n" placeholder="1" min="1" max="10" style="width:60px"> dice. P(sum = <input type="number" id="dice-sum" placeholder="7" min="2" style="width:60px">)</label>
+    <br>
+    <button onclick="calcDice()">Calculate</button>
+    <div class="calc-result" id="dice-result"></div>
+  </div>
+
+  <!-- SECTION 10: PRACTICE PROBLEMS -->
+  <h2>10. Practice Problems</h2>
+  <div class="practice-list">
+    <div class="practice-item">
+      A bag has 5 red, 3 green, 2 yellow marbles. What is P(green)?
+      <details><summary>Show Answer</summary>
+      <div class="answer">P(green) = 3/10 = <strong>0.3</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Two fair dice are rolled. What is P(sum = 7)?
+      <details><summary>Show Answer</summary>
+      <div class="answer">Favorable pairs: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) = 6 outcomes. Total = 36. P = 6/36 = <strong>1/6</strong></div></details>
+    </div>
+    <div class="practice-item">
+      What is P(not rolling a 6) in one roll?
+      <details><summary>Show Answer</summary>
+      <div class="answer">P(6') = 1 − 1/6 = <strong>5/6</strong></div></details>
+    </div>
+    <div class="practice-item">
+      P(A) = 0.4, P(B) = 0.3, independent. Find P(A and B).
+      <details><summary>Show Answer</summary>
+      <div class="answer">P(A and B) = 0.4 × 0.3 = <strong>0.12</strong></div></details>
+    </div>
+    <div class="practice-item">
+      P(A) = 0.6, P(B) = 0.5, P(A and B) = 0.3. Find P(A or B).
+      <details><summary>Show Answer</summary>
+      <div class="answer">P(A or B) = 0.6 + 0.5 − 0.3 = <strong>0.8</strong></div></details>
+    </div>
+    <div class="practice-item">
+      How many ways can you arrange the letters in "MATH"?
+      <details><summary>Show Answer</summary>
+      <div class="answer">P(4,4) = 4! = <strong>24 ways</strong></div></details>
+    </div>
+    <div class="practice-item">
+      How many 3-person committees can be formed from 7 people?
+      <details><summary>Show Answer</summary>
+      <div class="answer">C(7,3) = 7!/(3!×4!) = (7×6×5)/(3×2×1) = 210/6 = <strong>35</strong></div></details>
+    </div>
+    <div class="practice-item">
+      A coin is flipped 4 times. What is P(all heads)?
+      <details><summary>Show Answer</summary>
+      <div class="answer">(1/2)⁴ = 1/16 = <strong>0.0625</strong></div></details>
+    </div>
+    <div class="practice-item">
+      P(A|B) = 0.6, P(B) = 0.4. Find P(A and B).
+      <details><summary>Show Answer</summary>
+      <div class="answer">P(A∩B) = P(A|B) × P(B) = 0.6 × 0.4 = <strong>0.24</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Find E(X) for a game: win $10 with P=0.3, lose $5 with P=0.7.
+      <details><summary>Show Answer</summary>
+      <div class="answer">E(X) = 10×0.3 + (−5)×0.7 = 3 − 3.5 = <strong>−$0.50</strong> (expected loss of 50 cents per game)</div></details>
+    </div>
+    <div class="practice-item">
+      From a standard deck, cards are drawn with replacement. What is P(two hearts in a row)?
+      <details><summary>Show Answer</summary>
+      <div class="answer">P = 13/52 × 13/52 = (1/4)² = <strong>1/16 = 0.0625</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Without replacement: P(two hearts in a row)?
+      <details><summary>Show Answer</summary>
+      <div class="answer">P = 13/52 × 12/51 = 156/2652 = <strong>1/17 ≈ 0.0588</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Binomial: n=6, p=0.3. Find P(X=2).
+      <details><summary>Show Answer</summary>
+      <div class="answer">C(6,2)×(0.3)²×(0.7)⁴ = 15 × 0.09 × 0.2401 = <strong>0.3241</strong></div></details>
+    </div>
+    <div class="practice-item">
+      A password is 4 digits (0-9), repeated allowed. How many passwords?
+      <details><summary>Show Answer</summary>
+      <div class="answer">10⁴ = <strong>10,000</strong></div></details>
+    </div>
+    <div class="practice-item">
+      In a class of 25, what is the probability that at least 2 students share a birthday? (Famous Birthday Problem — approximate)
+      <details><summary>Show Answer</summary>
+      <div class="answer">P(at least 2 share) = 1 − P(all different) = 1 − (365/365 × 364/365 × ... × 341/365) ≈ <strong>1 − 0.431 = 56.9%</strong><br>Surprisingly likely — more than 50% with just 23 people!</div></details>
+    </div>
+  </div>
+
+  <p style="color:#888;font-size:.88em;margin-top:32px;text-align:center">GlobalStudentHub — Math Study Guides | Probability &amp; Combinatorics</p>
+</div>
+
+<script>
+  function factorial(n) {
+    if (n < 0) return NaN;
+    if (n === 0 || n === 1) return 1;
+    let result = 1;
+    for (let i = 2; i <= n; i++) result *= i;
+    return result;
+  }
+
+  function combination(n, r) {
+    if (r > n || r < 0) return 0;
+    return factorial(n) / (factorial(r) * factorial(n - r));
+  }
+
+  function permutation(n, r) {
+    if (r > n || r < 0) return 0;
+    return factorial(n) / factorial(n - r);
+  }
+
+  function calcComb() {
+    const n = parseInt(document.getElementById('cp-n').value);
+    const r = parseInt(document.getElementById('cp-r').value);
+    const res = document.getElementById('cp-result');
+    if (isNaN(n) || isNaN(r) || n < 0 || r < 0) {
+      res.style.display='block'; res.innerHTML = 'Please enter non-negative integers.'; return;
+    }
+    if (r > n) {
+      res.style.display='block'; res.innerHTML = 'r cannot be greater than n.'; return;
+    }
+    const c = combination(n, r);
+    res.style.display='block';
+    res.innerHTML = `C(${n}, ${r}) = ${n}! / (${r}! × ${n-r}!) = <strong>${c.toLocaleString()}</strong>`;
+  }
+
+  function calcPerm() {
+    const n = parseInt(document.getElementById('cp-n').value);
+    const r = parseInt(document.getElementById('cp-r').value);
+    const res = document.getElementById('cp-result');
+    if (isNaN(n) || isNaN(r) || n < 0 || r < 0) {
+      res.style.display='block'; res.innerHTML = 'Please enter non-negative integers.'; return;
+    }
+    if (r > n) {
+      res.style.display='block'; res.innerHTML = 'r cannot be greater than n.'; return;
+    }
+    const p = permutation(n, r);
+    res.style.display='block';
+    res.innerHTML = `P(${n}, ${r}) = ${n}! / ${n-r}! = <strong>${p.toLocaleString()}</strong>`;
+  }
+
+  function calcCoin() {
+    const n = parseInt(document.getElementById('coin-n').value);
+    const k = parseInt(document.getElementById('coin-k').value);
+    const res = document.getElementById('coin-result');
+    if (isNaN(n) || isNaN(k) || n < 1 || k < 0) {
+      res.style.display='block'; res.innerHTML = 'Please enter valid positive integers.'; return;
+    }
+    if (k > n) {
+      res.style.display='block'; res.innerHTML = 'k cannot exceed n.'; return;
+    }
+    const prob = combination(n, k) * Math.pow(0.5, n);
+    const pct = (prob * 100).toFixed(4);
+    res.style.display='block';
+    res.innerHTML = `P(exactly ${k} heads in ${n} flips) = C(${n},${k}) × (0.5)^${n}<br>= ${combination(n,k)} × ${Math.pow(0.5,n).toFixed(8)} = <strong>${prob.toFixed(6)} (${pct}%)</strong>`;
+  }
+
+  function calcDice() {
+    const numDice = parseInt(document.getElementById('dice-n').value);
+    const target = parseInt(document.getElementById('dice-sum').value);
+    const res = document.getElementById('dice-result');
+    if (isNaN(numDice) || isNaN(target) || numDice < 1 || numDice > 10) {
+      res.style.display='block'; res.innerHTML = 'Please enter 1–10 dice and a target sum.'; return;
+    }
+    if (target < numDice || target > 6 * numDice) {
+      res.style.display='block'; res.innerHTML = `Impossible: sum must be between ${numDice} and ${6*numDice} for ${numDice} dice.`; return;
+    }
+    // Count ways to get target sum with numDice dice using dynamic programming
+    let ways = new Array(6 * numDice + 1).fill(0);
+    ways[0] = 1;
+    for (let d = 0; d < numDice; d++) {
+      let newWays = new Array(6 * numDice + 1).fill(0);
+      for (let s = 0; s <= 6 * numDice; s++) {
+        if (ways[s] === 0) continue;
+        for (let face = 1; face <= 6; face++) {
+          if (s + face <= 6 * numDice) newWays[s + face] += ways[s];
+        }
+      }
+      ways = newWays;
+    }
+    const favorable = ways[target];
+    const total = Math.pow(6, numDice);
+    const prob = favorable / total;
+    res.style.display='block';
+    res.innerHTML = `P(sum = ${target} with ${numDice} dice) = ${favorable} / ${total} = <strong>${(Math.round(prob * 100000)/100000).toFixed(5)} (${(prob*100).toFixed(3)}%)</strong>`;
+  }
+</script>
+</body>
+</html>

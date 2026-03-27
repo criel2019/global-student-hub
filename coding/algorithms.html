@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorting Algorithms Explained — Bubble, Merge, Quick Sort with Code | GlobalStudentHub</title>
+<meta name="description" content="Complete guide to sorting algorithms: Bubble Sort, Insertion Sort, Merge Sort, Quick Sort, Heap Sort with Python code, Big O analysis, and comparison tables.">
+<meta name="keywords" content="sorting algorithms, bubble sort, merge sort, quick sort, Big O notation, binary search, recursion, algorithm tutorial, Python algorithms">
+<meta property="og:title" content="Sorting Algorithms Explained | GlobalStudentHub">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root{--primary:#0d47a1;--accent:#ff6f00}
+body{font-family:'Segoe UI',sans-serif;background:#f5f5f5;color:#222;margin:0}
+nav{background:#0d47a1;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:0.9em;padding:4px 8px;border-radius:4px}
+nav a:hover{background:rgba(255,255,255,0.2)}
+.hero{background:linear-gradient(135deg,#0d47a1,#1976d2);color:#fff;padding:40px 24px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:2em}
+.container{max-width:1100px;margin:0 auto;padding:24px 16px}
+.section{background:#fff;border-radius:8px;padding:24px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.section h2{color:#0d47a1;border-bottom:3px solid #ff6f00;padding-bottom:8px;margin-top:0}
+.section h3{color:#333;margin-top:20px}
+pre{background:#1e1e1e;color:#d4d4d4;padding:16px;border-radius:8px;overflow-x:auto;font-size:0.88em;line-height:1.6;margin:10px 0}
+.kw{color:#569cd6}
+.str{color:#ce9178}
+.cmt{color:#6a9955}
+.fn{color:#dcdcaa}
+.num{color:#b5cea8}
+.cl{color:#4ec9b0}
+.bi{color:#9cdcfe}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:0.88em}
+th{background:#0d47a1;color:#fff;padding:8px 10px;text-align:left}
+td{padding:7px 10px;border-bottom:1px solid #eee}
+tr:nth-child(even) td{background:#e3f2fd}
+.key-fact{background:#e3f2fd;border-left:4px solid #0d47a1;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.tip{background:#e8f5e9;border-left:4px solid #2e7d32;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.warn{background:#fff3e0;border-left:4px solid #e65100;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.complexity{display:inline-block;padding:2px 8px;border-radius:12px;font-weight:bold;font-size:0.85em;margin:2px}
+.o1{background:#c8e6c9;color:#1b5e20}
+.olog{background:#dcedc8;color:#33691e}
+.on{background:#fff9c4;color:#f57f17}
+.onlog{background:#ffe0b2;color:#e65100}
+.on2{background:#ffccbc;color:#bf360c}
+.o2n{background:#ffcdd2;color:#b71c1c}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.step-box{background:#f5f5f5;border:1px solid #ddd;border-radius:6px;padding:10px 14px;margin:6px 0;font-family:monospace;font-size:0.9em}
+.step-box .highlight{background:#fff176;border-radius:3px;padding:0 3px}
+.step-box .sorted{background:#a5d6a7;border-radius:3px;padding:0 3px}
+.toc{background:#f5f5f5;border:1px solid #ddd;border-radius:8px;padding:16px 20px;margin-bottom:20px}
+.toc h3{margin:0 0 10px;color:#0d47a1}
+.toc ol{margin:0;padding-left:20px;columns:2}
+.toc li{margin:4px 0}
+.toc a{color:#1565c0;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.big-o-chart{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0;text-align:center}
+.big-o-card{border-radius:8px;padding:10px 4px}
+.big-o-card .notation{font-size:1.1em;font-weight:bold}
+.big-o-card .label{font-size:0.78em;margin-top:4px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.toc ol{columns:1}.big-o-chart{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="index.html">&#128187; Coding</a>
+  <a href="python-basics.html">&#128013; Python</a>
+  <a href="data-structures.html">&#128220; Data Structures</a>
+</nav>
+<div class="hero">
+  <h1>&#128260; Sorting Algorithms Explained</h1>
+  <p>Bubble, Insertion, Merge, Quick, Heap Sort &mdash; with Python Code &amp; Big O Analysis</p>
+</div>
+<div class="container">
+
+  <div class="toc">
+    <h3>Table of Contents</h3>
+    <ol>
+      <li><a href="#what-is-algorithm">What is an Algorithm?</a></li>
+      <li><a href="#big-o">Big O Notation</a></li>
+      <li><a href="#bubble-sort">Bubble Sort</a></li>
+      <li><a href="#insertion-sort">Insertion Sort</a></li>
+      <li><a href="#selection-sort">Selection Sort</a></li>
+      <li><a href="#merge-sort">Merge Sort</a></li>
+      <li><a href="#quick-sort">Quick Sort</a></li>
+      <li><a href="#heap-sort">Heap Sort</a></li>
+      <li><a href="#counting-radix">Counting &amp; Radix Sort</a></li>
+      <li><a href="#comparison-table">Comparison Table</a></li>
+      <li><a href="#binary-search">Binary Search</a></li>
+      <li><a href="#recursion">Recursion</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. What is an Algorithm -->
+  <div class="section" id="what-is-algorithm">
+    <h2>1. What is an Algorithm?</h2>
+    <p>An <strong>algorithm</strong> is a step-by-step set of instructions to solve a problem or accomplish a task. A good algorithm is:</p>
+    <ul>
+      <li><strong>Correct</strong> — always produces the right answer</li>
+      <li><strong>Efficient</strong> — uses minimal time and memory</li>
+      <li><strong>Clear</strong> — unambiguous steps</li>
+      <li><strong>Finite</strong> — terminates after a finite number of steps</li>
+    </ul>
+
+    <div class="grid2">
+      <div>
+        <h3>Time Complexity</h3>
+        <p>How the runtime grows as input size (n) increases. We care about the <strong>worst case</strong> and <strong>average case</strong>. Measured with Big O notation.</p>
+      </div>
+      <div>
+        <h3>Space Complexity</h3>
+        <p>How much extra memory the algorithm uses relative to input size. <strong>O(1) space</strong> means in-place (no extra memory). <strong>O(n) space</strong> means we need additional memory proportional to input.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Big O -->
+  <div class="section" id="big-o">
+    <h2>2. Big O Notation</h2>
+    <p>Big O describes the <strong>upper bound</strong> of an algorithm's growth rate — how slow it can get in the worst case as n (input size) grows toward infinity. We ignore constants and lower-order terms.</p>
+
+    <div class="big-o-chart">
+      <div class="big-o-card o1"><div class="notation">O(1)</div><div class="label">Constant — Best</div></div>
+      <div class="big-o-card olog"><div class="notation">O(log n)</div><div class="label">Logarithmic — Excellent</div></div>
+      <div class="big-o-card on"><div class="notation">O(n)</div><div class="label">Linear — Good</div></div>
+      <div class="big-o-card onlog"><div class="notation">O(n log n)</div><div class="label">Linearithmic — OK</div></div>
+      <div class="big-o-card on2"><div class="notation">O(n²)</div><div class="label">Quadratic — Slow</div></div>
+      <div class="big-o-card o2n"><div class="notation">O(2ⁿ)</div><div class="label">Exponential — Terrible</div></div>
+    </div>
+
+    <table>
+      <tr><th>Complexity</th><th>Name</th><th>n=10</th><th>n=100</th><th>n=1,000</th><th>n=1,000,000</th><th>Example</th></tr>
+      <tr><td><span class="complexity o1">O(1)</span></td><td>Constant</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Array access, hash lookup</td></tr>
+      <tr><td><span class="complexity olog">O(log n)</span></td><td>Logarithmic</td><td>3</td><td>7</td><td>10</td><td>20</td><td>Binary search</td></tr>
+      <tr><td><span class="complexity on">O(n)</span></td><td>Linear</td><td>10</td><td>100</td><td>1,000</td><td>1,000,000</td><td>Linear search, single loop</td></tr>
+      <tr><td><span class="complexity onlog">O(n log n)</span></td><td>Linearithmic</td><td>33</td><td>664</td><td>9,966</td><td>~20M</td><td>Merge sort, quicksort avg</td></tr>
+      <tr><td><span class="complexity on2">O(n²)</span></td><td>Quadratic</td><td>100</td><td>10,000</td><td>1,000,000</td><td>10¹²</td><td>Bubble/insertion sort worst</td></tr>
+      <tr><td><span class="complexity o2n">O(2ⁿ)</span></td><td>Exponential</td><td>1,024</td><td>1.27×10³⁰</td><td>Huge</td><td>Astronomical</td><td>Naive Fibonacci, subsets</td></tr>
+    </table>
+
+<pre><span class="cmt"># O(1) — constant time — same speed regardless of input size</span>
+<span class="kw">def</span> <span class="fn">get_first</span>(<span class="bi">arr</span>):
+    <span class="kw">return</span> <span class="bi">arr</span>[<span class="num">0</span>]   <span class="cmt"># always one operation</span>
+
+<span class="cmt"># O(n) — linear — one loop through n elements</span>
+<span class="kw">def</span> <span class="fn">find_max</span>(<span class="bi">arr</span>):
+    <span class="bi">maximum</span> = <span class="bi">arr</span>[<span class="num">0</span>]
+    <span class="kw">for</span> <span class="bi">x</span> <span class="kw">in</span> <span class="bi">arr</span>:     <span class="cmt"># n iterations</span>
+        <span class="kw">if</span> <span class="bi">x</span> &gt; <span class="bi">maximum</span>:
+            <span class="bi">maximum</span> = <span class="bi">x</span>
+    <span class="kw">return</span> <span class="bi">maximum</span>
+
+<span class="cmt"># O(n²) — quadratic — nested loop</span>
+<span class="kw">def</span> <span class="fn">find_duplicates</span>(<span class="bi">arr</span>):
+    <span class="bi">duplicates</span> = []
+    <span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(<span class="bi">arr</span>)):         <span class="cmt"># n iterations</span>
+        <span class="kw">for</span> <span class="bi">j</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="bi">i</span>+<span class="num">1</span>, <span class="fn">len</span>(<span class="bi">arr</span>)):   <span class="cmt"># n iterations</span>
+            <span class="kw">if</span> <span class="bi">arr</span>[<span class="bi">i</span>] == <span class="bi">arr</span>[<span class="bi">j</span>]:
+                <span class="bi">duplicates</span>.<span class="fn">append</span>(<span class="bi">arr</span>[<span class="bi">i</span>])
+    <span class="kw">return</span> <span class="bi">duplicates</span>
+
+<span class="cmt"># Big O simplification rules:</span>
+<span class="cmt"># O(2n)     → O(n)     (drop constants)</span>
+<span class="cmt"># O(n + 10) → O(n)     (drop lower terms)</span>
+<span class="cmt"># O(n² + n) → O(n²)    (keep dominant term)</span></pre>
+  </div>
+
+  <!-- 3. Bubble Sort -->
+  <div class="section" id="bubble-sort">
+    <h2>3. Bubble Sort</h2>
+    <p>Bubble Sort repeatedly compares adjacent elements and swaps them if they are in the wrong order. Larger elements "bubble up" to the end with each pass.</p>
+
+    <h3>Step-by-Step with [5, 3, 8, 1, 9, 2]</h3>
+    <div class="step-box"><strong>Original:</strong> [<span class="highlight">5, 3</span>, 8, 1, 9, 2] → swap 5&amp;3</div>
+    <div class="step-box"><strong>Pass 1:</strong> [3, <span class="highlight">5, 8</span>, 1, 9, 2] → no swap; [3, 5, <span class="highlight">8, 1</span>, 9, 2] → swap 8&amp;1; [3, 5, 1, <span class="highlight">8, 9</span>, 2] → no swap; [3, 5, 1, 8, <span class="highlight">9, 2</span>] → swap 9&amp;2 → [3, 5, 1, 8, 2, <span class="sorted">9</span>]</div>
+    <div class="step-box"><strong>Pass 2:</strong> [<span class="highlight">3, 5</span>, 1, 8, 2, <span class="sorted">9</span>] → [3, <span class="highlight">5, 1</span>, 8, 2, <span class="sorted">9</span>] → swap → [3, 1, <span class="highlight">5, 8</span>, 2, <span class="sorted">9</span>] → [3, 1, 5, <span class="highlight">8, 2</span>, <span class="sorted">9</span>] → swap → [3, 1, 5, 2, <span class="sorted">8, 9</span>]</div>
+    <div class="step-box"><strong>Pass 3:</strong> → [1, 3, 2, 5, <span class="sorted">8, 9</span>]</div>
+    <div class="step-box"><strong>Pass 4:</strong> → [1, 2, 3, <span class="sorted">5, 8, 9</span>]</div>
+    <div class="step-box"><strong>Pass 5:</strong> → [<span class="sorted">1, 2, 3, 5, 8, 9</span>] ✓</div>
+
+<pre><span class="kw">def</span> <span class="fn">bubble_sort</span>(<span class="bi">arr</span>):
+    <span class="bi">n</span> = <span class="fn">len</span>(<span class="bi">arr</span>)
+    <span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="bi">n</span>):
+        <span class="cmt"># After each pass, the last (i) elements are sorted</span>
+        <span class="bi">swapped</span> = <span class="kw">False</span>
+        <span class="kw">for</span> <span class="bi">j</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">0</span>, <span class="bi">n</span> - <span class="bi">i</span> - <span class="num">1</span>):
+            <span class="kw">if</span> <span class="bi">arr</span>[<span class="bi">j</span>] &gt; <span class="bi">arr</span>[<span class="bi">j</span> + <span class="num">1</span>]:
+                <span class="bi">arr</span>[<span class="bi">j</span>], <span class="bi">arr</span>[<span class="bi">j</span> + <span class="num">1</span>] = <span class="bi">arr</span>[<span class="bi">j</span> + <span class="num">1</span>], <span class="bi">arr</span>[<span class="bi">j</span>]  <span class="cmt"># swap</span>
+                <span class="bi">swapped</span> = <span class="kw">True</span>
+        <span class="kw">if</span> <span class="kw">not</span> <span class="bi">swapped</span>:
+            <span class="kw">break</span>   <span class="cmt"># optimization: if no swaps, array is already sorted</span>
+    <span class="kw">return</span> <span class="bi">arr</span>
+
+<span class="cmt"># Test</span>
+<span class="bi">data</span> = [<span class="num">5</span>, <span class="num">3</span>, <span class="num">8</span>, <span class="num">1</span>, <span class="num">9</span>, <span class="num">2</span>]
+<span class="fn">print</span>(<span class="fn">bubble_sort</span>(<span class="bi">data</span>))   <span class="cmt"># [1, 2, 3, 5, 8, 9]</span></pre>
+
+    <table>
+      <tr><th>Case</th><th>Time</th><th>Explanation</th></tr>
+      <tr><td>Best</td><td><span class="complexity on">O(n)</span></td><td>Already sorted — one pass, no swaps, early exit</td></tr>
+      <tr><td>Average</td><td><span class="complexity on2">O(n²)</span></td><td>Random data — n×n/2 comparisons</td></tr>
+      <tr><td>Worst</td><td><span class="complexity on2">O(n²)</span></td><td>Reverse sorted — maximum swaps each pass</td></tr>
+      <tr><td>Space</td><td><span class="complexity o1">O(1)</span></td><td>In-place sorting — no extra memory</td></tr>
+      <tr><td>Stable?</td><td>Yes</td><td>Equal elements keep their original relative order</td></tr>
+    </table>
+    <div class="warn"><strong>When to use:</strong> Almost never in production — O(n²) is too slow. Used only for teaching or tiny arrays (&lt;20 elements). Fun fact: Python's built-in sort (Timsort) is O(n log n).</div>
+  </div>
+
+  <!-- 4. Insertion Sort -->
+  <div class="section" id="insertion-sort">
+    <h2>4. Insertion Sort</h2>
+    <p>Insertion Sort builds a sorted portion at the left. For each element, it finds the correct position in the sorted portion and inserts it there — like how you sort playing cards in your hand.</p>
+
+    <h3>Step-by-Step with [5, 3, 8, 1, 9, 2]</h3>
+    <div class="step-box">[<span class="sorted">5</span> | 3, 8, 1, 9, 2] → take 3, insert before 5 → [<span class="sorted">3, 5</span> | 8, 1, 9, 2]</div>
+    <div class="step-box">[<span class="sorted">3, 5</span> | 8, 1, 9, 2] → take 8, already in place → [<span class="sorted">3, 5, 8</span> | 1, 9, 2]</div>
+    <div class="step-box">[<span class="sorted">3, 5, 8</span> | 1, 9, 2] → take 1, shift 8,5,3 right → [<span class="sorted">1, 3, 5, 8</span> | 9, 2]</div>
+    <div class="step-box">[<span class="sorted">1, 3, 5, 8</span> | 9, 2] → take 9, in place → [<span class="sorted">1, 3, 5, 8, 9</span> | 2]</div>
+    <div class="step-box">[<span class="sorted">1, 3, 5, 8, 9</span> | 2] → take 2, shift 9,8,5,3 → [<span class="sorted">1, 2, 3, 5, 8, 9</span>] ✓</div>
+
+<pre><span class="kw">def</span> <span class="fn">insertion_sort</span>(<span class="bi">arr</span>):
+    <span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="fn">len</span>(<span class="bi">arr</span>)):
+        <span class="bi">key</span> = <span class="bi">arr</span>[<span class="bi">i</span>]       <span class="cmt"># current element to insert</span>
+        <span class="bi">j</span> = <span class="bi">i</span> - <span class="num">1</span>
+        <span class="cmt"># Shift elements that are greater than key one position right</span>
+        <span class="kw">while</span> <span class="bi">j</span> &gt;= <span class="num">0</span> <span class="kw">and</span> <span class="bi">arr</span>[<span class="bi">j</span>] &gt; <span class="bi">key</span>:
+            <span class="bi">arr</span>[<span class="bi">j</span> + <span class="num">1</span>] = <span class="bi">arr</span>[<span class="bi">j</span>]
+            <span class="bi">j</span> -= <span class="num">1</span>
+        <span class="bi">arr</span>[<span class="bi">j</span> + <span class="num">1</span>] = <span class="bi">key</span>  <span class="cmt"># insert key at correct position</span>
+    <span class="kw">return</span> <span class="bi">arr</span>
+
+<span class="fn">print</span>(<span class="fn">insertion_sort</span>([<span class="num">5</span>, <span class="num">3</span>, <span class="num">8</span>, <span class="num">1</span>, <span class="num">9</span>, <span class="num">2</span>]))   <span class="cmt"># [1, 2, 3, 5, 8, 9]</span></pre>
+
+    <table>
+      <tr><th>Case</th><th>Time</th><th>Notes</th></tr>
+      <tr><td>Best</td><td><span class="complexity on">O(n)</span></td><td>Already sorted — one comparison per element</td></tr>
+      <tr><td>Average</td><td><span class="complexity on2">O(n²)</span></td><td>Random data</td></tr>
+      <tr><td>Worst</td><td><span class="complexity on2">O(n²)</span></td><td>Reverse sorted</td></tr>
+      <tr><td>Space</td><td><span class="complexity o1">O(1)</span></td><td>In-place</td></tr>
+      <tr><td>Stable?</td><td>Yes</td><td></td></tr>
+    </table>
+    <div class="tip"><strong>When to use:</strong> Excellent for small arrays (&lt;50) and nearly-sorted data. Faster than Merge/Quick Sort for very small n due to low overhead. Used as a subroutine in Timsort (Python's built-in sort).</div>
+  </div>
+
+  <!-- 5. Selection Sort -->
+  <div class="section" id="selection-sort">
+    <h2>5. Selection Sort</h2>
+    <p>Selection Sort finds the minimum element in the unsorted portion and swaps it to the front. Simple but always O(n²) — no best-case improvement.</p>
+
+    <h3>How It Works: [5, 3, 8, 1, 9, 2]</h3>
+    <div class="step-box">Find min in [5,3,8,1,9,2] = 1 → swap with 5 → [<span class="sorted">1</span>, 3, 8, 5, 9, 2]</div>
+    <div class="step-box">Find min in [3,8,5,9,2] = 2 → swap with 3 → [<span class="sorted">1, 2</span>, 8, 5, 9, 3]</div>
+    <div class="step-box">Find min in [8,5,9,3] = 3 → swap with 8 → [<span class="sorted">1, 2, 3</span>, 5, 9, 8]</div>
+    <div class="step-box">Find min in [5,9,8] = 5 → already in place → [<span class="sorted">1, 2, 3, 5</span>, 9, 8]</div>
+    <div class="step-box">Find min in [9,8] = 8 → swap → [<span class="sorted">1, 2, 3, 5, 8, 9</span>] ✓</div>
+
+<pre><span class="kw">def</span> <span class="fn">selection_sort</span>(<span class="bi">arr</span>):
+    <span class="bi">n</span> = <span class="fn">len</span>(<span class="bi">arr</span>)
+    <span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="bi">n</span>):
+        <span class="cmt"># Find index of minimum element in unsorted portion</span>
+        <span class="bi">min_idx</span> = <span class="bi">i</span>
+        <span class="kw">for</span> <span class="bi">j</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="bi">i</span> + <span class="num">1</span>, <span class="bi">n</span>):
+            <span class="kw">if</span> <span class="bi">arr</span>[<span class="bi">j</span>] &lt; <span class="bi">arr</span>[<span class="bi">min_idx</span>]:
+                <span class="bi">min_idx</span> = <span class="bi">j</span>
+        <span class="cmt"># Swap minimum with first unsorted element</span>
+        <span class="bi">arr</span>[<span class="bi">i</span>], <span class="bi">arr</span>[<span class="bi">min_idx</span>] = <span class="bi">arr</span>[<span class="bi">min_idx</span>], <span class="bi">arr</span>[<span class="bi">i</span>]
+    <span class="kw">return</span> <span class="bi">arr</span>
+
+<span class="fn">print</span>(<span class="fn">selection_sort</span>([<span class="num">5</span>, <span class="num">3</span>, <span class="num">8</span>, <span class="num">1</span>, <span class="num">9</span>, <span class="num">2</span>]))   <span class="cmt"># [1, 2, 3, 5, 8, 9]</span></pre>
+
+    <table>
+      <tr><th>Case</th><th>Time</th><th>Notes</th></tr>
+      <tr><td>All cases</td><td><span class="complexity on2">O(n²)</span></td><td>Always scans full unsorted portion — no early exit</td></tr>
+      <tr><td>Space</td><td><span class="complexity o1">O(1)</span></td><td>In-place</td></tr>
+      <tr><td>Stable?</td><td>No</td><td>Swaps can change relative order of equal elements</td></tr>
+    </table>
+    <div class="warn"><strong>Note:</strong> Selection Sort makes at most n swaps (useful when write operations are expensive), but it cannot detect an already-sorted array.</div>
+  </div>
+
+  <!-- 6. Merge Sort -->
+  <div class="section" id="merge-sort">
+    <h2>6. Merge Sort</h2>
+    <p>Merge Sort uses <strong>divide and conquer</strong>: split the array in half recursively until single elements, then merge the halves back in sorted order.</p>
+    <p><strong>Divide:</strong> Split array into two halves recursively (log n levels deep).<br>
+    <strong>Conquer:</strong> Sort each half recursively.<br>
+    <strong>Combine:</strong> Merge two sorted halves into one sorted array (O(n) per level).</p>
+
+    <h3>Visualization: [5, 3, 8, 1, 9, 2]</h3>
+    <div class="step-box">[5, 3, 8, 1, 9, 2]</div>
+    <div class="step-box">[5, 3, 8] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [1, 9, 2]</div>
+    <div class="step-box">[5, 3] &nbsp;&nbsp; [8] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [1, 9] &nbsp;&nbsp; [2]</div>
+    <div class="step-box">[5] &nbsp; [3] &nbsp;&nbsp;&nbsp;&nbsp; [8] &nbsp;&nbsp;&nbsp;&nbsp; [1] &nbsp; [9] &nbsp;&nbsp;&nbsp;&nbsp; [2] &nbsp;&nbsp;&nbsp; ← individual elements</div>
+    <div class="step-box">[3, 5] &nbsp;&nbsp; [8] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [1, 9] &nbsp;&nbsp; [2] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← merge pairs</div>
+    <div class="step-box">[3, 5, 8] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [1, 2, 9] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← merge halves</div>
+    <div class="step-box"><span class="sorted">[1, 2, 3, 5, 8, 9]</span> ✓ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← final merge</div>
+
+<pre><span class="kw">def</span> <span class="fn">merge_sort</span>(<span class="bi">arr</span>):
+    <span class="kw">if</span> <span class="fn">len</span>(<span class="bi">arr</span>) &lt;= <span class="num">1</span>:
+        <span class="kw">return</span> <span class="bi">arr</span>   <span class="cmt"># base case: single element is already sorted</span>
+
+    <span class="cmt"># Divide: split into two halves</span>
+    <span class="bi">mid</span> = <span class="fn">len</span>(<span class="bi">arr</span>) // <span class="num">2</span>
+    <span class="bi">left</span> = <span class="fn">merge_sort</span>(<span class="bi">arr</span>[:<span class="bi">mid</span>])    <span class="cmt"># sort left half recursively</span>
+    <span class="bi">right</span> = <span class="fn">merge_sort</span>(<span class="bi">arr</span>[<span class="bi">mid</span>:])   <span class="cmt"># sort right half recursively</span>
+
+    <span class="cmt"># Conquer: merge two sorted halves</span>
+    <span class="kw">return</span> <span class="fn">merge</span>(<span class="bi">left</span>, <span class="bi">right</span>)
+
+<span class="kw">def</span> <span class="fn">merge</span>(<span class="bi">left</span>, <span class="bi">right</span>):
+    <span class="bi">result</span> = []
+    <span class="bi">i</span> = <span class="bi">j</span> = <span class="num">0</span>
+
+    <span class="cmt"># Compare elements from both halves and add smaller one</span>
+    <span class="kw">while</span> <span class="bi">i</span> &lt; <span class="fn">len</span>(<span class="bi">left</span>) <span class="kw">and</span> <span class="bi">j</span> &lt; <span class="fn">len</span>(<span class="bi">right</span>):
+        <span class="kw">if</span> <span class="bi">left</span>[<span class="bi">i</span>] &lt;= <span class="bi">right</span>[<span class="bi">j</span>]:
+            <span class="bi">result</span>.<span class="fn">append</span>(<span class="bi">left</span>[<span class="bi">i</span>])
+            <span class="bi">i</span> += <span class="num">1</span>
+        <span class="kw">else</span>:
+            <span class="bi">result</span>.<span class="fn">append</span>(<span class="bi">right</span>[<span class="bi">j</span>])
+            <span class="bi">j</span> += <span class="num">1</span>
+
+    <span class="cmt"># Append remaining elements</span>
+    <span class="bi">result</span>.<span class="fn">extend</span>(<span class="bi">left</span>[<span class="bi">i</span>:])
+    <span class="bi">result</span>.<span class="fn">extend</span>(<span class="bi">right</span>[<span class="bi">j</span>:])
+    <span class="kw">return</span> <span class="bi">result</span>
+
+<span class="fn">print</span>(<span class="fn">merge_sort</span>([<span class="num">5</span>, <span class="num">3</span>, <span class="num">8</span>, <span class="num">1</span>, <span class="num">9</span>, <span class="num">2</span>]))   <span class="cmt"># [1, 2, 3, 5, 8, 9]</span></pre>
+
+    <table>
+      <tr><th>Case</th><th>Time</th><th>Notes</th></tr>
+      <tr><td>All cases</td><td><span class="complexity onlog">O(n log n)</span></td><td>Always log n levels, each O(n) to merge</td></tr>
+      <tr><td>Space</td><td><span class="complexity on">O(n)</span></td><td>Needs extra arrays for merging</td></tr>
+      <tr><td>Stable?</td><td>Yes</td><td>Equal elements keep original order</td></tr>
+    </table>
+    <div class="tip"><strong>When to use:</strong> When you need guaranteed O(n log n) performance and stability (preserving order of equal elements). Great for linked lists. Used in Python's Timsort (for small runs).</div>
+  </div>
+
+  <!-- 7. Quick Sort -->
+  <div class="section" id="quick-sort">
+    <h2>7. Quick Sort</h2>
+    <p>Quick Sort picks a <strong>pivot</strong> element and partitions the array so all elements smaller than pivot are on the left, and larger are on the right. Then recursively sorts both sides.</p>
+    <p><strong>Pivot selection strategies:</strong> First element, last element, random element, median-of-three (best).</p>
+
+    <h3>Partition Example: [5, 3, 8, 1, 9, 2] with pivot = 5</h3>
+    <div class="step-box">Pivot = 5. Elements &lt; 5: [3, 1, 2]. Elements &gt; 5: [8, 9]</div>
+    <div class="step-box">Result: [3, 1, 2, <span class="highlight">5</span>, 8, 9] — pivot is in final position!</div>
+    <div class="step-box">Recursively sort [3, 1, 2] → [1, 2, 3] and [8, 9] → [8, 9]</div>
+    <div class="step-box">Final: <span class="sorted">[1, 2, 3, 5, 8, 9]</span> ✓</div>
+
+<pre><span class="kw">def</span> <span class="fn">quick_sort</span>(<span class="bi">arr</span>):
+    <span class="kw">if</span> <span class="fn">len</span>(<span class="bi">arr</span>) &lt;= <span class="num">1</span>:
+        <span class="kw">return</span> <span class="bi">arr</span>
+
+    <span class="bi">pivot</span> = <span class="bi">arr</span>[<span class="fn">len</span>(<span class="bi">arr</span>) // <span class="num">2</span>]   <span class="cmt"># middle element as pivot</span>
+    <span class="bi">left</span>  = [<span class="bi">x</span> <span class="kw">for</span> <span class="bi">x</span> <span class="kw">in</span> <span class="bi">arr</span> <span class="kw">if</span> <span class="bi">x</span> &lt; <span class="bi">pivot</span>]
+    <span class="bi">mid</span>   = [<span class="bi">x</span> <span class="kw">for</span> <span class="bi">x</span> <span class="kw">in</span> <span class="bi">arr</span> <span class="kw">if</span> <span class="bi">x</span> == <span class="bi">pivot</span>]
+    <span class="bi">right</span> = [<span class="bi">x</span> <span class="kw">for</span> <span class="bi">x</span> <span class="kw">in</span> <span class="bi">arr</span> <span class="kw">if</span> <span class="bi">x</span> &gt; <span class="bi">pivot</span>]
+
+    <span class="kw">return</span> <span class="fn">quick_sort</span>(<span class="bi">left</span>) + <span class="bi">mid</span> + <span class="fn">quick_sort</span>(<span class="bi">right</span>)
+
+<span class="cmt"># In-place version (more memory efficient)</span>
+<span class="kw">def</span> <span class="fn">quick_sort_inplace</span>(<span class="bi">arr</span>, <span class="bi">low</span>=<span class="num">0</span>, <span class="bi">high</span>=<span class="kw">None</span>):
+    <span class="kw">if</span> <span class="bi">high</span> <span class="kw">is</span> <span class="kw">None</span>:
+        <span class="bi">high</span> = <span class="fn">len</span>(<span class="bi">arr</span>) - <span class="num">1</span>
+    <span class="kw">if</span> <span class="bi">low</span> &lt; <span class="bi">high</span>:
+        <span class="bi">pivot_idx</span> = <span class="fn">partition</span>(<span class="bi">arr</span>, <span class="bi">low</span>, <span class="bi">high</span>)
+        <span class="fn">quick_sort_inplace</span>(<span class="bi">arr</span>, <span class="bi">low</span>, <span class="bi">pivot_idx</span> - <span class="num">1</span>)
+        <span class="fn">quick_sort_inplace</span>(<span class="bi">arr</span>, <span class="bi">pivot_idx</span> + <span class="num">1</span>, <span class="bi">high</span>)
+    <span class="kw">return</span> <span class="bi">arr</span>
+
+<span class="kw">def</span> <span class="fn">partition</span>(<span class="bi">arr</span>, <span class="bi">low</span>, <span class="bi">high</span>):
+    <span class="bi">pivot</span> = <span class="bi">arr</span>[<span class="bi">high</span>]   <span class="cmt"># last element as pivot</span>
+    <span class="bi">i</span> = <span class="bi">low</span> - <span class="num">1</span>          <span class="cmt"># pointer for smaller elements</span>
+    <span class="kw">for</span> <span class="bi">j</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="bi">low</span>, <span class="bi">high</span>):
+        <span class="kw">if</span> <span class="bi">arr</span>[<span class="bi">j</span>] &lt;= <span class="bi">pivot</span>:
+            <span class="bi">i</span> += <span class="num">1</span>
+            <span class="bi">arr</span>[<span class="bi">i</span>], <span class="bi">arr</span>[<span class="bi">j</span>] = <span class="bi">arr</span>[<span class="bi">j</span>], <span class="bi">arr</span>[<span class="bi">i</span>]
+    <span class="bi">arr</span>[<span class="bi">i</span> + <span class="num">1</span>], <span class="bi">arr</span>[<span class="bi">high</span>] = <span class="bi">arr</span>[<span class="bi">high</span>], <span class="bi">arr</span>[<span class="bi">i</span> + <span class="num">1</span>]
+    <span class="kw">return</span> <span class="bi">i</span> + <span class="num">1</span>
+
+<span class="fn">print</span>(<span class="fn">quick_sort</span>([<span class="num">5</span>, <span class="num">3</span>, <span class="num">8</span>, <span class="num">1</span>, <span class="num">9</span>, <span class="num">2</span>]))   <span class="cmt"># [1, 2, 3, 5, 8, 9]</span></pre>
+
+    <table>
+      <tr><th>Case</th><th>Time</th><th>When</th></tr>
+      <tr><td>Best</td><td><span class="complexity onlog">O(n log n)</span></td><td>Pivot always splits array into equal halves</td></tr>
+      <tr><td>Average</td><td><span class="complexity onlog">O(n log n)</span></td><td>Random data with good pivot selection</td></tr>
+      <tr><td>Worst</td><td><span class="complexity on2">O(n²)</span></td><td>Already sorted array with first/last pivot</td></tr>
+      <tr><td>Space</td><td><span class="complexity olog">O(log n)</span></td><td>Call stack depth (in-place version)</td></tr>
+      <tr><td>Stable?</td><td>No</td><td>Swaps can change relative order</td></tr>
+    </table>
+    <div class="tip"><strong>When to use:</strong> Often faster than Merge Sort in practice due to better cache performance. Avoid with already-sorted data and first/last pivot. Use random pivot or median-of-three to avoid worst case.</div>
+  </div>
+
+  <!-- 8. Heap Sort -->
+  <div class="section" id="heap-sort">
+    <h2>8. Heap Sort</h2>
+    <p>Heap Sort uses a <strong>max-heap</strong> data structure. Phase 1: build a max-heap from the array. Phase 2: repeatedly extract the maximum (root) and place it at the end.</p>
+<pre><span class="kw">def</span> <span class="fn">heapify</span>(<span class="bi">arr</span>, <span class="bi">n</span>, <span class="bi">i</span>):
+    <span class="cmt"># Ensure subtree rooted at i is a max-heap</span>
+    <span class="bi">largest</span> = <span class="bi">i</span>
+    <span class="bi">left</span>    = <span class="num">2</span> * <span class="bi">i</span> + <span class="num">1</span>
+    <span class="bi">right</span>   = <span class="num">2</span> * <span class="bi">i</span> + <span class="num">2</span>
+
+    <span class="kw">if</span> <span class="bi">left</span> &lt; <span class="bi">n</span> <span class="kw">and</span> <span class="bi">arr</span>[<span class="bi">left</span>] &gt; <span class="bi">arr</span>[<span class="bi">largest</span>]:
+        <span class="bi">largest</span> = <span class="bi">left</span>
+    <span class="kw">if</span> <span class="bi">right</span> &lt; <span class="bi">n</span> <span class="kw">and</span> <span class="bi">arr</span>[<span class="bi">right</span>] &gt; <span class="bi">arr</span>[<span class="bi">largest</span>]:
+        <span class="bi">largest</span> = <span class="bi">right</span>
+
+    <span class="kw">if</span> <span class="bi">largest</span> != <span class="bi">i</span>:
+        <span class="bi">arr</span>[<span class="bi">i</span>], <span class="bi">arr</span>[<span class="bi">largest</span>] = <span class="bi">arr</span>[<span class="bi">largest</span>], <span class="bi">arr</span>[<span class="bi">i</span>]
+        <span class="fn">heapify</span>(<span class="bi">arr</span>, <span class="bi">n</span>, <span class="bi">largest</span>)  <span class="cmt"># recursively fix affected subtree</span>
+
+<span class="kw">def</span> <span class="fn">heap_sort</span>(<span class="bi">arr</span>):
+    <span class="bi">n</span> = <span class="fn">len</span>(<span class="bi">arr</span>)
+
+    <span class="cmt"># Phase 1: Build max-heap (start from last non-leaf)</span>
+    <span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="bi">n</span> // <span class="num">2</span> - <span class="num">1</span>, -<span class="num">1</span>, -<span class="num">1</span>):
+        <span class="fn">heapify</span>(<span class="bi">arr</span>, <span class="bi">n</span>, <span class="bi">i</span>)
+
+    <span class="cmt"># Phase 2: Extract elements from heap one by one</span>
+    <span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="bi">n</span> - <span class="num">1</span>, <span class="num">0</span>, -<span class="num">1</span>):
+        <span class="bi">arr</span>[<span class="num">0</span>], <span class="bi">arr</span>[<span class="bi">i</span>] = <span class="bi">arr</span>[<span class="bi">i</span>], <span class="bi">arr</span>[<span class="num">0</span>]   <span class="cmt"># move max to end</span>
+        <span class="fn">heapify</span>(<span class="bi">arr</span>, <span class="bi">i</span>, <span class="num">0</span>)               <span class="cmt"># restore heap property</span>
+    <span class="kw">return</span> <span class="bi">arr</span>
+
+<span class="fn">print</span>(<span class="fn">heap_sort</span>([<span class="num">5</span>, <span class="num">3</span>, <span class="num">8</span>, <span class="num">1</span>, <span class="num">9</span>, <span class="num">2</span>]))   <span class="cmt"># [1, 2, 3, 5, 8, 9]</span></pre>
+
+    <table>
+      <tr><th>Case</th><th>Time</th><th>Space</th><th>Stable?</th></tr>
+      <tr><td>All cases</td><td><span class="complexity onlog">O(n log n)</span></td><td><span class="complexity o1">O(1)</span></td><td>No</td></tr>
+    </table>
+    <div class="tip"><strong>Advantages:</strong> Guaranteed O(n log n) in all cases + O(1) space (unlike Merge Sort's O(n)). Used in systems that need guaranteed worst-case performance without extra memory.</div>
+  </div>
+
+  <!-- 9. Counting + Radix -->
+  <div class="section" id="counting-radix">
+    <h2>9. Counting Sort &amp; Radix Sort</h2>
+    <div class="grid2">
+      <div>
+        <h3>Counting Sort</h3>
+        <p>Non-comparison sort. Counts occurrences of each value. Only works with integers in a known range.</p>
+<pre><span class="kw">def</span> <span class="fn">counting_sort</span>(<span class="bi">arr</span>):
+    <span class="kw">if</span> <span class="kw">not</span> <span class="bi">arr</span>:
+        <span class="kw">return</span> <span class="bi">arr</span>
+    <span class="bi">max_val</span> = <span class="fn">max</span>(<span class="bi">arr</span>)
+    <span class="bi">count</span> = [<span class="num">0</span>] * (<span class="bi">max_val</span> + <span class="num">1</span>)
+
+    <span class="kw">for</span> <span class="bi">num</span> <span class="kw">in</span> <span class="bi">arr</span>:
+        <span class="bi">count</span>[<span class="bi">num</span>] += <span class="num">1</span>
+
+    <span class="bi">result</span> = []
+    <span class="kw">for</span> <span class="bi">i</span>, <span class="bi">c</span> <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="bi">count</span>):
+        <span class="bi">result</span>.<span class="fn">extend</span>([<span class="bi">i</span>] * <span class="bi">c</span>)
+    <span class="kw">return</span> <span class="bi">result</span>
+
+<span class="cmt"># O(n + k) where k = range of values</span>
+<span class="cmt"># O(n+k) space</span>
+<span class="fn">print</span>(<span class="fn">counting_sort</span>([<span class="num">4</span>,<span class="num">2</span>,<span class="num">2</span>,<span class="num">8</span>,<span class="num">3</span>,<span class="num">3</span>,<span class="num">1</span>]))
+<span class="cmt"># [1, 2, 2, 3, 3, 4, 8]</span></pre>
+        <p><strong>Best for:</strong> Integers in small range (e.g., exam scores 0-100, ages).</p>
+      </div>
+      <div>
+        <h3>Radix Sort</h3>
+        <p>Sort integers digit by digit from least significant (LSD) to most significant (MSD) using Counting Sort for each digit.</p>
+<pre><span class="kw">def</span> <span class="fn">radix_sort</span>(<span class="bi">arr</span>):
+    <span class="bi">max_val</span> = <span class="fn">max</span>(<span class="bi">arr</span>)
+    <span class="bi">exp</span> = <span class="num">1</span>   <span class="cmt"># 1 = units, 10 = tens, etc.</span>
+    <span class="kw">while</span> <span class="bi">max_val</span> // <span class="bi">exp</span> &gt; <span class="num">0</span>:
+        <span class="bi">arr</span> = <span class="fn">count_by_digit</span>(<span class="bi">arr</span>, <span class="bi">exp</span>)
+        <span class="bi">exp</span> *= <span class="num">10</span>
+    <span class="kw">return</span> <span class="bi">arr</span>
+
+<span class="kw">def</span> <span class="fn">count_by_digit</span>(<span class="bi">arr</span>, <span class="bi">exp</span>):
+    <span class="bi">n</span> = <span class="fn">len</span>(<span class="bi">arr</span>)
+    <span class="bi">output</span> = [<span class="num">0</span>] * <span class="bi">n</span>
+    <span class="bi">count</span>  = [<span class="num">0</span>] * <span class="num">10</span>
+    <span class="kw">for</span> <span class="bi">num</span> <span class="kw">in</span> <span class="bi">arr</span>:
+        <span class="bi">count</span>[(<span class="bi">num</span> // <span class="bi">exp</span>) % <span class="num">10</span>] += <span class="num">1</span>
+    <span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">10</span>):
+        <span class="bi">count</span>[<span class="bi">i</span>] += <span class="bi">count</span>[<span class="bi">i</span> - <span class="num">1</span>]
+    <span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="bi">n</span> - <span class="num">1</span>, -<span class="num">1</span>, -<span class="num">1</span>):
+        <span class="bi">d</span> = (<span class="bi">arr</span>[<span class="bi">i</span>] // <span class="bi">exp</span>) % <span class="num">10</span>
+        <span class="bi">output</span>[<span class="bi">count</span>[<span class="bi">d</span>] - <span class="num">1</span>] = <span class="bi">arr</span>[<span class="bi">i</span>]
+        <span class="bi">count</span>[<span class="bi">d</span>] -= <span class="num">1</span>
+    <span class="kw">return</span> <span class="bi">output</span>
+
+<span class="cmt"># O(d * (n + 10)) = O(d * n) where d = digits</span>
+<span class="fn">print</span>(<span class="fn">radix_sort</span>([<span class="num">170</span>,<span class="num">45</span>,<span class="num">75</span>,<span class="num">90</span>,<span class="num">802</span>,<span class="num">24</span>,<span class="num">2</span>,<span class="num">66</span>]))
+<span class="cmt"># [2, 24, 45, 66, 75, 90, 170, 802]</span></pre>
+        <p><strong>Best for:</strong> Large arrays of integers or fixed-length strings.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Comparison Table -->
+  <div class="section" id="comparison-table">
+    <h2>10. Algorithm Comparison Table</h2>
+    <table>
+      <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable</th><th>Notes</th></tr>
+      <tr><td><strong>Bubble Sort</strong></td><td><span class="complexity on">O(n)</span></td><td><span class="complexity on2">O(n²)</span></td><td><span class="complexity on2">O(n²)</span></td><td><span class="complexity o1">O(1)</span></td><td>Yes</td><td>Educational only</td></tr>
+      <tr><td><strong>Insertion Sort</strong></td><td><span class="complexity on">O(n)</span></td><td><span class="complexity on2">O(n²)</span></td><td><span class="complexity on2">O(n²)</span></td><td><span class="complexity o1">O(1)</span></td><td>Yes</td><td>Good for small/nearly sorted</td></tr>
+      <tr><td><strong>Selection Sort</strong></td><td><span class="complexity on2">O(n²)</span></td><td><span class="complexity on2">O(n²)</span></td><td><span class="complexity on2">O(n²)</span></td><td><span class="complexity o1">O(1)</span></td><td>No</td><td>Min writes; avoid in practice</td></tr>
+      <tr><td><strong>Merge Sort</strong></td><td><span class="complexity onlog">O(n log n)</span></td><td><span class="complexity onlog">O(n log n)</span></td><td><span class="complexity onlog">O(n log n)</span></td><td><span class="complexity on">O(n)</span></td><td>Yes</td><td>Consistent; linked lists</td></tr>
+      <tr><td><strong>Quick Sort</strong></td><td><span class="complexity onlog">O(n log n)</span></td><td><span class="complexity onlog">O(n log n)</span></td><td><span class="complexity on2">O(n²)</span></td><td><span class="complexity olog">O(log n)</span></td><td>No</td><td>Fastest in practice avg case</td></tr>
+      <tr><td><strong>Heap Sort</strong></td><td><span class="complexity onlog">O(n log n)</span></td><td><span class="complexity onlog">O(n log n)</span></td><td><span class="complexity onlog">O(n log n)</span></td><td><span class="complexity o1">O(1)</span></td><td>No</td><td>Guaranteed + in-place</td></tr>
+      <tr><td><strong>Counting Sort</strong></td><td><span class="complexity on">O(n+k)</span></td><td><span class="complexity on">O(n+k)</span></td><td><span class="complexity on">O(n+k)</span></td><td><span class="complexity on">O(n+k)</span></td><td>Yes</td><td>Integers in known range only</td></tr>
+      <tr><td><strong>Radix Sort</strong></td><td><span class="complexity on">O(dn)</span></td><td><span class="complexity on">O(dn)</span></td><td><span class="complexity on">O(dn)</span></td><td><span class="complexity on">O(n+k)</span></td><td>Yes</td><td>d = number of digits</td></tr>
+      <tr><td><strong>Python sorted()</strong></td><td><span class="complexity on">O(n)</span></td><td><span class="complexity onlog">O(n log n)</span></td><td><span class="complexity onlog">O(n log n)</span></td><td><span class="complexity on">O(n)</span></td><td>Yes</td><td>Timsort — use this in practice!</td></tr>
+    </table>
+  </div>
+
+  <!-- 11. Binary Search -->
+  <div class="section" id="binary-search">
+    <h2>11. Binary Search</h2>
+    <p>Binary Search finds a target in a <strong>sorted</strong> array by repeatedly halving the search space. Much faster than linear search for large datasets.</p>
+
+    <div class="grid2">
+      <div>
+        <h3>Linear Search: O(n)</h3>
+        <p>Check every element one by one. For 1,000,000 elements, up to 1,000,000 checks.</p>
+      </div>
+      <div>
+        <h3>Binary Search: O(log n)</h3>
+        <p>Halve the search space each step. For 1,000,000 elements, only ~20 checks!</p>
+      </div>
+    </div>
+
+    <h3>How Binary Search Works: Find 7 in [1,3,5,7,9,11,13,15]</h3>
+    <div class="step-box">Array: [1, 3, 5, 7, 9, 11, 13, 15]. low=0, high=7, mid=3. arr[3]=7 == target. Found!</div>
+    <h3>Find 11: [1,3,5,7,9,11,13,15]</h3>
+    <div class="step-box">low=0, high=7, mid=3. arr[3]=7 &lt; 11 → search right half: low=4</div>
+    <div class="step-box">low=4, high=7, mid=5. arr[5]=11 == 11. Found at index 5!</div>
+    <h3>Find 6: [1,3,5,7,9,11,13,15]</h3>
+    <div class="step-box">low=0, high=7, mid=3. arr[3]=7 &gt; 6 → search left: high=2</div>
+    <div class="step-box">low=0, high=2, mid=1. arr[1]=3 &lt; 6 → low=2</div>
+    <div class="step-box">low=2, high=2, mid=2. arr[2]=5 &lt; 6 → low=3. low &gt; high → Not found (return -1)</div>
+
+<pre><span class="cmt"># Iterative binary search — preferred</span>
+<span class="kw">def</span> <span class="fn">binary_search</span>(<span class="bi">arr</span>, <span class="bi">target</span>):
+    <span class="bi">low</span>, <span class="bi">high</span> = <span class="num">0</span>, <span class="fn">len</span>(<span class="bi">arr</span>) - <span class="num">1</span>
+
+    <span class="kw">while</span> <span class="bi">low</span> &lt;= <span class="bi">high</span>:
+        <span class="bi">mid</span> = (<span class="bi">low</span> + <span class="bi">high</span>) // <span class="num">2</span>   <span class="cmt"># avoid overflow vs (low+high)//2</span>
+
+        <span class="kw">if</span> <span class="bi">arr</span>[<span class="bi">mid</span>] == <span class="bi">target</span>:
+            <span class="kw">return</span> <span class="bi">mid</span>             <span class="cmt"># found!</span>
+        <span class="kw">elif</span> <span class="bi">arr</span>[<span class="bi">mid</span>] &lt; <span class="bi">target</span>:
+            <span class="bi">low</span> = <span class="bi">mid</span> + <span class="num">1</span>          <span class="cmt"># target is in right half</span>
+        <span class="kw">else</span>:
+            <span class="bi">high</span> = <span class="bi">mid</span> - <span class="num">1</span>         <span class="cmt"># target is in left half</span>
+
+    <span class="kw">return</span> -<span class="num">1</span>   <span class="cmt"># not found</span>
+
+<span class="cmt"># Recursive binary search</span>
+<span class="kw">def</span> <span class="fn">binary_search_recursive</span>(<span class="bi">arr</span>, <span class="bi">target</span>, <span class="bi">low</span>=<span class="num">0</span>, <span class="bi">high</span>=<span class="kw">None</span>):
+    <span class="kw">if</span> <span class="bi">high</span> <span class="kw">is</span> <span class="kw">None</span>:
+        <span class="bi">high</span> = <span class="fn">len</span>(<span class="bi">arr</span>) - <span class="num">1</span>
+    <span class="kw">if</span> <span class="bi">low</span> &gt; <span class="bi">high</span>:
+        <span class="kw">return</span> -<span class="num">1</span>   <span class="cmt"># base case: not found</span>
+
+    <span class="bi">mid</span> = (<span class="bi">low</span> + <span class="bi">high</span>) // <span class="num">2</span>
+    <span class="kw">if</span> <span class="bi">arr</span>[<span class="bi">mid</span>] == <span class="bi">target</span>:
+        <span class="kw">return</span> <span class="bi">mid</span>
+    <span class="kw">elif</span> <span class="bi">arr</span>[<span class="bi">mid</span>] &lt; <span class="bi">target</span>:
+        <span class="kw">return</span> <span class="fn">binary_search_recursive</span>(<span class="bi">arr</span>, <span class="bi">target</span>, <span class="bi">mid</span> + <span class="num">1</span>, <span class="bi">high</span>)
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="fn">binary_search_recursive</span>(<span class="bi">arr</span>, <span class="bi">target</span>, <span class="bi">low</span>, <span class="bi">mid</span> - <span class="num">1</span>)
+
+<span class="bi">arr</span> = [<span class="num">1</span>, <span class="num">3</span>, <span class="num">5</span>, <span class="num">7</span>, <span class="num">9</span>, <span class="num">11</span>, <span class="num">13</span>, <span class="num">15</span>]
+<span class="fn">print</span>(<span class="fn">binary_search</span>(<span class="bi">arr</span>, <span class="num">7</span>))    <span class="cmt"># 3</span>
+<span class="fn">print</span>(<span class="fn">binary_search</span>(<span class="bi">arr</span>, <span class="num">6</span>))    <span class="cmt"># -1</span>
+<span class="fn">print</span>(<span class="fn">binary_search</span>(<span class="bi">arr</span>, <span class="num">15</span>))   <span class="cmt"># 7</span></pre>
+    <div class="key-fact"><strong>Remember:</strong> Binary search ONLY works on sorted arrays. Always sort first if needed. Python's <code>bisect</code> module provides built-in binary search: <code>import bisect; bisect.bisect_left(arr, target)</code></div>
+  </div>
+
+  <!-- 12. Recursion -->
+  <div class="section" id="recursion">
+    <h2>12. Recursion</h2>
+    <p>Recursion is when a function calls itself. Every recursive function needs:</p>
+    <ul>
+      <li><strong>Base case</strong> — condition to stop recursion (prevents infinite loop)</li>
+      <li><strong>Recursive case</strong> — smaller version of the same problem</li>
+    </ul>
+
+    <h3>Factorial</h3>
+<pre><span class="cmt"># 5! = 5 × 4 × 3 × 2 × 1 = 120</span>
+<span class="kw">def</span> <span class="fn">factorial</span>(<span class="bi">n</span>):
+    <span class="kw">if</span> <span class="bi">n</span> == <span class="num">0</span> <span class="kw">or</span> <span class="bi">n</span> == <span class="num">1</span>:   <span class="cmt"># base case</span>
+        <span class="kw">return</span> <span class="num">1</span>
+    <span class="kw">return</span> <span class="bi">n</span> * <span class="fn">factorial</span>(<span class="bi">n</span> - <span class="num">1</span>)   <span class="cmt"># recursive case</span>
+
+<span class="cmt"># Call stack for factorial(4):</span>
+<span class="cmt"># factorial(4) = 4 * factorial(3)</span>
+<span class="cmt">#   factorial(3) = 3 * factorial(2)</span>
+<span class="cmt">#     factorial(2) = 2 * factorial(1)</span>
+<span class="cmt">#       factorial(1) = 1  ← base case</span>
+<span class="cmt"># Result bubbles back: 1→2→6→24</span>
+
+<span class="fn">print</span>(<span class="fn">factorial</span>(<span class="num">5</span>))    <span class="cmt"># 120</span>
+<span class="fn">print</span>(<span class="fn">factorial</span>(<span class="num">10</span>))   <span class="cmt"># 3628800</span></pre>
+
+    <h3>Fibonacci</h3>
+<pre><span class="cmt"># Naive recursive (exponential time — very slow for large n)</span>
+<span class="kw">def</span> <span class="fn">fib</span>(<span class="bi">n</span>):
+    <span class="kw">if</span> <span class="bi">n</span> &lt;= <span class="num">1</span>:
+        <span class="kw">return</span> <span class="bi">n</span>   <span class="cmt"># fib(0)=0, fib(1)=1</span>
+    <span class="kw">return</span> <span class="fn">fib</span>(<span class="bi">n</span> - <span class="num">1</span>) + <span class="fn">fib</span>(<span class="bi">n</span> - <span class="num">2</span>)   <span class="cmt"># O(2^n)!</span>
+
+<span class="cmt"># Efficient with memoization (cache results)</span>
+<span class="kw">from</span> <span class="bi">functools</span> <span class="kw">import</span> <span class="bi">lru_cache</span>
+
+<span class="bi">@lru_cache</span>(maxsize=<span class="kw">None</span>)
+<span class="kw">def</span> <span class="fn">fib_fast</span>(<span class="bi">n</span>):
+    <span class="kw">if</span> <span class="bi">n</span> &lt;= <span class="num">1</span>:
+        <span class="kw">return</span> <span class="bi">n</span>
+    <span class="kw">return</span> <span class="fn">fib_fast</span>(<span class="bi">n</span> - <span class="num">1</span>) + <span class="fn">fib_fast</span>(<span class="bi">n</span> - <span class="num">2</span>)   <span class="cmt"># O(n) with cache</span>
+
+<span class="fn">print</span>([<span class="fn">fib_fast</span>(<span class="bi">i</span>) <span class="kw">for</span> <span class="bi">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>)])
+<span class="cmt"># [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]</span></pre>
+
+    <h3>Tower of Hanoi</h3>
+<pre><span class="cmt"># Move n disks from source to destination using auxiliary peg</span>
+<span class="cmt"># Rule: only one disk at a time; never put larger on smaller</span>
+<span class="kw">def</span> <span class="fn">hanoi</span>(<span class="bi">n</span>, <span class="bi">source</span>, <span class="bi">dest</span>, <span class="bi">aux</span>):
+    <span class="kw">if</span> <span class="bi">n</span> == <span class="num">1</span>:   <span class="cmt"># base case: just move the one disk</span>
+        <span class="fn">print</span>(<span class="str">f"Move disk 1 from <span class="bi">{source}</span> to <span class="bi">{dest}</span>"</span>)
+        <span class="kw">return</span>
+
+    <span class="cmt"># 1. Move n-1 disks from source to auxiliary</span>
+    <span class="fn">hanoi</span>(<span class="bi">n</span> - <span class="num">1</span>, <span class="bi">source</span>, <span class="bi">aux</span>, <span class="bi">dest</span>)
+    <span class="cmt"># 2. Move largest disk from source to destination</span>
+    <span class="fn">print</span>(<span class="str">f"Move disk <span class="bi">{n}</span> from <span class="bi">{source}</span> to <span class="bi">{dest}</span>"</span>)
+    <span class="cmt"># 3. Move n-1 disks from auxiliary to destination</span>
+    <span class="fn">hanoi</span>(<span class="bi">n</span> - <span class="num">1</span>, <span class="bi">aux</span>, <span class="bi">dest</span>, <span class="bi">source</span>)
+
+<span class="fn">hanoi</span>(<span class="num">3</span>, <span class="str">'A'</span>, <span class="str">'C'</span>, <span class="str">'B'</span>)
+<span class="cmt"># Move disk 1 from A to C</span>
+<span class="cmt"># Move disk 2 from A to B</span>
+<span class="cmt"># Move disk 1 from C to B</span>
+<span class="cmt"># Move disk 3 from A to C</span>
+<span class="cmt"># Move disk 1 from B to A</span>
+<span class="cmt"># Move disk 2 from B to C</span>
+<span class="cmt"># Move disk 1 from A to C</span>
+<span class="cmt"># Minimum moves for n disks = 2^n - 1</span></pre>
+
+    <div class="warn"><strong>Stack Overflow:</strong> Every recursive call adds a frame to the call stack. Python's default recursion limit is 1000. For deeper recursion, use <code>sys.setrecursionlimit()</code> or convert to iterative using an explicit stack.</div>
+  </div>
+
+</div>
+<footer style="background:#1a1a2e;color:#aaa;text-align:center;padding:20px;margin-top:40px;font-size:0.85em;">
+  <p>GlobalStudentHub &mdash; Free Study Resources for Students Worldwide</p>
+  <p><a href="../index.html" style="color:#90caf9;">Home</a> &middot; <a href="index.html" style="color:#90caf9;">Coding Hub</a> &middot; <a href="python-basics.html" style="color:#90caf9;">Python Basics</a> &middot; <a href="data-structures.html" style="color:#90caf9;">Data Structures</a></p>
+</footer>
+</body>
+</html>

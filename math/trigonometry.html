@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trigonometry — Sin, Cos, Tan Explained with Examples | GlobalStudentHub</title>
+  <meta name="description" content="Complete trigonometry guide: SOH-CAH-TOA, unit circle, trig identities, Law of Sines and Cosines, inverse trig, and interactive calculator.">
+  <meta name="keywords" content="sin cos tan, SOH CAH TOA, trigonometry for beginners, unit circle, trig identities, inverse trig">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;color:#212121;line-height:1.75}
+    .container{max-width:920px;margin:0 auto;padding:24px 16px}
+    h1{color:#1a237e;font-size:2em;margin-bottom:8px}
+    h2{color:#1a237e;font-size:1.4em;margin:32px 0 12px;border-bottom:2px solid #1a237e;padding-bottom:6px}
+    h3{color:#ff6f00;font-size:1.1em;margin:18px 0 8px}
+    p{margin-bottom:12px}
+    .formula-box{background:#e8eaf6;border:2px solid #1a237e;border-radius:8px;padding:16px 24px;text-align:center;font-size:1.25em;font-weight:700;margin:14px 0;color:#1a237e}
+    .example-box{background:#e8f5e9;border-left:4px solid #2e7d32;border-radius:0 6px 6px 0;padding:14px 18px;margin:14px 0}
+    .step-box{background:#f9f9f9;border-left:4px solid #1a237e;border-radius:0 6px 6px 0;padding:14px 18px;margin:10px 0}
+    .soh-box{background:#1a237e;color:#fff;border-radius:10px;padding:20px 28px;margin:16px 0;font-size:1.3em;text-align:center;line-height:2}
+    table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.93em}
+    th{background:#1a237e;color:#fff;padding:9px 10px;text-align:center}
+    td{padding:8px 10px;border-bottom:1px solid #ddd;text-align:center}
+    tr:nth-child(even){background:#f0f0f0}
+    .cast-box{display:grid;grid-template-columns:1fr 1fr;border:2px solid #1a237e;border-radius:8px;overflow:hidden;margin:14px 0;max-width:320px}
+    .cast-cell{padding:14px;text-align:center;font-weight:700;font-size:1.1em}
+    .cast-s{background:#e8f5e9;color:#2e7d32}
+    .cast-a{background:#e8eaf6;color:#1a237e}
+    .cast-t{background:#fff3e0;color:#e65100}
+    .cast-c{background:#fce4ec;color:#c62828}
+    .note{background:#fff3e0;border-left:4px solid #ff6f00;padding:12px 16px;margin:12px 0;border-radius:0 6px 6px 0}
+    .calc-box{background:#fff;border:2px solid #1a237e;border-radius:10px;padding:22px;margin:20px 0}
+    .calc-box label{display:block;margin:8px 0 4px;font-weight:600}
+    .calc-box input,.calc-box select{padding:7px 11px;border:1px solid #aaa;border-radius:5px;font-size:1em;width:160px}
+    .calc-box button{background:#ff6f00;color:#fff;border:none;border-radius:6px;padding:10px 22px;font-size:1em;cursor:pointer;margin-top:10px}
+    .calc-box button:hover{background:#e65100}
+    .calc-result{margin-top:12px;font-size:1.05em;color:#1a237e;min-height:24px}
+    .practice-list{counter-reset:practice}
+    .practice-item{counter-increment:practice;background:#fff;border-radius:8px;padding:13px 17px;margin:9px 0;border:1px solid #ddd}
+    .practice-item::before{content:"Q" counter(practice) ". ";font-weight:700;color:#1a237e}
+    .answer{background:#e8f5e9;border-left:3px solid #2e7d32;padding:8px 12px;margin-top:8px;border-radius:0 4px 4px 0;font-size:.92em}
+    details summary{cursor:pointer;color:#2e7d32;font-weight:600}
+    ul{margin:8px 0 8px 22px}
+    li{margin-bottom:5px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:600px){.grid-2{grid-template-columns:1fr}}
+    .quadrant-table{border:2px solid #1a237e;border-radius:8px;overflow:hidden;margin:14px 0}
+    .quadrant-table th{background:#1a237e;color:#fff;padding:8px}
+    .quadrant-table td{padding:8px 12px;border:1px solid #ccc;text-align:center}
+    .pos{color:#2e7d32;font-weight:700}
+    .neg{color:#c62828;font-weight:700}
+  </style>
+</head>
+<body>
+<nav style="background:#1a237e;padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+  <a href="../index.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">🏠 Home</a>
+  <a href="index.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">📐 Math Hub</a>
+  <a href="quadratic.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Quadratic</a>
+  <a href="trigonometry.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Trigonometry</a>
+  <a href="calculus.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Calculus</a>
+  <a href="statistics.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Statistics</a>
+</nav>
+
+<div class="container">
+  <h1>Trigonometry</h1>
+  <p style="color:#555;font-size:1.05em">From SOH-CAH-TOA to the unit circle, identities, and real-world applications.</p>
+
+  <!-- SECTION 1: SOH-CAH-TOA -->
+  <h2>1. Right Triangle Trigonometry: SOH-CAH-TOA</h2>
+
+  <div class="soh-box">
+    <span style="color:#a5d6a7">SOH</span>: sin θ = <strong>O</strong>pposite / <strong>H</strong>ypotenuse&nbsp;&nbsp;|&nbsp;&nbsp;
+    <span style="color:#90caf9">CAH</span>: cos θ = <strong>A</strong>djacent / <strong>H</strong>ypotenuse&nbsp;&nbsp;|&nbsp;&nbsp;
+    <span style="color:#ffcc80">TOA</span>: tan θ = <strong>O</strong>pposite / <strong>A</strong>djacent
+  </div>
+
+  <p>For an angle θ in a right triangle:</p>
+  <ul>
+    <li><strong>Opposite</strong> — the side directly across from angle θ</li>
+    <li><strong>Adjacent</strong> — the side next to angle θ (not the hypotenuse)</li>
+    <li><strong>Hypotenuse</strong> — the longest side, opposite the right angle (90°)</li>
+  </ul>
+
+  <h3>The Reciprocal Functions</h3>
+  <div class="grid-2">
+    <div class="formula-box" style="font-size:1.05em">csc θ = 1/sin θ = H/O<br>sec θ = 1/cos θ = H/A<br>cot θ = 1/tan θ = A/O</div>
+    <div class="step-box">
+      <strong>Memory aid:</strong><br>
+      csc ↔ sin (c before s)<br>
+      sec ↔ cos (c before c)<br>
+      cot ↔ tan (c before t)<br><br>
+      "Co-" functions are always reciprocals
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Example — Find sin, cos, tan for a 3-4-5 triangle</h3>
+    <p>Right triangle with legs 3, 4 and hypotenuse 5. Find all 6 trig ratios for the angle θ opposite the side of length 3.</p>
+    <div class="step-box">
+      Opposite = 3, Adjacent = 4, Hypotenuse = 5<br><br>
+      sin θ = 3/5 = 0.6 &nbsp;&nbsp; cos θ = 4/5 = 0.8 &nbsp;&nbsp; tan θ = 3/4 = 0.75<br>
+      csc θ = 5/3 ≈ 1.667 &nbsp; sec θ = 5/4 = 1.25 &nbsp; cot θ = 4/3 ≈ 1.333
+    </div>
+  </div>
+
+  <!-- SECTION 2: COMMON ANGLE VALUES -->
+  <h2>2. Common Angle Values Table</h2>
+
+  <table>
+    <tr><th>Angle (°)</th><th>Angle (rad)</th><th>sin θ</th><th>cos θ</th><th>tan θ</th></tr>
+    <tr><td>0°</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>30°</td><td>π/6</td><td>1/2</td><td>√3/2</td><td>1/√3 = √3/3</td></tr>
+    <tr><td>45°</td><td>π/4</td><td>√2/2</td><td>√2/2</td><td>1</td></tr>
+    <tr><td>60°</td><td>π/3</td><td>√3/2</td><td>1/2</td><td>√3</td></tr>
+    <tr><td>90°</td><td>π/2</td><td>1</td><td>0</td><td>undefined</td></tr>
+    <tr><td>120°</td><td>2π/3</td><td>√3/2</td><td>−1/2</td><td>−√3</td></tr>
+    <tr><td>135°</td><td>3π/4</td><td>√2/2</td><td>−√2/2</td><td>−1</td></tr>
+    <tr><td>150°</td><td>5π/6</td><td>1/2</td><td>−√3/2</td><td>−1/√3</td></tr>
+    <tr><td>180°</td><td>π</td><td>0</td><td>−1</td><td>0</td></tr>
+    <tr><td>270°</td><td>3π/2</td><td>−1</td><td>0</td><td>undefined</td></tr>
+    <tr><td>360°</td><td>2π</td><td>0</td><td>1</td><td>0</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Memorization trick — "1, 2, 3" pattern for sin:</strong><br>
+    sin 0° = √0/2 = 0 &nbsp;|&nbsp; sin 30° = √1/2 = 1/2 &nbsp;|&nbsp; sin 45° = √2/2 &nbsp;|&nbsp; sin 60° = √3/2 &nbsp;|&nbsp; sin 90° = √4/2 = 1<br>
+    For cos, read the list backwards: cos 0°=1, cos 30°=√3/2, cos 45°=√2/2, cos 60°=1/2, cos 90°=0
+  </div>
+
+  <!-- SECTION 3: UNIT CIRCLE & CAST RULE -->
+  <h2>3. Unit Circle and the CAST Rule</h2>
+  <p>The unit circle has radius 1 centred at the origin. For any angle θ measured from the positive x-axis:<br>
+  The point on the circle is <strong>(cos θ, sin θ)</strong>.</p>
+
+  <h3>The CAST Rule — Signs in Each Quadrant</h3>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
+    <div class="cast-box">
+      <div class="cast-cell cast-s">Q2<br>Sin +<br>(S)</div>
+      <div class="cast-cell cast-a">Q1<br>All +<br>(A)</div>
+      <div class="cast-cell cast-t">Q3<br>Tan +<br>(T)</div>
+      <div class="cast-cell cast-c">Q4<br>Cos +<br>(C)</div>
+    </div>
+    <div style="flex:1;min-width:200px">
+      <p>Read anti-clockwise from Q4: <strong>C-A-S-T</strong></p>
+      <ul>
+        <li><strong>Q1 (0°–90°):</strong> All positive</li>
+        <li><strong>Q2 (90°–180°):</strong> Sin positive</li>
+        <li><strong>Q3 (180°–270°):</strong> Tan positive</li>
+        <li><strong>Q4 (270°–360°):</strong> Cos positive</li>
+      </ul>
+      <p>Memory: "<strong>A</strong>ll <strong>S</strong>tudents <strong>T</strong>ake <strong>C</strong>alculus"</p>
+    </div>
+  </div>
+
+  <table class="quadrant-table">
+    <tr><th>Function</th><th>Q1 (0°–90°)</th><th>Q2 (90°–180°)</th><th>Q3 (180°–270°)</th><th>Q4 (270°–360°)</th></tr>
+    <tr><td>sin</td><td class="pos">+</td><td class="pos">+</td><td class="neg">−</td><td class="neg">−</td></tr>
+    <tr><td>cos</td><td class="pos">+</td><td class="neg">−</td><td class="neg">−</td><td class="pos">+</td></tr>
+    <tr><td>tan</td><td class="pos">+</td><td class="neg">−</td><td class="pos">+</td><td class="neg">−</td></tr>
+  </table>
+
+  <!-- SECTION 4: IDENTITIES -->
+  <h2>4. Key Trigonometric Identities</h2>
+
+  <h3>Pythagorean Identities</h3>
+  <div class="formula-box" style="font-size:1.1em">sin²θ + cos²θ = 1 &nbsp;|&nbsp; 1 + tan²θ = sec²θ &nbsp;|&nbsp; 1 + cot²θ = csc²θ</div>
+
+  <h3>Quotient Identities</h3>
+  <div class="formula-box" style="font-size:1.1em">tan θ = sin θ / cos θ &nbsp;&nbsp;&nbsp; cot θ = cos θ / sin θ</div>
+
+  <h3>Co-function Identities</h3>
+  <div class="step-box">
+    sin(90° − θ) = cos θ &nbsp;&nbsp; cos(90° − θ) = sin θ &nbsp;&nbsp; tan(90° − θ) = cot θ
+  </div>
+
+  <h3>Sum and Difference Formulas</h3>
+  <div class="formula-box" style="font-size:1em;text-align:left;padding:16px 20px">
+    sin(A ± B) = sin A cos B ± cos A sin B<br>
+    cos(A ± B) = cos A cos B ∓ sin A sin B<br>
+    tan(A ± B) = (tan A ± tan B) / (1 ∓ tan A tan B)
+  </div>
+
+  <h3>Double Angle Formulas</h3>
+  <div class="formula-box" style="font-size:1em;text-align:left;padding:16px 20px">
+    sin 2θ = 2 sin θ cos θ<br>
+    cos 2θ = cos²θ − sin²θ = 2cos²θ − 1 = 1 − 2sin²θ<br>
+    tan 2θ = 2 tan θ / (1 − tan²θ)
+  </div>
+
+  <div class="example-box">
+    <h3>Example — Using sum formula</h3>
+    <p>Find sin 75° using sin(45° + 30°).</p>
+    <div class="step-box">
+      sin 75° = sin(45°+30°) = sin 45° cos 30° + cos 45° sin 30°<br>
+      = (√2/2)(√3/2) + (√2/2)(1/2)<br>
+      = √6/4 + √2/4 = <strong>(√6 + √2) / 4 ≈ 0.9659</strong>
+    </div>
+  </div>
+
+  <!-- SECTION 5: LAW OF SINES -->
+  <h2>5. Law of Sines</h2>
+
+  <div class="formula-box">a / sin A = b / sin B = c / sin C</div>
+
+  <p>Use the Law of Sines when you know: two angles and one side (AAS or ASA), or two sides and a non-included angle (SSA — but beware the ambiguous case).</p>
+
+  <div class="example-box">
+    <h3>Example 1 — Find side b</h3>
+    <p>Triangle with A = 35°, B = 65°, a = 10. Find b.</p>
+    <div class="step-box">
+      b / sin 65° = 10 / sin 35°<br>
+      b = 10 × sin 65° / sin 35°<br>
+      b = 10 × 0.9063 / 0.5736 ≈ <strong>15.8</strong>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Example 2 — Find angle B</h3>
+    <p>Triangle with a = 8, b = 11, A = 40°. Find angle B.</p>
+    <div class="step-box">
+      sin B / 11 = sin 40° / 8<br>
+      sin B = 11 × sin 40° / 8 = 11 × 0.6428 / 8 ≈ 0.8838<br>
+      B = arcsin(0.8838) ≈ <strong>62.0°</strong>
+    </div>
+  </div>
+
+  <!-- SECTION 6: LAW OF COSINES -->
+  <h2>6. Law of Cosines</h2>
+
+  <div class="formula-box">c² = a² + b² − 2ab cos C</div>
+  <p style="text-align:center;color:#555">Also: a² = b²+c²−2bc cos A &nbsp;&nbsp; b² = a²+c²−2ac cos B</p>
+
+  <p>Use the Law of Cosines when you know: three sides (SSS) or two sides and the included angle (SAS).</p>
+
+  <div class="example-box">
+    <h3>Example 1 — Find side c (SAS)</h3>
+    <p>Triangle with a = 7, b = 10, C = 50°. Find c.</p>
+    <div class="step-box">
+      c² = 7² + 10² − 2(7)(10) cos 50°<br>
+      c² = 49 + 100 − 140 × 0.6428<br>
+      c² = 149 − 89.99 = 59.01<br>
+      c ≈ <strong>7.68</strong>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Example 2 — Find angle (SSS)</h3>
+    <p>Triangle with a = 6, b = 9, c = 11. Find angle C.</p>
+    <div class="step-box">
+      cos C = (a² + b² − c²) / (2ab)<br>
+      cos C = (36 + 81 − 121) / (2×6×9)<br>
+      cos C = −4 / 108 ≈ −0.0370<br>
+      C = arccos(−0.0370) ≈ <strong>92.1°</strong>
+    </div>
+  </div>
+
+  <!-- SECTION 7: INVERSE TRIG -->
+  <h2>7. Inverse Trigonometric Functions</h2>
+
+  <table>
+    <tr><th>Function</th><th>Notation</th><th>Range</th><th>Use when you know</th></tr>
+    <tr><td>arcsin (sin⁻¹)</td><td>sin⁻¹(x)</td><td>−90° to 90°</td><td>sin ratio, want angle</td></tr>
+    <tr><td>arccos (cos⁻¹)</td><td>cos⁻¹(x)</td><td>0° to 180°</td><td>cos ratio, want angle</td></tr>
+    <tr><td>arctan (tan⁻¹)</td><td>tan⁻¹(x)</td><td>−90° to 90°</td><td>tan ratio, want angle</td></tr>
+  </table>
+
+  <div class="example-box">
+    <h3>Example — Finding angles in a right triangle</h3>
+    <p>In a right triangle, the opposite side = 5, hypotenuse = 13. Find angle θ.</p>
+    <div class="step-box">
+      sin θ = 5/13 ≈ 0.3846<br>
+      θ = arcsin(0.3846) ≈ <strong>22.6°</strong>
+    </div>
+  </div>
+
+  <!-- SECTION 8: SOLVING TRIG EQUATIONS -->
+  <h2>8. Solving Trigonometric Equations</h2>
+
+  <div class="example-box">
+    <h3>Example 1 — Basic equation</h3>
+    <p>Solve: 2 sin θ = 1 for 0° ≤ θ &lt; 360°</p>
+    <div class="step-box">
+      sin θ = 1/2<br>
+      Reference angle: arcsin(1/2) = 30°<br>
+      Sin is positive in Q1 and Q2:<br>
+      θ = <strong>30°</strong> and θ = 180° − 30° = <strong>150°</strong>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Example 2 — Quadratic trig equation</h3>
+    <p>Solve: 2cos²θ − cos θ − 1 = 0 for 0° ≤ θ &lt; 360°</p>
+    <div class="step-box">
+      Let u = cos θ: &nbsp; 2u² − u − 1 = 0<br>
+      Factor: (2u + 1)(u − 1) = 0<br>
+      u = −1/2 or u = 1<br>
+      cos θ = −1/2: θ = 120°, 240°<br>
+      cos θ = 1: θ = 0°<br>
+      Solutions: <strong>θ = 0°, 120°, 240°</strong>
+    </div>
+  </div>
+
+  <!-- SECTION 9: GRAPHS -->
+  <h2>9. Graphs of Trig Functions</h2>
+
+  <h3>y = sin x</h3>
+  <div class="step-box">
+    Period: <strong>360° (2π)</strong> &nbsp;|&nbsp; Amplitude: <strong>1</strong> &nbsp;|&nbsp; Range: [−1, 1]<br>
+    Passes through (0,0). Reaches maximum 1 at 90°, minimum −1 at 270°.<br>
+    Smooth wave, symmetric about the origin (odd function).
+  </div>
+
+  <h3>y = cos x</h3>
+  <div class="step-box">
+    Period: <strong>360° (2π)</strong> &nbsp;|&nbsp; Amplitude: <strong>1</strong> &nbsp;|&nbsp; Range: [−1, 1]<br>
+    Starts at (0, 1). Identical to sin x but shifted 90° left.<br>
+    Symmetric about the y-axis (even function).
+  </div>
+
+  <h3>y = tan x</h3>
+  <div class="step-box">
+    Period: <strong>180° (π)</strong> &nbsp;|&nbsp; Amplitude: undefined (goes to ±∞) &nbsp;|&nbsp; Range: all reals<br>
+    Vertical asymptotes at θ = 90°, 270°, etc. (where cos θ = 0).<br>
+    Passes through origin with a steep S-curve between each asymptote.
+  </div>
+
+  <h3>Transformations: y = A sin(Bx + C) + D</h3>
+  <div class="note">
+    A = amplitude (vertical stretch) &nbsp;|&nbsp; Period = 360°/|B| &nbsp;|&nbsp;
+    Phase shift = −C/B &nbsp;|&nbsp; D = vertical shift (midline)
+  </div>
+
+  <!-- SECTION 10: WORD PROBLEMS -->
+  <h2>10. Word Problems</h2>
+
+  <div class="example-box">
+    <h3>Problem 1 — Angle of Elevation</h3>
+    <p>You stand 50 m from the base of a building and look up at the top at an angle of 60°. How tall is the building?</p>
+    <div class="step-box">
+      tan 60° = height / 50<br>
+      height = 50 × tan 60° = 50 × √3 ≈ 50 × 1.732 = <strong>86.6 m</strong>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Problem 2 — Angle of Depression</h3>
+    <p>A lighthouse is 80 m tall. A ship is spotted at an angle of depression of 15°. How far is the ship from the base of the lighthouse?</p>
+    <div class="step-box">
+      The angle of depression = angle of elevation from ship = 15°<br>
+      tan 15° = 80 / distance<br>
+      distance = 80 / tan 15° ≈ 80 / 0.2679 ≈ <strong>298.6 m</strong>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Problem 3 — Navigation bearing</h3>
+    <p>A plane travels 200 km on a bearing of N 40° E. How far north and how far east has it gone?</p>
+    <div class="step-box">
+      North component = 200 × cos 40° = 200 × 0.766 ≈ <strong>153.2 km</strong><br>
+      East component = 200 × sin 40° = 200 × 0.643 ≈ <strong>128.6 km</strong>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Problem 4 — Indirect measurement</h3>
+    <p>Two observers are 500 m apart. One sees a balloon at 60°, the other at 45°. Find the balloon's height.</p>
+    <div class="step-box">
+      Let h = height, x = horizontal distance from first observer.<br>
+      From Q1: tan 60° = h/x → x = h/tan 60° = h/√3<br>
+      From Q2: tan 45° = h/(500−x) → 500−x = h<br>
+      So: 500 − h/√3 = h → 500 = h + h/√3 = h(1 + 1/√3)<br>
+      h = 500 / (1 + 1/√3) ≈ 500 / 1.577 ≈ <strong>317 m</strong>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <h3>Problem 5 — Ramp angle</h3>
+    <p>A ramp rises 1.2 m over a horizontal distance of 8 m. What angle does the ramp make with the ground?</p>
+    <div class="step-box">
+      tan θ = 1.2 / 8 = 0.15<br>
+      θ = arctan(0.15) ≈ <strong>8.53°</strong>
+    </div>
+  </div>
+
+  <!-- SECTION 11: INTERACTIVE CALCULATOR -->
+  <h2>11. Interactive Trig Calculator</h2>
+  <div class="calc-box">
+    <h3>Trig Function Calculator</h3>
+    <label>Angle:</label>
+    <input type="number" id="trig-angle" placeholder="e.g. 45" step="any">
+    <label>Unit:</label>
+    <select id="trig-unit">
+      <option value="deg">Degrees</option>
+      <option value="rad">Radians</option>
+    </select>
+    <br>
+    <button onclick="calcTrig()">Calculate</button>
+    <div class="calc-result" id="trig-result"></div>
+
+    <hr style="margin:20px 0;border:none;border-top:1px solid #ddd">
+    <h3>Inverse Trig Calculator</h3>
+    <label>Value (between −1 and 1 for sin/cos; any number for tan):</label>
+    <input type="number" id="inv-val" placeholder="e.g. 0.5" step="any">
+    <label>Function:</label>
+    <select id="inv-func">
+      <option value="asin">arcsin</option>
+      <option value="acos">arccos</option>
+      <option value="atan">arctan</option>
+    </select>
+    <br>
+    <button onclick="calcInvTrig()">Calculate Angle</button>
+    <div class="calc-result" id="inv-result"></div>
+  </div>
+
+  <!-- SECTION 12: PRACTICE PROBLEMS -->
+  <h2>12. Practice Problems</h2>
+  <div class="practice-list">
+    <div class="practice-item">
+      In a right triangle, the opposite side is 7 and the hypotenuse is 25. Find sin θ, cos θ, tan θ.
+      <details><summary>Show Answer</summary>
+      <div class="answer">Adjacent = √(625−49) = 24. &nbsp; sin θ = 7/25 = 0.28, &nbsp; cos θ = 24/25 = 0.96, &nbsp; tan θ = 7/24 ≈ 0.292</div></details>
+    </div>
+    <div class="practice-item">
+      Without a calculator: find cos 120°.
+      <details><summary>Show Answer</summary>
+      <div class="answer">120° is in Q2. Reference angle = 60°. cos is negative in Q2. cos 120° = −cos 60° = <strong>−1/2</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Find tan 45° using sin/cos values.
+      <details><summary>Show Answer</summary>
+      <div class="answer">sin 45° = √2/2, cos 45° = √2/2. tan 45° = (√2/2)/(√2/2) = <strong>1</strong></div></details>
+    </div>
+    <div class="practice-item">
+      A right triangle has an angle of 30° and hypotenuse 20. Find all sides.
+      <details><summary>Show Answer</summary>
+      <div class="answer">Opposite = 20 sin 30° = 10. Adjacent = 20 cos 30° = 20×(√3/2) = 10√3 ≈ 17.32.</div></details>
+    </div>
+    <div class="practice-item">
+      Solve: sin θ = −√3/2 for 0° ≤ θ &lt; 360°.
+      <details><summary>Show Answer</summary>
+      <div class="answer">Reference angle = 60°. sin is negative in Q3 and Q4. θ = 180°+60° = <strong>240°</strong> and θ = 360°−60° = <strong>300°</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Verify the Pythagorean identity: if sin θ = 3/5, find cos θ.
+      <details><summary>Show Answer</summary>
+      <div class="answer">cos²θ = 1 − sin²θ = 1 − 9/25 = 16/25. cos θ = ±4/5. (+ if Q1 or Q4, − if Q2 or Q3)</div></details>
+    </div>
+    <div class="practice-item">
+      Find sin 2θ if sin θ = 1/2 and θ is in Q1.
+      <details><summary>Show Answer</summary>
+      <div class="answer">cos θ = √3/2. sin 2θ = 2 sin θ cos θ = 2×(1/2)×(√3/2) = <strong>√3/2 ≈ 0.866</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Use Law of Sines: triangle with A = 40°, B = 75°, a = 12. Find b.
+      <details><summary>Show Answer</summary>
+      <div class="answer">b = 12 × sin 75° / sin 40° = 12 × 0.9659 / 0.6428 ≈ <strong>18.03</strong></div></details>
+    </div>
+    <div class="practice-item">
+      Use Law of Cosines: a = 5, b = 8, C = 60°. Find c.
+      <details><summary>Show Answer</summary>
+      <div class="answer">c² = 25+64−2(5)(8)(0.5) = 89−40 = 49. c = <strong>7</strong></div></details>
+    </div>
+    <div class="practice-item">
+      A ladder 6 m long leans against a wall at 70°. How high up the wall does it reach?
+      <details><summary>Show Answer</summary>
+      <div class="answer">sin 70° = height/6 → height = 6 × sin 70° = 6 × 0.9397 ≈ <strong>5.64 m</strong></div></details>
+    </div>
+  </div>
+
+  <p style="color:#888;font-size:.88em;margin-top:32px;text-align:center">GlobalStudentHub — Math Study Guides | Trigonometry</p>
+</div>
+
+<script>
+  function toRad(angle, unit) {
+    return unit === 'deg' ? angle * Math.PI / 180 : angle;
+  }
+  function round6(n) { return Math.round(n * 1000000) / 1000000; }
+
+  function calcTrig() {
+    const angle = parseFloat(document.getElementById('trig-angle').value);
+    const unit = document.getElementById('trig-unit').value;
+    const res = document.getElementById('trig-result');
+    if (isNaN(angle)) { res.textContent = 'Please enter a valid angle.'; return; }
+    const r = toRad(angle, unit);
+    const sinV = round6(Math.sin(r));
+    const cosV = round6(Math.cos(r));
+    const tanV = (Math.abs(Math.cos(r)) < 1e-10) ? 'undefined' : round6(Math.tan(r));
+    res.innerHTML = `sin(${angle}${unit==='deg'?'°':' rad'}) = <strong>${sinV}</strong><br>cos(${angle}${unit==='deg'?'°':' rad'}) = <strong>${cosV}</strong><br>tan(${angle}${unit==='deg'?'°':' rad'}) = <strong>${tanV}</strong>`;
+  }
+
+  function calcInvTrig() {
+    const val = parseFloat(document.getElementById('inv-val').value);
+    const func = document.getElementById('inv-func').value;
+    const res = document.getElementById('inv-result');
+    if (isNaN(val)) { res.textContent = 'Please enter a valid number.'; return; }
+    let rad, label;
+    if (func === 'asin') {
+      if (val < -1 || val > 1) { res.textContent = 'arcsin requires a value between −1 and 1.'; return; }
+      rad = Math.asin(val); label = 'arcsin';
+    } else if (func === 'acos') {
+      if (val < -1 || val > 1) { res.textContent = 'arccos requires a value between −1 and 1.'; return; }
+      rad = Math.acos(val); label = 'arccos';
+    } else {
+      rad = Math.atan(val); label = 'arctan';
+    }
+    const deg = round6(rad * 180 / Math.PI);
+    res.innerHTML = `${label}(${val}) = <strong>${round6(rad)} rad</strong> = <strong>${deg}°</strong>`;
+  }
+</script>
+</body>
+</html>

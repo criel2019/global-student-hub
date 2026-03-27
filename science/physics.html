@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physics Study Guide — Mechanics, Electricity, Waves &amp; Modern Physics | GlobalStudentHub</title>
+  <meta name="description" content="Complete physics study guide covering mechanics, Newton's laws, kinematics, energy, waves, electricity, thermodynamics, and modern physics with worked examples and formulas.">
+  <meta name="keywords" content="physics formulas, Newton's laws, Ohm's law, kinematics equations, wave equation, physics study guide">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #e3f2fd; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #1b5e20; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .hero { background: linear-gradient(135deg, #0d47a1 0%, #1565c0 60%, #1976d2 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #0d47a1; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #ff6f00; padding-left: 12px; }
+    h3 { color: #1565c0; font-size: 1.15em; margin: 22px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .card { background: #fff; border-radius: 10px; padding: 22px 26px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #0d47a1; }
+    .card-orange { border-top-color: #ff6f00; }
+    .card-green { border-top-color: #2e7d32; }
+    .card-red { border-top-color: #c62828; }
+    .card-purple { border-top-color: #6a1b9a; }
+    .card-teal { border-top-color: #00796b; }
+    .formula-box { background: #e3f2fd; border: 2px solid #90caf9; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-family: 'Courier New', monospace; font-size: 1.1em; font-weight: 600; color: #0d47a1; }
+    .formula-inline { background: #e8f5e9; border: 1.5px solid #81c784; border-radius: 6px; padding: 3px 10px; font-family: 'Courier New', monospace; font-size: .97em; font-weight: 600; color: #1b5e20; display: inline-block; }
+    .worked { background: #fff8e1; border-left: 5px solid #ff6f00; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 14px 0; }
+    .worked strong { color: #e65100; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .93em; }
+    th { background: #0d47a1; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #bbdefb; vertical-align: top; }
+    tr:nth-child(even) td { background: #f0f7ff; }
+    .highlight { background: #fff9c4; border-left: 4px solid #ff6f00; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 18px 0; }
+    @media(max-width:640px){ .two-col, .three-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: rgba(255,255,255,0.2); color: #fff; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .newton { background: #fff; border-radius: 10px; padding: 18px 22px; margin: 12px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.07); display: flex; gap: 16px; align-items: flex-start; }
+    .newton-num { background: #0d47a1; color: #fff; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: 1.1em; }
+    .practice-q { background: #fff; border-radius: 8px; padding: 14px 18px; margin: 10px 0; border-left: 4px solid #0d47a1; }
+    .practice-q .q { font-weight: 700; color: #0d47a1; margin-bottom: 6px; }
+    .formula-summary { background: #0d47a1; color: #fff; border-radius: 10px; padding: 24px 28px; margin: 28px 0; }
+    .formula-summary h3 { color: #90caf9; margin-top: 18px; margin-bottom: 8px; }
+    .formula-summary .f { font-family: 'Courier New', monospace; font-size: 1em; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .section-divider { background: linear-gradient(90deg, #0d47a1, #1976d2); height: 4px; border-radius: 2px; margin: 40px 0 0; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">🏠 Home</a>
+  <a href="index.html">⚗️ Science Hub</a>
+  <a href="physics.html">Physics</a>
+  <a href="chemistry.html">Chemistry</a>
+  <a href="biology.html">Biology</a>
+</nav>
+
+<div class="hero">
+  <h1>Physics Study Guide</h1>
+  <p>Mechanics, Kinematics, Waves, Electricity, Thermodynamics &amp; Modern Physics — with Worked Examples</p>
+  <div style="margin-top:16px">
+    <span class="tag">Mechanics</span>
+    <span class="tag">Electricity</span>
+    <span class="tag">Waves</span>
+    <span class="tag">Thermodynamics</span>
+    <span class="tag">Modern Physics</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== MECHANICS ===== -->
+  <h2>Part 1: Mechanics</h2>
+
+  <h3>Newton's Three Laws of Motion</h3>
+
+  <div class="newton">
+    <div class="newton-num">1</div>
+    <div>
+      <strong>Newton's First Law — Law of Inertia</strong><br>
+      "An object at rest stays at rest, and an object in motion stays in motion at constant velocity, unless acted upon by a net external force."
+      <ul>
+        <li><strong>Inertia</strong> is the tendency of an object to resist changes in its state of motion. Greater mass = greater inertia.</li>
+        <li><strong>Example 1:</strong> A passenger lurches forward when a car brakes suddenly — their body's inertia keeps them moving forward while the car decelerates.</li>
+        <li><strong>Example 2:</strong> A hockey puck on frictionless ice continues at constant velocity indefinitely (no net force).</li>
+        <li><strong>Example 3:</strong> A tablecloth pulled quickly from under dishes — inertia keeps the dishes stationary.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="newton">
+    <div class="newton-num">2</div>
+    <div>
+      <strong>Newton's Second Law — F = ma</strong><br>
+      "The net force acting on an object equals the mass of the object times its acceleration."
+      <div class="formula-box">F_net = ma &nbsp;&nbsp;|&nbsp;&nbsp; a = F/m &nbsp;&nbsp;|&nbsp;&nbsp; m = F/a</div>
+      <p>Units: Force in Newtons [N] = kg·m/s², mass in kg, acceleration in m/s².</p>
+      <div class="worked">
+        <strong>Worked Example 1:</strong> A 5 kg box is pushed with 20 N. What is its acceleration?<br>
+        a = F/m = 20 N ÷ 5 kg = <strong>4 m/s²</strong>
+      </div>
+      <div class="worked">
+        <strong>Worked Example 2:</strong> A 70 kg person accelerates at 2 m/s². What net force acts on them?<br>
+        F = ma = 70 × 2 = <strong>140 N</strong>
+      </div>
+      <div class="worked">
+        <strong>Worked Example 3:</strong> A 1200 kg car experiences a net force of 3600 N. Find acceleration.<br>
+        a = F/m = 3600 ÷ 1200 = <strong>3 m/s²</strong>
+      </div>
+      <div class="worked">
+        <strong>Worked Example 4:</strong> A net force of 50 N produces an acceleration of 10 m/s². What is the object's mass?<br>
+        m = F/a = 50 ÷ 10 = <strong>5 kg</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="newton">
+    <div class="newton-num">3</div>
+    <div>
+      <strong>Newton's Third Law — Action-Reaction</strong><br>
+      "For every action force, there is an equal and opposite reaction force. Forces always occur in pairs."
+      <p>Key: Action and reaction forces act on <em>different objects</em> and therefore do not cancel each other out.</p>
+      <ul>
+        <li><strong>Example 1:</strong> Rocket propulsion — rocket expels gas backward (action) → gas pushes rocket forward (reaction). Used in spacecraft.</li>
+        <li><strong>Example 2:</strong> Walking — foot pushes backward on ground (action) → ground pushes foot forward (reaction = normal force component that propels us).</li>
+        <li><strong>Example 3:</strong> Swimming — swimmer's hands push water backward (action) → water pushes swimmer forward (reaction).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KINEMATICS -->
+  <h3>Kinematics — Equations of Motion (SUVAT)</h3>
+  <p>These equations apply to <strong>uniform (constant) acceleration</strong>. Variables: s = displacement (m), u = initial velocity (m/s), v = final velocity (m/s), a = acceleration (m/s²), t = time (s).</p>
+  <table>
+    <tr><th>#</th><th>Equation</th><th>Variables Used</th><th>Missing Variable</th></tr>
+    <tr><td>1</td><td><strong>v = u + at</strong></td><td>v, u, a, t</td><td>s</td></tr>
+    <tr><td>2</td><td><strong>s = ut + ½at²</strong></td><td>s, u, a, t</td><td>v</td></tr>
+    <tr><td>3</td><td><strong>v² = u² + 2as</strong></td><td>v, u, a, s</td><td>t</td></tr>
+    <tr><td>4</td><td><strong>s = ½(u + v)t</strong></td><td>s, u, v, t</td><td>a</td></tr>
+    <tr><td>5</td><td><strong>s = vt − ½at²</strong></td><td>s, v, a, t</td><td>u</td></tr>
+  </table>
+
+  <div class="worked">
+    <strong>Worked Problem 1:</strong> A car starts from rest and accelerates at 3 m/s² for 8 seconds. Find (a) final velocity and (b) displacement.<br>
+    Given: u = 0, a = 3 m/s², t = 8 s<br>
+    (a) v = u + at = 0 + 3×8 = <strong>24 m/s</strong><br>
+    (b) s = ut + ½at² = 0 + ½×3×64 = <strong>96 m</strong>
+  </div>
+  <div class="worked">
+    <strong>Worked Problem 2:</strong> A ball is thrown upward at 20 m/s. How high does it go? (g = 10 m/s²)<br>
+    At max height, v = 0. a = −10 m/s² (deceleration due to gravity)<br>
+    v² = u² + 2as → 0 = 400 + 2(−10)s → s = 400/20 = <strong>20 m</strong>
+  </div>
+  <div class="worked">
+    <strong>Worked Problem 3:</strong> An object is dropped from a 45 m building. How long until it hits the ground? (g = 10 m/s²)<br>
+    s = ut + ½at² → 45 = 0 + ½×10×t² → t² = 9 → t = <strong>3 s</strong>
+  </div>
+
+  <div class="highlight">
+    <strong>Free Fall:</strong> All objects fall with the same acceleration g = 9.8 m/s² (≈ 10 m/s² for calculations) regardless of mass — proven by Galileo. Air resistance is ignored in ideal free fall. At the highest point of a projectile, vertical velocity = 0 but horizontal velocity remains unchanged.
+  </div>
+
+  <!-- PROJECTILE MOTION -->
+  <h3>Projectile Motion</h3>
+  <div class="two-col">
+    <div class="card">
+      <h3>Horizontal Component</h3>
+      <p>No horizontal force (ignoring air resistance) → <strong>constant horizontal velocity</strong>.</p>
+      <div class="formula-box">x = u_x × t &nbsp;&nbsp; (u_x = u cosθ)</div>
+    </div>
+    <div class="card card-orange">
+      <h3>Vertical Component</h3>
+      <p>Gravity acts downward → <strong>uniformly accelerated</strong> motion (a = −g).</p>
+      <div class="formula-box">y = u_y·t − ½gt² &nbsp;&nbsp; (u_y = u sinθ)</div>
+    </div>
+  </div>
+
+  <!-- WORK ENERGY POWER -->
+  <h3>Work, Energy, and Power</h3>
+  <div class="three-col">
+    <div class="card">
+      <h3>Work</h3>
+      <div class="formula-box">W = Fd cosθ</div>
+      <p>Work is done when a force causes displacement in the direction of the force. Units: Joules [J] = N·m. θ is the angle between force and displacement. If force is perpendicular to motion, no work is done.</p>
+    </div>
+    <div class="card card-green">
+      <h3>Energy</h3>
+      <div class="formula-box">KE = ½mv²</div>
+      <div class="formula-box">PE = mgh</div>
+      <p>KE = kinetic energy; PE = gravitational potential energy. Conservation of energy: KE + PE = constant (no friction).</p>
+    </div>
+    <div class="card card-orange">
+      <h3>Power</h3>
+      <div class="formula-box">P = W/t = Fv</div>
+      <p>Power is the rate of doing work. Units: Watts [W] = J/s. P = Fv is useful when force and velocity are both known.</p>
+    </div>
+  </div>
+
+  <div class="worked">
+    <strong>Energy Example:</strong> A 2 kg ball dropped from 10 m height. What is its speed just before hitting the ground?<br>
+    PE lost = KE gained: mgh = ½mv² → v² = 2gh = 2×10×10 = 200 → v = <strong>√200 ≈ 14.1 m/s</strong>
+  </div>
+
+  <!-- MOMENTUM -->
+  <h3>Momentum and Collisions</h3>
+  <div class="formula-box">p = mv &nbsp;&nbsp; (momentum = mass × velocity) &nbsp;&nbsp; [kg·m/s]</div>
+  <div class="formula-box">Impulse = Δp = FΔt &nbsp;&nbsp; (Newton's 2nd Law extended)</div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Conservation of Momentum</h3>
+      <p>In an isolated system (no external forces), total momentum is conserved.</p>
+      <div class="formula-box">m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</div>
+      <p><strong>Elastic collision:</strong> Both momentum AND kinetic energy are conserved (e.g., billiard balls).<br>
+      <strong>Inelastic collision:</strong> Momentum conserved but KE is not (some converted to heat/sound).<br>
+      <strong>Perfectly inelastic:</strong> Objects stick together; maximum KE loss.</p>
+    </div>
+    <div class="card card-teal">
+      <h3>Circular Motion</h3>
+      <div class="formula-box">a_c = v²/r</div>
+      <div class="formula-box">F_c = mv²/r = mω²r</div>
+      <p>Centripetal acceleration always points toward the centre of the circle. Centripetal force is the net inward force providing this acceleration (not a separate force type — it can be tension, gravity, friction, or normal force).</p>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== WAVES ===== -->
+  <h2>Part 2: Waves and Sound</h2>
+
+  <h3>Wave Fundamentals</h3>
+  <div class="formula-box">v = fλ &nbsp;&nbsp; (wave speed = frequency × wavelength)</div>
+  <p>Units: v in m/s, f (frequency) in Hz, λ (wavelength) in m.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Transverse Waves</h3>
+      <p>Oscillations are <strong>perpendicular</strong> to the direction of wave propagation. Examples: light (electromagnetic waves), water surface waves, waves on a string. Key properties: crest (peak), trough, amplitude, wavelength.</p>
+    </div>
+    <div class="card card-orange">
+      <h3>Longitudinal Waves</h3>
+      <p>Oscillations are <strong>parallel</strong> to the direction of wave propagation. Examples: sound waves, P-waves in earthquakes. Consist of <strong>compressions</strong> (high pressure) and <strong>rarefactions</strong> (low pressure) regions.</p>
+    </div>
+  </div>
+
+  <h3>Sound Waves</h3>
+  <ul>
+    <li>Longitudinal mechanical waves — require a medium to propagate (cannot travel through vacuum).</li>
+    <li>Speed in air at 20°C: ~343 m/s. Speed increases with temperature and is faster in denser media (e.g., 1480 m/s in water; ~5120 m/s in steel).</li>
+    <li><strong>Intensity (dB scale):</strong> Sound intensity is measured in decibels (dB). The scale is logarithmic: 0 dB (threshold of hearing) → 60 dB (conversation) → 120 dB (rock concert, threshold of pain). Every 10 dB increase = 10× intensity increase.</li>
+    <li><strong>Pitch</strong> corresponds to frequency; <strong>loudness</strong> corresponds to amplitude/intensity.</li>
+  </ul>
+
+  <h3>Doppler Effect</h3>
+  <div class="formula-box">f_observed = f_source × (v ± v_observer) / (v ∓ v_source)</div>
+  <ul>
+    <li>When a wave source and observer move toward each other, the observed frequency is <strong>higher</strong> (blue shift for light).</li>
+    <li>When they move apart, observed frequency is <strong>lower</strong> (red shift for light).</li>
+    <li>Examples: ambulance siren changing pitch, radar speed guns, astronomical redshift proving the universe is expanding.</li>
+  </ul>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== ELECTRICITY ===== -->
+  <h2>Part 3: Electricity and Circuits</h2>
+
+  <h3>Ohm's Law</h3>
+  <div class="formula-box">V = IR &nbsp;&nbsp; (Voltage = Current × Resistance)</div>
+  <div class="three-col">
+    <div class="card" style="text-align:center; border-top-color:#ff6f00">
+      <strong style="color:#ff6f00; font-size:1.4em">V</strong><br>
+      <small>Voltage (Volts, V)</small>
+    </div>
+    <div class="card" style="text-align:center">
+      <strong style="color:#0d47a1; font-size:1.4em">I</strong><br>
+      <small>Current (Amperes, A)</small>
+    </div>
+    <div class="card" style="text-align:center; border-top-color:#2e7d32">
+      <strong style="color:#2e7d32; font-size:1.4em">R</strong><br>
+      <small>Resistance (Ohms, Ω)</small>
+    </div>
+  </div>
+  <p><strong>Triangle method:</strong> Cover the variable you want to find in the V/I/R triangle. If V is on top, I and R are on the bottom (multiply them for V; divide V by one to get the other).</p>
+
+  <div class="worked">
+    <strong>Example:</strong> A 12V battery drives current through a 40Ω resistor. What is the current?<br>
+    I = V/R = 12/40 = <strong>0.3 A</strong>
+  </div>
+
+  <h3>Series and Parallel Circuits</h3>
+  <div class="two-col">
+    <div class="card">
+      <h3>Series Circuit</h3>
+      <div class="formula-box">R_total = R₁ + R₂ + R₃ + ...</div>
+      <ul>
+        <li>Same current flows through all components: I₁ = I₂ = I₃</li>
+        <li>Voltage divides: V_total = V₁ + V₂ + V₃</li>
+        <li>If one component fails (open circuit), all fail.</li>
+        <li>Adding more resistors → increases total resistance → decreases current.</li>
+      </ul>
+      <div class="worked">
+        <strong>Example:</strong> R₁ = 4Ω, R₂ = 6Ω in series with 20V battery.<br>
+        R_total = 10Ω → I = V/R = 20/10 = <strong>2 A</strong><br>
+        V₁ = IR₁ = 2×4 = 8V; V₂ = 2×6 = 12V
+      </div>
+    </div>
+    <div class="card card-green">
+      <h3>Parallel Circuit</h3>
+      <div class="formula-box">1/R_total = 1/R₁ + 1/R₂ + ...</div>
+      <ul>
+        <li>Same voltage across all branches: V₁ = V₂ = V_total</li>
+        <li>Current divides: I_total = I₁ + I₂ + I₃</li>
+        <li>If one branch fails, others continue — used in household wiring.</li>
+        <li>Adding more resistors → decreases total resistance → increases total current.</li>
+      </ul>
+      <div class="worked">
+        <strong>Example:</strong> R₁ = 6Ω, R₂ = 12Ω in parallel with 12V.<br>
+        1/R = 1/6 + 1/12 = 3/12 → R = 4Ω<br>
+        I_total = 12/4 = <strong>3 A</strong>; I₁ = 2A; I₂ = 1A
+      </div>
+    </div>
+  </div>
+
+  <h3>Electrical Power</h3>
+  <div class="formula-box">P = IV = I²R = V²/R &nbsp;&nbsp; (Power in Watts [W])</div>
+  <div class="highlight">
+    Use P = IV when both current and voltage are known; P = I²R when current and resistance are known; P = V²/R when voltage and resistance are known. Electrical energy: E = Pt (in Joules) or E = kWh for billing purposes (1 kWh = 3,600,000 J).
+  </div>
+
+  <h3>Kirchhoff's Laws</h3>
+  <div class="two-col">
+    <div class="card card-purple">
+      <h3>KCL — Kirchhoff's Current Law</h3>
+      <p>"The sum of all currents entering a node equals the sum of all currents leaving the node." — Conservation of charge.</p>
+      <div class="formula-box">ΣI_in = ΣI_out</div>
+    </div>
+    <div class="card card-teal">
+      <h3>KVL — Kirchhoff's Voltage Law</h3>
+      <p>"The sum of all voltage drops around any closed loop in a circuit equals zero." — Conservation of energy.</p>
+      <div class="formula-box">ΣV = 0 (around any loop)</div>
+    </div>
+  </div>
+
+  <h3>Electric Fields and Potential</h3>
+  <div class="formula-box">E = F/q &nbsp;&nbsp; (Electric field = Force / charge) &nbsp;&nbsp; [N/C or V/m]</div>
+  <div class="formula-box">V = kQ/r &nbsp;&nbsp; (Electric potential, k = 9×10⁹ N·m²/C²)</div>
+  <div class="formula-box">E = kQ/r² &nbsp;&nbsp; (Coulomb's Law for field magnitude)</div>
+  <p>Electric field lines point from positive to negative charges. Work done moving charge q through potential difference V: W = qV.</p>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== THERMODYNAMICS ===== -->
+  <h2>Part 4: Thermodynamics</h2>
+
+  <h3>Gas Laws</h3>
+  <table>
+    <tr><th>Law</th><th>Statement</th><th>Equation</th><th>Condition</th></tr>
+    <tr><td><strong>Boyle's Law</strong></td><td>Pressure inversely proportional to volume</td><td>P₁V₁ = P₂V₂</td><td>Constant T and n</td></tr>
+    <tr><td><strong>Charles' Law</strong></td><td>Volume directly proportional to absolute temperature</td><td>V₁/T₁ = V₂/T₂</td><td>Constant P and n</td></tr>
+    <tr><td><strong>Gay-Lussac's Law</strong></td><td>Pressure directly proportional to absolute temperature</td><td>P₁/T₁ = P₂/T₂</td><td>Constant V and n</td></tr>
+    <tr><td><strong>Combined Gas Law</strong></td><td>Combines Boyle's and Charles'</td><td>P₁V₁/T₁ = P₂V₂/T₂</td><td>Constant n</td></tr>
+    <tr><td><strong>Avogadro's Law</strong></td><td>Volume proportional to moles</td><td>V₁/n₁ = V₂/n₂</td><td>Constant T and P</td></tr>
+  </table>
+
+  <h3>Ideal Gas Law</h3>
+  <div class="formula-box">PV = nRT</div>
+  <p>P = pressure (Pa), V = volume (m³), n = moles of gas, R = 8.314 J/(mol·K) — universal gas constant, T = temperature in Kelvin (T[K] = T[°C] + 273.15).</p>
+  <div class="worked">
+    <strong>Example:</strong> 2 mol of gas at 300 K and 100,000 Pa. What is the volume?<br>
+    V = nRT/P = (2 × 8.314 × 300) / 100,000 = 4988.4 / 100,000 ≈ <strong>0.0499 m³ = 49.9 L</strong>
+  </div>
+
+  <h3>Heat and Specific Heat Capacity</h3>
+  <div class="formula-box">Q = mcΔT</div>
+  <p>Q = heat energy (J), m = mass (kg), c = specific heat capacity (J/kg·K), ΔT = temperature change (K or °C). The specific heat capacity of water is 4,186 J/kg·K — very high, making it an excellent coolant and climate regulator.</p>
+  <div class="worked">
+    <strong>Example:</strong> How much energy to heat 2 kg of water from 20°C to 100°C?<br>
+    Q = mcΔT = 2 × 4186 × 80 = <strong>669,760 J ≈ 670 kJ</strong>
+  </div>
+
+  <h3>Laws of Thermodynamics</h3>
+  <div class="card">
+    <ul>
+      <li><strong>Zeroth Law:</strong> If two systems are each in thermal equilibrium with a third system, they are in thermal equilibrium with each other. (This defines temperature.)</li>
+      <li><strong>First Law:</strong> Energy is conserved. ΔU = Q − W (change in internal energy = heat added to system − work done by system). Equivalent to conservation of energy applied to thermodynamic systems.</li>
+      <li><strong>Second Law:</strong> In any spontaneous process, the total entropy (disorder) of an isolated system tends to increase. No heat engine can be 100% efficient. Heat flows spontaneously from hot to cold, never the reverse.</li>
+      <li><strong>Third Law:</strong> As temperature approaches absolute zero (0 K = −273.15°C), the entropy of a perfect crystal approaches zero. Absolute zero is theoretically unattainable.</li>
+    </ul>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== MODERN PHYSICS ===== -->
+  <h2>Part 5: Modern Physics</h2>
+
+  <h3>Mass-Energy Equivalence</h3>
+  <div class="formula-box">E = mc² &nbsp;&nbsp; (c = 3 × 10⁸ m/s, speed of light)</div>
+  <p>Einstein's famous equation from Special Relativity (1905). Mass and energy are equivalent — mass can be converted to energy and vice versa. Even a tiny mass produces enormous energy: 1 gram × (3×10⁸)² = 9×10¹³ J. This is the principle behind nuclear reactors and atomic bombs.</p>
+
+  <h3>Photoelectric Effect and Photons</h3>
+  <div class="formula-box">E = hf = hc/λ &nbsp;&nbsp; (h = 6.626 × 10⁻³⁴ J·s — Planck's constant)</div>
+  <ul>
+    <li>Einstein (1905) explained the photoelectric effect: light comes in discrete packets called <strong>photons</strong>. Each photon has energy E = hf.</li>
+    <li><strong>Threshold frequency:</strong> Below a certain frequency (f₀), no electrons are emitted regardless of intensity. Only photons with E ≥ work function (φ) can eject electrons.</li>
+    <li>Maximum kinetic energy of emitted electron: KE_max = hf − φ</li>
+    <li>This demonstrated the <strong>particle nature of light</strong> and led to quantum mechanics.</li>
+    <li>Applications: solar cells, photodiodes, digital cameras (CCD sensors).</li>
+  </ul>
+
+  <h3>Radioactive Decay</h3>
+  <table>
+    <tr><th>Type</th><th>Symbol</th><th>Composition</th><th>Penetrating Power</th><th>Stopped By</th><th>Range in Air</th></tr>
+    <tr><td><strong>Alpha (α)</strong></td><td>⁴₂He</td><td>2 protons + 2 neutrons (helium nucleus)</td><td>Lowest</td><td>Paper, skin</td><td>A few cm</td></tr>
+    <tr><td><strong>Beta (β⁻)</strong></td><td>e⁻</td><td>High-energy electron (from neutron → proton + e⁻ + antineutrino)</td><td>Medium</td><td>Aluminium (few mm)</td><td>~1 m</td></tr>
+    <tr><td><strong>Beta+ (β⁺)</strong></td><td>e⁺</td><td>Positron (from proton → neutron + e⁺ + neutrino)</td><td>Medium</td><td>Aluminium</td><td>~1 m</td></tr>
+    <tr><td><strong>Gamma (γ)</strong></td><td>γ</td><td>High-energy electromagnetic radiation</td><td>Highest</td><td>Lead (many cm), thick concrete</td><td>Unlimited (intensity decreases)</td></tr>
+  </table>
+
+  <h3>Half-Life and Radioactive Decay</h3>
+  <div class="formula-box">N(t) = N₀ × (½)^(t/t½) = N₀ × e^(−λt)</div>
+  <p>N₀ = initial number of nuclei, t½ = half-life, λ = decay constant (λ = ln2/t½ ≈ 0.693/t½)</p>
+  <div class="worked">
+    <strong>Example:</strong> A radioactive sample has a half-life of 8 days. How much remains after 24 days?<br>
+    Number of half-lives = 24/8 = 3<br>
+    Remaining fraction = (½)³ = 1/8<br>
+    If initial activity was 800 Bq → remaining = 800/8 = <strong>100 Bq</strong>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- FORMULA SUMMARY -->
+  <div class="formula-summary">
+    <h2 style="color:#fff; border-left-color:#90caf9; margin-top:0;">Complete Formulas Reference</h2>
+
+    <h3>Mechanics</h3>
+    <div class="f">F = ma &nbsp;|&nbsp; W = Fd cosθ &nbsp;|&nbsp; KE = ½mv² &nbsp;|&nbsp; PE = mgh &nbsp;|&nbsp; P = W/t = Fv</div>
+    <div class="f">p = mv &nbsp;|&nbsp; Impulse = FΔt = Δp &nbsp;|&nbsp; F_c = mv²/r &nbsp;|&nbsp; a_c = v²/r</div>
+
+    <h3>Kinematics</h3>
+    <div class="f">v = u + at &nbsp;|&nbsp; s = ut + ½at² &nbsp;|&nbsp; v² = u² + 2as &nbsp;|&nbsp; s = ½(u+v)t &nbsp;|&nbsp; g = 9.8 m/s²</div>
+
+    <h3>Waves</h3>
+    <div class="f">v = fλ &nbsp;|&nbsp; T = 1/f (period) &nbsp;|&nbsp; c = 3×10⁸ m/s (speed of light in vacuum)</div>
+
+    <h3>Electricity</h3>
+    <div class="f">V = IR &nbsp;|&nbsp; P = IV = I²R = V²/R &nbsp;|&nbsp; E = Pt</div>
+    <div class="f">R_series = R₁+R₂+... &nbsp;|&nbsp; 1/R_parallel = 1/R₁+1/R₂+... &nbsp;|&nbsp; Q = CV (capacitor)</div>
+    <div class="f">F = kq₁q₂/r² (Coulomb) &nbsp;|&nbsp; E = kQ/r² &nbsp;|&nbsp; V = kQ/r &nbsp;|&nbsp; k = 9×10⁹ N·m²/C²</div>
+
+    <h3>Thermodynamics</h3>
+    <div class="f">PV = nRT (R = 8.314 J/mol·K) &nbsp;|&nbsp; Q = mcΔT &nbsp;|&nbsp; ΔU = Q − W</div>
+    <div class="f">P₁V₁ = P₂V₂ (Boyle's) &nbsp;|&nbsp; V/T = const (Charles') &nbsp;|&nbsp; P/T = const (Gay-Lussac's)</div>
+
+    <h3>Modern Physics</h3>
+    <div class="f">E = mc² &nbsp;|&nbsp; E = hf = hc/λ &nbsp;|&nbsp; h = 6.626×10⁻³⁴ J·s</div>
+    <div class="f">N(t) = N₀(½)^(t/t½) &nbsp;|&nbsp; λ_decay = ln2/t½ &nbsp;|&nbsp; KE_max = hf − φ (photoelectric)</div>
+  </div>
+
+  <!-- PRACTICE PROBLEMS -->
+  <h2>10 Practice Problems</h2>
+
+  <div class="practice-q">
+    <div class="q">1. A 3 kg object accelerates from 2 m/s to 14 m/s in 4 seconds. What net force acts on it?</div>
+    <div>a = (v−u)/t = (14−2)/4 = 3 m/s² &nbsp;|&nbsp; F = ma = 3×3 = <strong>9 N</strong></div>
+  </div>
+  <div class="practice-q">
+    <div class="q">2. A ball is thrown horizontally at 15 m/s from a 20 m cliff. How far from the base of the cliff does it land? (g = 10 m/s²)</div>
+    <div>Time to fall: 20 = ½×10×t² → t = 2 s &nbsp;|&nbsp; Horizontal distance = 15 × 2 = <strong>30 m</strong></div>
+  </div>
+  <div class="practice-q">
+    <div class="q">3. A wave has frequency 440 Hz and wavelength 0.78 m. What is its speed?</div>
+    <div>v = fλ = 440 × 0.78 = <strong>343 m/s</strong> (speed of sound in air)</div>
+  </div>
+  <div class="practice-q">
+    <div class="q">4. Three resistors (R₁=4Ω, R₂=6Ω, R₃=12Ω) are connected in parallel to a 12V battery. Find (a) total resistance and (b) total current.</div>
+    <div>(a) 1/R = 1/4+1/6+1/12 = 3/12+2/12+1/12 = 6/12 → R = <strong>2Ω</strong><br>
+    (b) I = V/R = 12/2 = <strong>6 A</strong></div>
+  </div>
+  <div class="practice-q">
+    <div class="q">5. A 1500W electric heater runs for 2 hours. How much energy does it use in kWh and joules?</div>
+    <div>E = Pt = 1.5 kW × 2 h = <strong>3 kWh</strong> = 3 × 3,600,000 = <strong>10.8 × 10⁶ J</strong></div>
+  </div>
+  <div class="practice-q">
+    <div class="q">6. 0.5 mol of an ideal gas is at 400 K and occupies 0.02 m³. What is the pressure?</div>
+    <div>P = nRT/V = (0.5 × 8.314 × 400) / 0.02 = 1662.8 / 0.02 = <strong>83,140 Pa ≈ 83.1 kPa</strong></div>
+  </div>
+  <div class="practice-q">
+    <div class="q">7. A radioactive element has a half-life of 5 years. A sample initially has 6400 atoms. How many remain after 20 years?</div>
+    <div>Number of half-lives = 20/5 = 4 &nbsp;|&nbsp; N = 6400 × (½)⁴ = 6400/16 = <strong>400 atoms</strong></div>
+  </div>
+  <div class="practice-q">
+    <div class="q">8. A photon has a frequency of 6×10¹⁴ Hz. What is its energy? (h = 6.626×10⁻³⁴ J·s)</div>
+    <div>E = hf = 6.626×10⁻³⁴ × 6×10¹⁴ = <strong>3.98×10⁻¹⁹ J</strong></div>
+  </div>
+  <div class="practice-q">
+    <div class="q">9. A car of mass 800 kg moves at 20 m/s. What is its kinetic energy? If it brakes to a stop over 40 m, what average braking force was applied?</div>
+    <div>KE = ½mv² = ½×800×400 = <strong>160,000 J</strong><br>
+    W = Fd → F = W/d = 160,000/40 = <strong>4,000 N</strong></div>
+  </div>
+  <div class="practice-q">
+    <div class="q">10. An object moves in a circle of radius 0.5 m at 4 m/s. What is the centripetal acceleration? If the object's mass is 2 kg, what centripetal force is required?</div>
+    <div>a_c = v²/r = 16/0.5 = <strong>32 m/s²</strong><br>
+    F_c = ma = 2×32 = <strong>64 N</strong></div>
+  </div>
+
+</div>
+</body>
+</html>
