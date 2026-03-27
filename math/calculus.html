@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculus — Derivatives and Integrals Complete Guide | GlobalStudentHub</title>
+  <meta name="description" content="Complete calculus guide: limits, derivative rules (power, chain, product, quotient), integration techniques, Fundamental Theorem of Calculus, and 20+ practice problems with solutions.">
+  <meta name="keywords" content="calculus, derivatives, integrals, limits, chain rule, product rule, quotient rule, substitution, fundamental theorem of calculus, area under curve">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/math/calculus.html">
+  <meta property="og:title" content="Calculus — Derivatives and Integrals | GlobalStudentHub">
+  <meta property="og:description" content="Master calculus with complete derivative and integral rules, worked examples, and an interactive polynomial calculator.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/math/calculus.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;color:#212121;line-height:1.8}
+    .container{max-width:940px;margin:0 auto;padding:28px 16px}
+    h1{color:#1a237e;font-size:2.1em;margin-bottom:8px}
+    h2{color:#1a237e;font-size:1.4em;margin:34px 0 12px;border-bottom:2px solid #1a237e;padding-bottom:6px}
+    h3{color:#ff6f00;font-size:1.1em;margin:18px 0 8px}
+    p{margin-bottom:12px}
+    .lead{font-size:1.07em;color:#555;margin-bottom:20px}
+    .formula-box{background:#e8eaf6;border:2px solid #1a237e;border-radius:8px;padding:16px 24px;text-align:center;font-size:1.2em;font-weight:700;margin:16px 0;color:#1a237e}
+    .example-box{background:#e8f5e9;border-left:4px solid #2e7d32;border-radius:0 6px 6px 0;padding:14px 18px;margin:14px 0}
+    .step-box{background:#f9f9f9;border-left:4px solid #1a237e;border-radius:0 6px 6px 0;padding:14px 18px;margin:10px 0}
+    .note{background:#fff3e0;border-left:4px solid #ff6f00;padding:12px 16px;margin:12px 0;border-radius:0 6px 6px 0}
+    .warn{background:#fce4ec;border-left:4px solid #c62828;padding:12px 16px;margin:12px 0;border-radius:0 6px 6px 0}
+    table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94em}
+    th{background:#1a237e;color:#fff;padding:9px 12px;text-align:center}
+    td{padding:8px 12px;border-bottom:1px solid #ddd;text-align:center}
+    tr:nth-child(even){background:#f0f0f0}
+    .calc-box{background:#fff;border:2px solid #1a237e;border-radius:10px;padding:24px;margin:24px 0;box-shadow:0 2px 8px rgba(26,35,126,.1)}
+    .calc-box h3{color:#1a237e;margin-bottom:14px;font-size:1.15em}
+    .calc-box label{display:block;margin:10px 0 4px;font-weight:600;color:#333}
+    .calc-box input,.calc-box select{padding:8px 12px;border:1px solid #aaa;border-radius:5px;font-size:1em;width:100%;max-width:320px}
+    .calc-box button{background:#ff6f00;color:#fff;border:none;border-radius:6px;padding:11px 26px;font-size:1em;cursor:pointer;margin-top:12px;margin-right:8px;font-weight:600}
+    .calc-box button:hover{background:#e65100}
+    .calc-box button.secondary{background:#1a237e}
+    .calc-box button.secondary:hover{background:#0d1257}
+    .calc-result{margin-top:16px;font-size:1.05em;color:#1a237e;background:#e8eaf6;border-radius:6px;padding:14px;min-height:24px;white-space:pre-line}
+    .practice-list{counter-reset:practice}
+    .practice-item{counter-increment:practice;background:#fff;border-radius:8px;padding:14px 18px;margin:10px 0;border:1px solid #ddd}
+    .practice-item::before{content:"Q" counter(practice) ". ";font-weight:700;color:#1a237e}
+    .answer{background:#e8f5e9;border-left:3px solid #2e7d32;padding:10px 14px;margin-top:10px;border-radius:0 4px 4px 0;font-size:.93em}
+    details summary{cursor:pointer;color:#2e7d32;font-weight:600;margin-top:6px}
+    ul,ol{margin:8px 0 8px 24px}
+    li{margin-bottom:6px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+    @media(max-width:620px){.grid-2{grid-template-columns:1fr}}
+    .rule-card{background:#fff;border:1px solid #c5cae9;border-radius:8px;padding:16px;border-top:3px solid #1a237e}
+    .rule-card h4{color:#1a237e;margin-bottom:8px;font-size:1em}
+    .breadcrumb{font-size:.88em;color:#777;margin-bottom:18px}
+    .breadcrumb a{color:#1a237e;text-decoration:none}
+    .breadcrumb a:hover{text-decoration:underline}
+    .section-intro{background:#e8eaf6;border-radius:8px;padding:14px 18px;margin-bottom:16px;font-size:.97em;color:#333}
+    .tag{display:inline-block;background:#1a237e;color:#fff;font-size:.75em;border-radius:4px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+    .ftc-box{background:#1a237e;color:#fff;border-radius:10px;padding:22px 28px;margin:18px 0;text-align:center}
+    .ftc-box .big{font-size:1.5em;font-weight:700;margin:10px 0}
+    .poly-row{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+    .poly-row input{width:70px}
+    .poly-row span{font-size:1.1em;font-weight:600;color:#1a237e}
+  </style>
+</head>
+<body>
+
+<nav style="background:#1a237e;padding:12px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+  <a href="../index.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">&#127968; Home</a>
+  <a href="index.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">&#128208; Math Hub</a>
+  <a href="quadratic.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Quadratic</a>
+  <a href="trigonometry.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Trigonometry</a>
+  <a href="calculus.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px;background:rgba(255,255,255,.18)">Calculus</a>
+  <a href="matrices.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Matrices</a>
+  <a href="statistics.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Statistics</a>
+</nav>
+
+<div class="container">
+
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a> &rsaquo;
+    <a href="index.html">Math</a> &rsaquo;
+    Calculus
+  </div>
+
+  <h1>Calculus: Derivatives &amp; Integrals</h1>
+  <p class="lead">The complete student guide to differential and integral calculus — from the definition of a limit to the Fundamental Theorem of Calculus, with interactive tools and 20+ practice problems.</p>
+
+  <!-- ======================================================= -->
+  <h2>1. Limits — The Foundation of Calculus</h2>
+
+  <div class="section-intro">
+    A <strong>limit</strong> describes the value a function approaches as the input approaches some value. Limits are the building blocks of both derivatives and integrals.
+  </div>
+
+  <div class="formula-box">
+    lim<sub>x&rarr;a</sub> f(x) = L
+  </div>
+
+  <p>This reads: "The limit of f(x) as x approaches a equals L." The function does not need to equal L at x = a — only approach it.</p>
+
+  <h3>Limit Laws</h3>
+  <p>If lim f(x) = L and lim g(x) = M, then:</p>
+  <table>
+    <tr><th>Law</th><th>Formula</th></tr>
+    <tr><td>Sum</td><td>lim [f(x) + g(x)] = L + M</td></tr>
+    <tr><td>Difference</td><td>lim [f(x) &minus; g(x)] = L &minus; M</td></tr>
+    <tr><td>Product</td><td>lim [f(x) &sdot; g(x)] = L &sdot; M</td></tr>
+    <tr><td>Quotient</td><td>lim [f(x) / g(x)] = L / M &nbsp;(M &ne; 0)</td></tr>
+    <tr><td>Power</td><td>lim [f(x)]<sup>n</sup> = L<sup>n</sup></td></tr>
+    <tr><td>Constant</td><td>lim [c &sdot; f(x)] = c &sdot; L</td></tr>
+  </table>
+
+  <h3>One-Sided Limits</h3>
+  <p>The <strong>left-hand limit</strong> (x &rarr; a<sup>&minus;</sup>) approaches from below; the <strong>right-hand limit</strong> (x &rarr; a<sup>+</sup>) approaches from above. A limit exists only if both one-sided limits are equal.</p>
+
+  <div class="example-box">
+    <strong>Example:</strong> Find lim<sub>x&rarr;2</sub> (x&sup2; &minus; 4)/(x &minus; 2)<br><br>
+    Direct substitution gives 0/0 (indeterminate form). Factor the numerator:<br>
+    (x&sup2; &minus; 4) = (x &minus; 2)(x + 2)<br>
+    So: lim<sub>x&rarr;2</sub> (x &minus; 2)(x + 2)/(x &minus; 2) = lim<sub>x&rarr;2</sub> (x + 2) = <strong>4</strong>
+  </div>
+
+  <div class="note">
+    <strong>L'Hopital's Rule:</strong> If lim f(x)/g(x) gives 0/0 or &infin;/&infin;, then lim f(x)/g(x) = lim f'(x)/g'(x), provided the latter limit exists.
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>2. The Derivative — Definition</h2>
+
+  <div class="section-intro">
+    The derivative measures the instantaneous rate of change of a function — geometrically, it is the slope of the tangent line at any point.
+  </div>
+
+  <div class="ftc-box">
+    <div style="font-size:1em;opacity:.85">Formal Definition (First Principles)</div>
+    <div class="big">f '(x) = lim<sub>h&rarr;0</sub> [f(x + h) &minus; f(x)] / h</div>
+  </div>
+
+  <div class="example-box">
+    <strong>Example — Differentiate f(x) = x&sup2; from first principles:</strong><br><br>
+    f '(x) = lim<sub>h&rarr;0</sub> [(x+h)&sup2; &minus; x&sup2;] / h<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= lim<sub>h&rarr;0</sub> [x&sup2; + 2xh + h&sup2; &minus; x&sup2;] / h<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= lim<sub>h&rarr;0</sub> [2xh + h&sup2;] / h<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= lim<sub>h&rarr;0</sub> (2x + h)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <strong>2x</strong>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>3. Derivative Rules</h2>
+
+  <div class="grid-2">
+    <div class="rule-card">
+      <h4>Power Rule</h4>
+      <div class="formula-box" style="font-size:1em;margin:6px 0">d/dx [x<sup>n</sup>] = n &sdot; x<sup>n&minus;1</sup></div>
+      <p style="font-size:.9em">Works for any real n, including fractions and negatives.</p>
+    </div>
+    <div class="rule-card">
+      <h4>Constant Rule</h4>
+      <div class="formula-box" style="font-size:1em;margin:6px 0">d/dx [c] = 0</div>
+      <p style="font-size:.9em">The derivative of any constant is zero.</p>
+    </div>
+    <div class="rule-card">
+      <h4>Sum / Difference Rule</h4>
+      <div class="formula-box" style="font-size:1em;margin:6px 0">d/dx [f &plusmn; g] = f ' &plusmn; g '</div>
+      <p style="font-size:.9em">Differentiate term by term.</p>
+    </div>
+    <div class="rule-card">
+      <h4>Constant Multiple Rule</h4>
+      <div class="formula-box" style="font-size:1em;margin:6px 0">d/dx [cf] = c &sdot; f '</div>
+      <p style="font-size:.9em">Constants factor out through differentiation.</p>
+    </div>
+    <div class="rule-card">
+      <h4>Product Rule</h4>
+      <div class="formula-box" style="font-size:1em;margin:6px 0">d/dx [fg] = f 'g + fg '</div>
+      <p style="font-size:.9em">"First times derivative of second plus second times derivative of first."</p>
+    </div>
+    <div class="rule-card">
+      <h4>Quotient Rule</h4>
+      <div class="formula-box" style="font-size:1em;margin:6px 0">d/dx [f/g] = (f 'g &minus; fg ') / g&sup2;</div>
+      <p style="font-size:.9em">Low d-High minus High d-Low, all over Low squared.</p>
+    </div>
+  </div>
+
+  <h3>The Chain Rule</h3>
+  <p>Use the chain rule when differentiating a <em>composite</em> function — a function inside another function.</p>
+  <div class="formula-box">
+    d/dx [f(g(x))] = f '(g(x)) &sdot; g '(x)
+  </div>
+  <div class="example-box">
+    <strong>Example:</strong> Differentiate y = (3x&sup2; + 1)&sup5;<br><br>
+    Let u = 3x&sup2; + 1, so y = u&sup5;<br>
+    dy/dx = 5u&sup4; &sdot; du/dx = 5(3x&sup2; + 1)&sup4; &sdot; 6x = <strong>30x(3x&sup2; + 1)&sup4;</strong>
+  </div>
+
+  <div class="example-box">
+    <strong>Product Rule Example:</strong> Differentiate y = x&sup3; sin(x)<br><br>
+    f = x&sup3;, f ' = 3x&sup2;&nbsp;&nbsp;|&nbsp;&nbsp;g = sin(x), g ' = cos(x)<br>
+    dy/dx = 3x&sup2; sin(x) + x&sup3; cos(x)
+  </div>
+
+  <div class="example-box">
+    <strong>Quotient Rule Example:</strong> Differentiate y = (x&sup2; + 1)/(2x &minus; 3)<br><br>
+    f = x&sup2;+1, f '=2x&nbsp;&nbsp;|&nbsp;&nbsp;g = 2x&minus;3, g '=2<br>
+    dy/dx = [2x(2x&minus;3) &minus; (x&sup2;+1)(2)] / (2x&minus;3)&sup2;<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= [4x&sup2;&minus;6x &minus; 2x&sup2;&minus;2] / (2x&minus;3)&sup2;<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <strong>(2x&sup2; &minus; 6x &minus; 2) / (2x &minus; 3)&sup2;</strong>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>4. Common Derivatives Reference Table</h2>
+
+  <table>
+    <tr><th>Function f(x)</th><th>Derivative f '(x)</th><th>Notes</th></tr>
+    <tr><td>c (constant)</td><td>0</td><td>Any constant</td></tr>
+    <tr><td>x<sup>n</sup></td><td>n&thinsp;x<sup>n&minus;1</sup></td><td>Power rule</td></tr>
+    <tr><td>e<sup>x</sup></td><td>e<sup>x</sup></td><td>Unique self-derivative</td></tr>
+    <tr><td>e<sup>kx</sup></td><td>k&thinsp;e<sup>kx</sup></td><td>Chain rule applied</td></tr>
+    <tr><td>a<sup>x</sup></td><td>a<sup>x</sup> ln(a)</td><td>Any base a &gt; 0</td></tr>
+    <tr><td>ln(x)</td><td>1/x</td><td>x &gt; 0</td></tr>
+    <tr><td>log<sub>a</sub>(x)</td><td>1 / (x ln a)</td><td>Change of base</td></tr>
+    <tr><td>sin(x)</td><td>cos(x)</td><td>Radians</td></tr>
+    <tr><td>cos(x)</td><td>&minus;sin(x)</td><td>Radians</td></tr>
+    <tr><td>tan(x)</td><td>sec&sup2;(x)</td><td>= 1/cos&sup2;(x)</td></tr>
+    <tr><td>cot(x)</td><td>&minus;csc&sup2;(x)</td><td></td></tr>
+    <tr><td>sec(x)</td><td>sec(x)tan(x)</td><td></td></tr>
+    <tr><td>csc(x)</td><td>&minus;csc(x)cot(x)</td><td></td></tr>
+    <tr><td>arcsin(x)</td><td>1 / &radic;(1&minus;x&sup2;)</td><td>|x| &lt; 1</td></tr>
+    <tr><td>arccos(x)</td><td>&minus;1 / &radic;(1&minus;x&sup2;)</td><td>|x| &lt; 1</td></tr>
+    <tr><td>arctan(x)</td><td>1 / (1+x&sup2;)</td><td>All real x</td></tr>
+    <tr><td>&radic;x = x<sup>1/2</sup></td><td>1/(2&radic;x)</td><td>x &gt; 0</td></tr>
+    <tr><td>1/x = x<sup>&minus;1</sup></td><td>&minus;1/x&sup2;</td><td>x &ne; 0</td></tr>
+  </table>
+
+  <!-- ======================================================= -->
+  <h2>5. Higher-Order Derivatives</h2>
+
+  <p>Differentiating repeatedly gives higher-order derivatives. The second derivative f ''(x) represents acceleration (rate of change of rate of change) and is used to analyze concavity.</p>
+
+  <table>
+    <tr><th>Notation</th><th>Name</th><th>Interpretation</th></tr>
+    <tr><td>f '(x) or dy/dx</td><td>First derivative</td><td>Slope / velocity</td></tr>
+    <tr><td>f ''(x) or d&sup2;y/dx&sup2;</td><td>Second derivative</td><td>Concavity / acceleration</td></tr>
+    <tr><td>f '''(x) or d&sup3;y/dx&sup3;</td><td>Third derivative</td><td>Jerk</td></tr>
+    <tr><td>f<sup>(n)</sup>(x)</td><td>nth derivative</td><td>nth-order rate of change</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Concavity Test:</strong> If f ''(x) &gt; 0, the curve is concave up (cup shape). If f ''(x) &lt; 0, concave down (cap shape). An inflection point occurs where f ''(x) = 0 and changes sign.
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>6. Integration — Antiderivatives</h2>
+
+  <div class="section-intro">
+    Integration is the reverse of differentiation. An <strong>antiderivative</strong> F(x) of f(x) satisfies F '(x) = f(x). The collection of all antiderivatives is the indefinite integral.
+  </div>
+
+  <div class="formula-box">
+    &int; f(x) dx = F(x) + C
+  </div>
+
+  <p>C is the <strong>constant of integration</strong> — since any constant vanishes when differentiated, we must add it back when integrating.</p>
+
+  <h3>Basic Integration Rules</h3>
+  <table>
+    <tr><th>Function f(x)</th><th>Integral &int; f(x) dx</th><th>Condition</th></tr>
+    <tr><td>c (constant)</td><td>cx + C</td><td></td></tr>
+    <tr><td>x<sup>n</sup></td><td>x<sup>n+1</sup>/(n+1) + C</td><td>n &ne; &minus;1</td></tr>
+    <tr><td>1/x</td><td>ln|x| + C</td><td>x &ne; 0</td></tr>
+    <tr><td>e<sup>x</sup></td><td>e<sup>x</sup> + C</td><td></td></tr>
+    <tr><td>e<sup>kx</sup></td><td>(1/k)e<sup>kx</sup> + C</td><td>k &ne; 0</td></tr>
+    <tr><td>a<sup>x</sup></td><td>a<sup>x</sup>/ln(a) + C</td><td>a &gt; 0, a &ne; 1</td></tr>
+    <tr><td>sin(x)</td><td>&minus;cos(x) + C</td><td></td></tr>
+    <tr><td>cos(x)</td><td>sin(x) + C</td><td></td></tr>
+    <tr><td>sec&sup2;(x)</td><td>tan(x) + C</td><td></td></tr>
+    <tr><td>1/&radic;(1&minus;x&sup2;)</td><td>arcsin(x) + C</td><td></td></tr>
+    <tr><td>1/(1+x&sup2;)</td><td>arctan(x) + C</td><td></td></tr>
+  </table>
+
+  <!-- ======================================================= -->
+  <h2>7. Definite vs. Indefinite Integrals</h2>
+
+  <div class="grid-2">
+    <div class="rule-card">
+      <h4>Indefinite Integral</h4>
+      <div class="formula-box" style="font-size:1em;margin:8px 0">&int; f(x) dx = F(x) + C</div>
+      <p style="font-size:.9em">Gives a <em>family</em> of functions. Answer always includes + C.</p>
+    </div>
+    <div class="rule-card">
+      <h4>Definite Integral</h4>
+      <div class="formula-box" style="font-size:1em;margin:8px 0">&int;<sub>a</sub><sup>b</sup> f(x) dx = F(b) &minus; F(a)</div>
+      <p style="font-size:.9em">Gives a <em>specific number</em>. Represents net signed area.</p>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <strong>Example — Definite Integral:</strong> Evaluate &int;<sub>1</sub><sup>3</sup> (2x + 1) dx<br><br>
+    Antiderivative: F(x) = x&sup2; + x<br>
+    F(3) = 9 + 3 = 12<br>
+    F(1) = 1 + 1 = 2<br>
+    Answer: 12 &minus; 2 = <strong>10</strong>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>8. The Fundamental Theorem of Calculus</h2>
+
+  <div class="ftc-box">
+    <div style="font-size:1em;opacity:.85;margin-bottom:4px">Part 1 — Differentiation of an Integral</div>
+    <div class="big">d/dx [&int;<sub>a</sub><sup>x</sup> f(t) dt] = f(x)</div>
+    <div style="font-size:1em;opacity:.85;margin-top:16px;margin-bottom:4px">Part 2 — Evaluation Theorem</div>
+    <div class="big">&int;<sub>a</sub><sup>b</sup> f(x) dx = F(b) &minus; F(a)</div>
+    <div style="font-size:.85em;opacity:.75;margin-top:8px">where F is any antiderivative of f</div>
+  </div>
+
+  <p>The FTC connects differentiation and integration — they are inverse operations. This is one of the most important results in all of mathematics.</p>
+
+  <!-- ======================================================= -->
+  <h2>9. Integration by Substitution (u-substitution)</h2>
+
+  <p>Substitution reverses the chain rule. Choose u = g(x), then du = g'(x) dx, transforming the integral into a simpler form.</p>
+
+  <div class="formula-box">
+    &int; f(g(x)) &sdot; g '(x) dx = &int; f(u) du&nbsp;&nbsp;where u = g(x)
+  </div>
+
+  <div class="step-box">
+    <strong>Steps for u-substitution:</strong>
+    <ol style="margin-top:8px">
+      <li>Identify an "inner function" u = g(x)</li>
+      <li>Compute du = g'(x) dx</li>
+      <li>Substitute to eliminate all x terms</li>
+      <li>Integrate with respect to u</li>
+      <li>Back-substitute: replace u with g(x)</li>
+    </ol>
+  </div>
+
+  <div class="example-box">
+    <strong>Example 1:</strong> &int; 2x(x&sup2; + 1)&sup4; dx<br><br>
+    Let u = x&sup2; + 1 &nbsp;&rArr;&nbsp; du = 2x dx<br>
+    &int; u&sup4; du = u&sup5;/5 + C = <strong>(x&sup2; + 1)&sup5; / 5 + C</strong>
+  </div>
+
+  <div class="example-box">
+    <strong>Example 2:</strong> &int; cos(3x) dx<br><br>
+    Let u = 3x &nbsp;&rArr;&nbsp; du = 3 dx &nbsp;&rArr;&nbsp; dx = du/3<br>
+    &int; cos(u) &sdot; du/3 = (1/3) sin(u) + C = <strong>(1/3) sin(3x) + C</strong>
+  </div>
+
+  <div class="example-box">
+    <strong>Example 3 — Definite integral with substitution:</strong> &int;<sub>0</sub><sup>2</sup> 2x&thinsp;e<sup>x&sup2;</sup> dx<br><br>
+    Let u = x&sup2; &nbsp;&rArr;&nbsp; du = 2x dx<br>
+    New limits: x=0 &rArr; u=0; &nbsp; x=2 &rArr; u=4<br>
+    &int;<sub>0</sub><sup>4</sup> e<sup>u</sup> du = [e<sup>u</sup>]<sub>0</sub><sup>4</sup> = e&sup4; &minus; e&sup0; = <strong>e&sup4; &minus; 1 &asymp; 53.6</strong>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>10. Area Under a Curve</h2>
+
+  <p>A definite integral &int;<sub>a</sub><sup>b</sup> f(x) dx gives the <strong>net signed area</strong> between the curve and the x-axis from x = a to x = b. Regions above the x-axis are positive; below are negative.</p>
+
+  <div class="note">
+    To find <strong>total (unsigned) area</strong>, split the integral at zeros of f(x) and add absolute values:<br>
+    Total Area = &int;<sub>a</sub><sup>c</sup> |f(x)| dx + &int;<sub>c</sub><sup>b</sup> |f(x)| dx &nbsp; (where f(c) = 0)
+  </div>
+
+  <h3>Area Between Two Curves</h3>
+  <div class="formula-box">
+    Area = &int;<sub>a</sub><sup>b</sup> [f(x) &minus; g(x)] dx &nbsp; where f(x) &ge; g(x) on [a, b]
+  </div>
+
+  <div class="example-box">
+    <strong>Example:</strong> Find the area between y = x&sup2; and y = x on [0, 1].<br><br>
+    On [0,1], x &ge; x&sup2;, so: &int;<sub>0</sub><sup>1</sup> (x &minus; x&sup2;) dx<br>
+    = [x&sup2;/2 &minus; x&sup3;/3]<sub>0</sub><sup>1</sup> = (1/2 &minus; 1/3) = <strong>1/6</strong>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>11. Applications of Derivatives</h2>
+
+  <h3>Finding Critical Points and Extrema</h3>
+  <ol>
+    <li>Find f '(x) and set equal to 0 (or find where undefined)</li>
+    <li>These are <strong>critical points</strong></li>
+    <li><strong>First Derivative Test:</strong> if f ' changes from + to &minus;, it's a local max; &minus; to +, local min</li>
+    <li><strong>Second Derivative Test:</strong> f ''(c) &lt; 0 &rArr; local max; f ''(c) &gt; 0 &rArr; local min</li>
+  </ol>
+
+  <div class="example-box">
+    <strong>Example:</strong> Find the local extrema of f(x) = x&sup3; &minus; 3x + 2<br><br>
+    f '(x) = 3x&sup2; &minus; 3 = 3(x&sup2; &minus; 1) = 3(x&minus;1)(x+1)<br>
+    Critical points: x = 1 and x = &minus;1<br>
+    f ''(x) = 6x<br>
+    f ''(1) = 6 &gt; 0 &rArr; local minimum at x = 1; f(1) = 0<br>
+    f ''(&minus;1) = &minus;6 &lt; 0 &rArr; local maximum at x = &minus;1; f(&minus;1) = 4
+  </div>
+
+  <h3>Related Rates</h3>
+  <p>Related rates problems use implicit differentiation with respect to time t to link rates of change of related quantities.</p>
+
+  <div class="example-box">
+    <strong>Example:</strong> A ladder 10 m long leans against a wall. The foot slides away at 2 m/s. How fast is the top sliding down when the foot is 6 m from the wall?<br><br>
+    x&sup2; + y&sup2; = 100. Differentiate with respect to t:<br>
+    2x(dx/dt) + 2y(dy/dt) = 0<br>
+    At x=6: y = &radic;(100&minus;36) = 8<br>
+    2(6)(2) + 2(8)(dy/dt) = 0 &rArr; dy/dt = <strong>&minus;1.5 m/s</strong>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>12. Interactive Derivative &amp; Integral Calculator</h2>
+
+  <div class="calc-box">
+    <h3>Polynomial Calculus Calculator</h3>
+    <p style="font-size:.9em;color:#555;margin-bottom:16px">Enter coefficients for a polynomial up to degree 5: f(x) = a&thinsp;x&sup5; + b&thinsp;x&sup4; + c&thinsp;x&sup3; + d&thinsp;x&sup2; + e&thinsp;x + f</p>
+
+    <div class="poly-row">
+      <input type="number" id="c5" placeholder="a" value="0" step="any">
+      <span>x&sup5; +</span>
+      <input type="number" id="c4" placeholder="b" value="0" step="any">
+      <span>x&sup4; +</span>
+      <input type="number" id="c3" placeholder="c" value="1" step="any">
+      <span>x&sup3; +</span>
+      <input type="number" id="c2" placeholder="d" value="-3" step="any">
+      <span>x&sup2; +</span>
+      <input type="number" id="c1" placeholder="e" value="0" step="any">
+      <span>x +</span>
+      <input type="number" id="c0" placeholder="f" value="2" step="any">
+    </div>
+
+    <label>Evaluate at x =</label>
+    <input type="number" id="evalX" value="2" step="any" style="width:100px">
+
+    <label>For definite integral: lower bound a =</label>
+    <input type="number" id="lowerBound" value="0" step="any" style="width:100px">
+
+    <label>Upper bound b =</label>
+    <input type="number" id="upperBound" value="3" step="any" style="width:100px">
+
+    <div>
+      <button onclick="calcDerivative()">Find Derivative</button>
+      <button onclick="calcIndefinite()" class="secondary">Indefinite Integral</button>
+      <button onclick="calcDefinite()" class="secondary">Definite Integral</button>
+    </div>
+
+    <div class="calc-result" id="calcOutput">Enter coefficients above and click a button.</div>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>13. Practice Problems</h2>
+  <p>Click "Show Solution" to reveal the step-by-step answer.</p>
+
+  <div class="practice-list">
+
+    <div class="practice-item">
+      Find the derivative of f(x) = 4x&sup3; &minus; 7x&sup2; + 5x &minus; 9
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Apply the power rule term by term:<br>
+          d/dx[4x&sup3;] = 12x&sup2;<br>
+          d/dx[&minus;7x&sup2;] = &minus;14x<br>
+          d/dx[5x] = 5<br>
+          d/dx[&minus;9] = 0<br>
+          <strong>f '(x) = 12x&sup2; &minus; 14x + 5</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Differentiate y = (2x + 1)&sup4; using the chain rule.
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Let u = 2x+1, y = u&sup4;<br>
+          dy/dx = 4u&sup3; &sdot; 2 = 4(2x+1)&sup3; &sdot; 2 = <strong>8(2x+1)&sup3;</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Find d/dx [x&sup2; &sdot; ln(x)]
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Product rule: f = x&sup2;, f' = 2x; g = ln(x), g' = 1/x<br>
+          d/dx = 2x&sdot;ln(x) + x&sup2;&sdot;(1/x) = <strong>2x ln(x) + x</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Differentiate y = sin(x) / (x&sup2; + 1)
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Quotient rule: f=sin(x), f'=cos(x); g=x&sup2;+1, g'=2x<br>
+          dy/dx = [cos(x)(x&sup2;+1) &minus; sin(x)(2x)] / (x&sup2;+1)&sup2;<br>
+          = <strong>[(x&sup2;+1)cos(x) &minus; 2x sin(x)] / (x&sup2;+1)&sup2;</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Find f ''(x) for f(x) = 3x&sup4; &minus; 2x&sup2; + x
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          f '(x) = 12x&sup3; &minus; 4x + 1<br>
+          <strong>f ''(x) = 36x&sup2; &minus; 4</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Evaluate &int; (3x&sup2; &minus; 6x + 4) dx
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          &int; 3x&sup2; dx = x&sup3;&nbsp;&nbsp;|&nbsp;&nbsp;&int; 6x dx = 3x&sup2;&nbsp;&nbsp;|&nbsp;&nbsp;&int; 4 dx = 4x<br>
+          <strong>Answer: x&sup3; &minus; 3x&sup2; + 4x + C</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Evaluate &int;<sub>0</sub><sup>2</sup> (x&sup2; + 1) dx
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          F(x) = x&sup3;/3 + x<br>
+          F(2) = 8/3 + 2 = 14/3<br>
+          F(0) = 0<br>
+          <strong>Answer: 14/3 &asymp; 4.667</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Use substitution to evaluate &int; 3x&sup2;(x&sup3; + 5)&sup7; dx
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          u = x&sup3; + 5 &nbsp;&rArr;&nbsp; du = 3x&sup2; dx<br>
+          &int; u&sup7; du = u&sup8;/8 + C<br>
+          <strong>Answer: (x&sup3; + 5)&sup8; / 8 + C</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Evaluate &int; sin(2x) dx using substitution
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          u = 2x &nbsp;&rArr;&nbsp; du = 2 dx &nbsp;&rArr;&nbsp; dx = du/2<br>
+          &int; sin(u) &sdot; du/2 = &minus;cos(u)/2 + C<br>
+          <strong>Answer: &minus;(1/2)cos(2x) + C</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Find all critical points of f(x) = x&sup3; &minus; 12x + 7
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          f '(x) = 3x&sup2; &minus; 12 = 0<br>
+          x&sup2; = 4 &nbsp;&rArr;&nbsp; <strong>x = &plusmn;2</strong><br>
+          f ''(x) = 6x<br>
+          x = 2: f ''(2)=12 &gt; 0, local min. f(2) = 8&minus;24+7 = &minus;9<br>
+          x = &minus;2: f ''(&minus;2)=&minus;12 &lt; 0, local max. f(&minus;2) = &minus;8+24+7 = 23
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Find the area under y = x&sup2; from x = 0 to x = 4
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          &int;<sub>0</sub><sup>4</sup> x&sup2; dx = [x&sup3;/3]<sub>0</sub><sup>4</sup> = 64/3 &minus; 0 = <strong>64/3 &asymp; 21.33</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Differentiate f(x) = e<sup>x&sup2;</sup>
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Chain rule: outer = e<sup>u</sup>, inner u = x&sup2;<br>
+          f '(x) = e<sup>x&sup2;</sup> &sdot; 2x = <strong>2x&thinsp;e<sup>x&sup2;</sup></strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Evaluate &int;<sub>1</sub><sup>e</sup> (1/x) dx
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          &int; (1/x) dx = ln|x|<br>
+          [ln x]<sub>1</sub><sup>e</sup> = ln(e) &minus; ln(1) = 1 &minus; 0 = <strong>1</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Find the area between y = x and y = x&sup2; from x = 0 to x = 1
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          On [0,1], x &ge; x&sup2;<br>
+          &int;<sub>0</sub><sup>1</sup>(x &minus; x&sup2;) dx = [x&sup2;/2 &minus; x&sup3;/3]<sub>0</sub><sup>1</sup> = 1/2 &minus; 1/3 = <strong>1/6</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Use the first principles definition to find d/dx[x&sup3;]
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          f '(x) = lim<sub>h&rarr;0</sub> [(x+h)&sup3; &minus; x&sup3;] / h<br>
+          Expand: (x+h)&sup3; = x&sup3; + 3x&sup2;h + 3xh&sup2; + h&sup3;<br>
+          = lim<sub>h&rarr;0</sub> [3x&sup2;h + 3xh&sup2; + h&sup3;] / h<br>
+          = lim<sub>h&rarr;0</sub> [3x&sup2; + 3xh + h&sup2;] = <strong>3x&sup2;</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Evaluate &int; e<sup>5x</sup> dx
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          u = 5x &nbsp;&rArr;&nbsp; du = 5dx &nbsp;&rArr;&nbsp; dx = du/5<br>
+          &int; e<sup>u</sup> du/5 = e<sup>u</sup>/5 + C<br>
+          <strong>Answer: (1/5)e<sup>5x</sup> + C</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      A particle has position s(t) = t&sup3; &minus; 6t&sup2; + 9t. Find when it is at rest.
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Velocity v(t) = s '(t) = 3t&sup2; &minus; 12t + 9<br>
+          Set v(t) = 0: 3(t&sup2; &minus; 4t + 3) = 3(t&minus;1)(t&minus;3) = 0<br>
+          <strong>Particle at rest at t = 1 and t = 3</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Find the inflection points of f(x) = x&sup4; &minus; 6x&sup2;
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          f '(x) = 4x&sup3; &minus; 12x<br>
+          f ''(x) = 12x&sup2; &minus; 12 = 12(x&sup2; &minus; 1)<br>
+          f ''(x) = 0 at x = &plusmn;1; check sign changes: yes at both<br>
+          <strong>Inflection points at x = 1 and x = &minus;1</strong><br>
+          f(1) = 1&minus;6 = &minus;5; f(&minus;1) = &minus;5
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Evaluate &int;<sub>0</sub><sup>&pi;/2</sup> cos(x) dx
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          [sin(x)]<sub>0</sub><sup>&pi;/2</sup> = sin(&pi;/2) &minus; sin(0) = 1 &minus; 0 = <strong>1</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Find the derivative of f(x) = ln(sin(x))
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Chain rule: outer = ln(u), derivative = 1/u; inner = sin(x), derivative = cos(x)<br>
+          f '(x) = (1/sin(x)) &sdot; cos(x) = <strong>cos(x)/sin(x) = cot(x)</strong>
+        </div>
+      </details>
+    </div>
+
+  </div><!-- end practice-list -->
+
+</div><!-- end container -->
+
+<script>
+  function parsePoly() {
+    return [
+      parseFloat(document.getElementById('c5').value) || 0,
+      parseFloat(document.getElementById('c4').value) || 0,
+      parseFloat(document.getElementById('c3').value) || 0,
+      parseFloat(document.getElementById('c2').value) || 0,
+      parseFloat(document.getElementById('c1').value) || 0,
+      parseFloat(document.getElementById('c0').value) || 0
+    ];
+  }
+
+  function polyToString(coeffs, powers) {
+    // coeffs[i] goes with powers[i]
+    let terms = [];
+    for (let i = 0; i < coeffs.length; i++) {
+      let c = coeffs[i];
+      let p = powers[i];
+      if (c === 0) continue;
+      let coefStr = (Math.abs(c) === 1 && p !== 0) ? '' : String(Math.round(c * 10000) / 10000);
+      if (Math.abs(c) === 1 && p !== 0) coefStr = '';
+      let sign = c < 0 ? ' \u2212 ' : (terms.length > 0 ? ' + ' : '');
+      if (c < 0 && terms.length === 0) sign = '\u2212';
+      let absC = Math.abs(c);
+      let absStr = (absC === 1 && p !== 0) ? '' : String(Math.round(absC * 10000) / 10000);
+      let varPart = p === 0 ? '' : p === 1 ? 'x' : 'x^' + p;
+      terms.push(sign + absStr + varPart);
+    }
+    return terms.length > 0 ? terms.join('') : '0';
+  }
+
+  function evalPoly(coeffs, powers, x) {
+    let sum = 0;
+    for (let i = 0; i < coeffs.length; i++) {
+      sum += coeffs[i] * Math.pow(x, powers[i]);
+    }
+    return sum;
+  }
+
+  function calcDerivative() {
+    let c = parsePoly();
+    // powers: 5,4,3,2,1,0
+    let powers = [5, 4, 3, 2, 1, 0];
+    // derivative: multiply coeff by power, decrease power by 1
+    let dc = [];
+    let dp = [];
+    for (let i = 0; i < 5; i++) { // skip constant
+      dc.push(c[i] * powers[i]);
+      dp.push(powers[i] - 1);
+    }
+    let x = parseFloat(document.getElementById('evalX').value);
+    let fxVal = evalPoly(c, powers, x);
+    let dfxVal = evalPoly(dc, dp, x);
+    let fStr = polyToString(c, powers);
+    let dfStr = polyToString(dc, dp);
+    document.getElementById('calcOutput').textContent =
+      'f(x) = ' + fStr + '\n' +
+      "f'(x) = " + dfStr + '\n\n' +
+      'At x = ' + x + ':\n' +
+      'f(' + x + ') = ' + Math.round(fxVal * 100000) / 100000 + '\n' +
+      "f'(" + x + ') = ' + Math.round(dfxVal * 100000) / 100000;
+  }
+
+  function calcIndefinite() {
+    let c = parsePoly();
+    let powers = [5, 4, 3, 2, 1, 0];
+    // antiderivative: divide coeff by (power+1), increase power by 1
+    let ac = [];
+    let ap = [];
+    for (let i = 0; i < 6; i++) {
+      if (c[i] === 0) continue;
+      ac.push(c[i] / (powers[i] + 1));
+      ap.push(powers[i] + 1);
+    }
+    let fStr = polyToString(c, powers);
+    let fxStr = polyToString(ac, ap);
+    document.getElementById('calcOutput').textContent =
+      'f(x) = ' + fStr + '\n\n' +
+      '\u222b f(x) dx = ' + fxStr + ' + C';
+  }
+
+  function calcDefinite() {
+    let c = parsePoly();
+    let powers = [5, 4, 3, 2, 1, 0];
+    let a = parseFloat(document.getElementById('lowerBound').value);
+    let b = parseFloat(document.getElementById('upperBound').value);
+    // antiderivative coefficients
+    let ac = [];
+    let ap = [];
+    for (let i = 0; i < 6; i++) {
+      ac.push(c[i] / (powers[i] + 1));
+      ap.push(powers[i] + 1);
+    }
+    let Fb = evalPoly(ac, ap, b);
+    let Fa = evalPoly(ac, ap, a);
+    let result = Fb - Fa;
+    let fStr = polyToString(c, powers);
+    let antStr = polyToString(ac, ap);
+    document.getElementById('calcOutput').textContent =
+      'f(x) = ' + fStr + '\n' +
+      'F(x) = ' + antStr + '\n\n' +
+      '\u222b from ' + a + ' to ' + b + ' f(x) dx\n' +
+      '= F(' + b + ') \u2212 F(' + a + ')\n' +
+      '= ' + Math.round(Fb * 100000) / 100000 + ' \u2212 ' + Math.round(Fa * 100000) / 100000 + '\n' +
+      '= ' + Math.round(result * 100000) / 100000;
+  }
+
+  // Auto-run on load
+  calcDerivative();
+</script>
+
+</body>
+</html>

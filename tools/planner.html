@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Study Planner — Weekly Schedule, Pomodoro Timer & Exam Countdown | GlobalStudentHub</title>
+<meta name="description" content="Free student study planner with weekly calendar, Pomodoro timer, exam countdown, study streak tracker, and color-coded subjects. All data saved to your browser.">
+<meta name="keywords" content="study planner, student planner, pomodoro timer, weekly schedule, exam countdown, study tracker, student schedule maker">
+<meta property="og:title" content="Student Study Planner | GlobalStudentHub">
+<meta property="og:description" content="Organize your study schedule with our free planner: weekly calendar, Pomodoro timer, exam countdowns, study streaks, and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://criel2019.github.io/global-student-hub/tools/planner.html">
+<link rel="canonical" href="https://criel2019.github.io/global-student-hub/tools/planner.html">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:#f0f4f8;color:#222;margin:0;min-height:100vh}
+nav{background:#4527a0;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:0.9em;padding:4px 8px;border-radius:4px}
+nav a:hover{background:rgba(255,255,255,0.2)}
+.hero{background:linear-gradient(135deg,#4527a0,#5e35b1);color:#fff;padding:32px 24px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:1.9em}
+.hero p{margin:0;opacity:0.9}
+.breadcrumb{background:#ede7f6;padding:8px 24px;font-size:0.85em}
+.breadcrumb a{color:#4527a0;text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.app{max-width:1100px;margin:0 auto;padding:20px 16px;display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:16px}
+.panel{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.panel h3{margin:0 0 14px;font-size:1em;color:#4527a0;display:flex;align-items:center;gap:6px}
+.panel-toggle{cursor:pointer}
+.panel-toggle::after{content:'▼';font-size:0.7em;float:right;transition:transform 0.2s}
+.panel.collapsed .panel-toggle::after{transform:rotate(-90deg)}
+.panel.collapsed .panel-body{display:none}
+
+/* FORM ELEMENTS */
+.form-group{margin-bottom:10px}
+.form-group label{display:block;font-size:0.82em;color:#555;font-weight:600;margin-bottom:3px}
+.form-group input,.form-group select,.form-group textarea{width:100%;border:2px solid #e0e0e0;border-radius:6px;padding:7px 10px;font-size:0.88em;font-family:inherit;transition:border-color 0.2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#4527a0}
+.btn{border:none;border-radius:7px;padding:9px 16px;cursor:pointer;font-size:0.88em;font-weight:600;transition:all 0.2s;display:inline-flex;align-items:center;gap:5px}
+.btn-primary{background:#4527a0;color:#fff;width:100%;justify-content:center;margin-top:4px}
+.btn-primary:hover{background:#311b92}
+.btn-sm{padding:5px 10px;font-size:0.8em}
+.btn-outline{background:#fff;color:#4527a0;border:2px solid #4527a0}
+.btn-outline:hover{background:#ede7f6}
+.btn-danger{background:#c62828;color:#fff}
+.btn-danger:hover{background:#b71c1c}
+.btn-success{background:#2e7d32;color:#fff}
+.btn-success:hover{background:#1b5e20}
+.btn-gray{background:#757575;color:#fff}
+
+/* POMODORO */
+.pomodoro-display{text-align:center;padding:10px 0}
+.pomo-time{font-size:3em;font-weight:bold;color:#4527a0;font-variant-numeric:tabular-nums;letter-spacing:2px}
+.pomo-label{font-size:0.82em;color:#666;margin-bottom:8px}
+.pomo-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.pomo-circle{width:120px;height:120px;border-radius:50%;border:6px solid #ede7f6;display:flex;align-items:center;justify-content:center;flex-direction:column;margin:0 auto 8px;position:relative;overflow:hidden}
+.pomo-circle svg{position:absolute;top:0;left:0;width:100%;height:100%;transform:rotate(-90deg)}
+.pomo-circle circle{fill:none;stroke-width:6;transition:stroke-dashoffset 1s linear}
+.pomo-ring-bg{stroke:#ede7f6}
+.pomo-ring-fg{stroke:#4527a0}
+.pomo-inner{position:relative;z-index:1;text-align:center}
+.pomo-time-sm{font-size:1.6em;font-weight:bold;color:#4527a0;font-variant-numeric:tabular-nums}
+.pomo-lbl-sm{font-size:0.7em;color:#888}
+.pomo-session{font-size:0.8em;color:#555;text-align:center;margin-top:6px}
+.pomo-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.pomo-presets button{flex:1;font-size:0.75em;padding:4px 6px;border:1px solid #e0e0e0;background:#f5f5f5;border-radius:4px;cursor:pointer}
+.pomo-presets button:hover,.pomo-presets button.active{background:#ede7f6;border-color:#4527a0;color:#4527a0}
+
+/* STREAK */
+.streak-display{text-align:center;padding:8px 0}
+.streak-num{font-size:2.5em;font-weight:bold;color:#f57f17}
+.streak-sub{font-size:0.82em;color:#666}
+.streak-dots{display:flex;justify-content:center;gap:4px;margin-top:8px;flex-wrap:wrap}
+.streak-dot{width:24px;height:24px;border-radius:50%;background:#e0e0e0;display:flex;align-items:center;justify-content:center;font-size:0.65em;color:#fff;font-weight:bold}
+.streak-dot.done{background:#f57f17}
+.streak-dot.today{background:#4527a0}
+
+/* MAIN CONTENT */
+.main-content{display:flex;flex-direction:column;gap:16px}
+
+/* WEEKLY HOURS */
+.hours-bar{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.hours-bar h3{margin:0 0 12px;font-size:1em;color:#4527a0}
+.hours-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.day-hour-cell{background:#f5f5f5;border-radius:6px;padding:6px 2px}
+.day-hour-name{font-size:0.72em;color:#666;font-weight:600}
+.day-hour-val{font-size:1.1em;font-weight:bold;color:#4527a0;margin-top:2px}
+.day-hour-bar{height:4px;border-radius:2px;background:#e0e0e0;margin-top:4px;overflow:hidden}
+.day-hour-bar-fill{height:100%;background:#4527a0;border-radius:2px;transition:width 0.4s}
+.total-hours-badge{background:#4527a0;color:#fff;border-radius:8px;padding:6px 16px;font-size:0.9em;font-weight:bold;display:inline-block;margin-top:8px}
+
+/* WEEKLY CALENDAR */
+.week-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.week-nav h3{margin:0;font-size:1em;color:#4527a0}
+.week-nav-btns{display:flex;gap:6px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day-col{background:#f9f9f9;border-radius:8px;padding:8px 6px;min-height:120px}
+.day-col-header{font-size:0.78em;font-weight:700;color:#4527a0;text-align:center;margin-bottom:6px;padding-bottom:4px;border-bottom:2px solid #ede7f6}
+.day-col.today .day-col-header{color:#fff;background:#4527a0;border-radius:4px;padding:2px 4px}
+.session-chip{border-radius:5px;padding:3px 5px;font-size:0.72em;margin-bottom:3px;cursor:pointer;position:relative;word-break:break-word;line-height:1.3}
+.session-chip:hover{opacity:0.85}
+.session-chip .chip-del{position:absolute;top:1px;right:3px;font-size:0.75em;opacity:0;transition:opacity 0.2s;cursor:pointer;color:#fff;font-weight:bold}
+.session-chip:hover .chip-del{opacity:1}
+
+/* TASK LIST */
+.task-list-wrap{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.task-list-wrap h3{margin:0 0 12px;font-size:1em;color:#4527a0}
+.task-add-row{display:flex;gap:8px;margin-bottom:12px}
+.task-add-row input{flex:1;border:2px solid #e0e0e0;border-radius:6px;padding:7px 10px;font-size:0.88em;font-family:inherit}
+.task-add-row input:focus{outline:none;border-color:#4527a0}
+.task-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f0f0f0}
+.task-item:last-child{border-bottom:none}
+.task-item input[type=checkbox]{width:18px;height:18px;accent-color:#4527a0;cursor:pointer;flex-shrink:0}
+.task-item .task-text{flex:1;font-size:0.9em}
+.task-item.done .task-text{text-decoration:line-through;color:#aaa}
+.task-del{background:none;border:none;color:#ccc;cursor:pointer;font-size:1em;padding:0 2px}
+.task-del:hover{color:#c62828}
+.task-priority{font-size:0.7em;padding:1px 7px;border-radius:10px;font-weight:600;flex-shrink:0}
+.pri-high{background:#fce4ec;color:#c62828}
+.pri-med{background:#fff8e1;color:#f57f17}
+.pri-low{background:#e8f5e9;color:#2e7d32}
+
+/* EXAM COUNTDOWNS */
+.exams-wrap{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.exams-wrap h3{margin:0 0 12px;font-size:1em;color:#4527a0}
+.exam-add-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:12px}
+.exam-item{display:flex;align-items:center;gap:8px;padding:8px;background:#f9f9f9;border-radius:8px;margin-bottom:6px}
+.exam-name{font-weight:600;font-size:0.88em;flex:1}
+.exam-days{font-size:1.1em;font-weight:bold;min-width:40px;text-align:right}
+.exam-days.urgent{color:#c62828}
+.exam-days.soon{color:#f57f17}
+.exam-days.ok{color:#2e7d32}
+.exam-date-small{font-size:0.75em;color:#888}
+
+/* SUBJECT COLOR PICKER */
+.color-swatches{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.swatch{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform 0.15s}
+.swatch:hover{transform:scale(1.2)}
+.swatch.selected{border-color:#333;transform:scale(1.15)}
+
+/* PRINT BUTTON */
+.print-row{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#323232;color:#fff;padding:10px 22px;border-radius:8px;font-size:0.9em;opacity:0;pointer-events:none;transition:opacity 0.3s;z-index:999}
+.toast.show{opacity:1}
+
+footer{background:#4527a0;color:#fff;text-align:center;padding:20px;margin-top:40px;font-size:0.9em}
+footer a{color:#d1c4e9;text-decoration:none}
+
+@media(max-width:800px){
+  .app{grid-template-columns:1fr}
+  .calendar-grid{grid-template-columns:repeat(3,1fr)}
+  .hours-grid{grid-template-columns:repeat(4,1fr)}
+  .exam-add-row{grid-template-columns:1fr 1fr}
+}
+@media(max-width:500px){
+  .calendar-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+  nav,.hero,.breadcrumb,.sidebar,.print-row,.btn,.toast,footer{display:none!important}
+  .app{grid-template-columns:1fr}
+  .main-content{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="../geography/index.html">&#127757; Geography</a>
+  <a href="../science/index.html">&#128300; Science</a>
+  <a href="../math/index.html">&#10133; Math</a>
+  <a href="flashcards.html">&#127183; Flashcards</a>
+  <a href="../exam-prep/index.html">&#9989; Exam Prep</a>
+</nav>
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Tools</a> &rsaquo; Study Planner
+</div>
+<div class="hero">
+  <h1>&#128197; Student Study Planner</h1>
+  <p>Weekly Calendar &bull; Pomodoro Timer &bull; Exam Countdown &bull; Study Streak</p>
+</div>
+
+<div class="app">
+  <!-- ====== SIDEBAR ====== -->
+  <div class="sidebar">
+
+    <!-- ADD STUDY SESSION -->
+    <div class="panel" id="panel-add">
+      <h3 class="panel-toggle" onclick="togglePanelEl('panel-add')">&#128197; Add Study Session</h3>
+      <div class="panel-body">
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" id="inp-subject" placeholder="e.g. Math, Biology..." maxlength="30">
+        </div>
+        <div class="form-group">
+          <label>Color</label>
+          <div class="color-swatches" id="color-swatches"></div>
+        </div>
+        <div class="form-group">
+          <label>Day</label>
+          <select id="inp-day">
+            <option value="0">Monday</option>
+            <option value="1">Tuesday</option>
+            <option value="2">Wednesday</option>
+            <option value="3">Thursday</option>
+            <option value="4">Friday</option>
+            <option value="5">Saturday</option>
+            <option value="6">Sunday</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Start Time</label>
+          <input type="time" id="inp-time" value="09:00">
+        </div>
+        <div class="form-group">
+          <label>Duration (minutes)</label>
+          <input type="number" id="inp-duration" value="60" min="5" max="480">
+        </div>
+        <div class="form-group">
+          <label>Notes (optional)</label>
+          <textarea id="inp-notes" rows="2" placeholder="Chapter 5, practice problems..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="addSession()">&#10133; Add to Calendar</button>
+      </div>
+    </div>
+
+    <!-- POMODORO TIMER -->
+    <div class="panel" id="panel-pomo">
+      <h3 class="panel-toggle" onclick="togglePanelEl('panel-pomo')">&#9201; Pomodoro Timer</h3>
+      <div class="panel-body">
+        <div class="pomo-presets">
+          <button onclick="setPomoMode('work')" id="pomo-btn-work" class="active">25m Work</button>
+          <button onclick="setPomoMode('short')" id="pomo-btn-short">5m Break</button>
+          <button onclick="setPomoMode('long')" id="pomo-btn-long">15m Break</button>
+          <button onclick="setPomoMode('custom')" id="pomo-btn-custom">Custom</button>
+        </div>
+        <div id="custom-pomo-row" style="display:none;margin-bottom:8px">
+          <input type="number" id="custom-minutes" value="30" min="1" max="120" style="width:80px;border:2px solid #e0e0e0;border-radius:5px;padding:4px 8px;font-size:0.88em"> min
+        </div>
+        <div class="pomodoro-display">
+          <div class="pomo-circle">
+            <svg viewBox="0 0 120 120">
+              <circle class="pomo-ring-bg" cx="60" cy="60" r="54"></circle>
+              <circle class="pomo-ring-fg" id="pomo-ring" cx="60" cy="60" r="54" stroke-dasharray="339.3" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="pomo-inner">
+              <div class="pomo-time-sm" id="pomo-display">25:00</div>
+              <div class="pomo-lbl-sm" id="pomo-mode-label">Work</div>
+            </div>
+          </div>
+          <div class="pomo-session" id="pomo-session-info">Session: <strong id="pomo-count">0</strong> completed today</div>
+        </div>
+        <div class="pomo-controls">
+          <button class="btn btn-primary btn-sm" id="pomo-start-btn" onclick="pomodoroToggle()">&#9654; Start</button>
+          <button class="btn btn-gray btn-sm" onclick="pomodoroReset()">&#9632; Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STREAK TRACKER -->
+    <div class="panel" id="panel-streak">
+      <h3 class="panel-toggle" onclick="togglePanelEl('panel-streak')">&#128293; Study Streak</h3>
+      <div class="panel-body">
+        <div class="streak-display">
+          <div class="streak-num" id="streak-count">0</div>
+          <div class="streak-sub">day streak 🔥</div>
+          <div style="font-size:0.82em;color:#555;margin-top:4px" id="streak-message"></div>
+        </div>
+        <div class="streak-dots" id="streak-dots"></div>
+        <button class="btn btn-success" style="width:100%;margin-top:12px;justify-content:center" onclick="logStudyDay()">&#9989; Log Today as Studied</button>
+        <div style="font-size:0.78em;color:#888;margin-top:6px;text-align:center" id="streak-last-log"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====== MAIN CONTENT ====== -->
+  <div class="main-content">
+
+    <!-- WEEKLY HOURS SUMMARY -->
+    <div class="hours-bar">
+      <h3>&#128200; Weekly Study Hours Summary</h3>
+      <div class="hours-grid" id="hours-grid"></div>
+      <div style="margin-top:10px">
+        Total this week: <span class="total-hours-badge" id="total-hours-badge">0h 0m</span>
+        <button class="btn btn-outline btn-sm" style="margin-left:12px" onclick="window.print()">&#128424; Print Schedule</button>
+        <button class="btn btn-gray btn-sm" style="margin-left:6px" onclick="clearWeek()">&#128465; Clear Week</button>
+      </div>
+    </div>
+
+    <!-- WEEKLY CALENDAR -->
+    <div class="panel" style="background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,0.08)">
+      <div class="week-nav">
+        <h3>&#128197; Weekly Calendar</h3>
+        <div class="week-nav-btns">
+          <button class="btn btn-outline btn-sm" onclick="changeWeek(-1)">&#9664; Prev</button>
+          <button class="btn btn-outline btn-sm" onclick="changeWeek(0)">Today</button>
+          <button class="btn btn-outline btn-sm" onclick="changeWeek(1)">Next &#9654;</button>
+        </div>
+      </div>
+      <div style="font-size:0.85em;color:#666;margin-bottom:10px" id="week-label"></div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+    </div>
+
+    <!-- TASK CHECKLIST -->
+    <div class="task-list-wrap">
+      <h3>&#9989; Daily Task Checklist</h3>
+      <div class="task-add-row">
+        <input type="text" id="task-inp" placeholder="Add a task..." maxlength="80" onkeypress="if(event.key==='Enter')addTask()">
+        <select id="task-priority" style="border:2px solid #e0e0e0;border-radius:6px;padding:7px 8px;font-size:0.85em;font-family:inherit">
+          <option value="med">Medium</option>
+          <option value="high">High</option>
+          <option value="low">Low</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="addTask()">&#10133;</button>
+      </div>
+      <div id="task-list"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:0.82em;color:#666">
+        <span id="task-summary"></span>
+        <button class="btn btn-gray btn-sm" onclick="clearDoneTasks()">Clear Completed</button>
+      </div>
+    </div>
+
+    <!-- EXAM COUNTDOWNS -->
+    <div class="exams-wrap">
+      <h3>&#128198; Exam Countdown Timers</h3>
+      <div class="exam-add-row">
+        <input type="text" id="exam-name-inp" placeholder="Exam name..." maxlength="40">
+        <input type="date" id="exam-date-inp">
+        <button class="btn btn-primary btn-sm" onclick="addExam()">&#10133; Add</button>
+      </div>
+      <div id="exam-list"></div>
+      <div style="font-size:0.78em;color:#888;margin-top:6px">Exams are sorted by date. Data saved to your browser.</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <p>&copy; 2024 GlobalStudentHub &mdash; Free educational resources for students worldwide</p>
+  <p><a href="../privacy.html">Privacy Policy</a> &bull; <a href="../terms.html">Terms of Use</a> &bull; <a href="../index.html">Home</a></p>
+</footer>
+
+<script>
+// ============================================================
+// CONSTANTS & COLORS
+// ============================================================
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const DAYS_SHORT = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const SUBJECT_COLORS = [
+  '#e53935','#d81b60','#8e24aa','#5e35b1','#3949ab',
+  '#1e88e5','#039be5','#00897b','#43a047','#c0ca33',
+  '#f57f17','#fb8c00','#6d4c41','#546e7a','#455a64'
+];
+let selectedColor = SUBJECT_COLORS[4];
+
+// ============================================================
+// STATE
+// ============================================================
+let appState = {
+  sessions: [],   // {id, day(0-6), time, duration, subject, color, notes, weekOffset}
+  tasks: [],      // {id, text, done, priority, date}
+  exams: [],      // {id, name, date}
+  streak: {count:0, lastDate:null, history:[]},
+  pomodoro: {mode:'work', running:false, secondsLeft:25*60, totalSeconds:25*60, sessionsDone:0, interval:null},
+  currentWeekOffset: 0
+};
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  loadState();
+  renderColorSwatches();
+  renderCalendar();
+  renderHoursBar();
+  renderTaskList();
+  renderExamList();
+  renderStreak();
+  setWeekLabel();
+  setDefaultExamDate();
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('gsh_planner');
+    if (saved) {
+      const d = JSON.parse(saved);
+      appState.sessions = d.sessions||[];
+      appState.tasks = d.tasks||[];
+      appState.exams = d.exams||[];
+      appState.streak = d.streak||{count:0,lastDate:null,history:[]};
+    }
+  } catch(e){}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('gsh_planner', JSON.stringify({
+      sessions: appState.sessions,
+      tasks: appState.tasks,
+      exams: appState.exams,
+      streak: appState.streak
+    }));
+  } catch(e){}
+}
+
+function setDefaultExamDate() {
+  const d = new Date();
+  d.setDate(d.getDate()+7);
+  document.getElementById('exam-date-inp').value = d.toISOString().split('T')[0];
+}
+
+// ============================================================
+// COLOR SWATCHES
+// ============================================================
+function renderColorSwatches() {
+  const wrap = document.getElementById('color-swatches');
+  wrap.innerHTML = '';
+  SUBJECT_COLORS.forEach(c => {
+    const s = document.createElement('div');
+    s.className = 'swatch' + (c===selectedColor?' selected':'');
+    s.style.background = c;
+    s.title = c;
+    s.onclick = () => {
+      selectedColor = c;
+      document.querySelectorAll('.swatch').forEach(el=>el.classList.remove('selected'));
+      s.classList.add('selected');
+    };
+    wrap.appendChild(s);
+  });
+}
+
+// ============================================================
+// STUDY SESSIONS
+// ============================================================
+function addSession() {
+  const subject = document.getElementById('inp-subject').value.trim();
+  const day = parseInt(document.getElementById('inp-day').value);
+  const time = document.getElementById('inp-time').value;
+  const duration = parseInt(document.getElementById('inp-duration').value)||60;
+  const notes = document.getElementById('inp-notes').value.trim();
+  if (!subject) { showToast('⚠️ Please enter a subject'); return; }
+
+  appState.sessions.push({
+    id: Date.now(),
+    day, time, duration, subject,
+    color: selectedColor,
+    notes,
+    weekOffset: appState.currentWeekOffset
+  });
+  saveState();
+  renderCalendar();
+  renderHoursBar();
+  document.getElementById('inp-subject').value='';
+  document.getElementById('inp-notes').value='';
+  showToast('✅ Session added!');
+}
+
+function deleteSession(id) {
+  appState.sessions = appState.sessions.filter(s=>s.id!==id);
+  saveState();
+  renderCalendar();
+  renderHoursBar();
+  showToast('🗑️ Session removed');
+}
+
+function getWeekSessions() {
+  return appState.sessions.filter(s=>s.weekOffset===appState.currentWeekOffset);
+}
+
+// ============================================================
+// WEEKLY CALENDAR
+// ============================================================
+function renderCalendar() {
+  const grid = document.getElementById('calendar-grid');
+  const today = new Date();
+  const todayDay = (today.getDay()+6)%7; // 0=Mon
+  const sessions = getWeekSessions();
+
+  grid.innerHTML = '';
+  DAYS.forEach((day,i) => {
+    const col = document.createElement('div');
+    const isToday = i===todayDay && appState.currentWeekOffset===0;
+    col.className = 'day-col' + (isToday?' today':'');
+
+    const daySessions = sessions.filter(s=>s.day===i).sort((a,b)=>a.time.localeCompare(b.time));
+    const chips = daySessions.map(s=>`
+      <div class="session-chip" style="background:${s.color};color:#fff" title="${s.subject}: ${s.time}, ${s.duration}min${s.notes?'\n'+s.notes:''}">
+        <span class="chip-del" onclick="event.stopPropagation();deleteSession(${s.id})">✕</span>
+        <strong>${s.subject}</strong><br>${s.time} · ${s.duration}m
+      </div>
+    `).join('');
+
+    col.innerHTML = `<div class="day-col-header">${DAYS_SHORT[i]}</div>${chips}`;
+    grid.appendChild(col);
+  });
+}
+
+function setWeekLabel() {
+  const offset = appState.currentWeekOffset;
+  const today = new Date();
+  const mon = new Date(today);
+  mon.setDate(today.getDate() - (today.getDay()===0?6:today.getDay()-1) + offset*7);
+  const sun = new Date(mon);
+  sun.setDate(mon.getDate()+6);
+  const fmt = d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  document.getElementById('week-label').textContent =
+    `Week of ${fmt(mon)} – ${fmt(sun)}${offset===0?' (this week)':offset===-1?' (last week)':offset===1?' (next week)':''}`;
+}
+
+function changeWeek(dir) {
+  if (dir===0) appState.currentWeekOffset=0;
+  else appState.currentWeekOffset+=dir;
+  setWeekLabel();
+  renderCalendar();
+  renderHoursBar();
+}
+
+function clearWeek() {
+  if (!confirm('Remove all sessions from this week?')) return;
+  appState.sessions = appState.sessions.filter(s=>s.weekOffset!==appState.currentWeekOffset);
+  saveState();
+  renderCalendar();
+  renderHoursBar();
+  showToast('🗑️ Week cleared');
+}
+
+// ============================================================
+// HOURS BAR
+// ============================================================
+function renderHoursBar() {
+  const grid = document.getElementById('hours-grid');
+  const sessions = getWeekSessions();
+  const dayMins = Array(7).fill(0);
+  sessions.forEach(s=>{ dayMins[s.day]+=s.duration; });
+  const maxMins = Math.max(...dayMins, 60);
+  const totalMins = dayMins.reduce((a,b)=>a+b,0);
+  const totalH = Math.floor(totalMins/60);
+  const totalM = totalMins%60;
+
+  grid.innerHTML = DAYS_SHORT.map((d,i)=>{
+    const h=Math.floor(dayMins[i]/60), m=dayMins[i]%60;
+    const pct=maxMins>0?(dayMins[i]/maxMins*100):0;
+    return `<div class="day-hour-cell">
+      <div class="day-hour-name">${d}</div>
+      <div class="day-hour-val">${h>0?h+'h':''}${m>0?m+'m':h===0?'—':''}</div>
+      <div class="day-hour-bar"><div class="day-hour-bar-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('total-hours-badge').textContent = `${totalH}h ${totalM}m`;
+}
+
+// ============================================================
+// TASK LIST
+// ============================================================
+function addTask() {
+  const text = document.getElementById('task-inp').value.trim();
+  const priority = document.getElementById('task-priority').value;
+  if (!text) return;
+  appState.tasks.push({id:Date.now(), text, done:false, priority, date:new Date().toDateString()});
+  saveState();
+  renderTaskList();
+  document.getElementById('task-inp').value='';
+}
+
+function toggleTask(id) {
+  const task = appState.tasks.find(t=>t.id===id);
+  if (task) { task.done=!task.done; saveState(); renderTaskList(); }
+}
+
+function deleteTask(id) {
+  appState.tasks = appState.tasks.filter(t=>t.id!==id);
+  saveState();
+  renderTaskList();
+}
+
+function clearDoneTasks() {
+  appState.tasks = appState.tasks.filter(t=>!t.done);
+  saveState();
+  renderTaskList();
+}
+
+function renderTaskList() {
+  const list = document.getElementById('task-list');
+  const priLabel = {high:'High',med:'Medium',low:'Low'};
+  const priClass = {high:'pri-high',med:'pri-med',low:'pri-low'};
+  const sorted = [...appState.tasks].sort((a,b)=>{
+    const order = {high:0,med:1,low:2};
+    if (a.done!==b.done) return a.done?1:-1;
+    return (order[a.priority]||1)-(order[b.priority]||1);
+  });
+
+  list.innerHTML = sorted.length===0
+    ? '<div style="color:#aaa;font-size:0.88em;text-align:center;padding:12px">No tasks yet. Add something above!</div>'
+    : sorted.map(t=>`
+      <div class="task-item${t.done?' done':''}">
+        <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})">
+        <span class="task-text">${escHtml(t.text)}</span>
+        <span class="task-priority ${priClass[t.priority]}">${priLabel[t.priority]}</span>
+        <button class="task-del" onclick="deleteTask(${t.id})" title="Delete">✕</button>
+      </div>
+    `).join('');
+
+  const done = appState.tasks.filter(t=>t.done).length;
+  const total = appState.tasks.length;
+  document.getElementById('task-summary').textContent = total>0 ? `${done}/${total} completed` : '';
+}
+
+// ============================================================
+// EXAM COUNTDOWNS
+// ============================================================
+function addExam() {
+  const name = document.getElementById('exam-name-inp').value.trim();
+  const date = document.getElementById('exam-date-inp').value;
+  if (!name||!date) { showToast('⚠️ Enter exam name and date'); return; }
+  appState.exams.push({id:Date.now(), name, date});
+  appState.exams.sort((a,b)=>new Date(a.date)-new Date(b.date));
+  saveState();
+  renderExamList();
+  document.getElementById('exam-name-inp').value='';
+  showToast('📅 Exam added!');
+}
+
+function deleteExam(id) {
+  appState.exams = appState.exams.filter(e=>e.id!==id);
+  saveState();
+  renderExamList();
+}
+
+function renderExamList() {
+  const list = document.getElementById('exam-list');
+  if (appState.exams.length===0) {
+    list.innerHTML='<div style="color:#aaa;font-size:0.88em;text-align:center;padding:12px">No exams added yet.</div>';
+    return;
+  }
+  const today = new Date(); today.setHours(0,0,0,0);
+  list.innerHTML = appState.exams.map(e=>{
+    const examDate = new Date(e.date+'T00:00:00');
+    const diff = Math.round((examDate-today)/(1000*60*60*24));
+    let cls='ok', label='';
+    if (diff<0) { cls=''; label='Passed'; }
+    else if (diff===0) { cls='urgent'; label='TODAY!'; }
+    else if (diff<=3) { cls='urgent'; label=`${diff}d`; }
+    else if (diff<=7) { cls='soon'; label=`${diff}d`; }
+    else { label=`${diff}d`; }
+    return `<div class="exam-item">
+      <div>
+        <div class="exam-name">${escHtml(e.name)}</div>
+        <div class="exam-date-small">${new Date(e.date+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</div>
+      </div>
+      <div class="exam-days ${cls}">${label}</div>
+      <button class="btn btn-danger btn-sm" onclick="deleteExam(${e.id})">✕</button>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// POMODORO TIMER
+// ============================================================
+const POMO_MODES = {work:{min:25,label:'Focus Time'}, short:{min:5,label:'Short Break'}, long:{min:15,label:'Long Break'}};
+let pomoMode = 'work';
+let pomoRunning = false;
+let pomoSecondsLeft = 25*60;
+let pomoTotalSeconds = 25*60;
+let pomoInterval = null;
+let pomoSessionsDone = 0;
+
+function setPomoMode(mode) {
+  if (pomoRunning) return;
+  if (mode==='custom') {
+    document.getElementById('custom-pomo-row').style.display='block';
+    const mins = parseInt(document.getElementById('custom-minutes').value)||30;
+    pomoMode='custom';
+    pomoSecondsLeft=mins*60;
+    pomoTotalSeconds=mins*60;
+  } else {
+    document.getElementById('custom-pomo-row').style.display='none';
+    pomoMode=mode;
+    pomoSecondsLeft=POMO_MODES[mode].min*60;
+    pomoTotalSeconds=POMO_MODES[mode].min*60;
+  }
+  ['work','short','long','custom'].forEach(m=>{
+    const btn=document.getElementById('pomo-btn-'+m);
+    if(btn) btn.classList.toggle('active',m===mode);
+  });
+  updatePomoDisplay();
+}
+
+function pomodoroToggle() {
+  if (pomoRunning) {
+    clearInterval(pomoInterval);
+    pomoRunning=false;
+    document.getElementById('pomo-start-btn').textContent='▶ Resume';
+    document.getElementById('pomo-start-btn').style.background='#4527a0';
+  } else {
+    if (pomoMode==='custom') {
+      const mins=parseInt(document.getElementById('custom-minutes').value)||30;
+      if (pomoSecondsLeft===pomoTotalSeconds) {
+        pomoSecondsLeft=mins*60;
+        pomoTotalSeconds=mins*60;
+      }
+    }
+    pomoRunning=true;
+    document.getElementById('pomo-start-btn').textContent='⏸ Pause';
+    document.getElementById('pomo-start-btn').style.background='#c62828';
+    pomoInterval=setInterval(pomodoroTick,1000);
+  }
+}
+
+function pomodoroTick() {
+  if (pomoSecondsLeft<=0) {
+    clearInterval(pomoInterval);
+    pomoRunning=false;
+    document.getElementById('pomo-start-btn').textContent='▶ Start';
+    document.getElementById('pomo-start-btn').style.background='#4527a0';
+    if (pomoMode==='work') {
+      pomoSessionsDone++;
+      document.getElementById('pomo-count').textContent=pomoSessionsDone;
+      showToast('🎉 Focus session complete! Take a break.');
+      playBeep();
+    } else {
+      showToast('⏰ Break over! Back to work.');
+      playBeep();
+    }
+    return;
+  }
+  pomoSecondsLeft--;
+  updatePomoDisplay();
+}
+
+function pomodoroReset() {
+  clearInterval(pomoInterval);
+  pomoRunning=false;
+  setPomoMode(pomoMode);
+  document.getElementById('pomo-start-btn').textContent='▶ Start';
+  document.getElementById('pomo-start-btn').style.background='#4527a0';
+}
+
+function updatePomoDisplay() {
+  const min=Math.floor(pomoSecondsLeft/60).toString().padStart(2,'0');
+  const sec=(pomoSecondsLeft%60).toString().padStart(2,'0');
+  document.getElementById('pomo-display').textContent=`${min}:${sec}`;
+  const lbl=POMO_MODES[pomoMode]?POMO_MODES[pomoMode].label:(pomoMode==='custom'?'Custom':'Work');
+  document.getElementById('pomo-mode-label').textContent=lbl;
+  // Update ring
+  const ring=document.getElementById('pomo-ring');
+  const circumference=339.3;
+  const progress=pomoTotalSeconds>0?pomoSecondsLeft/pomoTotalSeconds:1;
+  ring.style.strokeDashoffset=circumference*(1-progress);
+  // Color based on mode
+  const colors={work:'#4527a0',short:'#2e7d32',long:'#0277bd',custom:'#bf360c'};
+  ring.style.stroke=colors[pomoMode]||'#4527a0';
+}
+
+function playBeep() {
+  try {
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    osc.connect(gain);gain.connect(ctx.destination);
+    osc.frequency.value=880;osc.type='sine';
+    gain.gain.setValueAtTime(0.5,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.8);
+    osc.start(ctx.currentTime);osc.stop(ctx.currentTime+0.8);
+  } catch(e){}
+}
+
+// ============================================================
+// STREAK
+// ============================================================
+function logStudyDay() {
+  const today = new Date().toDateString();
+  if (appState.streak.lastDate===today) {
+    showToast('✅ Already logged today!');
+    return;
+  }
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate()-1);
+  if (appState.streak.lastDate===yesterday.toDateString()) {
+    appState.streak.count++;
+  } else {
+    appState.streak.count=1;
+  }
+  appState.streak.lastDate=today;
+  if (!appState.streak.history) appState.streak.history=[];
+  appState.streak.history.push(today);
+  // Keep only last 30
+  if (appState.streak.history.length>30) appState.streak.history=appState.streak.history.slice(-30);
+  saveState();
+  renderStreak();
+  showToast(`🔥 ${appState.streak.count} day streak!`);
+}
+
+function renderStreak() {
+  document.getElementById('streak-count').textContent=appState.streak.count||0;
+  const msgs=['Keep it up!','Amazing!','Incredible!','You\'re on fire!','Champion!'];
+  const c=appState.streak.count||0;
+  const msg = c===0?'Start your streak today!':c<3?'Great start!':c<7?'One week incoming!':c<30?msgs[Math.min(Math.floor(c/7),msgs.length-1)]:'Legend! 🏆';
+  document.getElementById('streak-message').textContent=msg;
+  if (appState.streak.lastDate) {
+    document.getElementById('streak-last-log').textContent='Last logged: '+appState.streak.lastDate;
+  }
+  // Render 7-day dots
+  const dots=document.getElementById('streak-dots');
+  const history=new Set(appState.streak.history||[]);
+  const today=new Date().toDateString();
+  dots.innerHTML=Array.from({length:7},(_,i)=>{
+    const d=new Date();
+    d.setDate(d.getDate()-6+i);
+    const ds=d.toDateString();
+    const done=history.has(ds);
+    const isToday=ds===today;
+    const dayName=d.toLocaleDateString('en-US',{weekday:'short'}).slice(0,1);
+    return `<div class="streak-dot${done?' done':''}${isToday&&!done?' today':''}" title="${ds}">${dayName}</div>`;
+  }).join('');
+}
+
+// ============================================================
+// PANEL TOGGLE
+// ============================================================
+function togglePanelEl(id) {
+  document.getElementById(id).classList.toggle('collapsed');
+}
+
+// ============================================================
+// UTILITIES
+// ============================================================
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// Auto-update exam list every minute
+setInterval(renderExamList, 60000);
+
+// ============================================================
+// START
+// ============================================================
+init();
+updatePomoDisplay();
+</script>
+</body>
+</html>

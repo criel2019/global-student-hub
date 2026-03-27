@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Flashcard Study Tool — Free Online Flashcards | GlobalStudentHub</title>
+<meta name="description" content="Free interactive flashcard study tool with flip animation. Pre-loaded decks for Math, Science, Vocabulary, and World Capitals. Create and save your own custom flashcards.">
+<meta name="keywords" content="flashcards online, study flashcards, interactive flashcards, free flashcard tool, study tool, math flashcards, vocabulary flashcards, world capitals quiz">
+<meta property="og:title" content="Interactive Flashcard Study Tool | GlobalStudentHub">
+<meta property="og:description" content="Study smarter with our free interactive flashcard tool. Flip cards, track progress, shuffle decks, and create custom cards saved to your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://criel2019.github.io/global-student-hub/tools/flashcards.html">
+<link rel="canonical" href="https://criel2019.github.io/global-student-hub/tools/flashcards.html">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:#f0f4f8;color:#222;margin:0;min-height:100vh}
+nav{background:#1565c0;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:0.9em;padding:4px 8px;border-radius:4px}
+nav a:hover{background:rgba(255,255,255,0.2)}
+.hero{background:linear-gradient(135deg,#1565c0,#1976d2);color:#fff;padding:32px 24px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:1.9em}
+.hero p{margin:0;opacity:0.9}
+.breadcrumb{background:#e3f2fd;padding:8px 24px;font-size:0.85em}
+.breadcrumb a{color:#1565c0;text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.app-container{max-width:900px;margin:0 auto;padding:20px 16px}
+
+/* DECK SELECTOR */
+.deck-selector{background:#fff;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.deck-selector h3{margin:0 0 14px;color:#1565c0;font-size:1.1em}
+.deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.deck-btn{border:2px solid #e0e0e0;background:#fff;border-radius:8px;padding:12px 10px;cursor:pointer;text-align:center;transition:all 0.2s;font-size:0.88em;color:#333}
+.deck-btn:hover{border-color:#1565c0;background:#e3f2fd;color:#1565c0}
+.deck-btn.active{border-color:#1565c0;background:#1565c0;color:#fff}
+.deck-btn .deck-icon{font-size:1.8em;display:block;margin-bottom:4px}
+.deck-btn .deck-count{font-size:0.78em;opacity:0.8}
+
+/* STATS BAR */
+.stats-bar{background:#fff;border-radius:10px;padding:14px 20px;margin-bottom:16px;display:flex;gap:20px;flex-wrap:wrap;box-shadow:0 1px 6px rgba(0,0,0,0.07);align-items:center}
+.stat-item{text-align:center;flex:1;min-width:70px}
+.stat-item .stat-val{font-size:1.5em;font-weight:bold;color:#1565c0}
+.stat-item .stat-lbl{font-size:0.75em;color:#666;margin-top:2px}
+.progress-bar-wrap{flex:2;min-width:120px}
+.progress-bar-bg{background:#e0e0e0;border-radius:10px;height:10px;overflow:hidden;margin-top:6px}
+.progress-bar-fill{background:linear-gradient(90deg,#1565c0,#42a5f5);height:100%;border-radius:10px;transition:width 0.4s}
+.progress-label{font-size:0.78em;color:#555;margin-bottom:2px}
+
+/* CARD SCENE */
+.card-scene{perspective:1000px;margin:0 auto 20px;width:100%;max-width:600px;height:320px;cursor:pointer}
+.card-body{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 0.55s cubic-bezier(0.4,0,0.2,1)}
+.card-body.flipped{transform:rotateY(180deg)}
+.card-face{position:absolute;width:100%;height:100%;border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 28px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.13)}
+.card-front{background:linear-gradient(135deg,#1565c0,#1976d2);color:#fff}
+.card-back{background:linear-gradient(135deg,#00695c,#00897b);color:#fff;transform:rotateY(180deg)}
+.card-label{font-size:0.75em;text-transform:uppercase;letter-spacing:1.5px;opacity:0.7;margin-bottom:12px;font-weight:600}
+.card-text{font-size:1.25em;line-height:1.5;font-weight:500;max-height:200px;overflow:auto}
+.card-hint{position:absolute;bottom:16px;font-size:0.78em;opacity:0.6}
+.card-number{position:absolute;top:14px;right:18px;font-size:0.78em;opacity:0.6}
+
+/* CARD STATUS BADGES */
+.card-status{position:absolute;top:14px;left:16px;font-size:0.75em;padding:2px 8px;border-radius:10px;font-weight:600}
+.status-mastered{background:rgba(255,255,255,0.25);color:#fff}
+.status-review{background:rgba(255,200,0,0.3);color:#ffe;border:1px solid rgba(255,255,255,0.3)}
+
+/* CONTROLS */
+.card-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.btn{border:none;border-radius:8px;padding:10px 18px;cursor:pointer;font-size:0.9em;font-weight:600;transition:all 0.2s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:#1565c0;color:#fff}
+.btn-primary:hover{background:#0d47a1}
+.btn-success{background:#2e7d32;color:#fff}
+.btn-success:hover{background:#1b5e20}
+.btn-warning{background:#f57f17;color:#fff}
+.btn-warning:hover{background:#e65100}
+.btn-danger{background:#c62828;color:#fff}
+.btn-danger:hover{background:#b71c1c}
+.btn-outline{background:#fff;color:#1565c0;border:2px solid #1565c0}
+.btn-outline:hover{background:#e3f2fd}
+.btn-gray{background:#757575;color:#fff}
+.btn-gray:hover{background:#616161}
+.btn-sm{padding:6px 12px;font-size:0.82em}
+.btn:disabled{opacity:0.45;cursor:not-allowed}
+
+/* FEEDBACK BUTTONS */
+.feedback-row{display:flex;justify-content:center;gap:14px;margin-bottom:20px}
+
+/* CUSTOM CARD EDITOR */
+.editor-panel{background:#fff;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.editor-panel h3{margin:0 0 14px;color:#1565c0;font-size:1.1em;cursor:pointer;display:flex;align-items:center;gap:8px}
+.editor-panel h3::after{content:'▼';font-size:0.7em;transition:transform 0.2s}
+.editor-panel.collapsed h3::after{transform:rotate(-90deg)}
+.editor-body{transition:all 0.3s}
+.editor-panel.collapsed .editor-body{display:none}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-group{display:flex;flex-direction:column;gap:4px}
+.form-group label{font-size:0.85em;color:#555;font-weight:600}
+.form-group input,.form-group textarea,.form-group select{border:2px solid #e0e0e0;border-radius:6px;padding:8px 10px;font-size:0.9em;font-family:inherit;transition:border-color 0.2s;resize:vertical}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:#1565c0}
+
+/* CARD LIST */
+.card-list{background:#fff;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.card-list h3{margin:0 0 14px;color:#1565c0;font-size:1.1em;cursor:pointer;display:flex;align-items:center;gap:8px}
+.card-list h3::after{content:'▼';font-size:0.7em;transition:transform 0.2s}
+.card-list.collapsed h3::after{transform:rotate(-90deg)}
+.card-list.collapsed .list-body{display:none}
+.card-list-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0f0f0}
+.card-list-item:last-child{border-bottom:none}
+.card-list-q{flex:1;font-size:0.88em;color:#333}
+.card-list-a{flex:1;font-size:0.88em;color:#555}
+.mastered-dot{width:10px;height:10px;border-radius:50%;background:#e0e0e0;flex-shrink:0}
+.mastered-dot.done{background:#2e7d32}
+
+/* SESSION STATS */
+.session-stats{background:#e8f5e9;border:2px solid #2e7d32;border-radius:10px;padding:16px;text-align:center;margin-bottom:16px;display:none}
+.session-stats h4{margin:0 0 10px;color:#1b5e20}
+.accuracy-big{font-size:2.8em;font-weight:bold;color:#1b5e20}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#323232;color:#fff;padding:10px 22px;border-radius:8px;font-size:0.9em;opacity:0;pointer-events:none;transition:opacity 0.3s;z-index:999}
+.toast.show{opacity:1}
+
+footer{background:#1565c0;color:#fff;text-align:center;padding:20px;margin-top:40px;font-size:0.9em}
+footer a{color:#bbdefb;text-decoration:none}
+
+@media(max-width:600px){
+  .card-scene{height:260px}
+  .card-text{font-size:1.05em}
+  .form-row{grid-template-columns:1fr}
+  .stats-bar{gap:10px}
+  .stat-item .stat-val{font-size:1.2em}
+  .deck-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="../geography/index.html">&#127757; Geography</a>
+  <a href="../science/index.html">&#128300; Science</a>
+  <a href="../math/index.html">&#10133; Math</a>
+  <a href="planner.html">&#128197; Planner</a>
+  <a href="../exam-prep/index.html">&#9989; Exam Prep</a>
+</nav>
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Tools</a> &rsaquo; Flashcards
+</div>
+<div class="hero">
+  <h1>&#127183; Interactive Flashcard Study Tool</h1>
+  <p>Flip cards &bull; Track progress &bull; Build custom decks &bull; Save to browser</p>
+</div>
+
+<div class="app-container">
+
+  <!-- DECK SELECTOR -->
+  <div class="deck-selector">
+    <h3>&#128218; Choose a Deck</h3>
+    <div class="deck-grid" id="deck-grid"></div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-val" id="stat-current">1</div>
+      <div class="stat-lbl">Card</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val" id="stat-total">0</div>
+      <div class="stat-lbl">Total</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val" id="stat-mastered">0</div>
+      <div class="stat-lbl">&#9989; Mastered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val" id="stat-review">0</div>
+      <div class="stat-lbl">&#128218; Review</div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-label" id="progress-label">Progress: 0%</div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <!-- SESSION STATS -->
+  <div class="session-stats" id="session-stats">
+    <h4>&#127881; Session Complete!</h4>
+    <div class="accuracy-big" id="accuracy-display">0%</div>
+    <div style="color:#555;margin:8px 0" id="accuracy-detail"></div>
+    <button class="btn btn-primary" onclick="restartSession()">&#128257; Restart Deck</button>
+    <button class="btn btn-outline" onclick="hideSessionStats()">&#10006; Close</button>
+  </div>
+
+  <!-- FLASHCARD -->
+  <div class="card-scene" id="card-scene" onclick="flipCard()" title="Click to flip">
+    <div class="card-body" id="card-body">
+      <div class="card-face card-front">
+        <span class="card-status" id="front-status"></span>
+        <span class="card-number" id="card-num">1 / 1</span>
+        <div class="card-label">Question</div>
+        <div class="card-text" id="card-front-text">Select a deck to begin!</div>
+        <div class="card-hint">&#128161; Click card to flip</div>
+      </div>
+      <div class="card-face card-back">
+        <span class="card-number">Answer</span>
+        <div class="card-label">Answer</div>
+        <div class="card-text" id="card-back-text"></div>
+        <div class="card-hint">&#9997; Rate below after reviewing</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="card-controls">
+    <button class="btn btn-outline" id="btn-prev" onclick="prevCard()">&#9664; Prev</button>
+    <button class="btn btn-primary" onclick="flipCard()">&#8635; Flip Card</button>
+    <button class="btn btn-outline" id="btn-next" onclick="nextCard()">Next &#9654;</button>
+    <button class="btn btn-gray btn-sm" onclick="shuffleDeck()" title="Shuffle deck">&#128256; Shuffle</button>
+    <button class="btn btn-gray btn-sm" onclick="resetProgress()" title="Reset mastery">&#8635; Reset</button>
+  </div>
+
+  <!-- FEEDBACK BUTTONS -->
+  <div class="feedback-row">
+    <button class="btn btn-success" onclick="markMastered()">&#9989; Got it!</button>
+    <button class="btn btn-warning" onclick="markReview()">&#128218; Study More</button>
+    <button class="btn btn-danger btn-sm" onclick="skipCard()">&#9654;&#9654; Skip</button>
+  </div>
+
+  <!-- CUSTOM CARD EDITOR -->
+  <div class="editor-panel" id="editor-panel">
+    <h3 onclick="togglePanel('editor-panel')">&#10133; Create / Edit Custom Cards</h3>
+    <div class="editor-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Deck Name</label>
+          <input type="text" id="new-deck-name" placeholder="My Custom Deck" maxlength="40">
+        </div>
+        <div class="form-group">
+          <label>Add to Existing Deck</label>
+          <select id="add-to-deck">
+            <option value="">— Create new deck —</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Question / Front</label>
+          <textarea id="new-q" rows="3" placeholder="Enter question or term..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Answer / Back</label>
+          <textarea id="new-a" rows="3" placeholder="Enter answer or definition..."></textarea>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="addCard()">&#10133; Add Card</button>
+        <button class="btn btn-success" onclick="saveCustomDeck()">&#128190; Save Deck</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteCurrentCard()">&#128465; Delete Current Card</button>
+        <button class="btn btn-gray btn-sm" onclick="exportDeck()">&#128229; Export JSON</button>
+      </div>
+      <div style="margin-top:12px">
+        <label class="form-group" style="flex-direction:row;align-items:center;gap:10px">
+          <span style="font-size:0.85em;color:#555;font-weight:600">Import JSON:</span>
+          <input type="file" id="import-file" accept=".json" onchange="importDeck(event)" style="font-size:0.85em">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD LIST -->
+  <div class="card-list collapsed" id="card-list-panel">
+    <h3 onclick="togglePanel('card-list-panel')">&#128205; All Cards in Current Deck</h3>
+    <div class="list-body" id="card-list-body"></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <p>&copy; 2024 GlobalStudentHub &mdash; Free educational resources for students worldwide</p>
+  <p><a href="../privacy.html">Privacy Policy</a> &bull; <a href="../terms.html">Terms of Use</a> &bull; <a href="../index.html">Home</a></p>
+</footer>
+
+<script>
+// ============================================================
+// DATA: PRE-LOADED DECKS
+// ============================================================
+const PRESET_DECKS = {
+  math: {
+    name: 'Math Formulas',
+    icon: '➕',
+    color: '#1565c0',
+    cards: [
+      {q:'Area of a circle',a:'A = πr²\n(π ≈ 3.14159, r = radius)'},
+      {q:'Pythagorean Theorem',a:'a² + b² = c²\n(c = hypotenuse, a & b = legs of right triangle)'},
+      {q:'Quadratic Formula',a:'x = (-b ± √(b²-4ac)) / 2a\nFor ax² + bx + c = 0'},
+      {q:'Distance Formula',a:'d = √((x₂-x₁)² + (y₂-y₁)²)'},
+      {q:'Slope of a line',a:'m = (y₂ - y₁) / (x₂ - x₁)\nalso: rise over run'},
+      {q:'Volume of a sphere',a:'V = (4/3)πr³'},
+      {q:'Surface area of a sphere',a:'SA = 4πr²'},
+      {q:'Compound Interest Formula',a:'A = P(1 + r/n)^(nt)\nP=principal, r=rate, n=compounds/year, t=years'},
+      {q:'Sum of interior angles of a polygon',a:'(n - 2) × 180°\nwhere n = number of sides'},
+      {q:'Law of Sines',a:'a/sin(A) = b/sin(B) = c/sin(C)'},
+      {q:'Law of Cosines',a:'c² = a² + b² - 2ab·cos(C)'},
+      {q:'Perimeter of a rectangle',a:'P = 2l + 2w\n(l = length, w = width)'},
+      {q:'Volume of a cone',a:'V = (1/3)πr²h'},
+      {q:'Probability formula',a:'P(event) = Favorable outcomes / Total outcomes'},
+      {q:'Mean (Average)',a:'Mean = Sum of all values / Number of values'},
+      {q:'Standard deviation (population)',a:'σ = √(Σ(xᵢ - μ)² / N)'},
+      {q:'Exponential growth formula',a:'y = a·bˣ\na = initial value, b = growth factor, x = time'},
+      {q:'Point-slope form of a line',a:'y - y₁ = m(x - x₁)\nm = slope, (x₁,y₁) = known point'},
+      {q:'Combinations formula',a:'C(n,r) = n! / (r!(n-r)!)'},
+      {q:'Binomial Theorem (expansion)',a:'(a+b)ⁿ = Σ C(n,k) · aⁿ⁻ᵏ · bᵏ, k from 0 to n'}
+    ]
+  },
+  science: {
+    name: 'Science Terms',
+    icon: '🔬',
+    color: '#2e7d32',
+    cards: [
+      {q:'What is photosynthesis?',a:'The process by which plants use sunlight, water (H₂O), and CO₂ to produce glucose and oxygen.\n6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂'},
+      {q:'What is mitosis?',a:'Cell division producing 2 identical daughter cells with the same chromosome number as the parent. Stages: Prophase → Metaphase → Anaphase → Telophase → Cytokinesis'},
+      {q:"Newton's First Law of Motion",a:'An object at rest stays at rest, and an object in motion stays in motion at the same speed and direction, unless acted upon by an unbalanced force. (Law of Inertia)'},
+      {q:"Newton's Second Law of Motion",a:'F = ma\nForce = mass × acceleration\n(Force in Newtons, mass in kg, acceleration in m/s²)'},
+      {q:'What is osmosis?',a:'The passive movement of water molecules across a semipermeable membrane from an area of low solute concentration to an area of high solute concentration.'},
+      {q:'Define DNA',a:'Deoxyribonucleic Acid — the double helix molecule carrying genetic instructions for growth, development, and reproduction. Made of nucleotides: Adenine, Thymine, Guanine, Cytosine.'},
+      {q:'What is an atom?',a:'The smallest unit of a chemical element that retains the properties of that element. Contains protons and neutrons in the nucleus, with electrons orbiting the nucleus.'},
+      {q:'What is the pH scale?',a:'A measure of acidity/alkalinity: 0–6 = acid, 7 = neutral, 8–14 = base/alkali. Each unit = 10× difference. pH = -log[H⁺]'},
+      {q:'What are the states of matter?',a:'Solid (fixed shape/volume), Liquid (fixed volume, takes container shape), Gas (expands to fill container), Plasma (ionized gas — the most common in universe).'},
+      {q:'Define natural selection',a:"Darwin's mechanism of evolution: organisms with favorable traits survive and reproduce more, passing traits to offspring. Over time, advantageous traits become more common in the population."},
+      {q:"Avogadro's Number",a:"6.022 × 10²³\nThe number of particles (atoms/molecules) in one mole of a substance."},
+      {q:'What is a catalyst?',a:'A substance that speeds up a chemical reaction without being consumed or permanently changed. Lowers activation energy. Enzymes are biological catalysts.'},
+      {q:"What is Ohm's Law?",a:'V = IR\nVoltage (V) = Current (I) × Resistance (R)\nVoltage in Volts, Current in Amperes, Resistance in Ohms (Ω)'},
+      {q:'Define wavelength and frequency',a:'Wavelength (λ): distance between wave crests (meters).\nFrequency (f): number of waves per second (Hertz).\nRelationship: c = λf (c = speed of light = 3×10⁸ m/s)'},
+      {q:'What is a black hole?',a:'A region of space where gravity is so strong that nothing — not even light — can escape. Formed when massive stars collapse. Defined by the event horizon (point of no return).'},
+      {q:'Layers of Earth (inside out)',a:'Inner core (solid iron) → Outer core (liquid iron/nickel) → Mantle → Asthenosphere → Lithosphere → Crust'},
+      {q:'What is CRISPR?',a:'CRISPR-Cas9: a gene-editing technology that uses a guide RNA to direct the Cas9 enzyme to cut specific DNA sequences, allowing scientists to edit, add, or remove genes.'},
+      {q:'Define homeostasis',a:"The ability of an organism to maintain stable internal conditions (temperature, pH, blood sugar, water balance) despite changes in the external environment. Example: human body temperature ~37°C"},
+      {q:'What is entropy?',a:'A measure of disorder or randomness in a system (Second Law of Thermodynamics: entropy of an isolated system always increases). Why heat flows from hot to cold objects.'},
+      {q:'Define electromagnetic spectrum',a:'The range of all electromagnetic radiation: Radio → Microwave → Infrared → Visible light → UV → X-rays → Gamma rays. All travel at c = 3×10⁸ m/s in vacuum.'}
+    ]
+  },
+  vocab: {
+    name: 'Vocabulary (SAT/ACT)',
+    icon: '📖',
+    color: '#6a1b9a',
+    cards: [
+      {q:'Ubiquitous',a:'(adj.) Present, appearing, or found everywhere.\nExample: "Smartphones have become ubiquitous in modern society."'},
+      {q:'Ephemeral',a:'(adj.) Lasting for a very short time; transitory.\nExample: "The ephemeral beauty of cherry blossoms lasts only a week."'},
+      {q:'Ameliorate',a:'(v.) To make something bad or unsatisfactory better; to improve.\nExample: "The new policy aimed to ameliorate working conditions."'},
+      {q:'Pernicious',a:'(adj.) Having a harmful effect, especially in a gradual or subtle way.\nExample: "The pernicious influence of social media on mental health."'},
+      {q:'Loquacious',a:'(adj.) Tending to talk a great deal; talkative.\nSynonyms: verbose, garrulous, voluble\nAntonym: taciturn'},
+      {q:'Equivocate',a:'(v.) To use ambiguous language in order to conceal the truth or avoid commitment.\nExample: "The politician equivocated when asked about the scandal."'},
+      {q:'Sycophant',a:'(n.) A person who acts obsequiously toward someone powerful in order to gain advantage; a flatterer.\nExample: "The CEO was surrounded by sycophants who never challenged his ideas."'},
+      {q:'Magnanimous',a:'(adj.) Very generous or forgiving, especially toward a rival or someone less powerful.\nExample: "The champion was magnanimous in victory, praising his opponent."'},
+      {q:'Obfuscate',a:'(v.) To render obscure, unclear, or unintelligible; to bewilder.\nExample: "Legal language often obfuscates simple concepts."'},
+      {q:'Recalcitrant',a:'(adj.) Having an obstinately uncooperative attitude; resistant to authority.\nExample: "The recalcitrant student refused to follow classroom rules."'},
+      {q:'Perspicacious',a:'(adj.) Having a ready insight into things; shrewd; having clear judgment.\nExample: "A perspicacious investor spotted the trend early."'},
+      {q:'Inimical',a:'(adj.) Tending to obstruct or harm; hostile; unfriendly.\nExample: "Conditions inimical to plant growth."'},
+      {q:'Enervate',a:'(v.) To weaken; to drain of energy or vitality.\nNote: Often confused with "energize" — it means the OPPOSITE!\nExample: "The heat enervated the hikers."'},
+      {q:'Truculent',a:'(adj.) Eager to argue or fight; aggressively defiant.\nExample: "The truculent debater challenged every point."'},
+      {q:'Capricious',a:'(adj.) Given to sudden and unaccountable changes of mood or behavior; impulsive.\nExample: "The capricious weather made planning difficult."'},
+      {q:'Laconic',a:'(adj.) Using very few words; brief and concise.\nOrigin: Sparta (Laconia) — Spartans were famously brief in speech.\nExample: "A laconic reply of just two words."'},
+      {q:'Garrulous',a:'(adj.) Excessively talkative, especially on trivial matters.\nAntonym: taciturn, laconic\nExample: "The garrulous neighbor talked for hours."'},
+      {q:'Intransigent',a:'(adj.) Unwilling to change one\'s views or to agree; uncompromising.\nExample: "Intransigent negotiators made the peace talks collapse."'},
+      {q:'Venal',a:'(adj.) Open to bribery or corruption; motivated by money.\nNote: Do not confuse with "venial" (minor/pardonable sin).\nExample: "A venal politician accepting bribes."'},
+      {q:'Pellucid',a:'(adj.) Translucently clear; easily understood.\nExample: "A pellucid explanation of a complex theory."'}
+    ]
+  },
+  capitals: {
+    name: 'World Capitals',
+    icon: '🌍',
+    color: '#bf360c',
+    cards: [
+      {q:'Capital of Japan',a:'Tokyo\n(Population: ~14 million city, ~37 million metro — largest metro area in the world)'},
+      {q:'Capital of Brazil',a:'Brasília\n(Built as a planned city, inaugurated 1960. NOT São Paulo or Rio de Janeiro!)'},
+      {q:'Capital of Australia',a:'Canberra\n(NOT Sydney or Melbourne! Built as a compromise capital between the two rival cities)'},
+      {q:'Capital of Canada',a:'Ottawa\n(Located in Ontario, near the border with Quebec)'},
+      {q:'Capital of Germany',a:'Berlin\n(Reunified capital since 1990; also the largest city in Germany)'},
+      {q:'Capital of South Africa',a:'Three capitals:\n• Pretoria (executive/administrative)\n• Cape Town (legislative)\n• Bloemfontein (judicial)'},
+      {q:'Capital of Nigeria',a:'Abuja\n(Moved from Lagos in 1991; Lagos remains the largest city and economic hub)'},
+      {q:'Capital of India',a:'New Delhi\n(Part of the National Capital Territory of Delhi; population ~30 million)'},
+      {q:'Capital of China',a:'Beijing\n(Also spelled Peking historically; the political/cultural capital. Shanghai is the financial capital)'},
+      {q:'Capital of Russia',a:'Moscow\n(Also the largest city; formerly St. Petersburg was the capital 1712–1918)'},
+      {q:'Capital of Argentina',a:'Buenos Aires\n(Also the largest city; Spanish name means "Fair Winds")'},
+      {q:'Capital of Indonesia',a:'Jakarta (current, being moved to Nusantara in Borneo)\n(Indonesia is moving its capital due to sinking land and overcrowding in Jakarta)'},
+      {q:'Capital of Egypt',a:'Cairo\n(Largest city in Africa and the Arab world; near the ancient capital Memphis)'},
+      {q:'Capital of Kenya',a:'Nairobi\n(Major regional hub in East Africa; at elevation ~1,795 m above sea level)'},
+      {q:'Capital of Mexico',a:'Mexico City (Ciudad de México)\n(One of the largest cities in the world; built on the site of the ancient Aztec capital Tenochtitlan)'},
+      {q:'Capital of Saudi Arabia',a:'Riyadh\n(Means "gardens" in Arabic; located in central Arabian Peninsula)'},
+      {q:'Capital of Turkey',a:'Ankara\n(NOT Istanbul! Istanbul is the largest city but Ankara has been the capital since 1923)'},
+      {q:'Capital of Kazakhstan',a:'Astana\n(Formerly Nursultan, formerly Astana — renamed several times; Almaty is the former capital and largest city)'},
+      {q:'Capital of Switzerland',a:'Bern\n(Technically the "Federal City" — Switzerland has no official capital! Bern is the de facto capital)'},
+      {q:'Capital of New Zealand',a:'Wellington\n(NOT Auckland! Wellington is on the southern tip of the North Island; Auckland is the largest city)'}
+    ]
+  }
+};
+
+// ============================================================
+// APP STATE
+// ============================================================
+let state = {
+  decks: {},           // all loaded decks (preset + custom)
+  currentDeckId: null,
+  currentIndex: 0,
+  isFlipped: false,
+  masteredSet: new Set(),  // indices of mastered cards
+  reviewSet: new Set(),    // indices marked for review
+  sessionCorrect: 0,
+  sessionTotal: 0,
+  shuffledOrder: [],
+};
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  // Load preset decks
+  for (const [id, deck] of Object.entries(PRESET_DECKS)) {
+    state.decks[id] = JSON.parse(JSON.stringify(deck));
+  }
+  // Load custom decks from localStorage
+  loadCustomDecks();
+  renderDeckGrid();
+  // Select first deck
+  loadDeck(Object.keys(state.decks)[0]);
+  updateAddToDeckSelect();
+}
+
+function loadCustomDecks() {
+  try {
+    const saved = localStorage.getItem('gsh_flashcard_decks');
+    if (saved) {
+      const custom = JSON.parse(saved);
+      for (const [id, deck] of Object.entries(custom)) {
+        if (!PRESET_DECKS[id]) {
+          state.decks[id] = deck;
+        }
+      }
+    }
+    // Load saved mastery
+    const mastery = localStorage.getItem('gsh_flashcard_mastery');
+    if (mastery) {
+      const m = JSON.parse(mastery);
+      state.masteredSet = new Set(m.mastered||[]);
+      state.reviewSet = new Set(m.review||[]);
+    }
+  } catch(e) {}
+}
+
+function saveCustomDecks() {
+  const custom = {};
+  for (const [id, deck] of Object.entries(state.decks)) {
+    if (!PRESET_DECKS[id]) custom[id] = deck;
+  }
+  localStorage.setItem('gsh_flashcard_decks', JSON.stringify(custom));
+  // Save mastery
+  localStorage.setItem('gsh_flashcard_mastery', JSON.stringify({
+    mastered: [...state.masteredSet],
+    review: [...state.reviewSet]
+  }));
+}
+
+// ============================================================
+// DECK GRID
+// ============================================================
+function renderDeckGrid() {
+  const grid = document.getElementById('deck-grid');
+  grid.innerHTML = '';
+  for (const [id, deck] of Object.entries(state.decks)) {
+    const btn = document.createElement('button');
+    btn.className = 'deck-btn' + (id === state.currentDeckId ? ' active' : '');
+    btn.innerHTML = `<span class="deck-icon">${deck.icon||'📋'}</span>${deck.name}<br><span class="deck-count">${deck.cards.length} cards</span>`;
+    btn.onclick = () => loadDeck(id);
+    grid.appendChild(btn);
+  }
+}
+
+// ============================================================
+// LOAD DECK
+// ============================================================
+function loadDeck(id) {
+  if (!state.decks[id]) return;
+  state.currentDeckId = id;
+  state.currentIndex = 0;
+  state.isFlipped = false;
+  state.masteredSet = new Set();
+  state.reviewSet = new Set();
+  state.sessionCorrect = 0;
+  state.sessionTotal = 0;
+  // Load mastery from storage for this deck
+  try {
+    const key = 'gsh_mastery_' + id;
+    const saved = localStorage.getItem(key);
+    if (saved) {
+      const m = JSON.parse(saved);
+      state.masteredSet = new Set(m.mastered||[]);
+      state.reviewSet = new Set(m.review||[]);
+    }
+  } catch(e) {}
+  state.shuffledOrder = state.decks[id].cards.map((_,i)=>i);
+  document.getElementById('session-stats').style.display = 'none';
+  renderDeckGrid();
+  renderCard();
+  updateStats();
+  renderCardList();
+}
+
+function saveDeckMastery() {
+  if (!state.currentDeckId) return;
+  const key = 'gsh_mastery_' + state.currentDeckId;
+  localStorage.setItem(key, JSON.stringify({
+    mastered: [...state.masteredSet],
+    review: [...state.reviewSet]
+  }));
+}
+
+// ============================================================
+// RENDER CARD
+// ============================================================
+function renderCard() {
+  const deck = state.decks[state.currentDeckId];
+  if (!deck || deck.cards.length === 0) {
+    document.getElementById('card-front-text').textContent = 'No cards in this deck.';
+    document.getElementById('card-back-text').textContent = '';
+    return;
+  }
+  const idx = state.shuffledOrder[state.currentIndex];
+  const card = deck.cards[idx];
+  document.getElementById('card-front-text').textContent = card.q;
+  document.getElementById('card-back-text').textContent = card.a;
+  document.getElementById('card-num').textContent = `${state.currentIndex+1} / ${deck.cards.length}`;
+
+  // Status badge
+  const statusEl = document.getElementById('front-status');
+  if (state.masteredSet.has(idx)) {
+    statusEl.textContent = '✅ Mastered';
+    statusEl.className = 'card-status status-mastered';
+  } else if (state.reviewSet.has(idx)) {
+    statusEl.textContent = '📚 Review';
+    statusEl.className = 'card-status status-review';
+  } else {
+    statusEl.textContent = '';
+    statusEl.className = 'card-status';
+  }
+
+  // Reset flip
+  if (state.isFlipped) {
+    state.isFlipped = false;
+    document.getElementById('card-body').classList.remove('flipped');
+  }
+
+  // Update nav buttons
+  document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+  document.getElementById('btn-next').disabled = state.currentIndex >= deck.cards.length - 1;
+}
+
+// ============================================================
+// FLIP
+// ============================================================
+function flipCard() {
+  state.isFlipped = !state.isFlipped;
+  document.getElementById('card-body').classList.toggle('flipped', state.isFlipped);
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function nextCard() {
+  const deck = state.decks[state.currentDeckId];
+  if (!deck) return;
+  if (state.currentIndex < deck.cards.length - 1) {
+    state.currentIndex++;
+    state.isFlipped = false;
+    document.getElementById('card-body').classList.remove('flipped');
+    renderCard();
+    updateStats();
+  } else {
+    showSessionComplete();
+  }
+}
+
+function prevCard() {
+  if (state.currentIndex > 0) {
+    state.currentIndex--;
+    state.isFlipped = false;
+    document.getElementById('card-body').classList.remove('flipped');
+    renderCard();
+    updateStats();
+  }
+}
+
+function skipCard() { nextCard(); }
+
+// ============================================================
+// FEEDBACK
+// ============================================================
+function markMastered() {
+  const deck = state.decks[state.currentDeckId];
+  if (!deck) return;
+  const idx = state.shuffledOrder[state.currentIndex];
+  state.masteredSet.add(idx);
+  state.reviewSet.delete(idx);
+  state.sessionTotal++;
+  state.sessionCorrect++;
+  saveDeckMastery();
+  showToast('✅ Marked as mastered!');
+  updateStats();
+  renderCardList();
+  setTimeout(nextCard, 400);
+}
+
+function markReview() {
+  const deck = state.decks[state.currentDeckId];
+  if (!deck) return;
+  const idx = state.shuffledOrder[state.currentIndex];
+  state.reviewSet.add(idx);
+  state.masteredSet.delete(idx);
+  state.sessionTotal++;
+  saveDeckMastery();
+  showToast('📚 Added to review list');
+  updateStats();
+  renderCardList();
+  setTimeout(nextCard, 400);
+}
+
+// ============================================================
+// STATS
+// ============================================================
+function updateStats() {
+  const deck = state.decks[state.currentDeckId];
+  const total = deck ? deck.cards.length : 0;
+  const mastered = state.masteredSet.size;
+  const review = state.reviewSet.size;
+  const pct = total > 0 ? Math.round((mastered/total)*100) : 0;
+
+  document.getElementById('stat-current').textContent = state.currentIndex + 1;
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-mastered').textContent = mastered;
+  document.getElementById('stat-review').textContent = review;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = `Progress: ${pct}% mastered`;
+}
+
+// ============================================================
+// SHUFFLE
+// ============================================================
+function shuffleDeck() {
+  const deck = state.decks[state.currentDeckId];
+  if (!deck) return;
+  const arr = deck.cards.map((_,i)=>i);
+  for (let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  state.shuffledOrder = arr;
+  state.currentIndex = 0;
+  state.isFlipped = false;
+  document.getElementById('card-body').classList.remove('flipped');
+  renderCard();
+  updateStats();
+  showToast('🔀 Deck shuffled!');
+}
+
+// ============================================================
+// RESET
+// ============================================================
+function resetProgress() {
+  if (!confirm('Reset all mastery progress for this deck?')) return;
+  state.masteredSet = new Set();
+  state.reviewSet = new Set();
+  state.sessionCorrect = 0;
+  state.sessionTotal = 0;
+  saveDeckMastery();
+  renderCard();
+  updateStats();
+  renderCardList();
+  showToast('🔄 Progress reset');
+}
+
+function restartSession() {
+  document.getElementById('session-stats').style.display = 'none';
+  state.currentIndex = 0;
+  state.sessionCorrect = 0;
+  state.sessionTotal = 0;
+  renderCard();
+  updateStats();
+}
+
+function hideSessionStats() {
+  document.getElementById('session-stats').style.display = 'none';
+}
+
+// ============================================================
+// SESSION COMPLETE
+// ============================================================
+function showSessionComplete() {
+  const pct = state.sessionTotal > 0 ? Math.round((state.sessionCorrect/state.sessionTotal)*100) : 0;
+  document.getElementById('accuracy-display').textContent = pct + '%';
+  document.getElementById('accuracy-detail').textContent =
+    `${state.sessionCorrect} mastered out of ${state.sessionTotal} rated in this session`;
+  document.getElementById('session-stats').style.display = 'block';
+  document.getElementById('session-stats').scrollIntoView({behavior:'smooth'});
+}
+
+// ============================================================
+// CARD LIST
+// ============================================================
+function renderCardList() {
+  const deck = state.decks[state.currentDeckId];
+  const body = document.getElementById('card-list-body');
+  if (!deck) { body.innerHTML=''; return; }
+  body.innerHTML = deck.cards.map((c,i)=>`
+    <div class="card-list-item">
+      <div class="mastered-dot${state.masteredSet.has(i)?' done':''}"></div>
+      <div class="card-list-q">${c.q.substring(0,60)}${c.q.length>60?'...':''}</div>
+      <div class="card-list-a">${c.a.substring(0,60)}${c.a.length>60?'...':''}</div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// ADD / DELETE CUSTOM CARDS
+// ============================================================
+function addCard() {
+  const q = document.getElementById('new-q').value.trim();
+  const a = document.getElementById('new-a').value.trim();
+  const deckSelect = document.getElementById('add-to-deck').value;
+  const newDeckName = document.getElementById('new-deck-name').value.trim() || 'My Deck';
+
+  if (!q || !a) { showToast('⚠️ Please enter both question and answer'); return; }
+
+  let targetId;
+  if (deckSelect) {
+    targetId = deckSelect;
+  } else {
+    // Create new deck
+    targetId = 'custom_' + Date.now();
+    state.decks[targetId] = {
+      name: newDeckName,
+      icon: '📋',
+      color: '#455a64',
+      cards: []
+    };
+  }
+
+  state.decks[targetId].cards.push({q, a});
+  saveCustomDecks();
+  document.getElementById('new-q').value = '';
+  document.getElementById('new-a').value = '';
+  renderDeckGrid();
+  updateAddToDeckSelect();
+  loadDeck(targetId);
+  showToast('✅ Card added!');
+}
+
+function deleteCurrentCard() {
+  const deck = state.decks[state.currentDeckId];
+  if (!deck) return;
+  if (PRESET_DECKS[state.currentDeckId]) { showToast('⚠️ Cannot delete cards from preset decks'); return; }
+  if (deck.cards.length === 0) return;
+  if (!confirm('Delete this card?')) return;
+  const idx = state.shuffledOrder[state.currentIndex];
+  deck.cards.splice(idx, 1);
+  state.shuffledOrder = deck.cards.map((_,i)=>i);
+  state.currentIndex = Math.min(state.currentIndex, deck.cards.length - 1);
+  saveCustomDecks();
+  renderCard();
+  updateStats();
+  renderCardList();
+  showToast('🗑️ Card deleted');
+}
+
+function saveCustomDeck() {
+  saveCustomDecks();
+  showToast('💾 Deck saved to browser!');
+}
+
+function updateAddToDeckSelect() {
+  const sel = document.getElementById('add-to-deck');
+  sel.innerHTML = '<option value="">— Create new deck —</option>';
+  for (const [id, deck] of Object.entries(state.decks)) {
+    const opt = document.createElement('option');
+    opt.value = id;
+    opt.textContent = deck.name + ' (' + deck.cards.length + ' cards)';
+    sel.appendChild(opt);
+  }
+}
+
+// ============================================================
+// EXPORT / IMPORT
+// ============================================================
+function exportDeck() {
+  const deck = state.decks[state.currentDeckId];
+  if (!deck) return;
+  const data = JSON.stringify({id: state.currentDeckId, deck}, null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (deck.name||'deck').replace(/\s+/g,'_') + '.json';
+  a.click();
+  showToast('📥 Deck exported!');
+}
+
+function importDeck(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.deck && data.deck.cards) {
+        const id = 'imported_' + Date.now();
+        state.decks[id] = data.deck;
+        saveCustomDecks();
+        renderDeckGrid();
+        updateAddToDeckSelect();
+        loadDeck(id);
+        showToast('📤 Deck imported!');
+      } else { showToast('⚠️ Invalid deck file'); }
+    } catch(err) { showToast('⚠️ Could not parse file'); }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ============================================================
+// PANEL TOGGLE
+// ============================================================
+function togglePanel(id) {
+  document.getElementById(id).classList.toggle('collapsed');
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+// ============================================================
+// KEYBOARD SHORTCUTS
+// ============================================================
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); }
+  else if (e.key === 'ArrowRight' || e.key === 'd') nextCard();
+  else if (e.key === 'ArrowLeft' || e.key === 'a') prevCard();
+  else if (e.key === 'g' || e.key === '1') markMastered();
+  else if (e.key === 's' || e.key === '2') markReview();
+});
+
+// ============================================================
+// START
+// ============================================================
+init();
+</script>
+</body>
+</html>

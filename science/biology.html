@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biology Complete Reference Guide — Cells, Genetics, Evolution, Ecology | GlobalStudentHub</title>
+  <meta name="description" content="Complete biology study guide covering cell biology, cellular respiration, genetics, DNA and gene expression, evolution, ecology, human body systems, viruses, bacteria, and biotechnology with Punnett square generator and 25+ practice problems.">
+  <meta name="keywords" content="biology study guide, cell biology, genetics, DNA transcription translation, evolution, ecology, cellular respiration, Punnett square, biotechnology, CRISPR">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/biology.html">
+  <meta property="og:title" content="Biology Complete Reference Guide | GlobalStudentHub">
+  <meta property="og:description" content="Comprehensive biology reference: cell biology, genetics, DNA expression, evolution, ecology, human systems, and biotechnology.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/biology.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #e8f4fd; color: #1a1a1a; line-height: 1.75; }
+    nav { background: #0d47a1; padding: 12px 24px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    nav .sep { color: rgba(255,255,255,0.45); }
+    .hero { background: linear-gradient(135deg, #0d47a1 0%, #1565c0 50%, #0097a7 100%); color: #fff; padding: 52px 24px 44px; text-align: center; }
+    .hero h1 { font-size: 2.3em; font-weight: 800; margin-bottom: 14px; }
+    .hero p { font-size: 1.08em; opacity: .9; max-width: 740px; margin: 0 auto 18px; }
+    .hero .tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .tag { display: inline-block; background: rgba(255,255,255,0.18); color: #fff; border-radius: 20px; padding: 3px 13px; font-size: .8em; font-weight: 600; }
+    .container { max-width: 980px; margin: 0 auto; padding: 36px 20px 70px; }
+    h2 { color: #0d47a1; font-size: 1.55em; margin: 44px 0 14px; border-left: 5px solid #ff6f00; padding-left: 13px; }
+    h3 { color: #1565c0; font-size: 1.15em; margin: 24px 0 10px; }
+    h4 { color: #1976d2; font-size: 1em; margin: 18px 0 8px; font-weight: 700; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 24px; }
+    li { margin-bottom: 7px; }
+    .card { background: #fff; border-radius: 10px; padding: 22px 26px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #0d47a1; }
+    .card-orange { border-top-color: #ff6f00; }
+    .card-green { border-top-color: #2e7d32; }
+    .card-red { border-top-color: #c62828; }
+    .card-purple { border-top-color: #6a1b9a; }
+    .card-teal { border-top-color: #00796b; }
+    .formula-box { background: #e3f2fd; border: 2px solid #90caf9; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-family: 'Courier New', monospace; font-size: 1.05em; font-weight: 600; color: #0d47a1; }
+    .worked { background: #fff8e1; border-left: 5px solid #ff6f00; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 14px 0; }
+    .worked strong { color: #e65100; }
+    .worked .step { margin: 8px 0; padding: 6px 0; border-bottom: 1px solid #ffe082; }
+    .worked .step:last-child { border-bottom: none; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .92em; }
+    th { background: #0d47a1; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #bbdefb; vertical-align: top; }
+    tr:nth-child(even) td { background: #f0f7ff; }
+    .highlight { background: #fff9c4; border-left: 4px solid #ff6f00; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .info-box { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 18px 0; }
+    @media(max-width:640px){ .two-col, .three-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.6em; } }
+    .practice-q { background: #fff; border-radius: 8px; padding: 16px 20px; margin: 12px 0; border-left: 4px solid #0d47a1; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+    .practice-q .q { font-weight: 700; color: #0d47a1; margin-bottom: 8px; }
+    .practice-q .ans { background: #e3f2fd; border-radius: 6px; padding: 10px 14px; margin-top: 10px; font-size: .93em; }
+    .section-divider { background: linear-gradient(90deg, #0d47a1, #1976d2); height: 4px; border-radius: 2px; margin: 44px 0 0; }
+    .tool-box { background: #0d47a1; color: #fff; border-radius: 12px; padding: 28px 32px; margin: 28px 0; }
+    .tool-box h3 { color: #90caf9; margin-top: 0; font-size: 1.2em; }
+    .tool-box label { display: block; font-size: .9em; opacity: .85; margin-bottom: 4px; }
+    .tool-box input, .tool-box select { background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.3); color: #fff; padding: 10px 14px; border-radius: 6px; font-size: 1em; width: 100%; margin-bottom: 12px; }
+    .tool-box input::placeholder { color: rgba(255,255,255,0.55); }
+    .tool-box button { background: #ff6f00; color: #fff; border: none; padding: 11px 28px; border-radius: 6px; font-size: 1em; font-weight: 700; cursor: pointer; margin-right: 10px; }
+    .tool-box button:hover { background: #e65100; }
+    .tool-result { background: rgba(255,255,255,0.1); border-radius: 8px; padding: 14px 18px; margin-top: 14px; min-height: 52px; }
+    .punnett-grid { display: inline-grid; grid-template-columns: 60px repeat(2, 90px); grid-template-rows: 60px repeat(2, 90px); border: 2px solid rgba(255,255,255,0.4); border-radius: 8px; overflow:hidden; margin-top:12px; }
+    .punnett-cell { display: flex; align-items: center; justify-content: center; font-size: 1.15em; font-weight: 700; border: 1px solid rgba(255,255,255,0.2); padding: 10px; }
+    .punnett-header { background: rgba(255,255,255,0.2); font-size: .9em; }
+    .punnett-body { background: rgba(255,255,255,0.08); font-family: 'Courier New', monospace; }
+    .punnett-corner { background: rgba(0,0,0,0.2); }
+    .summary-box { background: #0d47a1; color: #fff; border-radius: 10px; padding: 24px 30px; margin: 28px 0; }
+    .summary-box h3 { color: #90caf9; margin-top: 14px; margin-bottom: 8px; font-size: 1em; }
+    .summary-box .f { font-family: 'Courier New', monospace; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: .92em; }
+    .summary-box .f:last-child { border-bottom: none; }
+    .toc { background: #fff; border-radius: 10px; padding: 22px 28px; margin: 24px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); columns: 2; }
+    .toc a { color: #0d47a1; text-decoration: none; display: block; padding: 3px 0; font-size: .93em; }
+    .toc a:hover { color: #ff6f00; }
+    @media(max-width:580px){ .toc { columns: 1; } }
+    .process-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; align-items: center; }
+    .process-step { background: #fff; border-radius: 8px; padding: 12px 16px; border: 2px solid #90caf9; flex: 1; min-width: 120px; text-align: center; font-size: .88em; }
+    .process-arrow { color: #0d47a1; font-size: 1.3em; font-weight: 700; }
+    .organelle-img { font-size: 2em; margin-bottom: 4px; }
+    .codon-table { font-size: .78em; }
+    .codon-table th { font-size: .82em; padding: 6px 8px; }
+    .codon-table td { padding: 5px 8px; }
+    .system-card { background: #fff; border-radius: 8px; padding: 14px 16px; border-top: 3px solid #0d47a1; }
+    .system-card h4 { margin-top: 0; color: #0d47a1; font-size: .95em; }
+    .biome-card { background: #fff; border-radius: 8px; padding: 14px 16px; border-left: 4px solid #2e7d32; margin: 8px 0; }
+    .biome-card h4 { margin-top: 0; color: #2e7d32; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <span class="sep">›</span>
+  <a href="index.html">Science</a>
+  <span class="sep">›</span>
+  <a href="biology.html">Biology</a>
+</nav>
+
+<div class="hero">
+  <h1>Biology — Complete Reference Guide</h1>
+  <p>Master cell biology, genetics, DNA expression, evolution, ecology, human body systems, viruses, bacteria, and biotechnology with worked examples and an interactive Punnett square generator.</p>
+  <div class="tags">
+    <span class="tag">Cell Biology</span>
+    <span class="tag">Genetics</span>
+    <span class="tag">DNA &amp; RNA</span>
+    <span class="tag">Evolution</span>
+    <span class="tag">Ecology</span>
+    <span class="tag">Human Systems</span>
+    <span class="tag">Biotechnology</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <strong>Table of Contents</strong>
+    <div class="toc">
+      <a href="#cell-biology">1. Cell Biology</a>
+      <a href="#transport">2. Cell Membrane &amp; Transport</a>
+      <a href="#energy">3. Energy in Cells (ATP &amp; Respiration)</a>
+      <a href="#genetics">4. Genetics &amp; Mendel's Laws</a>
+      <a href="#dna">5. DNA &amp; Gene Expression</a>
+      <a href="#evolution">6. Evolution</a>
+      <a href="#ecology">7. Ecology</a>
+      <a href="#systems">8. Human Body Systems</a>
+      <a href="#microbes">9. Viruses &amp; Bacteria</a>
+      <a href="#biotech">10. Biotechnology</a>
+      <a href="#tool">Punnett Square Generator</a>
+      <a href="#practice">25+ Practice Problems</a>
+    </div>
+  </div>
+
+  <!-- ======================== SECTION 1 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="cell-biology">1. Cell Biology</h2>
+
+  <h3>Prokaryotes vs Eukaryotes</h3>
+  <table>
+    <tr><th>Feature</th><th>Prokaryote</th><th>Eukaryote</th></tr>
+    <tr><td>Nucleus</td><td>No (nucleoid region)</td><td>Yes (membrane-bound)</td></tr>
+    <tr><td>Size</td><td>1–10 µm</td><td>10–100 µm</td></tr>
+    <tr><td>Membrane-bound organelles</td><td>No</td><td>Yes (mitochondria, ER, Golgi, etc.)</td></tr>
+    <tr><td>DNA</td><td>Circular, in cytoplasm</td><td>Linear chromosomes in nucleus</td></tr>
+    <tr><td>Ribosomes</td><td>70S (50S + 30S subunits)</td><td>80S (60S + 40S subunits); 70S in organelles</td></tr>
+    <tr><td>Cell wall</td><td>Peptidoglycan (bacteria), pseudopeptidoglycan (archaea)</td><td>Cellulose (plants), chitin (fungi), none (animals)</td></tr>
+    <tr><td>Reproduction</td><td>Binary fission</td><td>Mitosis / meiosis</td></tr>
+    <tr><td>Examples</td><td>Bacteria, Archaea</td><td>Plants, animals, fungi, protists</td></tr>
+  </table>
+
+  <h3>Cell Organelles and Their Functions</h3>
+  <table>
+    <tr><th>Organelle</th><th>Present in</th><th>Function</th></tr>
+    <tr><td>Nucleus</td><td>Eukaryotes</td><td>Houses DNA; controls gene expression; site of transcription</td></tr>
+    <tr><td>Nucleolus</td><td>Eukaryotes</td><td>Synthesizes ribosomal RNA (rRNA); assembles ribosome subunits</td></tr>
+    <tr><td>Ribosome</td><td>All cells</td><td>Site of protein synthesis (translation); free or ER-bound</td></tr>
+    <tr><td>Rough ER</td><td>Eukaryotes</td><td>Protein synthesis and initial processing; studded with ribosomes</td></tr>
+    <tr><td>Smooth ER</td><td>Eukaryotes</td><td>Lipid synthesis; detoxification; Ca²⁺ storage</td></tr>
+    <tr><td>Golgi apparatus</td><td>Eukaryotes</td><td>Sorts, modifies, and packages proteins; creates vesicles</td></tr>
+    <tr><td>Mitochondria</td><td>Eukaryotes</td><td>ATP production via cellular respiration; has own DNA (endosymbiosis)</td></tr>
+    <tr><td>Chloroplast</td><td>Plants, algae</td><td>Photosynthesis; converts light → chemical energy (glucose); has own DNA</td></tr>
+    <tr><td>Lysosome</td><td>Animals</td><td>Intracellular digestion; contains hydrolytic enzymes; pH 4.5–5</td></tr>
+    <tr><td>Vacuole</td><td>Mostly plants</td><td>Storage (water, ions, pigments); maintains turgor pressure</td></tr>
+    <tr><td>Cytoskeleton</td><td>Eukaryotes</td><td>Cell shape, internal organization, cell movement; microfilaments/microtubules/IFs</td></tr>
+    <tr><td>Centrioles</td><td>Animals</td><td>Form mitotic spindle during cell division</td></tr>
+    <tr><td>Peroxisome</td><td>Eukaryotes</td><td>Breaks down fatty acids, amino acids; detoxifies H₂O₂ → H₂O + O₂</td></tr>
+    <tr><td>Plasma membrane</td><td>All cells</td><td>Selective barrier; phospholipid bilayer with embedded proteins</td></tr>
+    <tr><td>Cell wall</td><td>Plants, fungi, bacteria</td><td>Structural support and protection; prevents lysis in hypotonic solutions</td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>Endosymbiotic Theory (Lynn Margulis):</strong> Mitochondria and chloroplasts were once free-living prokaryotes engulfed by a larger cell. Evidence: own circular DNA, double membrane, 70S ribosomes, binary fission-like division, similar size to bacteria.
+  </div>
+
+  <h3>Cell Cycle &amp; Division</h3>
+  <div class="process-row">
+    <div class="process-step"><strong>G₁</strong><br>Growth, protein synthesis</div>
+    <div class="process-arrow">→</div>
+    <div class="process-step"><strong>S phase</strong><br>DNA replication</div>
+    <div class="process-arrow">→</div>
+    <div class="process-step"><strong>G₂</strong><br>Growth, prep for division</div>
+    <div class="process-arrow">→</div>
+    <div class="process-step"><strong>M phase</strong><br>Mitosis + Cytokinesis</div>
+  </div>
+  <p>The G₁, S, and G₂ phases together constitute <strong>Interphase</strong> (cell spends most of its life here). <strong>Checkpoints</strong> (G₁, G₂, M) verify DNA integrity before proceeding. Cyclins and cyclin-dependent kinases (CDKs) regulate progression.</p>
+
+  <!-- ======================== SECTION 2 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="transport">2. Cell Membrane &amp; Transport</h2>
+
+  <h3>Fluid Mosaic Model</h3>
+  <p>The cell membrane is a <strong>phospholipid bilayer</strong> with embedded proteins. Phospholipids have a hydrophilic head (faces water) and hydrophobic tails (face inward). The membrane is fluid — lipids and proteins can move laterally.</p>
+
+  <table>
+    <tr><th>Membrane Component</th><th>Role</th></tr>
+    <tr><td>Phospholipid bilayer</td><td>Selectively permeable barrier; hydrophobic core blocks ions/polar molecules</td></tr>
+    <tr><td>Integral (transmembrane) proteins</td><td>Channels, pumps, receptors, enzymes</td></tr>
+    <tr><td>Peripheral proteins</td><td>Cell recognition, signal transduction, structural support</td></tr>
+    <tr><td>Cholesterol (animals)</td><td>Stabilizes membrane fluidity across temperature changes</td></tr>
+    <tr><td>Glycoproteins / glycolipids</td><td>Cell recognition, immune response, cell adhesion (glycocalyx)</td></tr>
+  </table>
+
+  <h3>Types of Transport</h3>
+  <table>
+    <tr><th>Type</th><th>Energy Required</th><th>Direction</th><th>Mechanism</th><th>Example</th></tr>
+    <tr><td>Simple diffusion</td><td>No (passive)</td><td>High → Low concentration</td><td>Direct through lipid bilayer</td><td>O₂, CO₂, lipid-soluble molecules</td></tr>
+    <tr><td>Facilitated diffusion</td><td>No (passive)</td><td>High → Low concentration</td><td>Channel or carrier proteins</td><td>Glucose (GLUT), ions (K⁺, Na⁺)</td></tr>
+    <tr><td>Osmosis</td><td>No (passive)</td><td>Low → High solute (water moves)</td><td>Through aquaporins or bilayer</td><td>Water across semipermeable membrane</td></tr>
+    <tr><td>Active transport</td><td>Yes (ATP)</td><td>Low → High concentration</td><td>Pump proteins</td><td>Na⁺/K⁺ ATPase pump</td></tr>
+    <tr><td>Endocytosis</td><td>Yes (ATP)</td><td>Into cell</td><td>Membrane engulfs material</td><td>Phagocytosis, pinocytosis, receptor-mediated</td></tr>
+    <tr><td>Exocytosis</td><td>Yes (ATP)</td><td>Out of cell</td><td>Vesicle fuses with membrane</td><td>Neurotransmitter release, secretion</td></tr>
+  </table>
+
+  <h3>Osmosis: Tonicity</h3>
+  <div class="three-col">
+    <div class="card" style="margin:0;text-align:center">
+      <h4 style="margin-top:0">Hypotonic Solution</h4>
+      <p>Solute concentration lower outside cell. Water enters cell. Animal cells lyse (burst). Plant cells become turgid (healthy).</p>
+    </div>
+    <div class="card card-orange" style="margin:0;text-align:center">
+      <h4 style="margin-top:0">Isotonic Solution</h4>
+      <p>Equal solute concentrations. No net water movement. Cells maintain normal shape. Body fluids are isotonic to cells (0.9% NaCl).</p>
+    </div>
+    <div class="card card-red" style="margin:0;text-align:center">
+      <h4 style="margin-top:0">Hypertonic Solution</h4>
+      <p>Solute concentration higher outside cell. Water leaves cell. Animal cells shrivel (crenate). Plant cells plasmolyze.</p>
+    </div>
+  </div>
+
+  <!-- ======================== SECTION 3 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="energy">3. Energy in Cells — ATP &amp; Cellular Respiration</h2>
+
+  <h3>ATP: The Cell's Energy Currency</h3>
+  <p><strong>Adenosine triphosphate (ATP)</strong> consists of adenosine + 3 phosphate groups. Hydrolysis of the terminal phosphate releases ~7.3 kcal/mol (30.5 kJ/mol): ATP + H₂O → ADP + Pᵢ + energy. ATP couples exergonic (energy-releasing) reactions to endergonic (energy-requiring) work.</p>
+
+  <h3>Overview of Cellular Respiration</h3>
+  <div class="formula-box">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ~38 ATP (theoretical maximum)</div>
+
+  <div class="process-row">
+    <div class="process-step" style="border-color:#ff6f00"><strong>Glycolysis</strong><br>Cytoplasm<br>2 ATP net<br>2 NADH</div>
+    <div class="process-arrow">→</div>
+    <div class="process-step" style="border-color:#6a1b9a"><strong>Pyruvate Oxidation</strong><br>Mitochondrial matrix<br>2 NADH<br>2 CO₂</div>
+    <div class="process-arrow">→</div>
+    <div class="process-step" style="border-color:#0d47a1"><strong>Krebs Cycle</strong><br>Mitochondrial matrix<br>2 ATP, 6 NADH<br>2 FADH₂, 4 CO₂</div>
+    <div class="process-arrow">→</div>
+    <div class="process-step" style="border-color:#2e7d32"><strong>ETC &amp; Oxidative Phosphorylation</strong><br>Inner mito. membrane<br>~32–34 ATP<br>H₂O produced</div>
+  </div>
+
+  <h3>Glycolysis (Cytoplasm)</h3>
+  <p>Glucose (6C) is split into 2 pyruvate (3C). Net gain: 2 ATP + 2 NADH. Does not require oxygen. Two phases: energy investment (uses 2 ATP) and energy payoff (produces 4 ATP + 2 NADH). Key enzymes: hexokinase, phosphofructokinase (regulatory, rate-limiting), pyruvate kinase.</p>
+
+  <h3>Krebs Cycle (Citric Acid Cycle)</h3>
+  <p>Each pyruvate is converted to acetyl-CoA (producing 1 NADH, 1 CO₂) then enters the cycle. Per cycle (×2 per glucose): 2 CO₂, 3 NADH, 1 FADH₂, 1 ATP (GTP). Complete oxidation of all carbon — all C→CO₂.</p>
+
+  <h3>Electron Transport Chain (Inner Mitochondrial Membrane)</h3>
+  <p>NADH and FADH₂ donate electrons to protein complexes (I, II, III, IV). Electrons are passed down the chain to the final acceptor, O₂, forming water. Protons are pumped across the inner membrane creating a gradient. ATP synthase (chemiosmosis) uses this gradient to synthesize ATP. NADH yields ~2.5 ATP; FADH₂ yields ~1.5 ATP.</p>
+
+  <h3>Fermentation (Anaerobic)</h3>
+  <p>When O₂ is absent, NAD⁺ must be regenerated to allow glycolysis to continue. Fermentation does NOT make additional ATP — it just recycles NADH → NAD⁺.</p>
+  <div class="two-col">
+    <div class="card" style="margin:0">
+      <h4 style="margin-top:0">Lactic Acid Fermentation</h4>
+      <p>Pyruvate + NADH → lactate + NAD⁺. Occurs in muscle cells during intense exercise, bacteria (yogurt). Product: lactic acid (lactate).</p>
+    </div>
+    <div class="card card-orange" style="margin:0">
+      <h4 style="margin-top:0">Alcohol (Ethanol) Fermentation</h4>
+      <p>Pyruvate → acetaldehyde + CO₂ → ethanol + NAD⁺. Occurs in yeast, some bacteria. Used in brewing, baking (CO₂ causes rising).</p>
+    </div>
+  </div>
+
+  <!-- ======================== SECTION 4 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="genetics">4. Genetics — Mendel's Laws &amp; Inheritance</h2>
+
+  <h3>Key Terminology</h3>
+  <table>
+    <tr><th>Term</th><th>Definition</th></tr>
+    <tr><td>Allele</td><td>Alternative forms of a gene; occupies the same locus on homologous chromosomes</td></tr>
+    <tr><td>Genotype</td><td>The genetic makeup (e.g., Aa, BB, cc)</td></tr>
+    <tr><td>Phenotype</td><td>Observable trait (expressed by genotype + environment)</td></tr>
+    <tr><td>Dominant</td><td>Allele expressed in heterozygote (capital letter: A)</td></tr>
+    <tr><td>Recessive</td><td>Allele masked by dominant in heterozygote (lowercase: a)</td></tr>
+    <tr><td>Homozygous</td><td>Two identical alleles (AA or aa)</td></tr>
+    <tr><td>Heterozygous</td><td>Two different alleles (Aa)</td></tr>
+    <tr><td>Locus (pl. loci)</td><td>Specific location of a gene on a chromosome</td></tr>
+    <tr><td>Test cross</td><td>Cross unknown dominant phenotype with homozygous recessive to determine genotype</td></tr>
+  </table>
+
+  <h3>Mendel's Laws</h3>
+  <div class="two-col">
+    <div class="card">
+      <h4 style="margin-top:0">Law of Segregation</h4>
+      <p>Each organism has two alleles for each trait. During gamete formation, the alleles separate (segregate) so each gamete receives only one allele. Re-established at fertilization.</p>
+    </div>
+    <div class="card card-green">
+      <h4 style="margin-top:0">Law of Independent Assortment</h4>
+      <p>Alleles of different genes sort independently during gamete formation (valid for genes on different chromosomes or far apart). Basis for 9:3:3:1 ratio in dihybrid crosses.</p>
+    </div>
+  </div>
+
+  <h3>Monohybrid Cross — Punnett Square</h3>
+  <div class="worked">
+    <strong>Aa × Aa (e.g., tall × tall, where T = tall dominant)</strong>
+    <div class="step">Gametes: A and a from each parent</div>
+    <div class="step">Offspring: AA (25%), Aa (50%), aa (25%)</div>
+    <div class="step">Phenotype ratio: 3 dominant : 1 recessive</div>
+    <div class="step">Genotype ratio: 1 AA : 2 Aa : 1 aa</div>
+  </div>
+
+  <h3>Dihybrid Cross</h3>
+  <div class="worked">
+    <strong>AaBb × AaBb → 9:3:3:1 phenotype ratio</strong>
+    <div class="step">9 A_B_ (both dominant) : 3 A_bb : 3 aaB_ : 1 aabb</div>
+    <div class="step">Genotype: 4 homozygous (AABB, AAbb, aaBB, aabb) + 12 others</div>
+  </div>
+
+  <h3>Dominance Patterns</h3>
+  <table>
+    <tr><th>Pattern</th><th>Description</th><th>Example</th></tr>
+    <tr><td>Complete dominance</td><td>Dominant allele fully masks recessive; heterozygote = dominant phenotype</td><td>Mendelian pea traits</td></tr>
+    <tr><td>Incomplete dominance</td><td>Blended phenotype in heterozygote; R'R' × W'W' → R'W' (pink)</td><td>Snapdragon flower color</td></tr>
+    <tr><td>Codominance</td><td>Both alleles expressed simultaneously; no blending</td><td>ABO blood type (I^A I^B = AB), roan cattle</td></tr>
+    <tr><td>Multiple alleles</td><td>More than 2 alleles exist in population (individual has 2)</td><td>ABO system: I^A, I^B, i</td></tr>
+    <tr><td>Polygenic inheritance</td><td>Trait controlled by multiple genes; continuous variation</td><td>Height, skin color, IQ</td></tr>
+  </table>
+
+  <h3>Sex-Linked Traits</h3>
+  <p>Genes on the X chromosome show X-linked inheritance. Males (XY) are <strong>hemizygous</strong> — they have only one copy of X-linked genes, so even recessive alleles are expressed.</p>
+  <div class="worked">
+    <strong>Example: X-linked color blindness (X^b = color blind allele)</strong>
+    <div class="step">Carrier mother X^B X^b × Normal father X^B Y</div>
+    <div class="step">Sons: X^B Y (normal) or X^b Y (color blind) — 50% sons affected</div>
+    <div class="step">Daughters: X^B X^B (normal) or X^B X^b (carrier) — all daughters phenotypically normal</div>
+    <div class="step">Other X-linked traits: hemophilia A (Factor VIII), Duchenne muscular dystrophy</div>
+  </div>
+
+  <!-- ======================== SECTION 5 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="dna">5. DNA &amp; Gene Expression</h2>
+
+  <h3>DNA Structure</h3>
+  <p>DNA is a double helix of two antiparallel strands composed of nucleotides (deoxyribose sugar + phosphate + nitrogenous base). Base pairing: <strong>A–T</strong> (2 hydrogen bonds), <strong>G–C</strong> (3 hydrogen bonds). The two strands run antiparallel (one 5'→3', the other 3'→5'). DNA is organized into chromosomes (linear in eukaryotes, circular in prokaryotes), wrapped around histone proteins (nucleosomes).</p>
+
+  <h3>Transcription (DNA → mRNA)</h3>
+  <div class="process-row">
+    <div class="process-step"><strong>Initiation</strong><br>RNA polymerase binds promoter (TATA box); DNA unwinds</div>
+    <div class="process-arrow">→</div>
+    <div class="process-step"><strong>Elongation</strong><br>RNA polymerase reads template (3'→5') and synthesizes mRNA (5'→3') using ribonucleotides</div>
+    <div class="process-arrow">→</div>
+    <div class="process-step"><strong>Termination</strong><br>Reaches terminator sequence; mRNA released; DNA rewinds</div>
+  </div>
+  <div class="info-box">
+    <strong>RNA Processing (eukaryotes only):</strong> Pre-mRNA undergoes: (1) 5' capping (7-methyl guanosine cap), (2) 3' poly-A tail addition, (3) splicing (introns removed, exons joined by spliceosomes). Mature mRNA exits to cytoplasm for translation.
+  </div>
+
+  <h3>Translation (mRNA → Protein)</h3>
+  <p>Occurs on ribosomes. <strong>tRNA</strong> molecules carry amino acids; each has an anticodon complementary to an mRNA codon. The ribosome has three sites: A (aminoacyl), P (peptidyl), E (exit).</p>
+  <div class="process-row">
+    <div class="process-step"><strong>Initiation</strong><br>Small ribosomal subunit binds mRNA at start codon (AUG = Met); large subunit joins</div>
+    <div class="process-arrow">→</div>
+    <div class="process-step"><strong>Elongation</strong><br>tRNA delivers amino acids; peptide bond forms; ribosome translocates 3 nucleotides</div>
+    <div class="process-arrow">→</div>
+    <div class="process-step"><strong>Termination</strong><br>Stop codon (UAA, UAG, UGA) reached; release factor enters; polypeptide released</div>
+  </div>
+
+  <h3>Genetic Code (Partial Codon Table)</h3>
+  <table class="codon-table">
+    <tr><th>Codon</th><th>Amino Acid</th><th>Codon</th><th>Amino Acid</th><th>Codon</th><th>Amino Acid</th><th>Codon</th><th>Amino Acid</th></tr>
+    <tr><td>AUG</td><td>Met (START)</td><td>UUU/UUC</td><td>Phe</td><td>GUU/GUC/GUA/GUG</td><td>Val</td><td>CCU/CCC/CCA/CCG</td><td>Pro</td></tr>
+    <tr><td>UAA/UAG/UGA</td><td>STOP</td><td>UUA/UUG</td><td>Leu</td><td>ACU/ACC/ACA/ACG</td><td>Thr</td><td>UCU/UCC/UCA/UCG</td><td>Ser</td></tr>
+    <tr><td>AAA/AAG</td><td>Lys</td><td>GAA/GAG</td><td>Glu</td><td>CAA/CAG</td><td>Gln</td><td>AAU/AAC</td><td>Asn</td></tr>
+    <tr><td>GAU/GAC</td><td>Asp</td><td>CAU/CAC</td><td>His</td><td>CGU/CGC/CGA/CGG/AGA/AGG</td><td>Arg</td><td>GGU/GGC/GGA/GGG</td><td>Gly</td></tr>
+    <tr><td>UAU/UAC</td><td>Tyr</td><td>UGU/UGC</td><td>Cys</td><td>UGG</td><td>Trp</td><td>AGU/AGC</td><td>Ser</td></tr>
+    <tr><td>AUU/AUC/AUA</td><td>Ile</td><td>CUU/CUC/CUA/CUG</td><td>Leu</td><td>GCU/GCC/GCA/GCG</td><td>Ala</td><td>AGU/AGC</td><td>Ser</td></tr>
+  </table>
+  <p style="font-size:.85em">The genetic code is nearly <strong>universal</strong> (all life uses same codons), <strong>degenerate</strong> (multiple codons → same amino acid), and <strong>non-overlapping</strong> (read in consecutive triplets).</p>
+
+  <h3>Types of Mutations</h3>
+  <table>
+    <tr><th>Mutation</th><th>Description</th><th>Effect</th></tr>
+    <tr><td>Point mutation (substitution)</td><td>One base replaced</td><td>Silent, missense, or nonsense (stop codon)</td></tr>
+    <tr><td>Insertion/Deletion (frameshift)</td><td>Base added/removed</td><td>Shifts reading frame; usually drastic change downstream</td></tr>
+    <tr><td>Silent</td><td>Codon changed but same amino acid (degeneracy)</td><td>No change in protein</td></tr>
+    <tr><td>Missense</td><td>Different amino acid substituted</td><td>May alter protein function (sickle-cell: Glu→Val in hemoglobin)</td></tr>
+    <tr><td>Nonsense</td><td>Amino acid codon → stop codon</td><td>Premature termination; truncated, usually nonfunctional protein</td></tr>
+  </table>
+
+  <!-- ======================== SECTION 6 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="evolution">6. Evolution</h2>
+
+  <h3>Natural Selection (Darwin)</h3>
+  <p>Evolution by natural selection requires: (1) <strong>Variation</strong> in heritable traits within a population; (2) <strong>Differential reproduction</strong> — individuals with advantageous traits survive/reproduce more; (3) <strong>Heritability</strong> — traits passed to offspring. Over generations, allele frequencies shift.</p>
+
+  <h3>Evidence for Evolution</h3>
+  <ul>
+    <li><strong>Fossil record</strong>: Transitional forms (e.g., Tiktaalik, Archaeopteryx), chronological progression</li>
+    <li><strong>Comparative anatomy</strong>: Homologous structures (same origin, different function — bat wing, whale flipper, human arm); vestigial structures (tailbone/coccyx, whale pelvis)</li>
+    <li><strong>Biogeography</strong>: Related species found in same geographic region (Darwin's finches)</li>
+    <li><strong>Molecular biology</strong>: Cytochrome c sequences, DNA similarities; more related species have more similar DNA</li>
+    <li><strong>Comparative embryology</strong>: Vertebrate embryos show similar pharyngeal pouches and tails early in development</li>
+    <li><strong>Direct observation</strong>: Antibiotic resistance, pesticide resistance, industrial melanism (peppered moth)</li>
+  </ul>
+
+  <h3>Hardy-Weinberg Equilibrium</h3>
+  <p>In a large, random-mating population with no mutation, migration, selection, or genetic drift, allele frequencies remain constant (equilibrium).</p>
+  <div class="formula-box">
+    p + q = 1 (allele frequencies)<br>
+    p² + 2pq + q² = 1 (genotype frequencies)<br>
+    p² = freq. of homozygous dominant | 2pq = freq. heterozygous | q² = freq. homozygous recessive
+  </div>
+  <div class="worked">
+    <strong>Example: 9% of a population is albino (aa). Find carrier frequency.</strong>
+    <div class="step">q² = 0.09 → q = 0.30</div>
+    <div class="step">p = 1 − 0.30 = 0.70</div>
+    <div class="step">Carriers (Aa) = 2pq = 2(0.70)(0.30) = 0.42 = 42%</div>
+  </div>
+
+  <h3>Types of Natural Selection</h3>
+  <table>
+    <tr><th>Type</th><th>Effect on Variation</th><th>Example</th></tr>
+    <tr><td>Stabilizing selection</td><td>Reduces variation; favors intermediate phenotype</td><td>Human birth weight; garter snake striping</td></tr>
+    <tr><td>Directional selection</td><td>Shifts phenotype toward one extreme</td><td>Antibiotic resistance; beak size during drought</td></tr>
+    <tr><td>Disruptive (diversifying) selection</td><td>Favors two extremes; can lead to speciation</td><td>Black and white (not grey) oyster catchers</td></tr>
+  </table>
+
+  <h3>Speciation</h3>
+  <p><strong>Allopatric speciation</strong>: geographic barrier separates populations → reproductive isolation develops → new species. Most common. <strong>Sympatric speciation</strong>: new species arise in same geographic area without physical barrier (e.g., polyploidy in plants, niche differentiation). Reproductive isolating mechanisms: prezygotic (behavioral, temporal, habitat, mechanical, gametic) and postzygotic (hybrid inviability, hybrid sterility).</p>
+
+  <!-- ======================== SECTION 7 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="ecology">7. Ecology</h2>
+
+  <h3>Levels of Organization</h3>
+  <p>Organism → Population → Community → Ecosystem → Biome → Biosphere. <strong>Ecology</strong> studies interactions of organisms with each other and their environment.</p>
+
+  <h3>Food Webs &amp; Energy Flow</h3>
+  <p>Energy flows one way through trophic levels: <strong>producers → primary consumers → secondary consumers → tertiary consumers → decomposers</strong>. The <strong>10% rule</strong>: only ~10% of energy is transferred to the next trophic level (rest lost as heat, metabolic activity, waste). Decomposers (bacteria, fungi) recycle matter but not energy.</p>
+
+  <h3>Ecological Pyramids</h3>
+  <table>
+    <tr><th>Pyramid Type</th><th>Measures</th><th>Shape</th></tr>
+    <tr><td>Energy pyramid</td><td>Energy flow (kcal/m²/yr)</td><td>Always upright; most energy at producers level</td></tr>
+    <tr><td>Biomass pyramid</td><td>Total dry mass per trophic level</td><td>Usually upright; inverted in aquatic ecosystems (phytoplankton)</td></tr>
+    <tr><td>Numbers pyramid</td><td>Number of organisms</td><td>Can be inverted (e.g., many parasites on one host)</td></tr>
+  </table>
+
+  <h3>Biome Comparison</h3>
+  <table>
+    <tr><th>Biome</th><th>Climate</th><th>Key Plants</th><th>Key Animals</th><th>Avg Rainfall</th></tr>
+    <tr><td>Tropical rainforest</td><td>Hot, wet year-round</td><td>Broad-leaved trees, epiphytes</td><td>Sloths, toucans, jaguars</td><td>&gt;200 cm/yr</td></tr>
+    <tr><td>Temperate deciduous forest</td><td>4 seasons; moderate</td><td>Oaks, maples, beeches</td><td>Deer, foxes, songbirds</td><td>75–150 cm/yr</td></tr>
+    <tr><td>Grassland (savanna)</td><td>Warm; seasonal rain</td><td>Grasses, scattered trees (acacia)</td><td>Zebras, lions, wildebeest</td><td>25–75 cm/yr</td></tr>
+    <tr><td>Desert</td><td>Hot or cold; very dry</td><td>Cacti, succulents, dry shrubs</td><td>Rattlesnakes, kangaroo rats</td><td>&lt;25 cm/yr</td></tr>
+    <tr><td>Taiga (boreal forest)</td><td>Cold; short summers</td><td>Conifers (pine, spruce, fir)</td><td>Moose, wolves, lynx</td><td>40–100 cm/yr</td></tr>
+    <tr><td>Tundra</td><td>Very cold; permafrost</td><td>Mosses, lichens, sedges</td><td>Caribou, arctic fox, snowy owl</td><td>&lt;25 cm/yr</td></tr>
+    <tr><td>Temperate rainforest</td><td>Cool, very wet</td><td>Redwoods, Douglas fir</td><td>Roosevelt elk, black bears</td><td>&gt;150 cm/yr</td></tr>
+    <tr><td>Chaparral (Mediterranean)</td><td>Mild, wet winters; hot dry summers</td><td>Shrubs, small trees (manzanita)</td><td>Mule deer, coyotes</td><td>25–65 cm/yr</td></tr>
+  </table>
+
+  <h3>Nutrient Cycles</h3>
+  <div class="two-col">
+    <div class="card">
+      <h4 style="margin-top:0">Carbon Cycle</h4>
+      <ul>
+        <li>Photosynthesis removes CO₂ from atmosphere</li>
+        <li>Respiration/decomposition releases CO₂</li>
+        <li>Fossil fuel combustion (major anthropogenic input)</li>
+        <li>Ocean acts as major carbon sink</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <h4 style="margin-top:0">Nitrogen Cycle</h4>
+      <ul>
+        <li>N₂ fixation: N₂ → NH₃ (Rhizobium bacteria in legume roots)</li>
+        <li>Nitrification: NH₃ → NO₂⁻ → NO₃⁻ (Nitrosomonas, Nitrobacter)</li>
+        <li>Denitrification: NO₃⁻ → N₂ (anaerobic bacteria)</li>
+        <li>Ammonification: organic N → NH₃ (decomposers)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Population Ecology</h3>
+  <div class="formula-box">
+    Exponential growth: dN/dt = rN &nbsp;(unlimited resources — J-curve)<br>
+    Logistic growth: dN/dt = rN(K−N)/K &nbsp;(K = carrying capacity — S-curve)<br>
+    Net growth rate: r = birth rate − death rate + immigration − emigration
+  </div>
+
+  <!-- ======================== SECTION 8 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="systems">8. Human Body Systems Overview</h2>
+
+  <div class="three-col">
+    <div class="system-card">
+      <h4>Nervous System</h4>
+      <p>Brain + spinal cord (CNS) + peripheral nerves (PNS). Neurons transmit electrical signals (action potentials). Neurotransmitters (dopamine, serotonin, acetylcholine) cross synapses. Somatic (voluntary) vs autonomic (involuntary: sympathetic "fight or flight" / parasympathetic "rest and digest").</p>
+    </div>
+    <div class="system-card" style="border-top-color:#6a1b9a">
+      <h4>Endocrine System</h4>
+      <p>Glands secrete hormones into blood for long-range, slow communication. Pituitary (master gland) controlled by hypothalamus. Key hormones: insulin (blood glucose ↓), glucagon (blood glucose ↑), thyroid (metabolism), cortisol (stress), estrogen/testosterone (reproduction).</p>
+    </div>
+    <div class="system-card" style="border-top-color:#c62828">
+      <h4>Immune System</h4>
+      <p>Innate immunity (non-specific): skin, mucus, phagocytes, inflammation, fever, natural killer cells. Adaptive immunity (specific): B cells produce antibodies; T cells (cytotoxic destroy infected cells; helper activate B and cytotoxic T cells). Immunological memory: vaccines exploit this.</p>
+    </div>
+    <div class="system-card" style="border-top-color:#00796b">
+      <h4>Reproductive System</h4>
+      <p>Male: testes produce sperm and testosterone; accessory glands produce seminal fluid. Female: ovaries produce eggs and estrogen/progesterone. Menstrual cycle ~28 days; ovulation at day 14. Fertilization → zygote → blastocyst → implantation. FSH, LH regulate gametogenesis.</p>
+    </div>
+    <div class="system-card" style="border-top-color:#ff6f00">
+      <h4>Cardiovascular System</h4>
+      <p>Heart (4 chambers: 2 atria, 2 ventricles). Pulmonary circuit (heart → lungs → heart); systemic circuit (heart → body → heart). Blood: plasma + RBC (hemoglobin) + WBC + platelets. Blood pressure: systolic/diastolic. ABO and Rh blood types determine transfusion compatibility.</p>
+    </div>
+    <div class="system-card" style="border-top-color:#2e7d32">
+      <h4>Digestive &amp; Excretory</h4>
+      <p>Mouth (amylase) → esophagus → stomach (pepsin, HCl, pH 2) → small intestine (main absorption; enzymes from pancreas; bile from liver/gallbladder) → large intestine (water absorption) → rectum. Kidneys filter blood via nephrons; regulate water balance (ADH), ions, pH; produce urine.</p>
+    </div>
+  </div>
+
+  <!-- ======================== SECTION 9 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="microbes">9. Viruses &amp; Bacteria</h2>
+
+  <h3>Bacterial Structure</h3>
+  <p>Bacteria are prokaryotes. Key structures: cell wall (peptidoglycan — target of penicillin), plasma membrane, circular chromosome, ribosomes (70S), pili (attachment), flagella (motility), capsule (protection/virulence), plasmids (extra DNA, antibiotic resistance genes).</p>
+
+  <h3>Bacterial Reproduction</h3>
+  <p><strong>Binary fission</strong>: chromosome replication → cell elongation → division. Doubling times can be as short as 20 minutes (E. coli). Genetic variation via: <strong>transformation</strong> (uptake of naked DNA), <strong>transduction</strong> (via bacteriophage), <strong>conjugation</strong> (direct DNA transfer via sex pilus — F plasmid).</p>
+
+  <h3>Antibiotic Resistance</h3>
+  <div class="highlight">
+    <strong>Mechanism of resistance evolution:</strong> Random mutations create resistant variants in a large population. When antibiotics are applied, susceptible bacteria die (selection pressure). Resistant bacteria survive and reproduce. Resistance genes often on plasmids — shared by conjugation (horizontal gene transfer) between even different species. <em>Prevention:</em> complete antibiotic courses, avoid over-prescription.
+  </div>
+  <table>
+    <tr><th>Antibiotic Class</th><th>Target</th><th>Example bacteria affected</th></tr>
+    <tr><td>Penicillins/Cephalosporins (β-lactams)</td><td>Cell wall synthesis (transpeptidase)</td><td>Streptococcus, Staphylococcus</td></tr>
+    <tr><td>Tetracyclines</td><td>30S ribosomal subunit (protein synthesis)</td><td>Broad spectrum</td></tr>
+    <tr><td>Aminoglycosides (streptomycin)</td><td>30S ribosome (misreading)</td><td>Gram-negative bacteria</td></tr>
+    <tr><td>Fluoroquinolones (ciprofloxacin)</td><td>DNA gyrase / DNA replication</td><td>E. coli, P. aeruginosa</td></tr>
+    <tr><td>Macrolides (erythromycin)</td><td>50S ribosomal subunit</td><td>Atypical pathogens, Gram-positive</td></tr>
+  </table>
+
+  <h3>Virus Structure</h3>
+  <p>Viruses are not cells — they are non-living obligate intracellular parasites. Components: <strong>nucleic acid</strong> (DNA or RNA; single- or double-stranded), <strong>capsid</strong> (protein coat, icosahedral or helical), and optionally a <strong>lipid envelope</strong> (derived from host membrane; enveloped viruses include HIV, influenza).</p>
+
+  <h3>Viral Replication Cycles</h3>
+  <div class="two-col">
+    <div class="card">
+      <h4 style="margin-top:0">Lytic Cycle</h4>
+      <ol>
+        <li>Attachment to host receptor</li>
+        <li>Injection of viral DNA/RNA</li>
+        <li>Takeover of host biosynthetic machinery</li>
+        <li>Replication of viral genome</li>
+        <li>Assembly of new virions</li>
+        <li>Lysis — cell bursts, releases ~100–200 virions</li>
+      </ol>
+    </div>
+    <div class="card card-purple">
+      <h4 style="margin-top:0">Lysogenic Cycle (bacteriophage)</h4>
+      <ol>
+        <li>Phage DNA integrates into host chromosome (prophage)</li>
+        <li>Dormant during host replication (binary fission) — passed to daughter cells</li>
+        <li>Induction (stress, UV): prophage excises → enters lytic cycle</li>
+      </ol>
+      <p>HIV uses reverse transcriptase to convert RNA → DNA (provirus) and integrates (retrovirus).</p>
+    </div>
+  </div>
+
+  <!-- ======================== SECTION 10 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="biotech">10. Biotechnology</h2>
+
+  <h3>Polymerase Chain Reaction (PCR)</h3>
+  <p>PCR amplifies specific DNA sequences exponentially without using cells. Key components: template DNA, <strong>primers</strong> (short DNA sequences flanking target), <strong>Taq polymerase</strong> (heat-stable DNA polymerase from Thermus aquaticus), dNTPs (free nucleotides).</p>
+  <div class="process-row">
+    <div class="process-step" style="border-color:#c62828"><strong>Denaturation</strong><br>~95°C<br>DNA strands separate</div>
+    <div class="process-arrow">→</div>
+    <div class="process-step" style="border-color:#1565c0"><strong>Annealing</strong><br>50–65°C<br>Primers bind to complementary sequence</div>
+    <div class="process-arrow">→</div>
+    <div class="process-step" style="border-color:#2e7d32"><strong>Extension</strong><br>72°C<br>Taq polymerase extends primers; DNA synthesized</div>
+  </div>
+  <p>After n cycles, the target region is amplified 2ⁿ times. 30 cycles = ~1 billion copies from a single molecule.</p>
+
+  <h3>Gel Electrophoresis</h3>
+  <p>Separates DNA (or protein) fragments by size in an agarose gel under an electric field. DNA is negatively charged → migrates toward positive electrode. Smaller fragments travel farther. Results visualized with ethidium bromide (EtBr) or SYBR Green under UV light. Used in forensics, paternity testing, disease diagnosis, sequencing.</p>
+
+  <h3>Recombinant DNA &amp; Cloning</h3>
+  <p><strong>Restriction enzymes</strong> (restriction endonucleases) cut DNA at specific palindromic sequences, creating sticky ends. <strong>DNA ligase</strong> joins fragments. A <strong>vector</strong> (plasmid or viral) carries foreign DNA into a host cell. The host reproduces, amplifying the foreign gene. Applications: insulin production (human insulin gene in E. coli), growth hormone, vaccines (hepatitis B), GMO crops.</p>
+
+  <h3>CRISPR-Cas9</h3>
+  <p>CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats) is a bacterial immune system adapted as a precise genome editing tool. Guide RNA (gRNA) directs the Cas9 nuclease to a specific DNA sequence; Cas9 cuts both strands. Repair can be: <strong>NHEJ</strong> (non-homologous end joining — introduces deletions/insertions, knocking out gene) or <strong>HDR</strong> (homology-directed repair — precise edits using template). Applications: genetic disease correction, cancer therapy, agriculture, basic research.</p>
+
+  <h3>DNA Sequencing (Sanger Method)</h3>
+  <p>Uses dideoxynucleotides (ddNTPs) to terminate chain elongation at specific bases. Gel electrophoresis separates resulting fragments. Modern next-generation sequencing (NGS) sequences millions of fragments simultaneously using fluorescent labels.</p>
+
+  <!-- ======================== TOOL ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="tool">Interactive Tool: Punnett Square Generator</h2>
+
+  <div class="tool-box">
+    <h3>Punnett Square Generator</h3>
+    <p style="opacity:.85;margin-bottom:16px">Enter parent genotypes for a monohybrid cross (e.g., Aa, TT, Bb). Use capital letters for dominant alleles.</p>
+    <div class="two-col" style="gap:12px;margin-bottom:0">
+      <div>
+        <label>Parent 1 genotype (e.g., Aa):</label>
+        <input type="text" id="p1" placeholder="e.g. Aa" maxlength="4" />
+      </div>
+      <div>
+        <label>Parent 2 genotype (e.g., Aa):</label>
+        <input type="text" id="p2" placeholder="e.g. Aa" maxlength="4" />
+      </div>
+    </div>
+    <button onclick="generatePunnett()">Generate</button>
+    <button onclick="document.getElementById('p1').value='';document.getElementById('p2').value='';document.getElementById('pResult').innerHTML='';">Clear</button>
+    <div class="tool-result" id="pResult">Enter parent genotypes above and press Generate.</div>
+  </div>
+
+  <script>
+  function parseGenotype(g) {
+    g = g.trim();
+    if (g.length === 2 && /[A-Za-z][A-Za-z]/.test(g)) {
+      return [g[0], g[1]];
+    }
+    return null;
+  }
+
+  function generatePunnett() {
+    const p1val = document.getElementById('p1').value;
+    const p2val = document.getElementById('p2').value;
+    const resEl = document.getElementById('pResult');
+    const p1 = parseGenotype(p1val);
+    const p2 = parseGenotype(p2val);
+    if (!p1 || !p2) {
+      resEl.innerHTML = '<span style="color:#ffcc80">Please enter valid 2-letter genotypes (e.g., Aa, TT, bb).</span>';
+      return;
+    }
+    const g1 = p1; // gametes from parent 1
+    const g2 = p2; // gametes from parent 2
+
+    // Check same gene (same letter, case-insensitive)
+    if (p1[0].toLowerCase() !== p2[0].toLowerCase() || p1[0].toLowerCase() !== p1[1].toLowerCase() || p1[1].toLowerCase() !== p2[1].toLowerCase()) {
+      // allow any two-allele single gene cross
+    }
+
+    const offspring = [
+      g1[0] + g2[0], g1[0] + g2[1],
+      g1[1] + g2[0], g1[1] + g2[1]
+    ];
+
+    // Sort each genotype (dominant first)
+    const sorted = offspring.map(o => {
+      if (o[0] < o[1]) return o; // uppercase < lowercase in ASCII? Actually uppercase letters have LOWER ASCII values
+      // Sort: uppercase first
+      let a = o[0], b = o[1];
+      if (a === a.toLowerCase() && b === b.toUpperCase()) return b + a;
+      return a + b;
+    });
+
+    // Sort properly: dominant (uppercase) before recessive (lowercase)
+    function sortGenotype(s) {
+      let chars = s.split('');
+      chars.sort((a, b) => {
+        // uppercase comes first
+        const aUpper = a === a.toUpperCase();
+        const bUpper = b === b.toUpperCase();
+        if (aUpper && !bUpper) return -1;
+        if (!aUpper && bUpper) return 1;
+        return a.localeCompare(b);
+      });
+      return chars.join('');
+    }
+
+    const sortedOffspring = offspring.map(sortGenotype);
+
+    // Build Punnett grid HTML
+    let gridHTML = '<div style="overflow-x:auto"><table style="border-collapse:collapse;margin:12px 0;font-size:1em;min-width:220px;max-width:320px">';
+    gridHTML += '<tr>';
+    gridHTML += '<th style="background:rgba(255,255,255,0.1);padding:12px;border:1px solid rgba(255,255,255,0.25);color:#90caf9;min-width:60px"> </th>';
+    gridHTML += '<th style="background:rgba(255,255,255,0.2);padding:12px;border:1px solid rgba(255,255,255,0.25);color:#fff;font-size:1.1em;min-width:90px">' + g2[0] + '</th>';
+    gridHTML += '<th style="background:rgba(255,255,255,0.2);padding:12px;border:1px solid rgba(255,255,255,0.25);color:#fff;font-size:1.1em;min-width:90px">' + g2[1] + '</th>';
+    gridHTML += '</tr>';
+    gridHTML += '<tr>';
+    gridHTML += '<th style="background:rgba(255,255,255,0.2);padding:12px;border:1px solid rgba(255,255,255,0.25);color:#fff;font-size:1.1em">' + g1[0] + '</th>';
+    gridHTML += '<td style="background:rgba(255,255,255,0.08);padding:14px;border:1px solid rgba(255,255,255,0.2);text-align:center;font-size:1.15em;font-weight:700;font-family:monospace">' + sortedOffspring[0] + '</td>';
+    gridHTML += '<td style="background:rgba(255,255,255,0.08);padding:14px;border:1px solid rgba(255,255,255,0.2);text-align:center;font-size:1.15em;font-weight:700;font-family:monospace">' + sortedOffspring[1] + '</td>';
+    gridHTML += '</tr>';
+    gridHTML += '<tr>';
+    gridHTML += '<th style="background:rgba(255,255,255,0.2);padding:12px;border:1px solid rgba(255,255,255,0.25);color:#fff;font-size:1.1em">' + g1[1] + '</th>';
+    gridHTML += '<td style="background:rgba(255,255,255,0.08);padding:14px;border:1px solid rgba(255,255,255,0.2);text-align:center;font-size:1.15em;font-weight:700;font-family:monospace">' + sortedOffspring[2] + '</td>';
+    gridHTML += '<td style="background:rgba(255,255,255,0.08);padding:14px;border:1px solid rgba(255,255,255,0.2);text-align:center;font-size:1.15em;font-weight:700;font-family:monospace">' + sortedOffspring[3] + '</td>';
+    gridHTML += '</tr>';
+    gridHTML += '</table></div>';
+
+    // Count genotypes and phenotypes
+    const genoCounts = {};
+    sortedOffspring.forEach(g => { genoCounts[g] = (genoCounts[g] || 0) + 1; });
+
+    let genoStr = Object.keys(genoCounts).map(k => genoCounts[k] + ' ' + k).join(' : ');
+
+    // Phenotype: assumes simple dominant/recessive on same letter
+    // Dominant phenotype: at least one uppercase allele
+    const alleleChar = sortedOffspring[0][0].toLowerCase();
+    const domPhenotype = sortedOffspring.filter(g => g.toUpperCase() !== g.toLowerCase() && (g[0] === g[0].toUpperCase() || g[1] === g[1].toUpperCase()));
+    const recPhenotype = sortedOffspring.filter(g => g[0] === g[0].toLowerCase() && g[1] === g[1].toLowerCase());
+
+    let phenoStr = '';
+    if (recPhenotype.length === 0) {
+      phenoStr = '4 dominant phenotype (100%)';
+    } else if (domPhenotype.length === 0) {
+      phenoStr = '4 recessive phenotype (100%)';
+    } else {
+      phenoStr = domPhenotype.length + ' dominant : ' + recPhenotype.length + ' recessive (' + (domPhenotype.length * 25) + '% : ' + (recPhenotype.length * 25) + '%)';
+    }
+
+    resEl.innerHTML = gridHTML +
+      '<div style="margin-top:8px"><strong style="color:#a5d6a7">Genotype ratio:</strong> ' + genoStr + '</div>' +
+      '<div style="margin-top:6px"><strong style="color:#a5d6a7">Phenotype ratio:</strong> ' + phenoStr + '</div>' +
+      '<div style="margin-top:10px;font-size:.88em;opacity:.75">Note: Phenotype assumes simple dominant/recessive inheritance. For incomplete dominance or codominance, interpret genotypes directly.</div>';
+  }
+
+  document.getElementById('p1').addEventListener('keydown', function(e){ if(e.key==='Enter') generatePunnett(); });
+  document.getElementById('p2').addEventListener('keydown', function(e){ if(e.key==='Enter') generatePunnett(); });
+  </script>
+
+  <!-- ======================== PRACTICE PROBLEMS ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="practice">Practice Problems (25+) with Solutions</h2>
+
+  <h3>Cell Biology</h3>
+
+  <div class="practice-q">
+    <div class="q">Q1. What structural feature distinguishes eukaryotic cells from prokaryotic cells?</div>
+    <div class="ans"><strong>Answer:</strong> Eukaryotic cells have a <strong>membrane-bound nucleus</strong> containing their DNA. They also have other membrane-bound organelles (mitochondria, ER, Golgi). Prokaryotic cells have no nuclear membrane — DNA exists in the nucleoid region. Eukaryotes also have 80S cytoplasmic ribosomes vs 70S in prokaryotes.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q2. A cell is placed in a hypertonic solution. What happens and why?</div>
+    <div class="ans"><strong>Answer:</strong> Water leaves the cell by osmosis (moving from low solute concentration inside to high solute concentration outside). Animal cells will <strong>crenate (shrivel)</strong>. Plant cells undergo <strong>plasmolysis</strong> — the plasma membrane pulls away from the cell wall. In both cases, the cell loses volume.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q3. Which organelle is most important in a rapidly dividing cancer cell, and in a cell secreting large amounts of protein?</div>
+    <div class="ans"><strong>Answer:</strong> Rapidly dividing cancer cell: <strong>nucleus</strong> (DNA replication and mitosis), also mitochondria (ATP). Protein-secreting cell: <strong>rough endoplasmic reticulum</strong> (ribosomes synthesize protein → ER for folding/modification) + <strong>Golgi apparatus</strong> (packages/secretes) + vesicles.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q4. Describe the evidence for the endosymbiotic origin of mitochondria.</div>
+    <div class="ans"><strong>Answer:</strong> (1) Mitochondria are similar in size to alpha-proteobacteria. (2) They have their own circular DNA (like bacteria). (3) They have 70S ribosomes (bacterial, not eukaryotic 80S). (4) They divide by binary fission-like process. (5) They have a double membrane (outer = engulfment membrane, inner = original bacterial membrane). (6) Mitochondrial DNA sequences are most similar to Rickettsia (alpha-proteobacteria).</div>
+  </div>
+
+  <h3>Cellular Respiration</h3>
+
+  <div class="practice-q">
+    <div class="q">Q5. Where does glycolysis occur, and what are its net products per glucose?</div>
+    <div class="ans"><strong>Answer:</strong> Glycolysis occurs in the <strong>cytoplasm (cytosol)</strong>. Net products per glucose: <strong>2 pyruvate + 2 ATP (net) + 2 NADH</strong>. (Gross: 4 ATP produced, 2 ATP invested = 2 net). Does not require oxygen.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q6. Why is oxygen necessary for aerobic respiration, even though glycolysis doesn't use it?</div>
+    <div class="ans"><strong>Answer:</strong> Oxygen is the <strong>final electron acceptor</strong> in the electron transport chain. Without O₂, electrons cannot be passed down the chain, the ETC stops, no proton gradient is generated, ATP synthase stops, and NADH cannot be re-oxidized to NAD⁺. This halts the Krebs cycle, and the cell must resort to fermentation to regenerate NAD⁺ for glycolysis to continue.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q7. How many ATP are produced per NADH in the electron transport chain?</div>
+    <div class="ans"><strong>Answer:</strong> Approximately <strong>2.5 ATP per NADH</strong> (older estimates said 3). FADH₂ produces approximately <strong>1.5 ATP</strong> (older: 2) because it enters the ETC at Complex II, pumping fewer protons. The exact numbers depend on the P/O ratio and membrane coupling efficiency.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q8. A yeast cell is baking bread. What process is occurring, and what byproducts make bread rise?</div>
+    <div class="ans"><strong>Answer:</strong> <strong>Alcohol (ethanol) fermentation</strong>. Yeast convert glucose → ethanol + CO₂ (under anaerobic conditions in the dough). <strong>CO₂ gas</strong> causes the dough to rise (forms bubbles). The alcohol evaporates during baking. Equation: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂</div>
+  </div>
+
+  <h3>Genetics</h3>
+
+  <div class="practice-q">
+    <div class="q">Q9. In pea plants, yellow seed color (Y) is dominant over green (y). A heterozygous yellow plant is crossed with a green plant. What are the expected offspring ratios?</div>
+    <div class="ans"><strong>Answer:</strong> Cross: Yy × yy (test cross). Gametes from Yy: Y or y. Gametes from yy: y only. Offspring: Yy (yellow) : yy (green) = <strong>1:1 ratio</strong>. 50% yellow (Yy), 50% green (yy).</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q10. In snapdragons, R'R' (red) × W'W' (white) produces all pink (R'W') offspring. What is this pattern called, and what ratio results from crossing two pink plants?</div>
+    <div class="ans"><strong>Answer:</strong> This is <strong>incomplete dominance</strong>. Cross R'W' × R'W': offspring = 1 R'R' (red) : 2 R'W' (pink) : 1 W'W' (white). Phenotype ratio: <strong>1:2:1</strong>. Note this is the same as the genotype ratio because heterozygote has distinct phenotype.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q11. A woman with blood type AB and a man with blood type O have children. What blood types are possible in the children?</div>
+    <div class="ans"><strong>Answer:</strong> Mother I^A I^B × Father ii. Possible children: I^A i (blood type A) or I^B i (blood type B). Ratio: 50% type A, 50% type B. <strong>Type AB and type O are impossible.</strong></div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q12. A mother is a carrier for hemophilia (X^H X^h) and the father is unaffected (X^H Y). What is the probability of a hemophilic daughter?</div>
+    <div class="ans"><strong>Answer:</strong> Cross: X^H X^h × X^H Y. Daughters receive X^H Y gamete from father (X^H): so all daughters receive at least one X^H. Daughters' genotypes: X^H X^H (50%) or X^H X^h (50% carriers). <strong>Probability of hemophilic daughter = 0%</strong> (would need X^h from both parents; father's X is X^H). Hemophilic sons: 50% of sons (X^h Y).</div>
+  </div>
+
+  <h3>DNA &amp; Gene Expression</h3>
+
+  <div class="practice-q">
+    <div class="q">Q13. A DNA template strand reads 3'-TACGGCATT-5'. What is the mRNA sequence transcribed from it?</div>
+    <div class="ans"><strong>Answer:</strong> mRNA is complementary to the template strand (read 3'→5'), synthesized 5'→3'. A pairs with U in RNA. Template 3'-TACGGCATT-5' → mRNA 5'-AUGCCGUAA-3'. The sequence AUG is the start codon (Met), and UAA is a stop codon.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q14. What amino acid sequence results from mRNA: 5'-AUG-GGU-CAA-UAA-3'?</div>
+    <div class="ans"><strong>Answer:</strong> AUG = Met (start) | GGU = Gly | CAA = Gln | UAA = STOP. Polypeptide: <strong>Met-Gly-Gln</strong> (3 amino acids, then translation terminates).</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q15. Distinguish between transcription and translation.</div>
+    <div class="ans"><strong>Answer:</strong> <strong>Transcription</strong>: DNA → mRNA in the nucleus; uses RNA polymerase; produces a complementary RNA copy of one strand. <strong>Translation</strong>: mRNA → protein in the cytoplasm (on ribosomes); uses tRNA to decode mRNA codons into amino acids. Transcription produces the message; translation reads it.</div>
+  </div>
+
+  <h3>Evolution</h3>
+
+  <div class="practice-q">
+    <div class="q">Q16. In a Hardy-Weinberg population, the frequency of the recessive allele (a) is 0.4. What fraction of the population is heterozygous?</div>
+    <div class="ans"><strong>Answer:</strong> q = 0.4, p = 0.6. Heterozygous frequency = 2pq = 2(0.6)(0.4) = <strong>0.48 = 48%</strong>.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q17. Explain how antibiotic resistance evolves in bacteria. Does the antibiotic cause the mutations?</div>
+    <div class="ans"><strong>Answer:</strong> <strong>No</strong> — antibiotics do not cause mutations. Random mutations arise spontaneously before antibiotic exposure. When an antibiotic is applied, bacteria lacking resistance die; rare resistant variants survive and reproduce, increasing resistance allele frequency. The antibiotic acts as a <strong>selection pressure</strong>, not a cause of mutation. This is directional natural selection.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q18. What is allopatric speciation, and give an example?</div>
+    <div class="ans"><strong>Answer:</strong> Allopatric speciation occurs when a population is <strong>geographically separated</strong> (by a mountain range, river, ocean, or continental drift). Isolated populations evolve independently; over time genetic differences accumulate. Eventually, the populations are reproductively isolated even if they were to come back together. Example: <strong>Grand Canyon squirrels</strong> — Kaibab squirrel (north rim) and Abert squirrel (south rim) diverged after canyon formation.</div>
+  </div>
+
+  <h3>Ecology</h3>
+
+  <div class="practice-q">
+    <div class="q">Q19. A meadow ecosystem has 10,000 kcal of energy at the producer level. How much energy is available to secondary consumers?</div>
+    <div class="ans"><strong>Answer:</strong> Using the 10% rule: Primary consumers get 10% of 10,000 = 1,000 kcal. Secondary consumers get 10% of 1,000 = <strong>100 kcal</strong>.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q20. What role do nitrogen-fixing bacteria play in the nitrogen cycle?</div>
+    <div class="ans"><strong>Answer:</strong> Nitrogen-fixing bacteria (e.g., Rhizobium in legume root nodules, Azotobacter free-living) convert atmospheric N₂ gas into ammonia (NH₃) or ammonium (NH₄⁺) through the enzyme nitrogenase. This is essential because most organisms cannot use N₂ directly. The ammonia can then be nitrified to nitrate (NO₃⁻) and absorbed by plants as a nitrogen source for amino acids and nucleic acids.</div>
+  </div>
+
+  <h3>Viruses, Bacteria, &amp; Biotechnology</h3>
+
+  <div class="practice-q">
+    <div class="q">Q21. Why do antibiotics not work against viral infections?</div>
+    <div class="ans"><strong>Answer:</strong> Antibiotics target bacterial-specific structures: cell walls (peptidoglycan, absent in viruses), 70S ribosomes (viruses use host 80S), bacterial DNA gyrase, etc. Viruses have no cell wall, no ribosomes, and no independent metabolism — they hijack host cell machinery. Antiviral drugs target virus-specific processes (e.g., reverse transcriptase in HIV, neuraminidase in influenza).</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q22. Describe how PCR amplifies DNA, and why is Taq polymerase used instead of human DNA polymerase?</div>
+    <div class="ans"><strong>Answer:</strong> PCR cycles through denaturation (~95°C), annealing (50–65°C), and extension (72°C). Human DNA polymerase would be denatured and inactivated at 95°C. <strong>Taq polymerase</strong> (from the thermophilic bacterium Thermus aquaticus, which lives in hot springs) is heat-stable and remains active through repeated high-temperature denaturation steps.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q23. A restriction enzyme cuts at GAATTC (EcoRI). How would you use this to insert a human gene into a plasmid?</div>
+    <div class="ans"><strong>Answer:</strong> (1) Digest both human DNA and plasmid with EcoRI → creates complementary sticky ends (5'-AATT-3' overhangs). (2) Mix human DNA fragments with linearized plasmid. (3) Complementary sticky ends hydrogen-bond. (4) Add <strong>DNA ligase</strong> to form covalent phosphodiester bonds, sealing the recombinant plasmid. (5) Transform into host bacteria (heat shock or electroporation). Bacteria replicate, copying the recombinant plasmid with the human gene.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q24. What is CRISPR-Cas9 and how does it differ from earlier gene editing methods?</div>
+    <div class="ans"><strong>Answer:</strong> CRISPR-Cas9 uses a <strong>guide RNA (gRNA)</strong> to direct the Cas9 nuclease to a specific genomic location (20-nucleotide match + PAM sequence NGG). Cas9 creates a double-strand break. Earlier methods (zinc finger nucleases, TALENs) required redesigning entire protein domains for each new target — expensive and slow. CRISPR only requires changing the 20 nt gRNA sequence — cheaper, faster, more precise, and multiplexable (multiple edits simultaneously).</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q25. In gel electrophoresis, which DNA fragments travel farthest from the well? What is the purpose of a DNA ladder?</div>
+    <div class="ans"><strong>Answer:</strong> <strong>Smallest fragments</strong> travel farthest because they experience less resistance moving through the gel matrix. Larger fragments are impeded more. A <strong>DNA ladder</strong> (size standard / molecular weight marker) is a mixture of DNA fragments of known sizes run in a parallel lane. It allows you to estimate the sizes of unknown fragments by comparison.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q26. Define the difference between the lytic and lysogenic viral cycles.</div>
+    <div class="ans"><strong>Answer:</strong> In the <strong>lytic cycle</strong>, the virus immediately replicates within the host, produces many virions, and lyses (kills) the host cell to release them. In the <strong>lysogenic cycle</strong>, the viral DNA integrates into the host chromosome as a <strong>prophage</strong>, remaining dormant and replicating with the host without killing it. A trigger (UV light, stress) can cause the prophage to excise and enter the lytic cycle.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q27. Compare the number of ATP produced in aerobic respiration vs anaerobic fermentation per glucose.</div>
+    <div class="ans"><strong>Answer:</strong> <strong>Aerobic respiration:</strong> ~30–32 ATP per glucose (glycolysis 2 + Krebs 2 + ETC ~26–28). <strong>Fermentation:</strong> Only 2 ATP per glucose (from glycolysis alone). Fermentation is 15 times less efficient but can proceed without oxygen. The 2 net ATP from glycolysis are sufficient for short bursts of activity (e.g., muscle cells during sprint).</div>
+  </div>
+
+  <div class="section-divider"></div>
+  <div class="summary-box">
+    <strong style="font-size:1.1em">Key Biology Formulas &amp; Rules</strong>
+    <h3>Genetics</h3>
+    <div class="f">Monohybrid Aa × Aa → 1:2:1 genotype; 3:1 phenotype</div>
+    <div class="f">Dihybrid AaBb × AaBb → 9:3:3:1 phenotype ratio</div>
+    <div class="f">Hardy-Weinberg: p + q = 1; p² + 2pq + q² = 1</div>
+    <h3>Ecology</h3>
+    <div class="f">10% rule: each trophic level receives 10% of energy from level below</div>
+    <div class="f">Logistic growth: dN/dt = rN(K-N)/K</div>
+    <h3>Cellular Respiration</h3>
+    <div class="f">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ~30-32 ATP</div>
+    <div class="f">Glycolysis (cytoplasm): net 2 ATP + 2 NADH | Krebs: 2 ATP + 6 NADH + 2 FADH₂</div>
+    <h3>Evolution</h3>
+    <div class="f">5 conditions for H-W equilibrium: large pop., random mating, no mutation, no migration, no selection</div>
+  </div>
+
+  <p style="margin-top:32px"><a href="index.html" style="color:#0d47a1;font-weight:700;">← Back to Science Hub</a> &nbsp;|&nbsp; <a href="../index.html" style="color:#0d47a1;">Home</a></p>
+
+</div>
+</body>
+</html>

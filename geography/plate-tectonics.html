@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plate Tectonics and Earthquakes — Complete Study Guide | GlobalStudentHub</title>
+<meta name="description" content="Complete guide to plate tectonics: continental drift, tectonic plate boundaries, earthquakes, volcanoes, tsunamis, Ring of Fire, Pangaea, and seismic waves. Includes Richter scale calculator.">
+<meta name="keywords" content="plate tectonics, earthquakes, continental drift, tectonic plates, subduction zone, volcanoes, Richter scale, seismic waves, tsunami, Ring of Fire, Pangaea">
+<meta property="og:title" content="Plate Tectonics and Earthquakes | GlobalStudentHub">
+<meta property="og:description" content="Master plate tectonics with our comprehensive guide: continental drift, plate boundaries, earthquakes, volcanoes, and an interactive Richter scale calculator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://criel2019.github.io/global-student-hub/geography/plate-tectonics.html">
+<link rel="canonical" href="https://criel2019.github.io/global-student-hub/geography/plate-tectonics.html">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root{--primary:#1b5e20;--accent:#f57f17;--red:#b71c1c}
+body{font-family:'Segoe UI',sans-serif;background:#f5f5f5;color:#222;margin:0}
+nav{background:#1b5e20;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:0.9em;padding:4px 8px;border-radius:4px}
+nav a:hover{background:rgba(255,255,255,0.2)}
+.hero{background:linear-gradient(135deg,#4e342e,#bf360c);color:#fff;padding:40px 24px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:2em}
+.hero p{margin:0;opacity:0.9}
+.breadcrumb{background:#efebe9;padding:8px 24px;font-size:0.85em}
+.breadcrumb a{color:#4e342e;text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.container{max-width:1100px;margin:0 auto;padding:24px 16px}
+.section{background:#fff;border-radius:8px;padding:24px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.section h2{color:#4e342e;border-bottom:3px solid #f57f17;padding-bottom:8px;margin-top:0}
+.section h3{color:#333;margin-top:20px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:0.85em}
+th{background:#4e342e;color:#fff;padding:8px 10px;text-align:left}
+td{padding:7px 10px;border-bottom:1px solid #eee;vertical-align:top}
+tr:nth-child(even) td{background:#fbe9e7}
+tr:hover td{background:#ffccbc}
+.key-fact{background:#fbe9e7;border-left:4px solid #4e342e;padding:10px 14px;margin:12px 0;border-radius:0 6px 6px 0}
+.tip{background:#fff8e1;border-left:4px solid #f57f17;padding:10px 14px;margin:12px 0;border-radius:0 6px 6px 0}
+.warn{background:#fce4ec;border-left:4px solid #c62828;padding:10px 14px;margin:12px 0;border-radius:0 6px 6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.toc{background:#f5f5f5;border:1px solid #ddd;border-radius:8px;padding:16px 20px;margin-bottom:24px}
+.toc h3{margin:0 0 10px;color:#4e342e}
+.toc ol{margin:0;padding-left:20px;columns:2}
+.toc li{margin:4px 0}
+.toc a{color:#6d4c41;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.card{background:#f9f9f9;border:1px solid #ddd;border-radius:8px;padding:14px;margin:8px 0}
+.card h4{margin:0 0 6px;color:#4e342e}
+/* Richter Calculator */
+.calculator{background:linear-gradient(135deg,#4e342e,#795548);border-radius:12px;padding:24px;color:#fff;margin:16px 0}
+.calculator h3{margin:0 0 16px;color:#fff;border-bottom:2px solid rgba(255,255,255,0.3);padding-bottom:8px}
+.calc-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.calc-row label{min-width:180px;font-size:0.95em;color:#ffccbc}
+.calc-row input[type=range]{flex:1;min-width:150px;accent-color:#ff8a65}
+.calc-row .val{background:rgba(255,255,255,0.15);padding:4px 12px;border-radius:6px;min-width:60px;text-align:center;font-weight:bold;font-size:1.1em}
+.calc-result{background:rgba(0,0,0,0.3);border-radius:8px;padding:16px;margin-top:8px}
+.calc-result h4{margin:0 0 10px;color:#ffab91}
+#richter-output{font-size:1.05em;line-height:1.7}
+.richter-bar{height:20px;border-radius:10px;background:linear-gradient(90deg,#4caf50,#ffeb3b,#ff5722,#b71c1c);margin:8px 0;position:relative}
+.richter-marker{position:absolute;top:-6px;width:8px;height:32px;background:#fff;border-radius:4px;transform:translateX(-50%);transition:left 0.3s}
+/* Practice Questions */
+.q-box{background:#fff;border:2px solid #4e342e;border-radius:8px;padding:16px;margin:10px 0}
+.q-box .q{font-weight:bold;color:#4e342e;margin-bottom:6px}
+.q-box .choices{margin:6px 0;padding-left:20px}
+.q-box .choices li{margin:3px 0}
+.answer{background:#fbe9e7;border-radius:4px;padding:6px 10px;margin-top:8px;font-size:0.9em;display:none}
+.show-ans{background:#4e342e;color:#fff;border:none;border-radius:4px;padding:5px 12px;cursor:pointer;font-size:0.85em;margin-top:4px}
+.show-ans:hover{background:#6d4c41}
+/* Plate diagram */
+.plate-diagram{background:#e3f2fd;border-radius:8px;padding:20px;text-align:center;margin:16px 0}
+.plate-diagram svg{max-width:100%;height:auto}
+footer{background:#4e342e;color:#fff;text-align:center;padding:20px;margin-top:40px;font-size:0.9em}
+footer a{color:#ffccbc;text-decoration:none}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}.toc ol{columns:1}.calc-row{flex-direction:column;align-items:flex-start}table{font-size:0.78em}td,th{padding:5px 6px}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="index.html">&#127757; Geography</a>
+  <a href="climate-zones.html">&#127774; Climate Zones</a>
+  <a href="countries-capitals.html">&#127758; Countries</a>
+  <a href="../science/index.html">&#128300; Science</a>
+  <a href="../tools/flashcards.html">&#127183; Flashcards</a>
+</nav>
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Geography</a> &rsaquo; Plate Tectonics &amp; Earthquakes
+</div>
+<div class="hero">
+  <h1>&#127755; Plate Tectonics and Earthquakes</h1>
+  <p>Continental Drift &bull; Tectonic Plates &bull; Volcanoes &bull; Earthquakes &bull; Tsunamis</p>
+</div>
+<div class="container">
+
+  <div class="toc">
+    <h3>&#128195; Table of Contents</h3>
+    <ol>
+      <li><a href="#continental-drift">Continental Drift History</a></li>
+      <li><a href="#plate-types">Plate Types</a></li>
+      <li><a href="#boundaries">Plate Boundaries</a></li>
+      <li><a href="#subduction">Subduction Zones</a></li>
+      <li><a href="#mountains">Mountain Formation</a></li>
+      <li><a href="#volcanoes">Volcanoes</a></li>
+      <li><a href="#earthquakes">Earthquake Measurement</a></li>
+      <li><a href="#seismic-waves">Seismic Waves</a></li>
+      <li><a href="#tsunamis">Tsunamis</a></li>
+      <li><a href="#ring-of-fire">Ring of Fire</a></li>
+      <li><a href="#plates-table">Major Plates Table</a></li>
+      <li><a href="#calculator">Richter Scale Calculator</a></li>
+      <li><a href="#practice">Practice Questions</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. CONTINENTAL DRIFT -->
+  <div class="section" id="continental-drift">
+    <h2>1. Continental Drift and Pangaea</h2>
+    <p>The idea that continents once formed a single landmass and have since moved apart is one of the most important scientific theories of the 20th century.</p>
+    <h3>Alfred Wegener's Hypothesis (1912)</h3>
+    <p>German meteorologist Alfred Wegener proposed that the continents were once joined in a single supercontinent he called <strong>Pangaea</strong> (Greek: "All Earth"), which began breaking apart approximately 175–200 million years ago.</p>
+    <div class="grid2">
+      <div>
+        <h3>Evidence for Continental Drift</h3>
+        <ul>
+          <li><strong>Geometric fit:</strong> The coastlines of South America and Africa match like puzzle pieces</li>
+          <li><strong>Fossil correlation:</strong> Identical fossils of <em>Mesosaurus</em> (freshwater reptile) found on both sides of the South Atlantic — it could not have crossed the ocean</li>
+          <li><strong>Rock matches:</strong> Ancient mountain belts in eastern North America align with those in Scotland and Scandinavia when continents are reassembled</li>
+          <li><strong>Paleoclimate evidence:</strong> Glacial deposits found in tropical Africa and South America; coal (tropical swamp) deposits in Antarctica</li>
+          <li><strong>Paleomagnetism:</strong> Magnetic minerals in ancient rocks record the position of the magnetic poles, showing continents have moved</li>
+        </ul>
+      </div>
+      <div>
+        <h3>From Pangaea to Today</h3>
+        <ul>
+          <li><strong>~300 Ma:</strong> Pangaea forms (merging Laurasia + Gondwana)</li>
+          <li><strong>~175 Ma:</strong> Pangaea begins to split — Laurasia (north) + Gondwana (south)</li>
+          <li><strong>~130 Ma:</strong> South America and Africa separate; North Atlantic opens</li>
+          <li><strong>~65 Ma:</strong> India breaks from Antarctica and races northward</li>
+          <li><strong>~50 Ma:</strong> India collides with Asia, forming the Himalayas</li>
+          <li><strong>Today:</strong> Atlantic continues widening ~2.5 cm/year; Pacific shrinking</li>
+        </ul>
+        <div class="tip">The theory of <strong>seafloor spreading</strong> (Harry Hess, 1960) provided the mechanism Wegener lacked, explaining HOW continents move — magma rises at mid-ocean ridges, pushing plates apart.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PLATE TYPES -->
+  <div class="section" id="plate-types">
+    <h2>2. Tectonic Plate Types</h2>
+    <p>Earth's lithosphere (crust + upper mantle) is broken into ~15 major plates and several minor plates that float on the semi-fluid asthenosphere below.</p>
+    <div class="grid2">
+      <div class="card">
+        <h4>Oceanic Crust</h4>
+        <ul>
+          <li><strong>Composition:</strong> Basalt (dense, dark, iron/magnesium-rich = mafic)</li>
+          <li><strong>Thickness:</strong> 5–10 km</li>
+          <li><strong>Density:</strong> ~3.0 g/cm³ (denser than continental)</li>
+          <li><strong>Age:</strong> Relatively young — maximum ~200 million years old</li>
+          <li><strong>Fate:</strong> Sinks beneath continental crust in subduction zones (because it's denser)</li>
+          <li><strong>Features:</strong> Oceanic ridges, seamounts, abyssal plains, trenches</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Continental Crust</h4>
+        <ul>
+          <li><strong>Composition:</strong> Granite (less dense, light-colored, silica-rich = felsic)</li>
+          <li><strong>Thickness:</strong> 30–70 km (thicker under mountains)</li>
+          <li><strong>Density:</strong> ~2.7 g/cm³ (less dense than oceanic)</li>
+          <li><strong>Age:</strong> Old — up to 4 billion years</li>
+          <li><strong>Fate:</strong> Floats — too buoyant to subduct; collisions build mountains instead</li>
+          <li><strong>Features:</strong> Mountains, plains, river valleys, ancient cratons</li>
+        </ul>
+      </div>
+    </div>
+    <div class="key-fact">
+      <strong>Isostasy:</strong> Like icebergs, continents "float" on the denser mantle. The thicker the continental crust, the higher it rises — which is why the Himalayas (thick crust) are so much higher than the Great Plains. This buoyancy principle is called isostasy.
+    </div>
+  </div>
+
+  <!-- 3. PLATE BOUNDARIES -->
+  <div class="section" id="boundaries">
+    <h2>3. Plate Boundaries</h2>
+    <p>The interactions between plates occur at their edges. There are three fundamental types of plate boundaries, each producing distinctive geological features.</p>
+
+    <div class="grid3">
+      <div class="card">
+        <h4>&#8596; Divergent Boundaries</h4>
+        <p><strong>Movement:</strong> Plates move APART</p>
+        <p><strong>Process:</strong> Magma rises from the mantle to fill the gap, creating new crust (seafloor spreading)</p>
+        <p><strong>Features:</strong> Mid-ocean ridges, rift valleys, volcanic islands</p>
+        <p><strong>Examples:</strong></p>
+        <ul>
+          <li>Mid-Atlantic Ridge (separating Americas from Europe/Africa)</li>
+          <li>East African Rift Valley (continent splitting — will eventually become an ocean)</li>
+          <li>Iceland sits ON the Mid-Atlantic Ridge</li>
+        </ul>
+        <p><strong>Earthquakes:</strong> Shallow, relatively low magnitude</p>
+      </div>
+      <div class="card">
+        <h4>&#8593;&#8595; Convergent Boundaries</h4>
+        <p><strong>Movement:</strong> Plates move TOWARD each other</p>
+        <p><strong>Three subtypes:</strong></p>
+        <ul>
+          <li><strong>Oceanic-Continental:</strong> Dense oceanic sinks beneath continental → volcanic arc mountains, deep trench (Andes, Cascades)</li>
+          <li><strong>Oceanic-Oceanic:</strong> Denser plate subducts → trench + volcanic island arc (Japan, Philippines, Aleutians)</li>
+          <li><strong>Continental-Continental:</strong> Neither sinks → both crumple upward → fold mountains (Himalayas, Alps)</li>
+        </ul>
+        <p><strong>Earthquakes:</strong> Can be very powerful, deep focus possible</p>
+      </div>
+      <div class="card">
+        <h4>&#8596;&#8614; Transform Boundaries</h4>
+        <p><strong>Movement:</strong> Plates slide HORIZONTALLY past each other</p>
+        <p><strong>Process:</strong> Crust is neither created nor destroyed; stress builds up and releases suddenly</p>
+        <p><strong>Features:</strong> Strike-slip faults, offset ridges, pull-apart basins</p>
+        <p><strong>Examples:</strong></p>
+        <ul>
+          <li>San Andreas Fault (California) — Pacific Plate sliding NW past N. American Plate</li>
+          <li>North Anatolian Fault (Turkey)</li>
+          <li>Alpine Fault (New Zealand)</li>
+        </ul>
+        <p><strong>Earthquakes:</strong> Shallow, can be very powerful (M7–8+)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. SUBDUCTION -->
+  <div class="section" id="subduction">
+    <h2>4. Subduction Zones</h2>
+    <p>Subduction zones are where one tectonic plate dives beneath another into the mantle. They are the most geologically active regions on Earth, responsible for the deepest earthquakes, largest tsunamis, and explosive volcanic eruptions.</p>
+    <div class="grid2">
+      <div>
+        <h3>The Subduction Process</h3>
+        <ol>
+          <li>Dense oceanic crust collides with either continental or denser oceanic crust</li>
+          <li>The denser plate bends downward into the mantle (the "slab")</li>
+          <li>A deep ocean trench forms at the point of descent</li>
+          <li>As the slab descends, water and volatiles are squeezed out, lowering the melting point of overlying mantle rock</li>
+          <li>Magma forms and rises through the overlying plate</li>
+          <li>A volcanic arc forms (continental arc or island arc)</li>
+          <li>Deep earthquakes occur along the subducting slab (the Wadati-Benioff Zone)</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Famous Subduction Zones</h3>
+        <ul>
+          <li><strong>Cascadia Subduction Zone:</strong> Juan de Fuca Plate beneath N. America — threatens Seattle/Portland with M9+ "megathrust" earthquake</li>
+          <li><strong>Chile Trench:</strong> Nazca Plate under S. America — site of 1960 M9.5 earthquake (largest ever recorded)</li>
+          <li><strong>Japan Trench:</strong> Pacific Plate under N. American Plate — caused 2011 Tōhoku earthquake (M9.1) and tsunami</li>
+          <li><strong>Marianas Trench:</strong> Deepest point on Earth (10,994 m) — Pacific Plate subducting under Mariana Plate</li>
+          <li><strong>Sunda Megathrust:</strong> Caused 2004 Indian Ocean tsunami (M9.1) — killed ~230,000 people</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. MOUNTAIN FORMATION -->
+  <div class="section" id="mountains">
+    <h2>5. Mountain Formation</h2>
+    <div class="grid2">
+      <div class="card">
+        <h4>Fold Mountains (Collision)</h4>
+        <p>When two continental plates collide, neither can subduct (both too buoyant). Sedimentary rocks are compressed, buckled, and folded upward into massive mountain ranges. Processes can take tens of millions of years.</p>
+        <p><strong>Examples:</strong> Himalayas (India + Asia), Alps (Africa + Europe), Appalachians (ancient), Urals</p>
+        <p><strong>Key fact:</strong> The Himalayas are still rising ~5 mm/year as India continues pushing into Asia</p>
+      </div>
+      <div class="card">
+        <h4>Volcanic Arc Mountains</h4>
+        <p>Chains of volcanoes forming above subduction zones. The Pacific Rim's "Ring of Fire" is largely composed of volcanic arcs.</p>
+        <p><strong>Continental arc:</strong> Andes Mountains (Nazca Plate subducting), Cascade Range (Juan de Fuca subducting)</p>
+        <p><strong>Island arc:</strong> Japan, Philippines, Aleutian Islands, Caribbean (Lesser Antilles)</p>
+      </div>
+      <div class="card">
+        <h4>Fault-Block Mountains</h4>
+        <p>Formed when tensional forces cause large blocks of crust to drop (grabens) and others to remain high (horsts) along normal faults.</p>
+        <p><strong>Examples:</strong> Sierra Nevada (California), Basin and Range (western USA), East African Rift horsts</p>
+      </div>
+      <div class="card">
+        <h4>Dome Mountains</h4>
+        <p>Magma pushes up overlying rock without erupting, creating a dome. Rock layers are pushed up in a rounded shape.</p>
+        <p><strong>Examples:</strong> Black Hills (South Dakota), Adirondacks, Ozarks</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. VOLCANOES -->
+  <div class="section" id="volcanoes">
+    <h2>6. Types of Volcanoes</h2>
+    <p>Volcanoes vary enormously in shape, size, and eruptive style depending on the type of magma and the tectonic setting.</p>
+    <div class="grid3">
+      <div class="card">
+        <h4>&#128293; Shield Volcano</h4>
+        <p><strong>Shape:</strong> Broad, gently sloping (shield-like)</p>
+        <p><strong>Lava:</strong> Low-viscosity basaltic lava — flows far and fast</p>
+        <p><strong>Eruption:</strong> Effusive (non-explosive), frequent</p>
+        <p><strong>Examples:</strong> Mauna Loa &amp; Kilauea (Hawaii), Iceland volcanoes</p>
+        <p><strong>Setting:</strong> Hot spots, divergent boundaries</p>
+        <p><strong>Key fact:</strong> Mauna Loa is the world's largest volcano by volume — extends 17 km from ocean floor to summit</p>
+      </div>
+      <div class="card">
+        <h4>&#127956; Composite Volcano (Stratovolcano)</h4>
+        <p><strong>Shape:</strong> Tall, steep, symmetrical cone</p>
+        <p><strong>Lava:</strong> High-viscosity andesitic/rhyolitic — traps gas</p>
+        <p><strong>Eruption:</strong> Explosive, less frequent; pyroclastic flows, ash clouds</p>
+        <p><strong>Examples:</strong> Mt. Fuji (Japan), Mt. Rainier (USA), Vesuvius (Italy), Mt. Pinatubo (Philippines)</p>
+        <p><strong>Setting:</strong> Subduction zones (convergent boundaries)</p>
+        <p><strong>Key fact:</strong> 1991 Pinatubo eruption cooled global temperatures by ~0.5°C for 2 years</p>
+      </div>
+      <div class="card">
+        <h4>&#9968; Cinder Cone</h4>
+        <p><strong>Shape:</strong> Small, steep-sided, circular</p>
+        <p><strong>Lava:</strong> Basaltic, fragment-ejecting (scoria/cinders)</p>
+        <p><strong>Eruption:</strong> Moderate explosivity, short-lived</p>
+        <p><strong>Examples:</strong> Paricutín (Mexico — grew from a cornfield in 1943!), Sunset Crater (Arizona), Cerro Negro (Nicaragua)</p>
+        <p><strong>Setting:</strong> Often occur in groups in volcanic fields</p>
+        <p><strong>Key fact:</strong> The smallest and most common type; rarely exceed 300 m height</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h4>Caldera Volcanoes (Supervolcanoes)</h4>
+        <p>Massive magma chambers collapse after a catastrophic eruption, forming a large depression (caldera). A supervolcano eruption would be globally catastrophic. <strong>Examples:</strong> Yellowstone (USA), Toba (Indonesia — 74,000 years ago nearly caused human extinction), Campi Flegrei (Italy).</p>
+      </div>
+      <div class="card">
+        <h4>Lava Domes</h4>
+        <p>Thick, viscous lava piles up over the vent without flowing far. Can grow slowly or collapse to trigger pyroclastic flows. <strong>Examples:</strong> Mt. St. Helens dome (rebuilt after 1980 eruption), Merapi (Indonesia). Often form inside caldera or on flanks of larger volcanoes.</p>
+      </div>
+    </div>
+    <div class="warn">
+      <strong>Volcanic Explosivity Index (VEI):</strong> Volcanoes are rated 0–8 on the VEI scale. Each point represents a 10-fold increase in erupted material. The 1980 Mt. St. Helens eruption was VEI 5; the 1815 Tambora eruption (VEI 7) caused the "Year Without a Summer" (1816), with crop failures worldwide.
+    </div>
+  </div>
+
+  <!-- 7. EARTHQUAKE MEASUREMENT -->
+  <div class="section" id="earthquakes">
+    <h2>7. Earthquake Measurement</h2>
+    <h3>Key Terms</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>Focus (Hypocenter)</h4>
+        <p>The point <em>within the Earth</em> where the earthquake rupture begins. Energy radiates outward from here in all directions. Depth classification:</p>
+        <ul>
+          <li><strong>Shallow:</strong> 0–70 km depth (most destructive)</li>
+          <li><strong>Intermediate:</strong> 70–300 km depth</li>
+          <li><strong>Deep:</strong> 300–700 km depth (occur in subducting slabs)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Epicenter</h4>
+        <p>The point on the Earth's <em>surface</em> directly above the focus. This is where shaking is typically most intense and where earthquake locations are reported on maps. The epicenter is determined by analyzing the time difference of seismic wave arrivals at multiple seismograph stations.</p>
+      </div>
+    </div>
+
+    <h3>Measurement Scales</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>Richter Scale (1935)</h4>
+        <p>Developed by Charles Richter. Measures the <em>amplitude</em> of seismic waves recorded on a seismograph at a standard distance (100 km). <strong>Logarithmic:</strong> Each whole number = 10× greater wave amplitude, ~32× more energy released.</p>
+        <ul>
+          <li>&lt;2.0 — Usually not felt</li>
+          <li>2.0–3.9 — Felt by some; minor damage</li>
+          <li>4.0–4.9 — Widely felt; minor damage</li>
+          <li>5.0–5.9 — Significant damage to weak structures</li>
+          <li>6.0–6.9 — Serious damage in populated areas</li>
+          <li>7.0–7.9 — Major earthquake; serious damage over wide area</li>
+          <li>8.0–8.9 — Great earthquake; severe damage over hundreds of km</li>
+          <li>9.0+ — Near total destruction; rare megathrust events</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Moment Magnitude Scale (Mw)</h4>
+        <p>Now the standard for measuring large earthquakes. Based on the seismic moment — the product of the rock rigidity, area of fault rupture, and average slip distance. More accurate than Richter for large events. The Richter scale and Mw give similar values for M3–7 but diverge for larger quakes. All modern reports use Mw.</p>
+        <div class="key-fact">
+          <strong>Modified Mercalli Intensity Scale (MMI)</strong> measures the <em>effects felt and damage caused</em> at a specific location, rated I to XII (Roman numerals). Unlike magnitude (one number per earthquake), intensity varies by location — it's higher near the epicenter and fades with distance.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. SEISMIC WAVES -->
+  <div class="section" id="seismic-waves">
+    <h2>8. Seismic Waves</h2>
+    <p>When an earthquake occurs, energy travels outward as seismic waves. Different types of waves travel through different materials at different speeds, which tells scientists about Earth's interior structure.</p>
+    <div class="grid3">
+      <div class="card">
+        <h4>P-Waves (Primary)</h4>
+        <p><strong>Type:</strong> Compressional/longitudinal wave</p>
+        <p><strong>Motion:</strong> Particles move back and forth in the direction the wave travels (like sound)</p>
+        <p><strong>Speed:</strong> 5–8 km/s in crust; fastest seismic wave</p>
+        <p><strong>Travel:</strong> Through solids, liquids, AND gases</p>
+        <p><strong>Damage:</strong> Moderate — causes up-and-down motion</p>
+        <p><strong>Key use:</strong> First wave detected by seismographs; passes through Earth's liquid outer core (proving it's liquid)</p>
+      </div>
+      <div class="card">
+        <h4>S-Waves (Secondary)</h4>
+        <p><strong>Type:</strong> Shear/transverse wave</p>
+        <p><strong>Motion:</strong> Particles move perpendicular to the direction of wave travel (like a rope shake)</p>
+        <p><strong>Speed:</strong> 3–5 km/s in crust; about 60% of P-wave speed</p>
+        <p><strong>Travel:</strong> Through SOLIDS only (not liquids)</p>
+        <p><strong>Damage:</strong> More damaging than P-waves; horizontal shaking</p>
+        <p><strong>Key use:</strong> S-waves don't pass through Earth's outer core — this proved the outer core is liquid</p>
+      </div>
+      <div class="card">
+        <h4>Surface Waves (L-Waves)</h4>
+        <p><strong>Types:</strong> Love waves (horizontal shearing) and Rayleigh waves (rolling, like ocean waves)</p>
+        <p><strong>Speed:</strong> Slowest (~2–4 km/s) — arrive after P and S waves</p>
+        <p><strong>Travel:</strong> Along Earth's surface only, not through interior</p>
+        <p><strong>Damage:</strong> Most destructive — responsible for most earthquake damage to buildings</p>
+        <p><strong>Key use:</strong> Rayleigh waves cause the "rolling" sensation felt during large earthquakes</p>
+      </div>
+    </div>
+    <div class="tip">
+      <strong>How to locate an epicenter:</strong> Seismologists measure the time gap between the arrival of P-waves and S-waves at a station. The larger the gap, the farther the earthquake. Using data from at least 3 stations, they triangulate the epicenter location.
+    </div>
+  </div>
+
+  <!-- 9. TSUNAMIS -->
+  <div class="section" id="tsunamis">
+    <h2>9. Tsunami Formation</h2>
+    <p>The word "tsunami" comes from Japanese: <em>tsu</em> (harbor) + <em>nami</em> (wave). Most are caused by large submarine earthquakes, though volcanic eruptions and undersea landslides can also generate them.</p>
+    <div class="grid2">
+      <div>
+        <h3>How Tsunamis Form</h3>
+        <ol>
+          <li>A large earthquake (typically M7.5+) occurs at a subduction zone</li>
+          <li>The sudden vertical movement of the seafloor displaces a massive column of water</li>
+          <li>Energy radiates outward as very long, low waves (wavelength 100–500 km; height &lt;1 m in deep ocean)</li>
+          <li>In deep ocean, waves travel at ~800 km/h (faster than a jet plane) but are barely noticeable</li>
+          <li>As waves approach shallow coastal waters, they slow down but "pile up" — wavelength decreases, height increases dramatically</li>
+          <li>Wave height can reach 10–40 m (occasionally higher) at shore</li>
+          <li>Before arrival, sea level often drops dramatically (drawback) — a warning sign to flee</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Deadliest Tsunamis</h3>
+        <ul>
+          <li><strong>2004 Indian Ocean:</strong> M9.1 off Sumatra — 14 countries affected, ~230,000 deaths (deadliest in recorded history)</li>
+          <li><strong>2011 Tōhoku, Japan:</strong> M9.1 — waves up to 40.5 m, ~20,000 deaths, Fukushima nuclear disaster</li>
+          <li><strong>1883 Krakatoa:</strong> Volcanic eruption-generated tsunami — ~36,000 deaths</li>
+          <li><strong>1960 Valdivia, Chile:</strong> M9.5 — tsunami crossed Pacific, caused damage in Hawaii and Japan</li>
+          <li><strong>1958 Lituya Bay, Alaska:</strong> Landslide-triggered mega-tsunami — wave height reached 524 m (tallest recorded)</li>
+        </ul>
+        <div class="warn">
+          <strong>Pacific Tsunami Warning System (PTWS):</strong> Established after the 1960 Chilean tsunami, this network of seismographs and ocean buoys (DART buoys) detects potentially tsunamigenic earthquakes and issues warnings, saving thousands of lives.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. RING OF FIRE -->
+  <div class="section" id="ring-of-fire">
+    <h2>10. The Ring of Fire</h2>
+    <p>The Ring of Fire is a horseshoe-shaped zone roughly 40,000 km long encircling the Pacific Ocean. It is the most seismically and volcanically active region on Earth.</p>
+    <div class="grid2">
+      <div>
+        <h3>Statistics</h3>
+        <ul>
+          <li>Contains about <strong>75%</strong> of the world's active volcanoes (~450)</li>
+          <li>Site of about <strong>90%</strong> of the world's earthquakes</li>
+          <li>About <strong>81%</strong> of the world's largest (M8+) earthquakes</li>
+          <li>Stretches from New Zealand through E. Asia, Japan, the Aleutians, down through the Americas</li>
+          <li>Formed primarily by subduction of Pacific Plate and other oceanic plates beneath surrounding continental and oceanic plates</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Key Locations Along the Ring</h3>
+        <ul>
+          <li><strong>Japan:</strong> 10% of world's volcanic activity; ~1,500 earthquakes/year</li>
+          <li><strong>Indonesia:</strong> Over 130 active volcanoes; site of Krakatoa, Tambora, Toba</li>
+          <li><strong>Philippines:</strong> Mt. Pinatubo (1991 eruption, VEI 6)</li>
+          <li><strong>Cascades (USA):</strong> Mt. Rainier, Mt. St. Helens, Mt. Hood</li>
+          <li><strong>Andes (S. America):</strong> Over 100 active volcanoes</li>
+          <li><strong>New Zealand:</strong> Tongariro volcanic complex, Taupo supervolcano</li>
+        </ul>
+      </div>
+    </div>
+    <div class="key-fact">
+      <strong>Why is the Pacific Ocean shrinking?</strong> Because the surrounding subduction zones are consuming oceanic crust faster than mid-ocean ridges are creating it. The Pacific Ocean is predicted to close in ~300 million years as the Americas merge with Asia (the future supercontinent "Amasia").
+    </div>
+  </div>
+
+  <!-- 11. PLATES TABLE -->
+  <div class="section" id="plates-table">
+    <h2>11. Major Tectonic Plates &amp; Famous Boundaries</h2>
+    <h3>The 7 Major Tectonic Plates</h3>
+    <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr><th>Plate</th><th>Type</th><th>Approx. Area (km²)</th><th>Notable Features</th><th>Movement Direction</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pacific Plate</td><td>Mostly oceanic</td><td>103,300,000</td><td>Largest plate; Ring of Fire; Hawaiian hot spot</td><td>NW (~7–11 cm/yr)</td></tr>
+        <tr><td>North American Plate</td><td>Continental + oceanic</td><td>75,900,000</td><td>Most of N. America &amp; W. Atlantic; San Andreas Fault</td><td>SW</td></tr>
+        <tr><td>Eurasian Plate</td><td>Continental + oceanic</td><td>67,800,000</td><td>Europe &amp; most of Asia; Alps, Himalayas forming</td><td>NE</td></tr>
+        <tr><td>African Plate</td><td>Continental + oceanic</td><td>61,300,000</td><td>Africa; East African Rift splitting continent</td><td>NE</td></tr>
+        <tr><td>Antarctic Plate</td><td>Continental + oceanic</td><td>60,900,000</td><td>Antarctica; surrounded by divergent boundaries</td><td>Outward (all directions)</td></tr>
+        <tr><td>Indo-Australian Plate</td><td>Continental + oceanic</td><td>58,900,000</td><td>India + Australia; Himalayas, Sunda Megathrust</td><td>N/NE</td></tr>
+        <tr><td>South American Plate</td><td>Continental + oceanic</td><td>43,600,000</td><td>S. America; Andes, Chile Trench</td><td>West</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Famous Plate Boundaries and Their Features</h3>
+    <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr><th>Boundary Location</th><th>Plates Involved</th><th>Type</th><th>Resulting Feature</th><th>Notable Events</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>San Andreas Fault, California</td><td>Pacific / North American</td><td>Transform</td><td>700 km strike-slip fault</td><td>1906 San Francisco M7.9 earthquake</td></tr>
+        <tr><td>Mid-Atlantic Ridge</td><td>N. American / Eurasian; S. American / African</td><td>Divergent</td><td>Underwater mountain range; Iceland</td><td>Atlantic widens ~2.5 cm/yr</td></tr>
+        <tr><td>Himalayas</td><td>Indo-Australian / Eurasian</td><td>Convergent (continental-continental)</td><td>Highest mountain range (Mt. Everest 8,849 m)</td><td>Ongoing uplift; 2015 Nepal M7.8</td></tr>
+        <tr><td>Japan Trench</td><td>Pacific / North American</td><td>Convergent (oceanic-continental)</td><td>Deep trench; volcanic arc (Japanese islands)</td><td>2011 Tōhoku M9.1 earthquake &amp; tsunami</td></tr>
+        <tr><td>Peru-Chile Trench</td><td>Nazca / South American</td><td>Convergent (oceanic-continental)</td><td>Andes Mountains; Peru-Chile Trench (8,065 m)</td><td>1960 Valdivia M9.5 (largest ever)</td></tr>
+        <tr><td>East African Rift</td><td>Nubian / Somali (African plate splitting)</td><td>Divergent</td><td>Rift valley, volcanoes (Kilimanjaro, Nyiragongo)</td><td>Future ocean forming over millions of years</td></tr>
+        <tr><td>North Anatolian Fault, Turkey</td><td>Eurasian / Anatolian</td><td>Transform</td><td>Right-lateral strike-slip fault</td><td>1999 Izmit M7.6; 2023 Kahramanmaraş M7.8</td></tr>
+        <tr><td>Cascadia Subduction Zone</td><td>Juan de Fuca / North American</td><td>Convergent (oceanic-continental)</td><td>Cascade volcanoes; locked megathrust fault</td><td>Last rupture ~1700 CE; M9+ overdue</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- 12. RICHTER CALCULATOR -->
+  <div class="section" id="calculator">
+    <h2>12. Interactive Richter Scale Energy Calculator</h2>
+    <p>Use the slider below to explore how earthquake magnitude relates to energy release and real-world effects.</p>
+
+    <div class="calculator">
+      <h3>&#128200; Richter Scale Explorer</h3>
+      <div class="calc-row">
+        <label>Magnitude (Richter / Mw):</label>
+        <input type="range" id="mag-slider" min="1" max="9.5" step="0.1" value="5.0" oninput="updateCalc()">
+        <span class="val" id="mag-display">5.0</span>
+      </div>
+      <div class="richter-bar">
+        <div class="richter-marker" id="richter-marker"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.75em;opacity:0.7;margin-top:4px">
+        <span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span><span>M7</span><span>M8</span><span>M9</span>
+      </div>
+      <div class="calc-result">
+        <h4>&#128202; Results</h4>
+        <div id="richter-output">Loading...</div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <strong>Energy formula:</strong> E = 10^(1.5M + 4.8) joules (Gutenberg-Richter). Each increase of 1.0 in magnitude releases approximately 31.6× more energy. A M9.0 releases about 1,000× more energy than a M7.0.
+    </div>
+  </div>
+
+  <!-- 13. PRACTICE QUESTIONS -->
+  <div class="section" id="practice">
+    <h2>13. Practice Questions</h2>
+
+    <div class="q-box">
+      <div class="q">1. Who proposed the theory of continental drift in 1912, and what supercontinent did he name?</div>
+      <ol type="A" class="choices"><li>Harry Hess; Gondwana</li><li>Alfred Wegener; Pangaea</li><li>Charles Lyell; Panthalassa</li><li>James Hutton; Laurasia</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>B.</strong> <strong>Alfred Wegener</strong>, a German meteorologist, proposed the continental drift hypothesis in 1912. He named the single landmass <strong>Pangaea</strong> ("All Earth"). He lacked a mechanism to explain HOW continents moved, which limited acceptance until seafloor spreading was discovered in the 1960s.</div>
+    </div>
+
+    <div class="q-box">
+      <div class="q">2. What type of seismic wave travels ONLY through solid material?</div>
+      <ol type="A" class="choices"><li>P-waves</li><li>S-waves</li><li>Surface waves</li><li>Love waves only</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>B.</strong> <strong>S-waves (secondary/shear waves)</strong> cannot travel through liquids. This is how scientists determined that Earth's outer core is liquid — S-waves do not pass through it, creating a "shadow zone" on the opposite side of the Earth from an earthquake.</div>
+    </div>
+
+    <div class="q-box">
+      <div class="q">3. What is the Richter scale logarithmic relationship between magnitudes?</div>
+      <ol type="A" class="choices"><li>Each unit increase = 2× more energy</li><li>Each unit increase = 10× more wave amplitude and ~32× more energy</li><li>Each unit increase = 100× more energy</li><li>The scale is linear, not logarithmic</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>B.</strong> The Richter scale is logarithmic: each whole number increase represents a <strong>10× increase in wave amplitude</strong> and approximately <strong>31.6× (≈32×) more energy released</strong>. Therefore, an M7.0 releases ~1,000× more energy than an M5.0.</div>
+    </div>
+
+    <div class="q-box">
+      <div class="q">4. At a convergent boundary where two continental plates collide, what is the most likely outcome?</div>
+      <ol type="A" class="choices"><li>One plate subducts beneath the other, forming a deep ocean trench</li><li>Both plates are too buoyant to subduct; they crumple and form fold mountains</li><li>New oceanic crust is created between them</li><li>Both plates are destroyed as they melt</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>B.</strong> Continental crust is too buoyant (low density ~2.7 g/cm³) to subduct. When two continental plates collide, both crumple and fold upward, creating <strong>fold mountain ranges</strong>. The Himalayas formed this way when the Indian subcontinent collided with Eurasia ~50 million years ago.</div>
+    </div>
+
+    <div class="q-box">
+      <div class="q">5. Which type of volcano is associated with hot spots like Hawaii?</div>
+      <ol type="A" class="choices"><li>Composite volcano (stratovolcano)</li><li>Cinder cone</li><li>Shield volcano</li><li>Caldera</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>C.</strong> <strong>Shield volcanoes</strong> form at hot spots (like Hawaii) and divergent boundaries. They are broad, gently sloping, and built from low-viscosity basaltic lava. Mauna Loa in Hawaii is the world's largest shield volcano — and the world's largest volcano by volume.</div>
+    </div>
+
+    <div class="q-box">
+      <div class="q">6. What distinguishes the epicenter from the focus (hypocenter) of an earthquake?</div>
+      <ol type="A" class="choices"><li>The epicenter is underground; the focus is on the surface</li><li>The focus is the underground point of rupture; the epicenter is the point on the surface directly above</li><li>They are the same location</li><li>The focus measures magnitude; the epicenter measures intensity</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>B.</strong> The <strong>focus (hypocenter)</strong> is the actual point of rupture underground where the earthquake originates. The <strong>epicenter</strong> is the point on Earth's surface directly above the focus. Shaking is usually most intense at the epicenter, and earthquake locations are reported as epicenter coordinates.</div>
+    </div>
+
+    <div class="q-box">
+      <div class="q">7. The Ring of Fire contains what proportion of Earth's active volcanoes?</div>
+      <ol type="A" class="choices"><li>About 25%</li><li>About 50%</li><li>About 75%</li><li>About 95%</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>C.</strong> The Ring of Fire contains approximately <strong>75%</strong> of Earth's active volcanoes and is the site of about 90% of all earthquakes. It encircles the Pacific Ocean as a ~40,000 km horseshoe-shaped belt of tectonic activity.</div>
+    </div>
+
+    <div class="q-box">
+      <div class="q">8. Why do tsunamis travel so fast in deep ocean but slow down near shore?</div>
+      <ol type="A" class="choices"><li>Water temperature changes affect wave speed</li><li>Wave speed depends on water depth — fast in deep water, slows in shallow water as energy compresses upward</li><li>Underwater mountains block tsunamis in shallow water</li><li>Tidal forces slow tsunamis near coastlines</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>B.</strong> Tsunami wave speed is proportional to the square root of water depth (speed = √(g×depth)). In deep ocean (4,000 m), this gives ~700 km/h. As the wave enters shallow water, it slows dramatically — but because energy is conserved, the wave height increases dramatically, creating the destructive coastal waves.</div>
+    </div>
+
+    <div class="q-box">
+      <div class="q">9. What evidence did matching fossils across continents provide for plate tectonics?</div>
+      <ol type="A" class="choices"><li>Fossils prove that prehistoric animals swam across oceans</li><li>Identical freshwater/land species found on separated continents suggests they were once connected</li><li>Fossil records show that all life originated in Africa</li><li>Fossil distribution proves ancient land bridges crossed all oceans</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>B.</strong> Fossils of <em>Mesosaurus</em> (a small freshwater reptile) found only in eastern South America and western Africa, and <em>Glossopteris</em> (a seed fern) found across South America, Africa, India, Australia, and Antarctica, suggest these landmasses were once connected, since these organisms could not have crossed open oceans.</div>
+    </div>
+
+    <div class="q-box">
+      <div class="q">10. At a transform fault boundary, what primarily occurs?</div>
+      <ol type="A" class="choices"><li>New oceanic crust is created</li><li>One plate subducts beneath the other</li><li>Plates slide horizontally past each other with no creation or destruction of crust</li><li>Continental crust folds into mountain ranges</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>C.</strong> At <strong>transform boundaries</strong>, plates slide horizontally (laterally) past each other. No crust is created or destroyed. Stress builds up along the fault and is released as earthquakes. The San Andreas Fault is the most famous example — the Pacific Plate slides northwest relative to the North American Plate.</div>
+    </div>
+
+    <div class="q-box">
+      <div class="q">11. What mechanism drives plate motion?</div>
+      <ol type="A" class="choices"><li>Earth's rotation (Coriolis effect)</li><li>Convection currents in the mantle, slab pull, and ridge push</li><li>Gravitational pull of the Moon</li><li>Solar winds heating the crust unevenly</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>B.</strong> Plate motion is driven primarily by: <strong>(1) Mantle convection</strong> — heat from Earth's interior creates convection cells that drag plates; <strong>(2) Slab pull</strong> — subducting plates are denser and sink, dragging the rest of the plate; <strong>(3) Ridge push</strong> — elevated mid-ocean ridges push plates downhill due to gravity. Slab pull is considered the dominant force.</div>
+    </div>
+
+    <div class="q-box">
+      <div class="q">12. Which earthquake scale measures the actual physical effects and damage observed at a location?</div>
+      <ol type="A" class="choices"><li>Richter Scale</li><li>Moment Magnitude Scale (Mw)</li><li>Modified Mercalli Intensity Scale (MMI)</li><li>Volcanic Explosivity Index (VEI)</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>C.</strong> The <strong>Modified Mercalli Intensity Scale (MMI, I–XII)</strong> measures the effects felt and damage caused at specific locations. Unlike magnitude (one number per earthquake), MMI values vary by location. The Richter and Mw scales measure the energy released at the source.</div>
+    </div>
+
+    <div class="q-box">
+      <div class="q">13. The Himalayas are still growing today because:</div>
+      <ol type="A" class="choices"><li>A hot spot is pushing magma beneath them</li><li>The Indian subcontinent continues to collide with the Eurasian Plate</li><li>Glaciers are depositing material on mountain peaks</li><li>Divergent forces are pushing the mountains apart and upward</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>B.</strong> The Himalayas continue to rise ~5 mm/year because the <strong>Indian subcontinent is still moving northward</strong> at about 5 cm/year, continuously colliding with the Eurasian Plate. The collision began about 50 million years ago and is ongoing.</div>
+    </div>
+
+    <div class="q-box">
+      <div class="q">14. What is a "Wadati-Benioff Zone"?</div>
+      <ol type="A" class="choices"><li>A zone of low seismic activity at the center of tectonic plates</li><li>The zone of earthquakes that occur along a subducting slab as it descends into the mantle</li><li>A type of transform fault found only in Japan</li><li>The transition between oceanic and continental crust</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>B.</strong> The <strong>Wadati-Benioff Zone</strong> is the planar zone of seismicity (earthquakes) along a subducting slab as it descends into the mantle. Named after Japanese seismologist Kiyoo Wadati and American Hugo Benioff. Earthquakes in this zone can occur as deep as 700 km below the surface — providing clear evidence of the subducting slab's path.</div>
+    </div>
+
+    <div class="q-box">
+      <div class="q">15. Which ocean is currently shrinking due to plate tectonics?</div>
+      <ol type="A" class="choices"><li>Atlantic Ocean</li><li>Indian Ocean</li><li>Pacific Ocean</li><li>Arctic Ocean</li></ol>
+      <button class="show-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Show Answer</button>
+      <div class="answer"><strong>C.</strong> The <strong>Pacific Ocean</strong> is shrinking because its surrounding subduction zones are consuming oceanic crust faster than the East Pacific Rise (mid-ocean ridge) can create new crust. The Atlantic Ocean, by contrast, is widening as the Mid-Atlantic Ridge creates new seafloor.</div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2024 GlobalStudentHub &mdash; Free educational resources for students worldwide</p>
+  <p><a href="../privacy.html">Privacy Policy</a> &bull; <a href="../terms.html">Terms of Use</a> &bull; <a href="../index.html">Home</a></p>
+</footer>
+
+<script>
+// Richter Scale Calculator
+function updateCalc(){
+  const mag=parseFloat(document.getElementById('mag-slider').value);
+  document.getElementById('mag-display').textContent=mag.toFixed(1);
+
+  // Update marker position
+  const pct=((mag-1)/(9.5-1))*100;
+  document.getElementById('richter-marker').style.left=pct+'%';
+
+  // Calculate energy in joules: E = 10^(1.5M + 4.8)
+  const exp=1.5*mag+4.8;
+  const energy=Math.pow(10,exp);
+
+  // Format energy
+  let energyStr;
+  if(energy>=1e18) energyStr=(energy/1e18).toFixed(2)+' EJ (exajoules)';
+  else if(energy>=1e15) energyStr=(energy/1e15).toFixed(2)+' PJ (petajoules)';
+  else if(energy>=1e12) energyStr=(energy/1e12).toFixed(2)+' TJ (terajoules)';
+  else if(energy>=1e9) energyStr=(energy/1e9).toFixed(2)+' GJ (gigajoules)';
+  else energyStr=(energy/1e6).toFixed(2)+' MJ (megajoules)';
+
+  // Comparison
+  let comparison='';
+  if(mag<2.0) comparison='Typically not felt. Detected only by seismographs.';
+  else if(mag<3.0) comparison='Felt by very few people; rarely causes damage.';
+  else if(mag<4.0) comparison='Felt by many; slight rattling of objects. Like a heavy truck passing.';
+  else if(mag<4.5) comparison='Felt by most people indoors; dishes rattle, windows shake.';
+  else if(mag<5.0) comparison='Widely felt; minor damage possible. ~10,000 such quakes per year worldwide.';
+  else if(mag<5.5) comparison='Significant shaking; damage to poorly built structures. Similar to a small nuclear bomb.';
+  else if(mag<6.0) comparison='Damaging to moderate structures near epicenter. Can be felt over wide area.';
+  else if(mag<6.5) comparison='Strong earthquake; considerable damage in populated areas. ~120 per year.';
+  else if(mag<7.0) comparison='Major damage; serious injury and death possible. Energy ≈ several million tons of TNT.';
+  else if(mag<7.5) comparison='Major earthquake; serious widespread damage. ~15 per year globally.';
+  else if(mag<8.0) comparison='Great earthquake — can devastate large areas. 2010 Haiti (M7.0) killed 230,000.';
+  else if(mag<8.5) comparison='Great earthquake; severe damage over hundreds of km. 2015 Nepal M7.8 comparison.';
+  else if(mag<9.0) comparison='Near-total destruction; 2011 Japan Tōhoku (M9.1) comparison. Can generate major tsunamis.';
+  else comparison='Largest earthquakes ever recorded! 1960 Valdivia, Chile = M9.5. Can generate Pacific-wide tsunamis. Extremely rare (&lt;1/decade).';
+
+  // Comparison to atomic bomb (Hiroshima ~6×10^13 J = 60 TJ)
+  const hiroshima=6e13;
+  const bombRatio=energy/hiroshima;
+  let bombStr;
+  if(bombRatio<0.001) bombStr='less than 0.001× the Hiroshima bomb';
+  else if(bombRatio<1) bombStr=(bombRatio*1000).toFixed(1)+'‰ (thousandths) of the Hiroshima atomic bomb';
+  else if(bombRatio<1000) bombStr=bombRatio.toFixed(1)+'× the Hiroshima atomic bomb';
+  else bombStr=(bombRatio/1000).toFixed(0)+',000× the Hiroshima atomic bomb';
+
+  // Approximate frequency
+  let freq;
+  if(mag<2) freq='More than 1 million/year';
+  else if(mag<3) freq='~100,000/year';
+  else if(mag<4) freq='~10,000/year';
+  else if(mag<5) freq='~1,000/year';
+  else if(mag<6) freq='~150/year';
+  else if(mag<7) freq='~120/year';
+  else if(mag<8) freq='~15/year';
+  else if(mag<9) freq='~1/year';
+  else freq='~1 per 10–20 years';
+
+  document.getElementById('richter-output').innerHTML=
+    '<b>Magnitude:</b> '+mag.toFixed(1)+'<br>'+
+    '<b>Energy Released:</b> '+energyStr+'<br>'+
+    '<b>Equivalent to:</b> '+bombStr+'<br>'+
+    '<b>Global Frequency:</b> '+freq+'<br>'+
+    '<b>Effects:</b> '+comparison;
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    const target=document.querySelector(this.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+// Initialize calculator
+updateCalc();
+</script>
+</body>
+</html>

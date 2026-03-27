@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Economics Mathematics — Supply, Demand &amp; Optimization | GlobalStudentHub</title>
+  <meta name="description" content="Master mathematical economics: supply and demand curves, price elasticity, marginal analysis, profit optimization with calculus, consumer/producer surplus, and basic game theory with 15+ practice problems.">
+  <meta name="keywords" content="economics mathematics, supply demand, price elasticity, marginal cost, marginal revenue, profit maximization, consumer surplus, producer surplus, game theory, optimization calculus">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/math/economics.html">
+  <meta property="og:title" content="Economics Mathematics — Supply, Demand &amp; Optimization | GlobalStudentHub">
+  <meta property="og:description" content="Complete economics math guide: supply/demand analysis, elasticity, cost functions, profit maximization with calculus, and game theory basics.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/math/economics.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;color:#212121;line-height:1.8}
+    .container{max-width:940px;margin:0 auto;padding:28px 16px}
+    h1{color:#1a237e;font-size:2.1em;margin-bottom:8px}
+    h2{color:#1a237e;font-size:1.4em;margin:34px 0 12px;border-bottom:2px solid #1a237e;padding-bottom:6px}
+    h3{color:#ff6f00;font-size:1.1em;margin:18px 0 8px}
+    p{margin-bottom:12px}
+    .lead{font-size:1.07em;color:#555;margin-bottom:20px}
+    .formula-box{background:#e8eaf6;border:2px solid #1a237e;border-radius:8px;padding:16px 24px;text-align:center;font-size:1.15em;font-weight:700;margin:16px 0;color:#1a237e}
+    .example-box{background:#e8f5e9;border-left:4px solid #2e7d32;border-radius:0 6px 6px 0;padding:14px 18px;margin:14px 0}
+    .step-box{background:#f9f9f9;border-left:4px solid #1a237e;border-radius:0 6px 6px 0;padding:14px 18px;margin:10px 0}
+    .note{background:#fff3e0;border-left:4px solid #ff6f00;padding:12px 16px;margin:12px 0;border-radius:0 6px 6px 0}
+    .econ-box{background:#1a237e;color:#fff;border-radius:10px;padding:22px 28px;margin:18px 0;text-align:center}
+    .econ-box .big{font-size:1.4em;font-weight:700;margin:8px 0}
+    .breadcrumb{font-size:.88em;color:#777;margin-bottom:18px}
+    .breadcrumb a{color:#1a237e;text-decoration:none}
+    .breadcrumb a:hover{text-decoration:underline}
+    .section-intro{background:#e8eaf6;border-radius:8px;padding:14px 18px;margin-bottom:16px;font-size:.97em;color:#333}
+    table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94em}
+    th{background:#1a237e;color:#fff;padding:9px 12px;text-align:center}
+    td{padding:8px 12px;border-bottom:1px solid #ddd;text-align:center}
+    tr:nth-child(even){background:#f0f0f0}
+    .calc-box{background:#fff;border:2px solid #1a237e;border-radius:10px;padding:24px;margin:24px 0;box-shadow:0 2px 8px rgba(26,35,126,.1)}
+    .calc-box h3{color:#1a237e;margin-bottom:14px;font-size:1.15em}
+    .calc-box label{display:block;margin:10px 0 4px;font-weight:600;color:#333;font-size:.95em}
+    .calc-box input,.calc-box select{padding:8px 12px;border:1px solid #aaa;border-radius:5px;font-size:1em;width:100%;max-width:280px}
+    .calc-box button{background:#ff6f00;color:#fff;border:none;border-radius:6px;padding:11px 26px;font-size:1em;cursor:pointer;margin-top:12px;margin-right:8px;font-weight:600}
+    .calc-box button:hover{background:#e65100}
+    .calc-box button.secondary{background:#1a237e}
+    .calc-box button.secondary:hover{background:#0d1257}
+    .calc-result{margin-top:16px;font-size:.97em;color:#1a237e;background:#e8eaf6;border-radius:6px;padding:14px;min-height:24px;white-space:pre-line;font-family:'Courier New',monospace}
+    .practice-list{counter-reset:practice}
+    .practice-item{counter-increment:practice;background:#fff;border-radius:8px;padding:14px 18px;margin:10px 0;border:1px solid #ddd}
+    .practice-item::before{content:"Q" counter(practice) ". ";font-weight:700;color:#1a237e}
+    .answer{background:#e8f5e9;border-left:3px solid #2e7d32;padding:10px 14px;margin-top:10px;border-radius:0 4px 4px 0;font-size:.93em}
+    details summary{cursor:pointer;color:#2e7d32;font-weight:600;margin-top:6px}
+    ul,ol{margin:8px 0 8px 24px}
+    li{margin-bottom:6px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+    @media(max-width:620px){.grid-2{grid-template-columns:1fr}}
+    .rule-card{background:#fff;border:1px solid #c5cae9;border-radius:8px;padding:16px;border-top:3px solid #1a237e}
+    .rule-card h4{color:#1a237e;margin-bottom:8px;font-size:1em}
+    .curve-ascii{font-family:'Courier New',monospace;font-size:.85em;background:#f0f0f0;border-radius:6px;padding:12px 16px;margin:10px 0;line-height:1.5;color:#333}
+    .surplus-box{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+    .surplus-demand{background:#e3f2fd;border-radius:8px;padding:14px;border-top:3px solid #1565c0}
+    .surplus-supply{background:#e8f5e9;border-radius:8px;padding:14px;border-top:3px solid #2e7d32}
+    .game-matrix{border-collapse:collapse;margin:14px auto;min-width:300px}
+    .game-matrix th{background:#1a237e;color:#fff;padding:10px 18px}
+    .game-matrix td{border:2px solid #ddd;padding:12px 20px;text-align:center;font-weight:600;font-size:1.05em}
+    .nash{background:#fff59d}
+    .dominant{background:#c8e6c9}
+    .elas-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px;border-left:4px solid}
+    .elastic{border-color:#2e7d32}
+    .inelastic{border-color:#c62828}
+    .unit{border-color:#ff6f00}
+    .profit-chart{width:100%;height:180px;background:#f9f9f9;border:1px solid #ddd;border-radius:6px;margin:12px 0}
+  </style>
+</head>
+<body>
+
+<nav style="background:#1a237e;padding:12px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+  <a href="../index.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">&#127968; Home</a>
+  <a href="index.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">&#128208; Math Hub</a>
+  <a href="quadratic.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Quadratic</a>
+  <a href="trigonometry.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Trigonometry</a>
+  <a href="calculus.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Calculus</a>
+  <a href="matrices.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Matrices</a>
+  <a href="economics.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px;background:rgba(255,255,255,.18)">Economics</a>
+</nav>
+
+<div class="container">
+
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a> &rsaquo;
+    <a href="index.html">Math</a> &rsaquo;
+    Economics &amp; Mathematics
+  </div>
+
+  <h1>Economics &amp; Mathematics</h1>
+  <p class="lead">Discover the mathematics behind economic theory — from supply and demand analysis to profit optimization using calculus, consumer surplus, and the strategic logic of game theory.</p>
+
+  <!-- ======================================================= -->
+  <h2>1. Supply and Demand Curves</h2>
+
+  <div class="section-intro">
+    Economic markets are described by <strong>demand functions</strong> (how quantity demanded varies with price) and <strong>supply functions</strong> (how quantity supplied varies with price). Where they intersect is the <strong>market equilibrium</strong>.
+  </div>
+
+  <div class="grid-2">
+    <div class="rule-card">
+      <h4>Demand Function</h4>
+      <div class="formula-box" style="font-size:1em;margin:8px 0">Q<sub>d</sub> = f(P)</div>
+      <p style="font-size:.9em">As price P rises, quantity demanded Q<sub>d</sub> falls (negative relationship). Demand curves slope downward.</p>
+    </div>
+    <div class="rule-card">
+      <h4>Supply Function</h4>
+      <div class="formula-box" style="font-size:1em;margin:8px 0">Q<sub>s</sub> = g(P)</div>
+      <p style="font-size:.9em">As price P rises, quantity supplied Q<sub>s</sub> rises (positive relationship). Supply curves slope upward.</p>
+    </div>
+  </div>
+
+  <h3>Linear Supply and Demand</h3>
+  <p>The most common textbook form uses linear functions:</p>
+  <div class="formula-box">
+    Demand: Q<sub>d</sub> = a &minus; bP &nbsp;&nbsp;|&nbsp;&nbsp; Supply: Q<sub>s</sub> = c + dP
+  </div>
+  <p>Where a, b, c, d are positive constants, and b is the slope of the demand curve (negative).</p>
+
+  <div class="curve-ascii">
+P |
+  |  Supply /
+  |       /       Demand \
+  |      / * Equilibrium  \
+  |     /   E              \
+  |    /                    \
+  |   /                      \
+  +-------------------------------&gt; Q
+  </div>
+
+  <h3>Market Equilibrium</h3>
+  <p>Equilibrium occurs where Q<sub>d</sub> = Q<sub>s</sub>. Solving for the equilibrium price P* and quantity Q*:</p>
+
+  <div class="example-box">
+    <strong>Example:</strong> Q<sub>d</sub> = 100 &minus; 4P &nbsp;&amp;&nbsp; Q<sub>s</sub> = 20 + 2P<br><br>
+    Set Q<sub>d</sub> = Q<sub>s</sub>:<br>
+    100 &minus; 4P = 20 + 2P<br>
+    80 = 6P<br>
+    <strong>P* = 80/6 = 13.33</strong><br>
+    <strong>Q* = 100 &minus; 4(13.33) = 46.67</strong>
+  </div>
+
+  <h3>Shifts in Supply and Demand</h3>
+  <table>
+    <tr><th>Event</th><th>Curve Affected</th><th>Direction</th><th>Effect on P*</th><th>Effect on Q*</th></tr>
+    <tr><td>Rising income (normal good)</td><td>Demand</td><td>Right shift</td><td>Up</td><td>Up</td></tr>
+    <tr><td>Lower input costs</td><td>Supply</td><td>Right shift</td><td>Down</td><td>Up</td></tr>
+    <tr><td>Tax on producers</td><td>Supply</td><td>Left shift</td><td>Up</td><td>Down</td></tr>
+    <tr><td>Price of substitute rises</td><td>Demand</td><td>Right shift</td><td>Up</td><td>Up</td></tr>
+    <tr><td>Technological improvement</td><td>Supply</td><td>Right shift</td><td>Down</td><td>Up</td></tr>
+  </table>
+
+  <!-- ======================================================= -->
+  <h2>2. Price Elasticity of Demand</h2>
+
+  <div class="section-intro">
+    <strong>Elasticity</strong> measures the percentage change in one variable in response to a 1% change in another. It quantifies sensitivity.
+  </div>
+
+  <div class="formula-box">
+    E<sub>d</sub> = (% change in Q<sub>d</sub>) / (% change in P) = (dQ/dP) &sdot; (P/Q)
+  </div>
+
+  <div class="grid-2">
+    <div class="elas-card elastic">
+      <h4 style="color:#2e7d32">Elastic Demand (|E<sub>d</sub>| &gt; 1)</h4>
+      <p style="font-size:.9em">Consumers are highly responsive to price changes. Total revenue falls when price rises. Examples: luxury goods, goods with many substitutes.</p>
+    </div>
+    <div class="elas-card inelastic">
+      <h4 style="color:#c62828">Inelastic Demand (|E<sub>d</sub>| &lt; 1)</h4>
+      <p style="font-size:.9em">Consumers are insensitive to price. Total revenue rises when price rises. Examples: necessities, insulin, cigarettes.</p>
+    </div>
+  </div>
+  <div class="elas-card unit" style="margin:14px 0;padding:14px">
+    <h4 style="color:#e65100">Unit Elastic (|E<sub>d</sub>| = 1)</h4>
+    <p style="font-size:.9em">% change in quantity exactly equals % change in price. Total revenue is constant when price changes.</p>
+  </div>
+
+  <div class="example-box">
+    <strong>Example:</strong> Q = 500 &minus; 10P. Find elasticity at P = 20.<br><br>
+    dQ/dP = &minus;10<br>
+    At P = 20: Q = 500 &minus; 200 = 300<br>
+    E<sub>d</sub> = (&minus;10) &sdot; (20/300) = &minus;200/300 = <strong>&minus;2/3 &asymp; &minus;0.667</strong><br>
+    |E<sub>d</sub>| = 0.667 &lt; 1 &rArr; <strong>Inelastic</strong> at this price
+  </div>
+
+  <h3>Total Revenue and Elasticity</h3>
+  <div class="formula-box">
+    TR = P &sdot; Q &nbsp;&nbsp;&nbsp; MR = dTR/dP &sdot; (1 + 1/E<sub>d</sub>)
+  </div>
+  <table>
+    <tr><th>If demand is...</th><th>Price Rises &rarr;</th><th>Price Falls &rarr;</th></tr>
+    <tr><td>Elastic (|E| &gt; 1)</td><td>TR falls</td><td>TR rises</td></tr>
+    <tr><td>Inelastic (|E| &lt; 1)</td><td>TR rises</td><td>TR falls</td></tr>
+    <tr><td>Unit elastic (|E| = 1)</td><td>TR unchanged</td><td>TR unchanged</td></tr>
+  </table>
+
+  <h3>Other Elasticities</h3>
+  <table>
+    <tr><th>Elasticity</th><th>Formula</th><th>Interpretation</th></tr>
+    <tr><td>Income elasticity (E<sub>Y</sub>)</td><td>(%&Delta;Q) / (%&Delta;Y)</td><td>&gt;0: normal good; &lt;0: inferior good</td></tr>
+    <tr><td>Cross-price elasticity (E<sub>xy</sub>)</td><td>(%&Delta;Q<sub>x</sub>) / (%&Delta;P<sub>y</sub>)</td><td>&gt;0: substitutes; &lt;0: complements</td></tr>
+    <tr><td>Price elasticity of supply (E<sub>s</sub>)</td><td>(%&Delta;Q<sub>s</sub>) / (%&Delta;P)</td><td>Always positive</td></tr>
+  </table>
+
+  <!-- ======================================================= -->
+  <h2>3. Cost, Revenue, and Profit Functions</h2>
+
+  <div class="section-intro">
+    Firms aim to maximize profit &pi; = TR &minus; TC. Understanding the cost and revenue functions mathematically is the foundation of managerial economics.
+  </div>
+
+  <div class="grid-2">
+    <div class="rule-card">
+      <h4>Total Revenue (TR)</h4>
+      <div class="formula-box" style="font-size:1em;margin:6px 0">TR(q) = P &sdot; q</div>
+      <p style="font-size:.9em">P may be constant (perfect competition) or a function of q (monopoly).</p>
+    </div>
+    <div class="rule-card">
+      <h4>Total Cost (TC)</h4>
+      <div class="formula-box" style="font-size:1em;margin:6px 0">TC(q) = FC + VC(q)</div>
+      <p style="font-size:.9em">Fixed costs (FC) do not vary with output. Variable costs (VC) do.</p>
+    </div>
+    <div class="rule-card">
+      <h4>Profit</h4>
+      <div class="formula-box" style="font-size:1em;margin:6px 0">&pi;(q) = TR(q) &minus; TC(q)</div>
+      <p style="font-size:.9em">Profit is maximized where MR = MC.</p>
+    </div>
+    <div class="rule-card">
+      <h4>Average Costs</h4>
+      <div class="formula-box" style="font-size:1em;margin:6px 0">AC = TC/q &nbsp;&nbsp; AFC = FC/q &nbsp;&nbsp; AVC = VC/q</div>
+      <p style="font-size:.9em">Average cost is U-shaped in the typical firm model.</p>
+    </div>
+  </div>
+
+  <h3>Marginal Analysis</h3>
+  <p>Marginal values represent the <em>instantaneous rate of change</em> — the derivative of the total function:</p>
+  <table>
+    <tr><th>Concept</th><th>Symbol</th><th>Definition</th><th>Economic Meaning</th></tr>
+    <tr><td>Marginal Cost</td><td>MC</td><td>dTC/dq</td><td>Cost of producing one more unit</td></tr>
+    <tr><td>Marginal Revenue</td><td>MR</td><td>dTR/dq</td><td>Revenue from selling one more unit</td></tr>
+    <tr><td>Marginal Profit</td><td>M&pi;</td><td>d&pi;/dq = MR &minus; MC</td><td>Profit change from one more unit</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Golden Rule of Profit Maximization:</strong> Produce where MR = MC. If MR &gt; MC, produce more. If MR &lt; MC, produce less.
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>4. Optimization with Calculus</h2>
+
+  <div class="section-intro">
+    Finding the profit-maximizing output level is a calculus optimization problem. We find the critical points of the profit function and verify they are maxima.
+  </div>
+
+  <div class="step-box">
+    <strong>Procedure for Profit Maximization:</strong>
+    <ol style="margin-top:8px">
+      <li>Write the profit function: &pi;(q) = TR(q) &minus; TC(q)</li>
+      <li>Find the first-order condition (FOC): d&pi;/dq = MR &minus; MC = 0</li>
+      <li>Solve for q* (the profit-maximizing quantity)</li>
+      <li>Verify with second-order condition (SOC): d&sup2;&pi;/dq&sup2; &lt; 0 (maximum, not minimum)</li>
+      <li>Calculate P*, &pi;*, TR*, TC*</li>
+    </ol>
+  </div>
+
+  <div class="example-box">
+    <strong>Example — Monopoly Profit Maximization:</strong><br>
+    Inverse demand: P = 100 &minus; 2q<br>
+    TC = 20q + q&sup2;<br><br>
+    <strong>Step 1:</strong> TR = P&sdot;q = (100&minus;2q)q = 100q &minus; 2q&sup2;<br>
+    <strong>Step 2:</strong> &pi; = TR &minus; TC = 100q &minus; 2q&sup2; &minus; 20q &minus; q&sup2; = 80q &minus; 3q&sup2;<br>
+    <strong>Step 3:</strong> d&pi;/dq = 80 &minus; 6q = 0 &rArr; q* = 80/6 &asymp; 13.33<br>
+    <strong>Step 4:</strong> d&sup2;&pi;/dq&sup2; = &minus;6 &lt; 0 ✓ (maximum)<br>
+    <strong>Step 5:</strong> P* = 100 &minus; 2(13.33) = 73.33<br>
+    &pi;* = 80(13.33) &minus; 3(13.33)&sup2; = 1066.67 &minus; 533.33 = <strong>$533.33</strong>
+  </div>
+
+  <h3>Cost Minimization</h3>
+  <p>For a given output level, firms minimize cost. The optimal capital-labor ratio satisfies:</p>
+  <div class="formula-box">
+    MP<sub>L</sub> / w = MP<sub>K</sub> / r &nbsp;&nbsp; (Equimarginal Principle)
+  </div>
+  <p>where MP is marginal product, w is the wage rate, and r is the rental rate of capital.</p>
+
+  <h3>Break-Even Analysis</h3>
+  <p>Break-even occurs when TR = TC, i.e., &pi; = 0. Solving TR(q) = TC(q) gives the break-even quantity.</p>
+
+  <div class="example-box">
+    <strong>Example:</strong> TR = 50q; TC = 200 + 30q<br>
+    50q = 200 + 30q<br>
+    20q = 200<br>
+    <strong>Break-even at q = 10 units</strong>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>5. Consumer and Producer Surplus</h2>
+
+  <div class="section-intro">
+    Surpluses measure the economic benefit to consumers and producers from market transactions — the "gains from trade."
+  </div>
+
+  <div class="surplus-box">
+    <div class="surplus-demand">
+      <h4 style="color:#1565c0">Consumer Surplus (CS)</h4>
+      <p style="font-size:.9em;margin-bottom:8px">The difference between what consumers are <em>willing to pay</em> and what they <em>actually pay</em>.</p>
+      <div class="formula-box" style="font-size:.95em;margin:6px 0;background:#e3f2fd;border-color:#1565c0;color:#1565c0">
+        CS = &int;<sub>0</sub><sup>Q*</sup> P<sub>d</sub>(q) dq &minus; P* &sdot; Q*
+      </div>
+    </div>
+    <div class="surplus-supply">
+      <h4 style="color:#2e7d32">Producer Surplus (PS)</h4>
+      <p style="font-size:.9em;margin-bottom:8px">The difference between what producers <em>actually receive</em> and their <em>minimum acceptable price</em>.</p>
+      <div class="formula-box" style="font-size:.95em;margin:6px 0;background:#e8f5e9;border-color:#2e7d32;color:#2e7d32">
+        PS = P* &sdot; Q* &minus; &int;<sub>0</sub><sup>Q*</sup> P<sub>s</sub>(q) dq
+      </div>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    Total Surplus = CS + PS = Social Welfare
+  </div>
+
+  <div class="example-box">
+    <strong>Example:</strong> Demand: P = 80 &minus; 2Q; Supply: P = 20 + Q; Equilibrium at P* = 40, Q* = 20<br><br>
+    <strong>Consumer Surplus:</strong><br>
+    &int;<sub>0</sub><sup>20</sup> (80 &minus; 2Q) dQ &minus; 40&times;20<br>
+    = [80Q &minus; Q&sup2;]<sub>0</sub><sup>20</sup> &minus; 800<br>
+    = (1600 &minus; 400) &minus; 800 = 1200 &minus; 800 = <strong>400</strong><br><br>
+    <strong>Producer Surplus:</strong><br>
+    40&times;20 &minus; &int;<sub>0</sub><sup>20</sup> (20 + Q) dQ<br>
+    = 800 &minus; [20Q + Q&sup2;/2]<sub>0</sub><sup>20</sup><br>
+    = 800 &minus; (400 + 200) = 800 &minus; 600 = <strong>200</strong>
+  </div>
+
+  <h3>Deadweight Loss</h3>
+  <p>Deadweight loss (DWL) is the loss of total surplus caused by market inefficiencies (price controls, taxes, monopoly power). It represents transactions that would benefit both parties but do not occur.</p>
+
+  <div class="note">
+    A price ceiling below equilibrium creates a shortage. A price floor above equilibrium creates a surplus. Both reduce total welfare and create deadweight loss.
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>6. Constrained Optimization and Lagrange Multipliers</h2>
+
+  <div class="section-intro">
+    Real economic problems often involve optimization subject to constraints (budget, time, resources). The <strong>Lagrange multiplier method</strong> is the standard mathematical technique.
+  </div>
+
+  <div class="formula-box">
+    Maximize f(x, y) subject to g(x, y) = c<br>
+    Lagrangian: L = f(x, y) &minus; &lambda;[g(x, y) &minus; c]
+  </div>
+
+  <div class="step-box">
+    <strong>Steps:</strong>
+    <ol style="margin-top:8px">
+      <li>Set up the Lagrangian function L</li>
+      <li>Find partial derivatives: &part;L/&part;x = 0, &part;L/&part;y = 0, &part;L/&part;&lambda; = 0</li>
+      <li>Solve the system of equations</li>
+      <li>&lambda; = shadow price — the marginal value of relaxing the constraint by 1 unit</li>
+    </ol>
+  </div>
+
+  <div class="example-box">
+    <strong>Utility Maximization Example:</strong><br>
+    Maximize U = x&sdot;y subject to 2x + 3y = 120 (budget constraint)<br><br>
+    L = xy &minus; &lambda;(2x + 3y &minus; 120)<br>
+    &part;L/&part;x = y &minus; 2&lambda; = 0 &rArr; y = 2&lambda;<br>
+    &part;L/&part;y = x &minus; 3&lambda; = 0 &rArr; x = 3&lambda;<br>
+    &part;L/&part;&lambda; = &minus;(2x + 3y &minus; 120) = 0<br><br>
+    Substituting: 2(3&lambda;) + 3(2&lambda;) = 120 &rArr; 12&lambda; = 120 &rArr; &lambda; = 10<br>
+    <strong>Optimal: x* = 30, y* = 20, U* = 600</strong>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>7. Basic Game Theory</h2>
+
+  <div class="section-intro">
+    Game theory models strategic decision-making where each player's outcome depends on the choices of all players. The <strong>Nash Equilibrium</strong> is the central concept.
+  </div>
+
+  <h3>The Prisoner's Dilemma</h3>
+  <p>Two suspects are held separately. Each can cooperate (stay silent) or defect (betray). The payoff matrix (years in prison, lower = better):</p>
+
+  <div style="overflow-x:auto">
+    <table class="game-matrix">
+      <tr>
+        <th></th>
+        <th>Prisoner B: Cooperate</th>
+        <th>Prisoner B: Defect</th>
+      </tr>
+      <tr>
+        <td style="background:#1a237e;color:#fff;font-weight:700">Prisoner A: Cooperate</td>
+        <td class="nash" style="background:#fff59d">(1, 1)</td>
+        <td>(10, 0)</td>
+      </tr>
+      <tr>
+        <td style="background:#1a237e;color:#fff;font-weight:700">Prisoner A: Defect</td>
+        <td>(0, 10)</td>
+        <td class="nash">(5, 5) &#9650; Nash</td>
+      </tr>
+    </table>
+  </div>
+
+  <p>Both players defecting is the Nash Equilibrium — each player's best response given the other's choice — even though mutual cooperation gives a better outcome for both. This illustrates why individual rationality can lead to collectively suboptimal results.</p>
+
+  <h3>Nash Equilibrium</h3>
+  <div class="formula-box" style="font-size:1em">
+    A Nash Equilibrium is a strategy profile where no player can benefit by unilaterally changing their strategy, given the strategies of all other players.
+  </div>
+
+  <h3>Dominant Strategy</h3>
+  <p>A strategy that is best for a player regardless of what the other player does. In the Prisoner's Dilemma, "Defect" is a dominant strategy for both players.</p>
+
+  <h3>Mixed Strategy Nash Equilibrium</h3>
+  <p>When no pure strategy Nash Equilibrium exists, players randomize. Player 1 mixes to make Player 2 indifferent between their strategies, and vice versa.</p>
+
+  <h3>Coordination Games</h3>
+  <div style="overflow-x:auto">
+    <table class="game-matrix" style="min-width:240px">
+      <tr>
+        <th></th><th>Drive Right</th><th>Drive Left</th>
+      </tr>
+      <tr>
+        <td style="background:#1a237e;color:#fff">Drive Right</td>
+        <td class="dominant">(1, 1) &#9650;</td><td>(&minus;1, &minus;1)</td>
+      </tr>
+      <tr>
+        <td style="background:#1a237e;color:#fff">Drive Left</td>
+        <td>(&minus;1, &minus;1)</td><td class="dominant">(1, 1) &#9650;</td>
+      </tr>
+    </table>
+  </div>
+  <p>This coordination game has two pure Nash Equilibria. Social conventions (laws, norms) coordinate which equilibrium is played.</p>
+
+  <!-- ======================================================= -->
+  <h2>8. Multiplier Effect and Economic Mathematics</h2>
+
+  <h3>The Keynesian Multiplier</h3>
+  <div class="formula-box">
+    Multiplier = 1 / (1 &minus; MPC) = 1 / MPS
+  </div>
+  <p>Where MPC is the Marginal Propensity to Consume (fraction of additional income spent) and MPS = 1 &minus; MPC is the Marginal Propensity to Save.</p>
+
+  <div class="example-box">
+    <strong>Example:</strong> MPC = 0.8. A government injects $100 million into the economy.<br><br>
+    Multiplier = 1 / (1 &minus; 0.8) = 1 / 0.2 = 5<br>
+    Total change in GDP = 5 &times; $100M = <strong>$500 million</strong>
+  </div>
+
+  <h3>Present Value and Discounting</h3>
+  <div class="formula-box">
+    PV = FV / (1 + r)<sup>t</sup> &nbsp;&nbsp; or continuous: PV = FV &sdot; e<sup>&minus;rt</sup>
+  </div>
+  <p>The present value of a future payment discounts it by the interest rate r over t periods. A higher discount rate reduces PV — future cash flows are worth less when interest rates are high.</p>
+
+  <!-- ======================================================= -->
+  <h2>9. Interactive Profit Maximization Calculator</h2>
+
+  <div class="calc-box">
+    <h3>Profit Maximization Tool</h3>
+    <p style="font-size:.9em;color:#555;margin-bottom:16px">
+      Enter your inverse demand function P = a &minus; bq and cost function TC = FC + cq + dq&sup2;
+    </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div>
+        <label>Demand intercept (a): P = a &minus; bq</label>
+        <input type="number" id="demA" value="100" step="any">
+
+        <label>Demand slope (b):</label>
+        <input type="number" id="demB" value="2" step="any">
+
+        <label>Fixed Cost (FC):</label>
+        <input type="number" id="fixedCost" value="50" step="any">
+      </div>
+      <div>
+        <label>Linear VC coefficient (c): TC = FC + cq + dq&sup2;</label>
+        <input type="number" id="vcLinear" value="20" step="any">
+
+        <label>Quadratic VC coefficient (d):</label>
+        <input type="number" id="vcQuad" value="1" step="any">
+
+        <label>Evaluate at quantity q =</label>
+        <input type="number" id="evalQ" value="15" step="any">
+      </div>
+    </div>
+
+    <div>
+      <button onclick="calcProfit()">Maximize Profit</button>
+      <button onclick="calcAtQ()" class="secondary">Evaluate at q</button>
+      <button onclick="calcBreakEven()" class="secondary">Break-Even Points</button>
+    </div>
+
+    <div class="calc-result" id="profitOutput">Enter parameters and click a button.</div>
+
+    <div style="margin-top:14px">
+      <canvas id="profitCanvas" class="profit-chart" width="800" height="200"></canvas>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>10. Practice Problems</h2>
+
+  <div class="practice-list">
+
+    <div class="practice-item">
+      Demand: Q<sub>d</sub> = 60 &minus; 3P; Supply: Q<sub>s</sub> = 5P &minus; 20. Find the equilibrium price and quantity.
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          60 &minus; 3P = 5P &minus; 20<br>
+          80 = 8P &rArr; <strong>P* = 10</strong><br>
+          Q* = 60 &minus; 30 = <strong>Q* = 30</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Find the price elasticity of demand for Q = 200 &minus; 5P at P = 20.
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          dQ/dP = &minus;5; at P=20: Q = 200&minus;100 = 100<br>
+          E<sub>d</sub> = (&minus;5)(20/100) = <strong>&minus;1.0 (unit elastic)</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      TC = 500 + 4q + 0.5q&sup2;. Find MC, AC, and the output that minimizes average cost.
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          MC = dTC/dq = 4 + q<br>
+          AC = TC/q = 500/q + 4 + 0.5q<br>
+          Min AC when dAC/dq = 0: &minus;500/q&sup2; + 0.5 = 0 &rArr; q&sup2; = 1000 &rArr; <strong>q = &radic;1000 &asymp; 31.6</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      A monopolist faces P = 50 &minus; q and TC = 10q. Find profit-maximizing q, P, and profit.
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          TR = 50q &minus; q&sup2;; MR = 50 &minus; 2q<br>
+          MC = 10; MR = MC: 50 &minus; 2q = 10 &rArr; q* = 20<br>
+          P* = 50 &minus; 20 = 30<br>
+          &pi; = TR &minus; TC = 30&times;20 &minus; 10&times;20 = 600 &minus; 200 = <strong>&pi; = $400</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Demand: P = 80 &minus; Q; Supply: P = 20 + Q. Find CS and PS.
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Equilibrium: 80&minus;Q = 20+Q &rArr; Q*=30, P*=50<br>
+          CS = (1/2)(80&minus;50)(30) = (1/2)(30)(30) = <strong>450</strong><br>
+          PS = (1/2)(50&minus;20)(30) = (1/2)(30)(30) = <strong>450</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      MPC = 0.75. What is the multiplier? If government spending increases by $40 billion, what is the total impact on GDP?
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Multiplier = 1/(1&minus;0.75) = 1/0.25 = <strong>4</strong><br>
+          Total impact = 4 &times; $40B = <strong>$160 billion</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      In the Prisoner's Dilemma where (C,C)=(1,1), (C,D)=(10,0), (D,C)=(0,10), (D,D)=(5,5), what is the Nash Equilibrium?
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          For Prisoner A: if B Cooperates, Defect (0 &lt; 1); if B Defects, Defect (5 &lt; 10)<br>
+          "Defect" is dominant for A. By symmetry, same for B.<br>
+          <strong>Nash Equilibrium: (Defect, Defect) with payoff (5, 5)</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Find the present value of $10,000 received in 5 years at an interest rate of 8% per year.
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          PV = 10000 / (1 + 0.08)<sup>5</sup> = 10000 / 1.46933 = <strong>$6,806</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      A firm has TR = 80q &minus; 2q&sup2; and TC = q&sup3; &minus; 6q&sup2; + 40q. Find the profit-maximizing output.
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          MR = 80 &minus; 4q; MC = 3q&sup2; &minus; 12q + 40<br>
+          MR = MC: 80 &minus; 4q = 3q&sup2; &minus; 12q + 40<br>
+          3q&sup2; &minus; 8q &minus; 40 = 0<br>
+          q = (8 &plusmn; &radic;(64+480))/6 = (8 &plusmn; &radic;544)/6<br>
+          q = (8 + 23.32)/6 &asymp; <strong>q* &asymp; 5.22</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Maximize utility U = x&sup2;y subject to 4x + 2y = 40 using calculus (first-order conditions without Lagrange).
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          From constraint: y = (40 &minus; 4x)/2 = 20 &minus; 2x<br>
+          U = x&sup2;(20&minus;2x) = 20x&sup2; &minus; 2x&sup3;<br>
+          dU/dx = 40x &minus; 6x&sup2; = 2x(20&minus;3x) = 0<br>
+          x* = 20/3 &asymp; 6.67; y* = 20 &minus; 2(20/3) = 20/3 &asymp; 6.67<br>
+          <strong>Optimal: x* = y* = 20/3 &asymp; 6.67</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      If cross-price elasticity between coffee and tea is +0.8, what does this tell us?
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          A positive cross-price elasticity means the goods are <strong>substitutes</strong>. A 1% increase in the price of coffee leads to a 0.8% increase in the quantity demanded of tea — consumers switch from coffee to tea when coffee becomes more expensive.
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      TC = 100 + 10q; TR = 30q. Find the break-even quantity and profit at q = 20.
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Break-even: 30q = 100 + 10q &rArr; 20q = 100 &rArr; <strong>q = 5</strong><br>
+          At q=20: &pi; = 30(20) &minus; [100+10(20)] = 600 &minus; 300 = <strong>profit = $300</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      A government sets a price ceiling at P = 30 when equilibrium is P* = 50, Q* = 100. With Q<sub>d</sub>(30) = 140 and Q<sub>s</sub>(30) = 60, calculate the shortage.
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Shortage = Q<sub>d</sub> &minus; Q<sub>s</sub> = 140 &minus; 60 = <strong>80 units</strong><br>
+          The price ceiling prevents the market from clearing, creating excess demand.
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      In a duopoly with Cournot competition, each firm has TC = 10q. The inverse demand is P = 100 &minus; Q where Q = q<sub>1</sub> + q<sub>2</sub>. Find each firm's best response function.
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Firm 1: &pi;<sub>1</sub> = (100 &minus; q<sub>1</sub> &minus; q<sub>2</sub>)q<sub>1</sub> &minus; 10q<sub>1</sub><br>
+          d&pi;<sub>1</sub>/dq<sub>1</sub> = 100 &minus; 2q<sub>1</sub> &minus; q<sub>2</sub> &minus; 10 = 0<br>
+          <strong>BR<sub>1</sub>: q<sub>1</sub> = (90 &minus; q<sub>2</sub>) / 2</strong><br>
+          By symmetry: q<sub>2</sub> = (90 &minus; q<sub>1</sub>) / 2<br>
+          Solving: q<sub>1</sub>* = q<sub>2</sub>* = 30; P* = 40; &pi;<sub>1</sub>* = &pi;<sub>2</sub>* = $900
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Income elasticity for a good is &minus;0.5. What type of good is this and what happens to demand when income rises by 10%?
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          A negative income elasticity indicates an <strong>inferior good</strong>. As income rises, demand for this good falls.<br>
+          % change in Q = E<sub>Y</sub> &times; % change in Y = &minus;0.5 &times; 10% = <strong>&minus;5% (demand falls 5%)</strong>
+        </div>
+      </details>
+    </div>
+
+  </div><!-- end practice-list -->
+
+</div><!-- end container -->
+
+<script>
+  function getParams() {
+    return {
+      a: parseFloat(document.getElementById('demA').value) || 100,
+      b: parseFloat(document.getElementById('demB').value) || 2,
+      fc: parseFloat(document.getElementById('fixedCost').value) || 50,
+      c: parseFloat(document.getElementById('vcLinear').value) || 20,
+      d: parseFloat(document.getElementById('vcQuad').value) || 1
+    };
+  }
+
+  function calcProfit() {
+    let p = getParams();
+    // TR = (a - b*q)*q = a*q - b*q^2
+    // TC = fc + c*q + d*q^2
+    // pi = a*q - b*q^2 - fc - c*q - d*q^2 = (a-c)*q - (b+d)*q^2 - fc
+    // dpi/dq = (a-c) - 2*(b+d)*q = 0
+    // q* = (a-c) / (2*(b+d))
+    let qStar = (p.a - p.c) / (2 * (p.b + p.d));
+    if (qStar <= 0) {
+      document.getElementById('profitOutput').textContent = 'No positive profit-maximizing quantity exists with these parameters.';
+      return;
+    }
+    let pStar = p.a - p.b * qStar;
+    let TR = pStar * qStar;
+    let TC = p.fc + p.c * qStar + p.d * qStar * qStar;
+    let profit = TR - TC;
+    let MR_at_q = p.a - 2 * p.b * qStar;
+    let MC_at_q = p.c + 2 * p.d * qStar;
+    let d2pi = -2 * (p.b + p.d);
+    document.getElementById('profitOutput').textContent =
+      'Inverse Demand: P = ' + p.a + ' \u2212 ' + p.b + 'q\n' +
+      'TC = ' + p.fc + ' + ' + p.c + 'q + ' + p.d + 'q\u00b2\n\n' +
+      'MR = ' + p.a + ' \u2212 ' + (2*p.b) + 'q\n' +
+      'MC = ' + p.c + ' + ' + (2*p.d) + 'q\n\n' +
+      'Setting MR = MC:\n' +
+      'Profit-maximizing q* = ' + Math.round(qStar * 1000) / 1000 + '\n' +
+      'Price P* = ' + Math.round(pStar * 1000) / 1000 + '\n' +
+      'Total Revenue = ' + Math.round(TR * 100) / 100 + '\n' +
+      'Total Cost = ' + Math.round(TC * 100) / 100 + '\n' +
+      'Profit \u03c0* = ' + Math.round(profit * 100) / 100 + '\n\n' +
+      'SOC (d\u00b2\u03c0/dq\u00b2 = ' + d2pi + ') ' + (d2pi < 0 ? '< 0 \u2713 Confirmed maximum' : '> 0 \u2717 This is a minimum!');
+    drawProfitChart(p, qStar);
+  }
+
+  function calcAtQ() {
+    let p = getParams();
+    let q = parseFloat(document.getElementById('evalQ').value) || 15;
+    let price = p.a - p.b * q;
+    let TR = price * q;
+    let TC = p.fc + p.c * q + p.d * q * q;
+    let profit = TR - TC;
+    let MR = p.a - 2 * p.b * q;
+    let MC = p.c + 2 * p.d * q;
+    let AC = TC / q;
+    document.getElementById('profitOutput').textContent =
+      'At q = ' + q + ':\n' +
+      'Price P = ' + Math.round(price * 1000) / 1000 + '\n' +
+      'Total Revenue TR = ' + Math.round(TR * 100) / 100 + '\n' +
+      'Total Cost TC = ' + Math.round(TC * 100) / 100 + '\n' +
+      'Profit \u03c0 = ' + Math.round(profit * 100) / 100 + '\n' +
+      'Average Cost AC = ' + Math.round(AC * 1000) / 1000 + '\n' +
+      'Marginal Revenue MR = ' + Math.round(MR * 1000) / 1000 + '\n' +
+      'Marginal Cost MC = ' + Math.round(MC * 1000) / 1000 + '\n' +
+      (MR > MC ? '\u2192 MR > MC: Increase output for more profit' :
+       MR < MC ? '\u2192 MR < MC: Reduce output for more profit' :
+       '\u2192 MR = MC: You are at the profit maximum!');
+    drawProfitChart(p, null, q);
+  }
+
+  function calcBreakEven() {
+    let p = getParams();
+    // pi = 0: (a-c)q - (b+d)q^2 - fc = 0
+    // (b+d)q^2 - (a-c)q + fc = 0
+    let A = p.b + p.d;
+    let B = -(p.a - p.c);
+    let C = p.fc;
+    let disc = B * B - 4 * A * C;
+    let out = 'Break-Even Analysis\n(b+d)q\u00b2 - (a-c)q + fc = 0\n' + A + 'q\u00b2 + ' + B + 'q + ' + C + ' = 0\n\n';
+    if (disc < 0) {
+      out += 'Discriminant < 0: No real break-even points.\nThe firm always makes a loss with these parameters.';
+    } else if (disc === 0) {
+      let q = -B / (2 * A);
+      out += 'One break-even point: q = ' + Math.round(q * 1000) / 1000;
+    } else {
+      let q1 = (-B - Math.sqrt(disc)) / (2 * A);
+      let q2 = (-B + Math.sqrt(disc)) / (2 * A);
+      if (q1 > 0 && q2 > 0) {
+        out += 'Break-even at q = ' + Math.round(q1 * 1000) / 1000 + ' and q = ' + Math.round(q2 * 1000) / 1000 + '\n';
+        out += 'Firm is profitable for ' + Math.round(q1 * 100) / 100 + ' < q < ' + Math.round(q2 * 100) / 100;
+      } else if (q2 > 0) {
+        out += 'Break-even at q = ' + Math.round(q2 * 1000) / 1000 + '\nFirm is profitable above this quantity.';
+      } else {
+        out += 'No positive break-even point — firm always profitable or always at loss.';
+      }
+    }
+    document.getElementById('profitOutput').textContent = out;
+  }
+
+  function drawProfitChart(p, qStar, qEval) {
+    let canvas = document.getElementById('profitCanvas');
+    let ctx = canvas.getContext('2d');
+    let W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    let qMax = Math.max(qStar ? qStar * 2 : 40, qEval ? qEval * 1.5 : 40, 10);
+    let profits = [];
+    for (let i = 0; i <= 100; i++) {
+      let q = (qMax / 100) * i;
+      let price = p.a - p.b * q;
+      let TR = price * q;
+      let TC = p.fc + p.c * q + p.d * q * q;
+      profits.push(TR - TC);
+    }
+    let minP = Math.min(...profits);
+    let maxP = Math.max(...profits);
+    let range = maxP - minP || 1;
+    let pad = 30;
+
+    function toX(i) { return pad + (i / 100) * (W - 2 * pad); }
+    function toY(v) { return H - pad - ((v - minP) / range) * (H - 2 * pad); }
+
+    // Draw zero line
+    if (minP < 0 && maxP > 0) {
+      let zeroY = toY(0);
+      ctx.strokeStyle = '#aaa';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pad, zeroY);
+      ctx.lineTo(W - pad, zeroY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#aaa';
+      ctx.font = '11px sans-serif';
+      ctx.fillText('\u03c0=0', pad - 26, zeroY + 4);
+    }
+
+    // Draw profit curve
+    ctx.beginPath();
+    ctx.strokeStyle = '#1a237e';
+    ctx.lineWidth = 2.5;
+    for (let i = 0; i <= 100; i++) {
+      let x = toX(i);
+      let y = toY(profits[i]);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Mark qStar
+    if (qStar) {
+      let idx = Math.round((qStar / qMax) * 100);
+      if (idx >= 0 && idx <= 100) {
+        let x = toX(idx), y = toY(profits[idx]);
+        ctx.beginPath();
+        ctx.arc(x, y, 6, 0, 2 * Math.PI);
+        ctx.fillStyle = '#ff6f00';
+        ctx.fill();
+        ctx.fillStyle = '#ff6f00';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.fillText('q*=' + Math.round(qStar * 10) / 10, x + 8, y - 6);
+      }
+    }
+
+    // Mark qEval
+    if (qEval && qEval > 0 && qEval <= qMax) {
+      let idx = Math.round((qEval / qMax) * 100);
+      if (idx >= 0 && idx <= 100) {
+        let x = toX(idx), y = toY(profits[idx]);
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, 2 * Math.PI);
+        ctx.fillStyle = '#2e7d32';
+        ctx.fill();
+      }
+    }
+
+    // Labels
+    ctx.fillStyle = '#333';
+    ctx.font = '11px sans-serif';
+    ctx.fillText('0', pad - 8, H - pad + 12);
+    ctx.fillText('q=' + Math.round(qMax), W - pad - 20, H - pad + 12);
+    ctx.fillText('\u03c0(q)', 4, pad - 6);
+  }
+
+  // Auto-run on load
+  calcProfit();
+</script>
+
+</body>
+</html>

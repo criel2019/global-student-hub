@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matrices and Linear Algebra — Complete Student Guide | GlobalStudentHub</title>
+  <meta name="description" content="Comprehensive matrices and linear algebra guide: matrix operations, determinants, inverse matrices, Gaussian elimination, systems of equations, and eigenvalues with 15+ practice problems.">
+  <meta name="keywords" content="matrices, linear algebra, determinant, inverse matrix, Gaussian elimination, systems of equations, eigenvalues, matrix multiplication, row reduction">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/math/matrices.html">
+  <meta property="og:title" content="Matrices and Linear Algebra | GlobalStudentHub">
+  <meta property="og:description" content="Master matrices with complete operation rules, determinant methods, inverse calculation, and an interactive 3×3 calculator.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/math/matrices.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;color:#212121;line-height:1.8}
+    .container{max-width:940px;margin:0 auto;padding:28px 16px}
+    h1{color:#1a237e;font-size:2.1em;margin-bottom:8px}
+    h2{color:#1a237e;font-size:1.4em;margin:34px 0 12px;border-bottom:2px solid #1a237e;padding-bottom:6px}
+    h3{color:#ff6f00;font-size:1.1em;margin:18px 0 8px}
+    p{margin-bottom:12px}
+    .lead{font-size:1.07em;color:#555;margin-bottom:20px}
+    .formula-box{background:#e8eaf6;border:2px solid #1a237e;border-radius:8px;padding:16px 24px;text-align:center;font-size:1.15em;font-weight:700;margin:16px 0;color:#1a237e}
+    .example-box{background:#e8f5e9;border-left:4px solid #2e7d32;border-radius:0 6px 6px 0;padding:14px 18px;margin:14px 0}
+    .step-box{background:#f9f9f9;border-left:4px solid #1a237e;border-radius:0 6px 6px 0;padding:14px 18px;margin:10px 0}
+    .note{background:#fff3e0;border-left:4px solid #ff6f00;padding:12px 16px;margin:12px 0;border-radius:0 6px 6px 0}
+    .warn{background:#fce4ec;border-left:4px solid #c62828;padding:12px 16px;margin:12px 0;border-radius:0 6px 6px 0}
+    .breadcrumb{font-size:.88em;color:#777;margin-bottom:18px}
+    .breadcrumb a{color:#1a237e;text-decoration:none}
+    .breadcrumb a:hover{text-decoration:underline}
+    .section-intro{background:#e8eaf6;border-radius:8px;padding:14px 18px;margin-bottom:16px;font-size:.97em;color:#333}
+    table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94em}
+    th{background:#1a237e;color:#fff;padding:9px 12px;text-align:center}
+    td{padding:8px 12px;border-bottom:1px solid #ddd;text-align:center}
+    tr:nth-child(even){background:#f0f0f0}
+    .mat{display:inline-block;border-left:3px solid #1a237e;border-right:3px solid #1a237e;padding:4px 10px;margin:4px 2px;font-family:'Courier New',monospace}
+    .mat-grid{display:inline-grid;text-align:center;gap:6px 18px;padding:8px 12px;border-left:3px solid #1a237e;border-right:3px solid #1a237e;font-family:'Courier New',monospace;font-size:1em;line-height:1.5;margin:6px}
+    .mat-grid-2{grid-template-columns:auto auto}
+    .mat-grid-3{grid-template-columns:auto auto auto}
+    .mat-grid-4{grid-template-columns:auto auto auto auto}
+    .mat-display{display:flex;align-items:center;justify-content:center;margin:16px 0;flex-wrap:wrap;gap:12px;font-size:1.1em}
+    .calc-box{background:#fff;border:2px solid #1a237e;border-radius:10px;padding:24px;margin:24px 0;box-shadow:0 2px 8px rgba(26,35,126,.1)}
+    .calc-box h3{color:#1a237e;margin-bottom:14px;font-size:1.15em}
+    .mat-input-grid{display:inline-grid;grid-template-columns:repeat(3,60px);gap:6px;margin:8px 0}
+    .mat-input-grid input{width:60px;padding:6px;border:1px solid #aaa;border-radius:4px;font-size:.95em;text-align:center}
+    .calc-box button{background:#ff6f00;color:#fff;border:none;border-radius:6px;padding:11px 22px;font-size:.95em;cursor:pointer;margin:8px 4px 0 0;font-weight:600}
+    .calc-box button:hover{background:#e65100}
+    .calc-box button.secondary{background:#1a237e}
+    .calc-box button.secondary:hover{background:#0d1257}
+    .calc-box button.green{background:#2e7d32}
+    .calc-box button.green:hover{background:#1b5e20}
+    .calc-result{margin-top:16px;font-size:.97em;color:#1a237e;background:#e8eaf6;border-radius:6px;padding:14px;min-height:30px;white-space:pre-wrap;font-family:'Courier New',monospace}
+    .practice-list{counter-reset:practice}
+    .practice-item{counter-increment:practice;background:#fff;border-radius:8px;padding:14px 18px;margin:10px 0;border:1px solid #ddd}
+    .practice-item::before{content:"Q" counter(practice) ". ";font-weight:700;color:#1a237e}
+    .answer{background:#e8f5e9;border-left:3px solid #2e7d32;padding:10px 14px;margin-top:10px;border-radius:0 4px 4px 0;font-size:.93em}
+    details summary{cursor:pointer;color:#2e7d32;font-weight:600;margin-top:6px}
+    ul,ol{margin:8px 0 8px 24px}
+    li{margin-bottom:6px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+    @media(max-width:620px){.grid-2{grid-template-columns:1fr}}
+    .rule-card{background:#fff;border:1px solid #c5cae9;border-radius:8px;padding:16px;border-top:3px solid #1a237e}
+    .rule-card h4{color:#1a237e;margin-bottom:8px;font-size:1em}
+    .aug-matrix{display:inline-grid;gap:6px 14px;padding:8px 4px 8px 14px;border-left:3px solid #1a237e;font-family:'Courier New',monospace;font-size:1em;text-align:center}
+    .aug-sep{border-left:2px solid #555;padding-left:14px}
+    .mat-label{font-weight:700;color:#1a237e;margin-right:6px}
+    .ops-box{background:#e3f2fd;border-radius:6px;padding:12px 16px;margin:10px 0;font-family:'Courier New',monospace;font-size:.93em}
+    .highlight-cell{background:#fff59d;font-weight:700}
+    .pivot{color:#c62828;font-weight:700}
+    code{background:#f0f0f0;padding:1px 5px;border-radius:3px;font-size:.93em}
+  </style>
+</head>
+<body>
+
+<nav style="background:#1a237e;padding:12px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+  <a href="../index.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">&#127968; Home</a>
+  <a href="index.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">&#128208; Math Hub</a>
+  <a href="quadratic.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Quadratic</a>
+  <a href="trigonometry.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Trigonometry</a>
+  <a href="calculus.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Calculus</a>
+  <a href="matrices.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px;background:rgba(255,255,255,.18)">Matrices</a>
+  <a href="statistics.html" style="color:#fff;text-decoration:none;font-size:.88em;padding:4px 8px;border-radius:4px">Statistics</a>
+</nav>
+
+<div class="container">
+
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a> &rsaquo;
+    <a href="index.html">Math</a> &rsaquo;
+    Matrices &amp; Linear Algebra
+  </div>
+
+  <h1>Matrices &amp; Linear Algebra</h1>
+  <p class="lead">From matrix definitions and operations to Gaussian elimination, determinants, inverse matrices, and an introduction to eigenvalues — everything you need for linear algebra.</p>
+
+  <!-- ======================================================= -->
+  <h2>1. What Is a Matrix?</h2>
+
+  <div class="section-intro">
+    A <strong>matrix</strong> is a rectangular array of numbers arranged in rows and columns. Matrices are written with square brackets, and their size is described as m &times; n (m rows, n columns).
+  </div>
+
+  <div class="mat-display">
+    <div>
+      <div style="text-align:center;font-size:.85em;color:#555;margin-bottom:4px">2&times;3 matrix</div>
+      <div class="mat-grid mat-grid-3">
+        <span>1</span><span>2</span><span>3</span>
+        <span>4</span><span>5</span><span>6</span>
+      </div>
+    </div>
+    <div>
+      <div style="text-align:center;font-size:.85em;color:#555;margin-bottom:4px">3&times;3 matrix</div>
+      <div class="mat-grid mat-grid-3">
+        <span>a</span><span>b</span><span>c</span>
+        <span>d</span><span>e</span><span>f</span>
+        <span>g</span><span>h</span><span>i</span>
+      </div>
+    </div>
+    <div>
+      <div style="text-align:center;font-size:.85em;color:#555;margin-bottom:4px">Column vector</div>
+      <div class="mat-grid" style="grid-template-columns:auto">
+        <span>x</span>
+        <span>y</span>
+        <span>z</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Key Terminology</h3>
+  <table>
+    <tr><th>Term</th><th>Definition</th><th>Example</th></tr>
+    <tr><td>Element / Entry</td><td>A single number in the matrix</td><td>a<sub>ij</sub> = element in row i, col j</td></tr>
+    <tr><td>Square Matrix</td><td>Same number of rows and columns</td><td>3&times;3, 4&times;4</td></tr>
+    <tr><td>Row Vector</td><td>Matrix with one row</td><td>[1, 2, 3]</td></tr>
+    <tr><td>Column Vector</td><td>Matrix with one column</td><td>Single-column matrix</td></tr>
+    <tr><td>Zero Matrix</td><td>All entries are zero</td><td>O</td></tr>
+    <tr><td>Identity Matrix</td><td>1s on diagonal, 0s elsewhere</td><td>I<sub>n</sub></td></tr>
+    <tr><td>Diagonal Matrix</td><td>Non-zero only on main diagonal</td><td>diag(d<sub>1</sub>,...,d<sub>n</sub>)</td></tr>
+    <tr><td>Transpose</td><td>Rows become columns, columns become rows</td><td>A<sup>T</sup></td></tr>
+    <tr><td>Symmetric Matrix</td><td>A = A<sup>T</sup></td><td>a<sub>ij</sub> = a<sub>ji</sub></td></tr>
+  </table>
+
+  <h3>The Identity Matrix</h3>
+  <div class="mat-display">
+    <div>
+      <div style="text-align:center;font-size:.85em;color:#555;margin-bottom:4px">I<sub>2</sub></div>
+      <div class="mat-grid mat-grid-2">
+        <span>1</span><span>0</span>
+        <span>0</span><span>1</span>
+      </div>
+    </div>
+    <div>
+      <div style="text-align:center;font-size:.85em;color:#555;margin-bottom:4px">I<sub>3</sub></div>
+      <div class="mat-grid mat-grid-3">
+        <span>1</span><span>0</span><span>0</span>
+        <span>0</span><span>1</span><span>0</span>
+        <span>0</span><span>0</span><span>1</span>
+      </div>
+    </div>
+  </div>
+  <p>The identity matrix is the matrix equivalent of the number 1: for any matrix A, A &sdot; I = I &sdot; A = A.</p>
+
+  <!-- ======================================================= -->
+  <h2>2. Matrix Addition and Subtraction</h2>
+
+  <div class="section-intro">
+    Add or subtract matrices <strong>element by element</strong>. Matrices must have the same dimensions to be added or subtracted.
+  </div>
+
+  <div class="formula-box">
+    (A + B)<sub>ij</sub> = A<sub>ij</sub> + B<sub>ij</sub>
+  </div>
+
+  <div class="example-box">
+    <strong>Example:</strong><br>
+    <div class="mat-display" style="justify-content:flex-start;margin:10px 0">
+      <div class="mat-grid mat-grid-2"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+      <span style="font-size:1.4em">+</span>
+      <div class="mat-grid mat-grid-2"><span>5</span><span>6</span><span>7</span><span>8</span></div>
+      <span style="font-size:1.4em">=</span>
+      <div class="mat-grid mat-grid-2"><span>6</span><span>8</span><span>10</span><span>12</span></div>
+    </div>
+    Add corresponding entries: (1+5, 2+6, 3+7, 4+8) = (6, 8, 10, 12)
+  </div>
+
+  <h3>Scalar Multiplication</h3>
+  <p>Multiply every element of the matrix by the scalar k:</p>
+  <div class="formula-box">
+    (kA)<sub>ij</sub> = k &sdot; A<sub>ij</sub>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>3. Matrix Multiplication</h2>
+
+  <div class="section-intro">
+    To multiply A (m&times;n) by B (n&times;p), the <strong>inner dimensions must match</strong>. The result is an m&times;p matrix. The (i,j) entry of AB is the dot product of row i of A with column j of B.
+  </div>
+
+  <div class="formula-box">
+    (AB)<sub>ij</sub> = &sum;<sub>k=1</sub><sup>n</sup> A<sub>ik</sub> &sdot; B<sub>kj</sub>
+  </div>
+
+  <div class="example-box">
+    <strong>Example — 2&times;2 multiplication:</strong>
+    <div class="mat-display" style="justify-content:flex-start;margin:10px 0;font-size:.95em">
+      <div class="mat-grid mat-grid-2"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+      <span style="font-size:1.4em">&times;</span>
+      <div class="mat-grid mat-grid-2"><span>5</span><span>6</span><span>7</span><span>8</span></div>
+      <span style="font-size:1.4em">=</span>
+      <div class="mat-grid mat-grid-2"><span>19</span><span>22</span><span>43</span><span>50</span></div>
+    </div>
+    (1,1): 1&times;5 + 2&times;7 = 19 &nbsp;|&nbsp; (1,2): 1&times;6 + 2&times;8 = 22<br>
+    (2,1): 3&times;5 + 4&times;7 = 43 &nbsp;|&nbsp; (2,2): 3&times;6 + 4&times;8 = 50
+  </div>
+
+  <div class="warn">
+    <strong>Important:</strong> Matrix multiplication is NOT commutative. In general, AB &ne; BA. Always check dimensions before multiplying.
+  </div>
+
+  <h3>Properties of Matrix Multiplication</h3>
+  <table>
+    <tr><th>Property</th><th>Formula</th></tr>
+    <tr><td>Associativity</td><td>(AB)C = A(BC)</td></tr>
+    <tr><td>Distributivity</td><td>A(B+C) = AB + AC</td></tr>
+    <tr><td>Identity</td><td>AI = IA = A</td></tr>
+    <tr><td>Transpose product</td><td>(AB)<sup>T</sup> = B<sup>T</sup>A<sup>T</sup></td></tr>
+    <tr><td>NOT commutative</td><td>AB &ne; BA (in general)</td></tr>
+  </table>
+
+  <!-- ======================================================= -->
+  <h2>4. Determinants</h2>
+
+  <div class="section-intro">
+    The <strong>determinant</strong> is a scalar value computed from a square matrix. It tells us whether the matrix is invertible (det &ne; 0) and has geometric meaning as the scaling factor of the linear transformation.
+  </div>
+
+  <h3>2&times;2 Determinant</h3>
+  <div class="formula-box">
+    det(A) = |A| = ad &minus; bc &nbsp; for A =
+    <span style="display:inline-grid;grid-template-columns:auto auto;gap:4px 16px;padding:2px 8px;border-left:2px solid #1a237e;border-right:2px solid #1a237e;font-size:.9em;margin-left:8px">
+      <span>a</span><span>b</span><span>c</span><span>d</span>
+    </span>
+  </div>
+
+  <div class="example-box">
+    <strong>Example:</strong> Find det of
+    <span style="display:inline-grid;grid-template-columns:auto auto;gap:4px 14px;padding:2px 8px;border-left:2px solid #333;border-right:2px solid #333;font-family:monospace">
+      <span>3</span><span>2</span><span>1</span><span>4</span>
+    </span><br><br>
+    det = (3)(4) &minus; (2)(1) = 12 &minus; 2 = <strong>10</strong>
+  </div>
+
+  <h3>3&times;3 Determinant — Cofactor Expansion</h3>
+  <p>Expand along the first row:</p>
+  <div class="formula-box" style="font-size:1em">
+    det(A) = a(ei &minus; fh) &minus; b(di &minus; fg) + c(dh &minus; eg)
+  </div>
+
+  <div class="step-box">
+    <strong>For matrix:</strong>
+    <div class="mat-display" style="justify-content:flex-start">
+      <div class="mat-grid mat-grid-3">
+        <span>a</span><span>b</span><span>c</span>
+        <span>d</span><span>e</span><span>f</span>
+        <span>g</span><span>h</span><span>i</span>
+      </div>
+    </div>
+    Signs alternate: + &minus; + for first row expansion<br>
+    det = a&sdot;M<sub>11</sub> &minus; b&sdot;M<sub>12</sub> + c&sdot;M<sub>13</sub><br>
+    where M<sub>1j</sub> is the 2&times;2 minor (determinant of the submatrix when row 1 and col j are removed)
+  </div>
+
+  <div class="example-box">
+    <strong>Example:</strong> Compute the determinant of:
+    <div class="mat-display" style="justify-content:flex-start">
+      <div class="mat-grid mat-grid-3">
+        <span>2</span><span>1</span><span>3</span>
+        <span>0</span><span>4</span><span>1</span>
+        <span>5</span><span>2</span><span>0</span>
+      </div>
+    </div>
+    Expanding along row 1:<br>
+    = 2&sdot;det[4,1;2,0] &minus; 1&sdot;det[0,1;5,0] + 3&sdot;det[0,4;5,2]<br>
+    = 2(0&minus;2) &minus; 1(0&minus;5) + 3(0&minus;20)<br>
+    = 2(&minus;2) &minus; 1(&minus;5) + 3(&minus;20)<br>
+    = &minus;4 + 5 &minus; 60 = <strong>&minus;59</strong>
+  </div>
+
+  <h3>The Sarrus Rule (Shortcut for 3&times;3)</h3>
+  <p>Copy the first two columns to the right of the matrix. Sum the products of the three downward diagonals, then subtract the products of the three upward diagonals.</p>
+
+  <div class="note">
+    <strong>Properties of Determinants:</strong>
+    <ul style="margin-top:6px">
+      <li>det(AB) = det(A) &sdot; det(B)</li>
+      <li>det(A<sup>T</sup>) = det(A)</li>
+      <li>If any row (or column) is all zeros, det = 0</li>
+      <li>Swapping two rows changes the sign of det</li>
+      <li>Multiplying a row by k multiplies det by k</li>
+      <li>If two rows are identical, det = 0</li>
+    </ul>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>5. Inverse Matrix</h2>
+
+  <div class="section-intro">
+    The inverse of a square matrix A, written A<sup>&minus;1</sup>, satisfies A&thinsp;A<sup>&minus;1</sup> = A<sup>&minus;1</sup>&thinsp;A = I. A matrix is invertible if and only if det(A) &ne; 0.
+  </div>
+
+  <h3>2&times;2 Inverse Formula</h3>
+  <div class="formula-box">
+    If A =
+    <span style="display:inline-grid;grid-template-columns:auto auto;gap:4px 14px;padding:2px 8px;border-left:2px solid #1a237e;border-right:2px solid #1a237e;margin:0 6px;font-size:.85em">
+      <span>a</span><span>b</span><span>c</span><span>d</span>
+    </span>
+    then A<sup>&minus;1</sup> = (1/det(A)) &sdot;
+    <span style="display:inline-grid;grid-template-columns:auto auto;gap:4px 14px;padding:2px 8px;border-left:2px solid #1a237e;border-right:2px solid #1a237e;margin:0 6px;font-size:.85em">
+      <span>d</span><span>&minus;b</span><span>&minus;c</span><span>a</span>
+    </span>
+  </div>
+
+  <div class="example-box">
+    <strong>Example:</strong> Find the inverse of A =
+    <span style="display:inline-grid;grid-template-columns:auto auto;gap:4px 14px;padding:2px 8px;border-left:2px solid #333;border-right:2px solid #333;font-family:monospace;margin:0 6px">
+      <span>3</span><span>1</span><span>2</span><span>1</span>
+    </span><br><br>
+    det(A) = 3&times;1 &minus; 1&times;2 = 1<br>
+    A<sup>&minus;1</sup> = (1/1) &sdot;
+    <span style="display:inline-grid;grid-template-columns:auto auto;gap:4px 14px;padding:2px 8px;border-left:2px solid #333;border-right:2px solid #333;font-family:monospace;margin:0 6px">
+      <span>1</span><span>&minus;1</span><span>&minus;2</span><span>3</span>
+    </span>
+    =
+    <strong><span style="display:inline-grid;grid-template-columns:auto auto;gap:4px 14px;padding:2px 8px;border-left:2px solid #2e7d32;border-right:2px solid #2e7d32;font-family:monospace;margin:0 6px;color:#2e7d32">
+      <span>1</span><span>&minus;1</span><span>&minus;2</span><span>3</span>
+    </span></strong>
+  </div>
+
+  <h3>3&times;3 Inverse — Adjugate Method</h3>
+  <div class="step-box">
+    <strong>Steps to find A<sup>&minus;1</sup>:</strong>
+    <ol style="margin-top:8px">
+      <li>Compute det(A). If det = 0, no inverse exists.</li>
+      <li>Find the matrix of <em>cofactors</em> C<sub>ij</sub> = (&minus;1)<sup>i+j</sup> &sdot; M<sub>ij</sub></li>
+      <li>Transpose the cofactor matrix to get the <em>adjugate</em>: adj(A) = C<sup>T</sup></li>
+      <li>A<sup>&minus;1</sup> = (1/det(A)) &sdot; adj(A)</li>
+    </ol>
+  </div>
+
+  <div class="note">
+    In practice, the fastest method for larger matrices is the <strong>augmented matrix method</strong>: form [A | I] and row-reduce to [I | A<sup>&minus;1</sup>].
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>6. Systems of Linear Equations &amp; Matrices</h2>
+
+  <div class="section-intro">
+    Any system of linear equations can be written as a matrix equation <strong>Ax = b</strong>, where A is the coefficient matrix, x is the variable vector, and b is the right-hand side vector.
+  </div>
+
+  <div class="example-box">
+    <strong>System:</strong><br>
+    2x + 3y = 8<br>
+    5x &minus; y = 3<br><br>
+    <strong>Matrix form Ax = b:</strong>
+    <div class="mat-display" style="justify-content:flex-start;margin-top:8px">
+      <div class="mat-grid mat-grid-2"><span>2</span><span>3</span><span>5</span><span>&minus;1</span></div>
+      <div class="mat-grid" style="grid-template-columns:auto"><span>x</span><span>y</span></div>
+      <span style="font-size:1.2em">=</span>
+      <div class="mat-grid" style="grid-template-columns:auto"><span>8</span><span>3</span></div>
+    </div>
+  </div>
+
+  <h3>Solution Methods</h3>
+  <table>
+    <tr><th>Method</th><th>Best For</th><th>Notes</th></tr>
+    <tr><td>Cramer's Rule</td><td>Small systems (2x2, 3x3)</td><td>Uses determinants; slow for large systems</td></tr>
+    <tr><td>Gaussian Elimination</td><td>Any size system</td><td>Systematic and reliable</td></tr>
+    <tr><td>Gauss-Jordan</td><td>Finding inverse or solving systems</td><td>Reduces to RREF</td></tr>
+    <tr><td>Matrix Inverse: x = A<sup>&minus;1</sup>b</td><td>When A<sup>&minus;1</sup> is already known</td><td>Only if det &ne; 0</td></tr>
+  </table>
+
+  <!-- ======================================================= -->
+  <h2>7. Gaussian Elimination</h2>
+
+  <div class="section-intro">
+    Gaussian elimination uses three elementary row operations to reduce a system to <strong>row echelon form (REF)</strong> or <strong>reduced row echelon form (RREF)</strong>, then solves by back-substitution.
+  </div>
+
+  <div class="step-box">
+    <strong>Elementary Row Operations:</strong>
+    <ol style="margin-top:8px">
+      <li><strong>R<sub>i</sub> &harr; R<sub>j</sub></strong> — Swap two rows</li>
+      <li><strong>k &sdot; R<sub>i</sub></strong> — Multiply a row by a non-zero constant</li>
+      <li><strong>R<sub>i</sub> + k &sdot; R<sub>j</sub> &rarr; R<sub>i</sub></strong> — Add a multiple of one row to another</li>
+    </ol>
+  </div>
+
+  <div class="example-box">
+    <strong>Example — Solve:</strong> x + 2y + z = 4; &nbsp; 2x + y + z = 6; &nbsp; x &minus; y + 2z = 3<br><br>
+    <strong>Augmented matrix [A|b]:</strong>
+    <div class="mat-display" style="justify-content:flex-start;margin:10px 0">
+      <div class="mat-grid mat-grid-4" style="grid-template-columns:auto auto auto 2px auto;border-left:3px solid #1a237e;padding:8px 0 8px 10px">
+        <span>1</span><span>2</span><span>1</span><span style="border-left:2px solid #555;padding:0 0 0 10px"></span><span>4</span>
+        <span>2</span><span>1</span><span>1</span><span></span><span>6</span>
+        <span>1</span><span>&minus;1</span><span>2</span><span></span><span>3</span>
+      </div>
+    </div>
+    R<sub>2</sub> &rarr; R<sub>2</sub> &minus; 2R<sub>1</sub>: [0, &minus;3, &minus;1 | &minus;2]<br>
+    R<sub>3</sub> &rarr; R<sub>3</sub> &minus; R<sub>1</sub>: [0, &minus;3, 1 | &minus;1]<br>
+    R<sub>3</sub> &rarr; R<sub>3</sub> &minus; R<sub>2</sub>: [0, 0, 2 | 1]<br><br>
+    Back-substitution:<br>
+    2z = 1 &rArr; z = 1/2<br>
+    &minus;3y &minus; 1/2 = &minus;2 &rArr; y = 1/2<br>
+    x + 1 + 1/2 = 4 &rArr; x = 5/2<br>
+    <strong>Solution: x = 5/2, y = 1/2, z = 1/2</strong>
+  </div>
+
+  <h3>Types of Solutions</h3>
+  <table>
+    <tr><th>Situation</th><th>Number of Solutions</th><th>Geometric Meaning</th></tr>
+    <tr><td>Consistent, unique</td><td>Exactly one</td><td>Lines/planes meet at a point</td></tr>
+    <tr><td>Consistent, dependent</td><td>Infinitely many</td><td>Lines/planes coincide or intersect in a line</td></tr>
+    <tr><td>Inconsistent</td><td>None</td><td>Parallel lines; no meeting point</td></tr>
+  </table>
+
+  <!-- ======================================================= -->
+  <h2>8. Rank and the Rank-Nullity Theorem</h2>
+
+  <p>The <strong>rank</strong> of a matrix is the number of linearly independent rows (or columns), equal to the number of non-zero rows in its RREF. The <strong>nullity</strong> is the number of free variables.</p>
+
+  <div class="formula-box">
+    rank(A) + nullity(A) = n &nbsp; (number of columns)
+  </div>
+
+  <div class="note">
+    A system Ax = b has:
+    <ul style="margin-top:6px">
+      <li>A unique solution if rank(A) = rank([A|b]) = n</li>
+      <li>Infinitely many solutions if rank(A) = rank([A|b]) &lt; n</li>
+      <li>No solution if rank(A) &lt; rank([A|b])</li>
+    </ul>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>9. Eigenvalues and Eigenvectors</h2>
+
+  <div class="section-intro">
+    Eigenvalues and eigenvectors reveal the intrinsic properties of a matrix's transformation — the directions that are only scaled (not rotated) by the transformation.
+  </div>
+
+  <div class="formula-box">
+    Av = &lambda;v &nbsp; where &lambda; is an eigenvalue and v &ne; 0 is the corresponding eigenvector
+  </div>
+
+  <div class="step-box">
+    <strong>Steps to find eigenvalues:</strong>
+    <ol style="margin-top:8px">
+      <li>Form the <em>characteristic equation</em>: det(A &minus; &lambda;I) = 0</li>
+      <li>Solve this polynomial in &lambda; to find the eigenvalues</li>
+      <li>For each &lambda;, solve (A &minus; &lambda;I)v = 0 to find eigenvectors</li>
+    </ol>
+  </div>
+
+  <div class="example-box">
+    <strong>Example:</strong> Find eigenvalues of A =
+    <span style="display:inline-grid;grid-template-columns:auto auto;gap:4px 14px;padding:2px 8px;border-left:2px solid #333;border-right:2px solid #333;font-family:monospace;margin:0 6px">
+      <span>4</span><span>1</span><span>2</span><span>3</span>
+    </span><br><br>
+    det(A &minus; &lambda;I) = det
+    <span style="display:inline-grid;grid-template-columns:auto auto;gap:4px 14px;padding:2px 8px;border-left:2px solid #333;border-right:2px solid #333;font-family:monospace;margin:0 4px">
+      <span>4&minus;&lambda;</span><span>1</span><span>2</span><span>3&minus;&lambda;</span>
+    </span>
+    = 0<br><br>
+    (4&minus;&lambda;)(3&minus;&lambda;) &minus; 2 = 0<br>
+    &lambda;&sup2; &minus; 7&lambda; + 12 &minus; 2 = 0<br>
+    &lambda;&sup2; &minus; 7&lambda; + 10 = 0<br>
+    (&lambda; &minus; 5)(&lambda; &minus; 2) = 0<br>
+    <strong>&lambda;<sub>1</sub> = 5, &lambda;<sub>2</sub> = 2</strong>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>10. Interactive 3&times;3 Matrix Calculator</h2>
+
+  <div class="calc-box">
+    <h3>Matrix A</h3>
+    <div id="matA" class="mat-input-grid">
+      <input type="number" id="a11" value="2"><input type="number" id="a12" value="1"><input type="number" id="a13" value="3">
+      <input type="number" id="a21" value="0"><input type="number" id="a22" value="4"><input type="number" id="a23" value="1">
+      <input type="number" id="a31" value="5"><input type="number" id="a32" value="2"><input type="number" id="a33" value="0">
+    </div>
+
+    <h3 style="margin-top:18px">Matrix B (for multiplication)</h3>
+    <div id="matB" class="mat-input-grid">
+      <input type="number" id="b11" value="1"><input type="number" id="b12" value="0"><input type="number" id="b13" value="2">
+      <input type="number" id="b21" value="3"><input type="number" id="b22" value="1"><input type="number" id="b23" value="0">
+      <input type="number" id="b31" value="0"><input type="number" id="b32" value="2"><input type="number" id="b33" value="1">
+    </div>
+
+    <div>
+      <button onclick="calcDet()">det(A)</button>
+      <button onclick="calcInverse()" class="secondary">A&sup1; Inverse</button>
+      <button onclick="calcMultiply()" class="green">A &times; B</button>
+      <button onclick="calcTranspose()" class="secondary">A<sup>T</sup> Transpose</button>
+    </div>
+
+    <div class="calc-result" id="matCalcOutput">Enter values above and click an operation.</div>
+  </div>
+
+  <!-- ======================================================= -->
+  <h2>11. Practice Problems</h2>
+
+  <div class="practice-list">
+
+    <div class="practice-item">
+      Find det of A = [[5, 2], [3, 4]]
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          det = (5)(4) &minus; (2)(3) = 20 &minus; 6 = <strong>14</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Multiply: [[1,2],[3,4]] &times; [[0,1],[1,0]]
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          (1,1): 1&times;0 + 2&times;1 = 2<br>
+          (1,2): 1&times;1 + 2&times;0 = 1<br>
+          (2,1): 3&times;0 + 4&times;1 = 4<br>
+          (2,2): 3&times;1 + 4&times;0 = 3<br>
+          <strong>Result: [[2, 1], [4, 3]]</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Find the inverse of A = [[2, 5], [1, 3]]
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          det(A) = 6 &minus; 5 = 1<br>
+          A<sup>&minus;1</sup> = (1/1) [[3, &minus;5], [&minus;1, 2]] = <strong>[[3, &minus;5], [&minus;1, 2]]</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Is A = [[1,2],[2,4]] invertible? Explain.
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          det(A) = (1)(4) &minus; (2)(2) = 4 &minus; 4 = 0<br>
+          <strong>No, A is not invertible</strong> because det(A) = 0. The matrix is singular.
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Solve using matrices: 2x + y = 5, x + 3y = 10
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          A = [[2,1],[1,3]], b = [5,10]<br>
+          det(A) = 6 &minus; 1 = 5<br>
+          A<sup>&minus;1</sup> = (1/5)[[3,&minus;1],[&minus;1,2]]<br>
+          x = (1/5)(3&times;5 &minus; 1&times;10) = (1/5)(5) = 1<br>
+          y = (1/5)(&minus;1&times;5 + 2&times;10) = (1/5)(15) = 3<br>
+          <strong>Solution: x = 1, y = 3</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Find the transpose of [[1,4,7],[2,5,8],[3,6,9]]
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Rows become columns:<br>
+          <strong>[[1,2,3],[4,5,6],[7,8,9]]</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Compute the 3&times;3 determinant of [[1,0,2],[3,1,4],[0,2,1]]
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Expand along row 1:<br>
+          = 1&sdot;det[[1,4],[2,1]] &minus; 0 + 2&sdot;det[[3,1],[0,2]]<br>
+          = 1(1&minus;8) &minus; 0 + 2(6&minus;0)<br>
+          = &minus;7 + 12 = <strong>5</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Find the eigenvalues of A = [[3,1],[0,2]]
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          det(A &minus; &lambda;I) = (3&minus;&lambda;)(2&minus;&lambda;) &minus; 0 = 0<br>
+          (&lambda;&minus;3)(&lambda;&minus;2) = 0<br>
+          <strong>&lambda; = 3 and &lambda; = 2</strong> (upper triangular — eigenvalues are diagonal entries)
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Use Gaussian elimination to solve: x + y = 3; 2x + 3y = 8
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          [1,1|3; 2,3|8]<br>
+          R<sub>2</sub> &rarr; R<sub>2</sub> &minus; 2R<sub>1</sub>: [1,1|3; 0,1|2]<br>
+          Back-sub: y = 2, x = 3 &minus; 2 = 1<br>
+          <strong>Solution: x = 1, y = 2</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Verify that [[1,2],[3,4]] &times; [[&minus;2,1],[3/2,&minus;1/2]] = I
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          (1,1): 1(&minus;2) + 2(3/2) = &minus;2+3 = 1 ✓<br>
+          (1,2): 1(1) + 2(&minus;1/2) = 1&minus;1 = 0 ✓<br>
+          (2,1): 3(&minus;2) + 4(3/2) = &minus;6+6 = 0 ✓<br>
+          (2,2): 3(1) + 4(&minus;1/2) = 3&minus;2 = 1 ✓<br>
+          <strong>Verified — product equals I</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Determine if the system has no solution, one solution, or infinitely many: x + y = 2; 2x + 2y = 5
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Row 2 is 2&times; row 1 in coefficient matrix, but 5 &ne; 2&times;2=4<br>
+          After elimination: [0, 0 | 1] — contradiction<br>
+          <strong>No solution (inconsistent system)</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Find the eigenvector for &lambda; = 5 of A = [[4,1],[2,3]]
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          (A &minus; 5I)v = 0: [&minus;1,1;2,&minus;2]v = 0<br>
+          Row 1: &minus;v<sub>1</sub> + v<sub>2</sub> = 0 &rArr; v<sub>1</sub> = v<sub>2</sub><br>
+          <strong>Eigenvector: v = [1, 1] (or any scalar multiple)</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      Compute [[1,2,3],[4,5,6]] + [[7,8,9],[1,2,3]]
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Add element by element (2&times;3 + 2&times;3 = 2&times;3):<br>
+          Row 1: [1+7, 2+8, 3+9] = [8, 10, 12]<br>
+          Row 2: [4+1, 5+2, 6+3] = [5, 7, 9]<br>
+          <strong>Result: [[8,10,12],[5,7,9]]</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      What is 3A if A = [[1,&minus;2],[0,4]]?
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          Multiply each entry by 3:<br>
+          <strong>3A = [[3, &minus;6], [0, 12]]</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="practice-item">
+      What does it mean geometrically if det(A) = 0 for a 2&times;2 matrix?
+      <details><summary>Show Solution</summary>
+        <div class="answer">
+          A zero determinant means the <strong>column vectors of A are linearly dependent</strong> (they lie on the same line through the origin). The transformation collapses 2D space onto a lower-dimensional subspace (a line or point) — no inverse exists because information is lost.
+        </div>
+      </details>
+    </div>
+
+  </div><!-- end practice-list -->
+
+</div><!-- end container -->
+
+<script>
+  function getA() {
+    return [
+      [parseFloat(document.getElementById('a11').value)||0, parseFloat(document.getElementById('a12').value)||0, parseFloat(document.getElementById('a13').value)||0],
+      [parseFloat(document.getElementById('a21').value)||0, parseFloat(document.getElementById('a22').value)||0, parseFloat(document.getElementById('a23').value)||0],
+      [parseFloat(document.getElementById('a31').value)||0, parseFloat(document.getElementById('a32').value)||0, parseFloat(document.getElementById('a33').value)||0]
+    ];
+  }
+  function getB() {
+    return [
+      [parseFloat(document.getElementById('b11').value)||0, parseFloat(document.getElementById('b12').value)||0, parseFloat(document.getElementById('b13').value)||0],
+      [parseFloat(document.getElementById('b21').value)||0, parseFloat(document.getElementById('b22').value)||0, parseFloat(document.getElementById('b23').value)||0],
+      [parseFloat(document.getElementById('b31').value)||0, parseFloat(document.getElementById('b32').value)||0, parseFloat(document.getElementById('b33').value)||0]
+    ];
+  }
+  function det3(m) {
+    return m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])
+          -m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])
+          +m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+  }
+  function formatNum(n) {
+    let r = Math.round(n * 100000) / 100000;
+    return r;
+  }
+  function matToStr(m) {
+    return m.map(row => '[ ' + row.map(formatNum).join(',  ') + ' ]').join('\n');
+  }
+  function calcDet() {
+    let A = getA();
+    let d = det3(A);
+    document.getElementById('matCalcOutput').textContent =
+      'Matrix A:\n' + matToStr(A) + '\n\ndet(A) = ' + formatNum(d) +
+      (d === 0 ? '\n\u26a0 det = 0 \u2192 matrix is singular (not invertible)' : '\n\u2713 Invertible (det \u2260 0)');
+  }
+  function calcInverse() {
+    let A = getA();
+    let d = det3(A);
+    if (d === 0) {
+      document.getElementById('matCalcOutput').textContent = 'det(A) = 0\nThis matrix is singular — no inverse exists.';
+      return;
+    }
+    // Cofactor matrix
+    let C = [];
+    for (let i = 0; i < 3; i++) {
+      C[i] = [];
+      for (let j = 0; j < 3; j++) {
+        let minor = [];
+        for (let r = 0; r < 3; r++) {
+          if (r === i) continue;
+          let mrow = [];
+          for (let c = 0; c < 3; c++) {
+            if (c === j) continue;
+            mrow.push(A[r][c]);
+          }
+          minor.push(mrow);
+        }
+        let sign = Math.pow(-1, i+j);
+        C[i][j] = sign * (minor[0][0]*minor[1][1] - minor[0][1]*minor[1][0]);
+      }
+    }
+    // Adjugate = transpose of cofactor matrix
+    let adj = [[C[0][0],C[1][0],C[2][0]],[C[0][1],C[1][1],C[2][1]],[C[0][2],C[1][2],C[2][2]]];
+    let inv = adj.map(row => row.map(v => v / d));
+    document.getElementById('matCalcOutput').textContent =
+      'Matrix A:\n' + matToStr(A) + '\n\ndet(A) = ' + formatNum(d) +
+      '\n\nA\u207b\u00b9 =\n' + matToStr(inv);
+  }
+  function calcMultiply() {
+    let A = getA(), B = getB();
+    let C = [[0,0,0],[0,0,0],[0,0,0]];
+    for (let i = 0; i < 3; i++)
+      for (let j = 0; j < 3; j++)
+        for (let k = 0; k < 3; k++)
+          C[i][j] += A[i][k] * B[k][j];
+    document.getElementById('matCalcOutput').textContent =
+      'A =\n' + matToStr(A) + '\n\nB =\n' + matToStr(B) + '\n\nA \u00d7 B =\n' + matToStr(C);
+  }
+  function calcTranspose() {
+    let A = getA();
+    let T = [[A[0][0],A[1][0],A[2][0]],[A[0][1],A[1][1],A[2][1]],[A[0][2],A[1][2],A[2][2]]];
+    document.getElementById('matCalcOutput').textContent =
+      'Matrix A:\n' + matToStr(A) + '\n\nA\u1d40 (Transpose) =\n' + matToStr(T);
+  }
+</script>
+
+</body>
+</html>

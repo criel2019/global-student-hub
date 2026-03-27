@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chemistry Complete Reference Guide — Atoms, Bonding, Reactions, Organic | GlobalStudentHub</title>
+  <meta name="description" content="Complete chemistry study guide covering atomic structure, periodic table trends, chemical bonding, reactions, stoichiometry, acid-base chemistry, gas laws, thermodynamics, and organic chemistry with 25+ practice problems.">
+  <meta name="keywords" content="chemistry study guide, atomic structure, periodic table, chemical bonding, stoichiometry, molar mass, acid base, gas laws, organic chemistry, balancing equations">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/chemistry.html">
+  <meta property="og:title" content="Chemistry Complete Reference Guide | GlobalStudentHub">
+  <meta property="og:description" content="Comprehensive chemistry reference: atomic structure, periodic trends, bonding, reactions, stoichiometry, acids/bases, gas laws, thermodynamics, and organic chemistry.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/chemistry.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #e8f5e9; color: #1a1a1a; line-height: 1.75; }
+    nav { background: #1b5e20; padding: 12px 24px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    nav .sep { color: rgba(255,255,255,0.45); }
+    .hero { background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 55%, #388e3c 100%); color: #fff; padding: 52px 24px 44px; text-align: center; }
+    .hero h1 { font-size: 2.3em; font-weight: 800; margin-bottom: 14px; }
+    .hero p { font-size: 1.08em; opacity: .9; max-width: 740px; margin: 0 auto 18px; }
+    .hero .tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .tag { display: inline-block; background: rgba(255,255,255,0.18); color: #fff; border-radius: 20px; padding: 3px 13px; font-size: .8em; font-weight: 600; }
+    .container { max-width: 980px; margin: 0 auto; padding: 36px 20px 70px; }
+    h2 { color: #1b5e20; font-size: 1.55em; margin: 44px 0 14px; border-left: 5px solid #ff6f00; padding-left: 13px; }
+    h3 { color: #2e7d32; font-size: 1.15em; margin: 24px 0 10px; }
+    h4 { color: #388e3c; font-size: 1em; margin: 18px 0 8px; font-weight: 700; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 24px; }
+    li { margin-bottom: 7px; }
+    .card { background: #fff; border-radius: 10px; padding: 22px 26px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #1b5e20; }
+    .card-orange { border-top-color: #ff6f00; }
+    .card-blue { border-top-color: #1565c0; }
+    .card-red { border-top-color: #c62828; }
+    .card-purple { border-top-color: #6a1b9a; }
+    .card-teal { border-top-color: #00796b; }
+    .formula-box { background: #e8f5e9; border: 2px solid #81c784; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-family: 'Courier New', monospace; font-size: 1.08em; font-weight: 600; color: #1b5e20; }
+    .formula-inline { background: #e8f5e9; border: 1.5px solid #81c784; border-radius: 6px; padding: 3px 10px; font-family: 'Courier New', monospace; font-size: .95em; font-weight: 600; color: #1b5e20; display: inline-block; }
+    .worked { background: #fff8e1; border-left: 5px solid #ff6f00; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 14px 0; }
+    .worked strong { color: #e65100; }
+    .worked .step { margin: 8px 0; padding: 6px 0; border-bottom: 1px solid #ffe082; }
+    .worked .step:last-child { border-bottom: none; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .92em; }
+    th { background: #1b5e20; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #c8e6c9; vertical-align: top; }
+    tr:nth-child(even) td { background: #f1f8f2; }
+    .highlight { background: #fff9c4; border-left: 4px solid #ff6f00; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .info-box { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 18px 0; }
+    @media(max-width:640px){ .two-col, .three-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.6em; } }
+    .practice-q { background: #fff; border-radius: 8px; padding: 16px 20px; margin: 12px 0; border-left: 4px solid #1b5e20; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+    .practice-q .q { font-weight: 700; color: #1b5e20; margin-bottom: 8px; }
+    .practice-q .ans { background: #e8f5e9; border-radius: 6px; padding: 10px 14px; margin-top: 10px; font-size: .93em; }
+    .section-divider { background: linear-gradient(90deg, #1b5e20, #388e3c); height: 4px; border-radius: 2px; margin: 44px 0 0; }
+    .tool-box { background: #1b5e20; color: #fff; border-radius: 12px; padding: 28px 32px; margin: 28px 0; }
+    .tool-box h3 { color: #a5d6a7; margin-top: 0; font-size: 1.2em; }
+    .tool-box input, .tool-box select { background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.3); color: #fff; padding: 10px 14px; border-radius: 6px; font-size: 1em; width: 100%; margin-bottom: 12px; }
+    .tool-box input::placeholder { color: rgba(255,255,255,0.55); }
+    .tool-box button { background: #ff6f00; color: #fff; border: none; padding: 11px 28px; border-radius: 6px; font-size: 1em; font-weight: 700; cursor: pointer; margin-right: 10px; }
+    .tool-box button:hover { background: #e65100; }
+    .tool-result { background: rgba(255,255,255,0.12); border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-family: 'Courier New', monospace; min-height: 52px; font-size: 1.05em; }
+    .orbital-diagram { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+    .orbital { border: 2px solid #1b5e20; border-radius: 6px; padding: 8px 14px; text-align: center; font-size: .88em; font-weight: 600; background: #f1f8f2; }
+    .orbital.filled { background: #1b5e20; color: #fff; }
+    .orbital.half { background: #a5d6a7; }
+    .bond-card { background: #fff; border-radius: 8px; padding: 16px 20px; border: 2px solid #c8e6c9; }
+    .bond-card h4 { margin-top: 0; color: #1b5e20; }
+    .pg-number { background: #1b5e20; color: #fff; border-radius: 50%; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: .85em; margin-right: 8px; flex-shrink: 0; }
+    .q-row { display: flex; align-items: flex-start; margin-bottom: 6px; }
+    .summary-box { background: #1b5e20; color: #fff; border-radius: 10px; padding: 24px 30px; margin: 28px 0; }
+    .summary-box h3 { color: #a5d6a7; margin-top: 14px; margin-bottom: 8px; font-size: 1em; }
+    .summary-box .f { font-family: 'Courier New', monospace; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: .95em; }
+    .summary-box .f:last-child { border-bottom: none; }
+    .toc { background: #fff; border-radius: 10px; padding: 22px 28px; margin: 24px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); columns: 2; }
+    .toc a { color: #1b5e20; text-decoration: none; display: block; padding: 3px 0; font-size: .93em; }
+    .toc a:hover { color: #ff6f00; }
+    @media(max-width:580px){ .toc { columns: 1; } }
+    .ele-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px,1fr)); gap: 10px; margin: 16px 0; }
+    .ele-card { background: #fff; border-radius: 8px; padding: 12px 10px; text-align: center; border: 2px solid #c8e6c9; font-size: .85em; }
+    .ele-card .sym { font-size: 1.5em; font-weight: 800; color: #1b5e20; }
+    .ele-card .num { color: #888; font-size: .8em; }
+    .reaction-type { background: #fff; border-radius: 8px; padding: 14px 18px; border-left: 4px solid #ff6f00; margin: 10px 0; }
+    .reaction-type h4 { margin-top: 0; color: #e65100; }
+    .eq-box { background: #1a1a1a; color: #a5d6a7; border-radius: 8px; padding: 12px 18px; font-family: 'Courier New', monospace; margin: 8px 0; font-size: 1em; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <span class="sep">›</span>
+  <a href="index.html">Science</a>
+  <span class="sep">›</span>
+  <a href="chemistry.html">Chemistry</a>
+</nav>
+
+<div class="hero">
+  <h1>Chemistry — Complete Reference Guide</h1>
+  <p>Master atomic structure, periodic trends, chemical bonding, reactions, stoichiometry, acid-base chemistry, gas laws, thermodynamics, and organic chemistry with worked examples and interactive tools.</p>
+  <div class="tags">
+    <span class="tag">Atomic Structure</span>
+    <span class="tag">Periodic Table</span>
+    <span class="tag">Chemical Bonding</span>
+    <span class="tag">Stoichiometry</span>
+    <span class="tag">Acid-Base</span>
+    <span class="tag">Gas Laws</span>
+    <span class="tag">Thermodynamics</span>
+    <span class="tag">Organic Chemistry</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <strong>Table of Contents</strong>
+    <div class="toc">
+      <a href="#atomic-structure">1. Atomic Structure</a>
+      <a href="#periodic-table">2. Periodic Table Trends</a>
+      <a href="#bonding">3. Chemical Bonding</a>
+      <a href="#reactions">4. Types of Reactions</a>
+      <a href="#balancing">5. Balancing Equations (10 examples)</a>
+      <a href="#mole">6. Mole Concept &amp; Molar Mass</a>
+      <a href="#stoichiometry">7. Stoichiometry</a>
+      <a href="#acid-base">8. Acid-Base Chemistry</a>
+      <a href="#gas-laws">9. Gas Laws</a>
+      <a href="#thermodynamics">10. Thermodynamics</a>
+      <a href="#organic">11. Organic Chemistry Basics</a>
+      <a href="#tool">Molar Mass Calculator</a>
+      <a href="#practice">25+ Practice Problems</a>
+    </div>
+  </div>
+
+  <!-- ======================== SECTION 1 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="atomic-structure">1. Atomic Structure</h2>
+
+  <p>All matter is composed of atoms. An atom has a dense, positively charged <strong>nucleus</strong> surrounded by a cloud of negatively charged <strong>electrons</strong>.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3 style="margin-top:0">Subatomic Particles</h3>
+      <table>
+        <tr><th>Particle</th><th>Symbol</th><th>Charge</th><th>Mass (amu)</th><th>Location</th></tr>
+        <tr><td>Proton</td><td>p⁺</td><td>+1</td><td>1.0073</td><td>Nucleus</td></tr>
+        <tr><td>Neutron</td><td>n⁰</td><td>0</td><td>1.0087</td><td>Nucleus</td></tr>
+        <tr><td>Electron</td><td>e⁻</td><td>−1</td><td>0.000549</td><td>Electron cloud</td></tr>
+      </table>
+    </div>
+    <div class="card card-blue">
+      <h3 style="margin-top:0">Key Definitions</h3>
+      <ul>
+        <li><strong>Atomic number (Z)</strong>: number of protons; defines the element</li>
+        <li><strong>Mass number (A)</strong>: protons + neutrons</li>
+        <li><strong>Neutrons</strong>: A − Z</li>
+        <li><strong>Isotopes</strong>: same Z, different A (e.g. ¹²C vs ¹⁴C)</li>
+        <li><strong>Ion</strong>: atom that has gained or lost electrons</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Electron Configuration and Orbitals</h3>
+  <p>Electrons occupy <strong>orbitals</strong> — quantum-mechanical regions of probability. Each orbital holds at most 2 electrons (Pauli exclusion principle). Electrons fill orbitals in order of increasing energy (Aufbau principle) and prefer to occupy orbitals singly before pairing (Hund's rule).</p>
+
+  <table>
+    <tr><th>Shell (n)</th><th>Subshells</th><th>Max electrons in shell</th><th>Orbital shapes</th></tr>
+    <tr><td>1</td><td>1s</td><td>2</td><td>Spherical (s)</td></tr>
+    <tr><td>2</td><td>2s, 2p</td><td>8</td><td>Spherical (s), dumbbell (p)</td></tr>
+    <tr><td>3</td><td>3s, 3p, 3d</td><td>18</td><td>s, p, cloverleaf (d)</td></tr>
+    <tr><td>4</td><td>4s, 4p, 4d, 4f</td><td>32</td><td>s, p, d, complex (f)</td></tr>
+  </table>
+
+  <h4>Aufbau Fill Order</h4>
+  <div class="formula-box">1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s → 4d → 5p → 6s → 4f → 5d → 6p</div>
+
+  <div class="two-col">
+    <div class="worked">
+      <strong>Example: Oxygen (Z=8)</strong>
+      <div class="step">1s² 2s² 2p⁴ — total 8 electrons</div>
+      <div class="step">Valence electrons (n=2): 2s² 2p⁴ → 6 valence e⁻</div>
+    </div>
+    <div class="worked">
+      <strong>Example: Iron (Z=26)</strong>
+      <div class="step">1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶</div>
+      <div class="step">Valence: 4s² 3d⁶ → common ions Fe²⁺, Fe³⁺</div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Quantum Numbers</strong> — each electron is described by four numbers: <em>n</em> (principal/shell), <em>l</em> (angular momentum/subshell: 0=s,1=p,2=d,3=f), <em>m<sub>l</sub></em> (magnetic/orientation), <em>m<sub>s</sub></em> (spin: +½ or −½). No two electrons in an atom can share all four identical values.
+  </div>
+
+  <!-- ======================== SECTION 2 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="periodic-table">2. Periodic Table Overview &amp; Trends</h2>
+
+  <p>The <strong>periodic table</strong> organizes elements by increasing atomic number. Elements in the same <strong>group (column)</strong> share valence electron configurations and chemical behavior. Elements in the same <strong>period (row)</strong> share the same highest principal quantum number.</p>
+
+  <h3>Groups and Periods</h3>
+  <table>
+    <tr><th>Group</th><th>Name</th><th>Valence e⁻</th><th>Common Properties</th></tr>
+    <tr><td>1</td><td>Alkali metals</td><td>1</td><td>Soft, highly reactive, form +1 ions</td></tr>
+    <tr><td>2</td><td>Alkaline earth metals</td><td>2</td><td>Reactive, form +2 ions, slightly harder</td></tr>
+    <tr><td>3–12</td><td>Transition metals</td><td>1–2 (d-block)</td><td>Variable oxidation states, catalysts, colored compounds</td></tr>
+    <tr><td>13</td><td>Boron group</td><td>3</td><td>Include metals, metalloids, nonmetals</td></tr>
+    <tr><td>14</td><td>Carbon group</td><td>4</td><td>Semiconductors (Si, Ge); C basis of life</td></tr>
+    <tr><td>15</td><td>Nitrogen group (Pnictogens)</td><td>5</td><td>N and P essential for life; form −3 to +5 ions</td></tr>
+    <tr><td>16</td><td>Chalcogens</td><td>6</td><td>O, S, Se; form −2 ions; vital in biology</td></tr>
+    <tr><td>17</td><td>Halogens</td><td>7</td><td>Highly reactive nonmetals; form −1 ions (F most reactive)</td></tr>
+    <tr><td>18</td><td>Noble gases</td><td>8 (full)</td><td>Largely inert; complete octet</td></tr>
+  </table>
+
+  <h3>Periodic Trends</h3>
+
+  <table>
+    <tr><th>Trend</th><th>Across Period (L→R)</th><th>Down Group (↓)</th><th>Reason</th></tr>
+    <tr><td><strong>Atomic radius</strong></td><td>Decreases</td><td>Increases</td><td>More protons pull shell inward (L→R); more shells added (↓)</td></tr>
+    <tr><td><strong>Ionization energy (IE₁)</strong></td><td>Increases*</td><td>Decreases</td><td>Harder to remove e⁻ from smaller, more nuclear-attracted atoms</td></tr>
+    <tr><td><strong>Electronegativity</strong></td><td>Increases</td><td>Decreases</td><td>Fluorine (top-right) is most electronegative; Cs/Fr least</td></tr>
+    <tr><td><strong>Electron affinity</strong></td><td>More negative (increases)</td><td>Less negative</td><td>Halogens gain e⁻ most readily</td></tr>
+    <tr><td><strong>Metallic character</strong></td><td>Decreases</td><td>Increases</td><td>Metals on left/bottom; nonmetals on right/top</td></tr>
+  </table>
+  <p style="font-size:.87em">*Note: IE₁ has exceptions: group 13 &lt; group 2 (half-filled 2p vs full 2s), and group 16 &lt; group 15 (pairing repulsion in 2p).</p>
+
+  <div class="two-col">
+    <div class="info-box">
+      <strong>Electronegativity Scale (Pauling)</strong><br>
+      F = 4.0 (highest) · O = 3.5 · N = 3.0 · Cl = 3.2 · C = 2.5 · H = 2.2 · Na = 0.9 · Cs = 0.7 (lowest)
+    </div>
+    <div class="info-box">
+      <strong>Common Polyatomic Ions</strong> — See table below
+    </div>
+  </div>
+
+  <h3>Common Polyatomic Ions</h3>
+  <table>
+    <tr><th>Ion</th><th>Formula</th><th>Charge</th></tr>
+    <tr><td>Ammonium</td><td>NH₄⁺</td><td>+1</td></tr>
+    <tr><td>Hydroxide</td><td>OH⁻</td><td>−1</td></tr>
+    <tr><td>Nitrate</td><td>NO₃⁻</td><td>−1</td></tr>
+    <tr><td>Nitrite</td><td>NO₂⁻</td><td>−1</td></tr>
+    <tr><td>Sulfate</td><td>SO₄²⁻</td><td>−2</td></tr>
+    <tr><td>Sulfite</td><td>SO₃²⁻</td><td>−2</td></tr>
+    <tr><td>Carbonate</td><td>CO₃²⁻</td><td>−2</td></tr>
+    <tr><td>Bicarbonate (hydrogen carbonate)</td><td>HCO₃⁻</td><td>−1</td></tr>
+    <tr><td>Phosphate</td><td>PO₄³⁻</td><td>−3</td></tr>
+    <tr><td>Phosphite</td><td>PO₃³⁻</td><td>−3</td></tr>
+    <tr><td>Acetate</td><td>CH₃COO⁻ (C₂H₃O₂⁻)</td><td>−1</td></tr>
+    <tr><td>Permanganate</td><td>MnO₄⁻</td><td>−1</td></tr>
+    <tr><td>Dichromate</td><td>Cr₂O₇²⁻</td><td>−2</td></tr>
+    <tr><td>Chromate</td><td>CrO₄²⁻</td><td>−2</td></tr>
+    <tr><td>Cyanide</td><td>CN⁻</td><td>−1</td></tr>
+    <tr><td>Peroxide</td><td>O₂²⁻</td><td>−2</td></tr>
+    <tr><td>Oxalate</td><td>C₂O₄²⁻</td><td>−2</td></tr>
+  </table>
+
+  <!-- ======================== SECTION 3 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="bonding">3. Chemical Bonding</h2>
+  <p>Atoms bond to achieve more stable (lower-energy) electron configurations, often reaching a full valence shell (octet rule). The electronegativity difference between bonding atoms determines bond type.</p>
+
+  <div class="three-col">
+    <div class="bond-card">
+      <h4>Ionic Bond</h4>
+      <p>Transfer of electrons from metal to nonmetal. ΔEN &gt; 1.7. Forms crystal lattice. High melting points. Conducts electricity when dissolved or molten.</p>
+      <p><em>Example:</em> NaCl (Na⁺ + Cl⁻), MgO (Mg²⁺ + O²⁻)</p>
+    </div>
+    <div class="bond-card">
+      <h4>Covalent Bond</h4>
+      <p>Sharing of electrons between nonmetals. ΔEN &lt; 1.7. Can be single (2e⁻), double (4e⁻), or triple (6e⁻). Can be polar or nonpolar.</p>
+      <p><em>Example:</em> H₂O, CO₂, N₂ (triple bond)</p>
+    </div>
+    <div class="bond-card">
+      <h4>Metallic Bond</h4>
+      <p>Sea of delocalized electrons surrounds positive metal cations. Explains conductivity, malleability, ductility, and luster of metals.</p>
+      <p><em>Example:</em> Cu, Fe, Na</p>
+    </div>
+  </div>
+
+  <h3>Intermolecular Forces (IMFs)</h3>
+  <table>
+    <tr><th>Force</th><th>Strength</th><th>Present in</th><th>Effect</th></tr>
+    <tr><td>Hydrogen bonding</td><td>Strong IMF (~20 kJ/mol)</td><td>Molecules with N–H, O–H, or F–H bonds</td><td>High boiling point (water 100°C), cohesion</td></tr>
+    <tr><td>Dipole-dipole</td><td>Moderate</td><td>Polar molecules (with permanent dipole)</td><td>Higher bp than similar nonpolar molecules</td></tr>
+    <tr><td>London dispersion (Van der Waals)</td><td>Weak (increases with size)</td><td>All molecules; only IMF in nonpolar</td><td>Explains bp trend in noble gases/halogens</td></tr>
+    <tr><td>Ion-dipole</td><td>Strongest of IMFs</td><td>Ion dissolved in polar solvent</td><td>Responsible for ionic compound solubility</td></tr>
+  </table>
+
+  <h3>VSEPR Theory — Molecular Geometry</h3>
+  <p>Valence Shell Electron Pair Repulsion (VSEPR): electron pairs arrange to minimize repulsion. Lone pairs repel more than bonding pairs.</p>
+  <table>
+    <tr><th>Electron Pairs</th><th>Lone Pairs</th><th>Shape</th><th>Bond Angle</th><th>Example</th></tr>
+    <tr><td>2</td><td>0</td><td>Linear</td><td>180°</td><td>CO₂, BeCl₂</td></tr>
+    <tr><td>3</td><td>0</td><td>Trigonal planar</td><td>120°</td><td>BF₃, SO₃</td></tr>
+    <tr><td>3</td><td>1</td><td>Bent</td><td>~117°</td><td>SO₂</td></tr>
+    <tr><td>4</td><td>0</td><td>Tetrahedral</td><td>109.5°</td><td>CH₄, CCl₄</td></tr>
+    <tr><td>4</td><td>1</td><td>Trigonal pyramidal</td><td>~107°</td><td>NH₃</td></tr>
+    <tr><td>4</td><td>2</td><td>Bent</td><td>~104.5°</td><td>H₂O</td></tr>
+    <tr><td>5</td><td>0</td><td>Trigonal bipyramidal</td><td>90°/120°</td><td>PCl₅</td></tr>
+    <tr><td>6</td><td>0</td><td>Octahedral</td><td>90°</td><td>SF₆</td></tr>
+  </table>
+
+  <!-- ======================== SECTION 4 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="reactions">4. Types of Chemical Reactions</h2>
+
+  <div class="reaction-type">
+    <h4>Synthesis (Combination): A + B → AB</h4>
+    <p>Two or more reactants combine to form a single product.</p>
+    <div class="eq-box">2H₂ + O₂ → 2H₂O &nbsp;|&nbsp; N₂ + 3H₂ → 2NH₃ (Haber process)</div>
+  </div>
+
+  <div class="reaction-type">
+    <h4>Decomposition: AB → A + B</h4>
+    <p>A single compound breaks into two or more simpler substances. Often requires energy (heat, light, electricity).</p>
+    <div class="eq-box">2H₂O₂ → 2H₂O + O₂ &nbsp;|&nbsp; CaCO₃ → CaO + CO₂</div>
+  </div>
+
+  <div class="reaction-type">
+    <h4>Single Displacement (Replacement): A + BC → AC + B</h4>
+    <p>A more reactive element displaces a less reactive element from a compound. Activity series determines if reaction occurs.</p>
+    <div class="eq-box">Zn + 2HCl → ZnCl₂ + H₂ &nbsp;|&nbsp; 2Al + 3CuSO₄ → Al₂(SO₄)₃ + 3Cu</div>
+  </div>
+
+  <div class="reaction-type">
+    <h4>Double Displacement (Metathesis): AB + CD → AD + CB</h4>
+    <p>Ions exchange partners. Occurs when a precipitate, water, or gas forms. Driving force removes ions from solution.</p>
+    <div class="eq-box">AgNO₃ + NaCl → AgCl↓ + NaNO₃ &nbsp;|&nbsp; HCl + NaOH → NaCl + H₂O</div>
+  </div>
+
+  <div class="reaction-type">
+    <h4>Combustion: Fuel + O₂ → CO₂ + H₂O (+ energy)</h4>
+    <p>Rapid oxidation releasing heat and light. Complete combustion produces CO₂ + H₂O; incomplete produces CO (toxic) or soot.</p>
+    <div class="eq-box">CH₄ + 2O₂ → CO₂ + 2H₂O &nbsp;|&nbsp; C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</div>
+  </div>
+
+  <div class="reaction-type">
+    <h4>Oxidation-Reduction (Redox)</h4>
+    <p><strong>OIL RIG</strong>: Oxidation Is Loss (of electrons), Reduction Is Gain. Oxidation state changes. The oxidizing agent is reduced; the reducing agent is oxidized.</p>
+    <div class="eq-box">2Fe + 3Cl₂ → 2FeCl₃ &nbsp;(Fe: 0→+3 oxidized; Cl: 0→−1 reduced)</div>
+  </div>
+
+  <h3>Solubility Rules</h3>
+  <table>
+    <tr><th>Compound Type</th><th>Solubility</th><th>Exceptions (insoluble)</th></tr>
+    <tr><td>Nitrates (NO₃⁻)</td><td>Soluble</td><td>None</td></tr>
+    <tr><td>Acetates (C₂H₃O₂⁻)</td><td>Soluble</td><td>None significant</td></tr>
+    <tr><td>Chlorides (Cl⁻)</td><td>Soluble</td><td>AgCl, PbCl₂, Hg₂Cl₂</td></tr>
+    <tr><td>Sulfates (SO₄²⁻)</td><td>Soluble</td><td>BaSO₄, PbSO₄, SrSO₄, CaSO₄ (slightly)</td></tr>
+    <tr><td>Hydroxides (OH⁻)</td><td>Insoluble</td><td>Group 1, Ba(OH)₂, Sr(OH)₂, Ca(OH)₂ (slightly)</td></tr>
+    <tr><td>Carbonates (CO₃²⁻)</td><td>Insoluble</td><td>Group 1 and NH₄⁺ salts soluble</td></tr>
+    <tr><td>Phosphates (PO₄³⁻)</td><td>Insoluble</td><td>Group 1 and NH₄⁺ salts soluble</td></tr>
+    <tr><td>Sulfides (S²⁻)</td><td>Insoluble</td><td>Group 1, 2, and NH₄⁺ salts soluble</td></tr>
+  </table>
+
+  <!-- ======================== SECTION 5 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="balancing">5. Balancing Equations — 10 Worked Examples</h2>
+  <p>Chemical equations must obey conservation of mass: atoms in = atoms out. Adjust <strong>coefficients</strong> (never subscripts) until both sides have equal atoms of each element.</p>
+
+  <div class="worked">
+    <strong>Example 1: Synthesis of Water</strong>
+    <div class="step">Unbalanced: H₂ + O₂ → H₂O</div>
+    <div class="step">H: 2 left, 2 right ✓ | O: 2 left, 1 right ✗</div>
+    <div class="step">Add coefficient 2 to H₂O: H₂ + O₂ → 2H₂O</div>
+    <div class="step">H: 2 left, 4 right ✗ → add 2 to H₂</div>
+    <div class="step"><strong>Balanced: 2H₂ + O₂ → 2H₂O</strong></div>
+  </div>
+
+  <div class="worked">
+    <strong>Example 2: Combustion of Methane</strong>
+    <div class="step">Unbalanced: CH₄ + O₂ → CO₂ + H₂O</div>
+    <div class="step">Balance C: 1=1 ✓. Balance H: 4 left → 2H₂O on right</div>
+    <div class="step">CH₄ + O₂ → CO₂ + 2H₂O → O: 2 left, 4 right → 2O₂</div>
+    <div class="step"><strong>Balanced: CH₄ + 2O₂ → CO₂ + 2H₂O</strong></div>
+  </div>
+
+  <div class="worked">
+    <strong>Example 3: Iron + Oxygen (Rust)</strong>
+    <div class="step">Unbalanced: Fe + O₂ → Fe₂O₃</div>
+    <div class="step">Fe: 1 left, 2 right → 4Fe left. O: 2 left, 3 right → 3O₂</div>
+    <div class="step">Fe: 4 left → 2Fe₂O₃ right. Check O: 6 = 6 ✓</div>
+    <div class="step"><strong>Balanced: 4Fe + 3O₂ → 2Fe₂O₃</strong></div>
+  </div>
+
+  <div class="worked">
+    <strong>Example 4: Decomposition of Hydrogen Peroxide</strong>
+    <div class="step">Unbalanced: H₂O₂ → H₂O + O₂</div>
+    <div class="step">Try 2H₂O₂ → 2H₂O + O₂</div>
+    <div class="step">H: 4=4 ✓ | O: 4 left, 2+2=4 right ✓</div>
+    <div class="step"><strong>Balanced: 2H₂O₂ → 2H₂O + O₂</strong></div>
+  </div>
+
+  <div class="worked">
+    <strong>Example 5: Aluminum + Copper(II) Sulfate</strong>
+    <div class="step">Unbalanced: Al + CuSO₄ → Al₂(SO₄)₃ + Cu</div>
+    <div class="step">Al: need 2 on left. SO₄: 3 on right → 3CuSO₄</div>
+    <div class="step">Cu: 3 right. Check: 2Al + 3CuSO₄ → Al₂(SO₄)₃ + 3Cu</div>
+    <div class="step"><strong>Balanced: 2Al + 3CuSO₄ → Al₂(SO₄)₃ + 3Cu</strong></div>
+  </div>
+
+  <div class="worked">
+    <strong>Example 6: Combustion of Propane (C₃H₈)</strong>
+    <div class="step">Unbalanced: C₃H₈ + O₂ → CO₂ + H₂O</div>
+    <div class="step">C: 3→ 3CO₂. H: 8→ 4H₂O</div>
+    <div class="step">O needed: 6+4=10 → 5O₂</div>
+    <div class="step"><strong>Balanced: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</strong></div>
+  </div>
+
+  <div class="worked">
+    <strong>Example 7: Silver Nitrate + Sodium Chloride</strong>
+    <div class="step">Unbalanced: AgNO₃ + NaCl → AgCl + NaNO₃</div>
+    <div class="step">All atoms: 1=1 for each. Already balanced!</div>
+    <div class="step"><strong>Balanced: AgNO₃ + NaCl → AgCl + NaNO₃</strong></div>
+  </div>
+
+  <div class="worked">
+    <strong>Example 8: Nitrogen + Hydrogen → Ammonia (Haber)</strong>
+    <div class="step">Unbalanced: N₂ + H₂ → NH₃</div>
+    <div class="step">N: 2 left → 2NH₃. H: 6 right → 3H₂</div>
+    <div class="step"><strong>Balanced: N₂ + 3H₂ → 2NH₃</strong></div>
+  </div>
+
+  <div class="worked">
+    <strong>Example 9: Potassium Permanganate + HCl (redox)</strong>
+    <div class="step">Unbalanced: KMnO₄ + HCl → KCl + MnCl₂ + H₂O + Cl₂</div>
+    <div class="step">Use half-reactions or systematic approach:</div>
+    <div class="step"><strong>Balanced: 2KMnO₄ + 16HCl → 2KCl + 2MnCl₂ + 8H₂O + 5Cl₂</strong></div>
+  </div>
+
+  <div class="worked">
+    <strong>Example 10: Glucose Combustion (cellular respiration)</strong>
+    <div class="step">Unbalanced: C₆H₁₂O₆ + O₂ → CO₂ + H₂O</div>
+    <div class="step">C: 6→6CO₂. H: 12→6H₂O. O: 6+12=18 on right; 6 in glucose → 6O₂</div>
+    <div class="step"><strong>Balanced: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O</strong></div>
+  </div>
+
+  <!-- ======================== SECTION 6 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="mole">6. The Mole Concept &amp; Molar Mass</h2>
+
+  <div class="formula-box">1 mole = 6.022 × 10²³ particles (Avogadro's number, N_A)</div>
+
+  <p>The <strong>mole</strong> is the SI unit for amount of substance. It bridges the atomic/molecular scale to the macroscopic scale. One mole of any substance contains exactly 6.022 × 10²³ representative particles (atoms, molecules, or formula units).</p>
+
+  <h3>Molar Mass</h3>
+  <p>The <strong>molar mass</strong> (M) is the mass of one mole of a substance, numerically equal to its atomic/molecular weight in atomic mass units (amu), expressed in g/mol.</p>
+
+  <div class="formula-box">Molar mass = sum of (atomic mass × subscript) for each element in formula</div>
+
+  <div class="two-col">
+    <div class="worked">
+      <strong>Example: Molar Mass of H₂O</strong>
+      <div class="step">H: 1.008 × 2 = 2.016 g/mol</div>
+      <div class="step">O: 16.00 × 1 = 16.00 g/mol</div>
+      <div class="step">M(H₂O) = 18.02 g/mol</div>
+    </div>
+    <div class="worked">
+      <strong>Example: Molar Mass of CaCO₃</strong>
+      <div class="step">Ca: 40.08 × 1 = 40.08</div>
+      <div class="step">C: 12.01 × 1 = 12.01</div>
+      <div class="step">O: 16.00 × 3 = 48.00</div>
+      <div class="step">M = 100.09 g/mol</div>
+    </div>
+  </div>
+
+  <h3>Key Mole Relationships</h3>
+  <div class="formula-box">
+    n (mol) = mass (g) / M (g/mol)<br>
+    particles = n × 6.022 × 10²³<br>
+    Volume at STP (0°C, 1 atm) = n × 22.4 L (ideal gas)<br>
+    Concentration (M) = n (mol) / V (L)
+  </div>
+
+  <div class="worked">
+    <strong>Example: How many molecules in 36.0 g of water?</strong>
+    <div class="step">M(H₂O) = 18.02 g/mol</div>
+    <div class="step">n = 36.0 / 18.02 = 1.998 ≈ 2.00 mol</div>
+    <div class="step">molecules = 2.00 × 6.022×10²³ = 1.20×10²⁴ molecules</div>
+  </div>
+
+  <!-- ======================== SECTION 7 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="stoichiometry">7. Stoichiometry — Limiting Reagent &amp; Percent Yield</h2>
+
+  <p>Stoichiometry uses mole ratios from balanced equations to calculate amounts of reactants and products.</p>
+
+  <h3>Mole Ratio Method</h3>
+  <div class="formula-box">Given (g) → ÷ molar mass → moles given → × mole ratio → moles wanted → × molar mass → grams wanted</div>
+
+  <div class="worked">
+    <strong>Example: N₂ + 3H₂ → 2NH₃. How many grams of NH₃ from 28.0 g N₂?</strong>
+    <div class="step">n(N₂) = 28.0 / 28.02 = 0.999 mol</div>
+    <div class="step">Ratio: 1 mol N₂ : 2 mol NH₃ → 0.999 × 2 = 1.998 mol NH₃</div>
+    <div class="step">mass NH₃ = 1.998 × 17.03 = 34.0 g</div>
+  </div>
+
+  <h3>Limiting Reagent</h3>
+  <p>The <strong>limiting reagent</strong> (limiting reactant) is the reactant that is completely consumed first, stopping the reaction and determining the maximum product yield.</p>
+
+  <div class="worked">
+    <strong>Example: 4.0 g H₂ and 32.0 g O₂ react: 2H₂ + O₂ → 2H₂O. Find limiting reagent.</strong>
+    <div class="step">n(H₂) = 4.0/2.016 = 1.98 mol; n(O₂) = 32.0/32.00 = 1.00 mol</div>
+    <div class="step">Ratio needed: 2:1 (H₂:O₂). For 1.98 mol H₂, need 0.99 mol O₂.</div>
+    <div class="step">Available O₂ = 1.00 mol &gt; 0.99 mol → H₂ is the limiting reagent</div>
+    <div class="step">Theoretical yield H₂O: 1.98 mol × 18.02 = 35.7 g</div>
+  </div>
+
+  <h3>Percent Yield</h3>
+  <div class="formula-box">% yield = (actual yield / theoretical yield) × 100%</div>
+
+  <div class="worked">
+    <strong>Example: Theoretical yield = 35.7 g H₂O; actual yield collected = 31.4 g</strong>
+    <div class="step">% yield = (31.4 / 35.7) × 100% = 87.9%</div>
+    <div class="step">Losses can be due to: incomplete reaction, side reactions, spills, handling</div>
+  </div>
+
+  <!-- ======================== SECTION 8 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="acid-base">8. Acid-Base Chemistry</h2>
+
+  <h3>Definitions</h3>
+  <div class="three-col">
+    <div class="card" style="margin:0">
+      <h4 style="margin-top:0">Arrhenius</h4>
+      <p>Acid produces H⁺ in water.<br>Base produces OH⁻ in water.</p>
+    </div>
+    <div class="card card-blue" style="margin:0">
+      <h4 style="margin-top:0">Brønsted-Lowry</h4>
+      <p>Acid = proton (H⁺) donor.<br>Base = proton acceptor.</p>
+    </div>
+    <div class="card card-purple" style="margin:0">
+      <h4 style="margin-top:0">Lewis</h4>
+      <p>Acid = electron pair acceptor.<br>Base = electron pair donor.</p>
+    </div>
+  </div>
+
+  <h3>pH Scale</h3>
+  <div class="formula-box">
+    pH = −log[H⁺] &nbsp;|&nbsp; pOH = −log[OH⁻]<br>
+    pH + pOH = 14 (at 25°C)<br>
+    [H⁺] = 10^(−pH) &nbsp;|&nbsp; Kw = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴
+  </div>
+
+  <table>
+    <tr><th>pH Range</th><th>Classification</th><th>Examples</th></tr>
+    <tr><td>0–2</td><td>Strong acid</td><td>HCl (1M ≈ 0), stomach acid (1.5–3.5)</td></tr>
+    <tr><td>3–6</td><td>Weak/moderate acid</td><td>Vinegar (2.4), coffee (5), rain (5.6)</td></tr>
+    <tr><td>7</td><td>Neutral</td><td>Pure water</td></tr>
+    <tr><td>8–10</td><td>Weak/moderate base</td><td>Blood (7.4), seawater (8.1), baking soda (8.3)</td></tr>
+    <tr><td>11–14</td><td>Strong base</td><td>Bleach (12.5), NaOH 1M (14)</td></tr>
+  </table>
+
+  <h3>Strong vs Weak Acids &amp; Bases</h3>
+  <table>
+    <tr><th>Strong Acids (100% ionized)</th><th>Weak Acids (partial ionization)</th></tr>
+    <tr><td>HCl, HBr, HI, HNO₃, HClO₄, H₂SO₄</td><td>CH₃COOH (acetic), HF, H₃PO₄, HCN, H₂CO₃</td></tr>
+    <tr><th>Strong Bases (100% ionized)</th><th>Weak Bases (partial ionization)</th></tr>
+    <tr><td>NaOH, KOH, LiOH, Ba(OH)₂, Ca(OH)₂</td><td>NH₃, amines (RNH₂), HCO₃⁻</td></tr>
+  </table>
+
+  <h3>Titration</h3>
+  <p>A <strong>titration</strong> is a technique to determine the unknown concentration of an acid or base by reacting it with a known concentration (standard solution) of the other. The <strong>equivalence point</strong> is when moles of acid = moles of base.</p>
+
+  <div class="formula-box">M₁V₁ = M₂V₂ (for monoprotic acid-base at equivalence point)</div>
+
+  <div class="worked">
+    <strong>Example: 25.0 mL of HCl neutralized by 18.5 mL of 0.100 M NaOH. Find [HCl].</strong>
+    <div class="step">Moles NaOH = 0.0185 L × 0.100 mol/L = 0.00185 mol</div>
+    <div class="step">HCl + NaOH → NaCl + H₂O (1:1 ratio)</div>
+    <div class="step">[HCl] = 0.00185 mol / 0.0250 L = 0.0740 M</div>
+  </div>
+
+  <h3>Buffer Solutions</h3>
+  <p>A <strong>buffer</strong> resists changes in pH when small amounts of acid or base are added. It consists of a weak acid and its conjugate base (or weak base and conjugate acid) in approximately equal concentrations.</p>
+  <div class="formula-box">Henderson-Hasselbalch: pH = pKa + log([A⁻]/[HA])</div>
+  <div class="highlight">
+    <strong>Blood buffer system</strong>: H₂CO₃ / HCO₃⁻ maintains blood pH at 7.35–7.45. pKa of H₂CO₃ = 6.1. Normal [HCO₃⁻]/[H₂CO₃] ≈ 20:1.
+  </div>
+
+  <!-- ======================== SECTION 9 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="gas-laws">9. Gas Laws</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <h3 style="margin-top:0">Boyle's Law</h3>
+      <p>At constant T and n: pressure and volume are inversely proportional.</p>
+      <div class="formula-box" style="font-size:.95em">P₁V₁ = P₂V₂</div>
+      <p><em>Example:</em> Gas at 2.0 atm, 4.0 L compressed to 1.0 L. P₂ = (2.0×4.0)/1.0 = 8.0 atm</p>
+    </div>
+    <div class="card card-blue">
+      <h3 style="margin-top:0">Charles's Law</h3>
+      <p>At constant P and n: volume is directly proportional to absolute temperature (Kelvin).</p>
+      <div class="formula-box" style="font-size:.95em">V₁/T₁ = V₂/T₂</div>
+      <p><em>Example:</em> 3.0 L at 300 K heated to 600 K → V₂ = 6.0 L</p>
+    </div>
+    <div class="card card-orange">
+      <h3 style="margin-top:0">Gay-Lussac's Law</h3>
+      <p>At constant V and n: pressure is directly proportional to absolute temperature.</p>
+      <div class="formula-box" style="font-size:.95em">P₁/T₁ = P₂/T₂</div>
+      <p><em>Example:</em> 1.0 atm at 250 K heated to 500 K → P₂ = 2.0 atm</p>
+    </div>
+    <div class="card card-red">
+      <h3 style="margin-top:0">Avogadro's Law</h3>
+      <p>At constant T and P: volume is directly proportional to moles of gas.</p>
+      <div class="formula-box" style="font-size:.95em">V₁/n₁ = V₂/n₂</div>
+      <p>STP: 1 mol ideal gas = 22.4 L (0°C, 1 atm)</p>
+    </div>
+  </div>
+
+  <h3>Ideal Gas Law</h3>
+  <div class="formula-box">PV = nRT &nbsp;|&nbsp; R = 8.314 J/(mol·K) = 0.08206 L·atm/(mol·K)</div>
+  <p>Combines all gas laws. Valid for ideal gases (low pressure, high temperature). Real gases deviate at high P and low T.</p>
+
+  <div class="worked">
+    <strong>Example: How many moles of gas in a 10.0 L container at 2.50 atm and 27°C?</strong>
+    <div class="step">T = 27 + 273 = 300 K; R = 0.08206 L·atm/(mol·K)</div>
+    <div class="step">n = PV/RT = (2.50 × 10.0) / (0.08206 × 300) = 25.0 / 24.62 = 1.015 mol ≈ 1.02 mol</div>
+  </div>
+
+  <h3>Combined Gas Law &amp; Dalton's Law</h3>
+  <div class="formula-box">
+    Combined: (P₁V₁)/T₁ = (P₂V₂)/T₂<br>
+    Dalton's Law of Partial Pressures: P_total = P₁ + P₂ + P₃ + …<br>
+    Graham's Law of Effusion: rate₁/rate₂ = √(M₂/M₁)
+  </div>
+
+  <!-- ======================== SECTION 10 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="thermodynamics">10. Thermodynamics</h2>
+
+  <h3>Enthalpy (H)</h3>
+  <p><strong>Enthalpy change (ΔH)</strong> is the heat absorbed or released at constant pressure. ΔH &lt; 0 = exothermic (releases heat). ΔH &gt; 0 = endothermic (absorbs heat).</p>
+  <div class="formula-box">
+    ΔH_rxn = Σ ΔH_f(products) − Σ ΔH_f(reactants) &nbsp; (Hess's Law)<br>
+    ΔH = q = mcΔT &nbsp; (calorimetry; c_water = 4.184 J/g·°C)
+  </div>
+
+  <table>
+    <tr><th>Reaction</th><th>ΔH (kJ/mol)</th><th>Type</th></tr>
+    <tr><td>CH₄ + 2O₂ → CO₂ + 2H₂O</td><td>−890</td><td>Exothermic (combustion)</td></tr>
+    <tr><td>N₂ + O₂ → 2NO</td><td>+180</td><td>Endothermic</td></tr>
+    <tr><td>H₂O(l) → H₂O(g)</td><td>+44</td><td>Endothermic (vaporization)</td></tr>
+    <tr><td>NaOH(s) → Na⁺(aq) + OH⁻(aq)</td><td>−44.5</td><td>Exothermic (dissolution)</td></tr>
+  </table>
+
+  <h3>Entropy (S)</h3>
+  <p><strong>Entropy</strong> is a measure of disorder/randomness in a system. The second law of thermodynamics states that the total entropy of a spontaneous process always increases (ΔS_universe &gt; 0).</p>
+  <ul>
+    <li>Solid → Liquid → Gas: entropy increases (ΔS &gt; 0)</li>
+    <li>More moles of gas products than reactants: ΔS &gt; 0</li>
+    <li>Dissolution of most ionic compounds: ΔS &gt; 0</li>
+    <li>Mixing of gases: ΔS &gt; 0</li>
+  </ul>
+
+  <h3>Gibbs Free Energy (G)</h3>
+  <div class="formula-box">ΔG = ΔH − TΔS &nbsp;|&nbsp; Spontaneous if ΔG &lt; 0</div>
+
+  <table>
+    <tr><th>ΔH</th><th>ΔS</th><th>ΔG = ΔH − TΔS</th><th>Spontaneity</th></tr>
+    <tr><td>−</td><td>+</td><td>Always −</td><td>Spontaneous at all temperatures</td></tr>
+    <tr><td>+</td><td>−</td><td>Always +</td><td>Never spontaneous</td></tr>
+    <tr><td>−</td><td>−</td><td>− at low T</td><td>Spontaneous at low temperature</td></tr>
+    <tr><td>+</td><td>+</td><td>− at high T</td><td>Spontaneous at high temperature</td></tr>
+  </table>
+
+  <div class="formula-box">At equilibrium: ΔG = 0, T = ΔH/ΔS &nbsp;|&nbsp; ΔG° = −RT ln K = −nFE°</div>
+
+  <!-- ======================== SECTION 11 ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="organic">11. Organic Chemistry Basics</h2>
+
+  <p>Organic chemistry is the study of carbon-containing compounds. Carbon forms 4 covalent bonds and can chain together to form millions of compounds.</p>
+
+  <h3>Functional Groups</h3>
+  <table>
+    <tr><th>Functional Group</th><th>Structure</th><th>Suffix/Prefix</th><th>Example</th></tr>
+    <tr><td>Alkane</td><td>C–C (only single bonds)</td><td>-ane</td><td>Methane (CH₄)</td></tr>
+    <tr><td>Alkene</td><td>C=C (double bond)</td><td>-ene</td><td>Ethene (C₂H₄)</td></tr>
+    <tr><td>Alkyne</td><td>C≡C (triple bond)</td><td>-yne</td><td>Ethyne (C₂H₂)</td></tr>
+    <tr><td>Alcohol</td><td>–OH</td><td>-ol</td><td>Ethanol (C₂H₅OH)</td></tr>
+    <tr><td>Aldehyde</td><td>–CHO</td><td>-al</td><td>Methanal (HCHO)</td></tr>
+    <tr><td>Ketone</td><td>C=O (middle)</td><td>-one</td><td>Propanone (acetone)</td></tr>
+    <tr><td>Carboxylic acid</td><td>–COOH</td><td>-oic acid</td><td>Ethanoic acid (acetic)</td></tr>
+    <tr><td>Ester</td><td>–COO–</td><td>-yl -anoate</td><td>Ethyl ethanoate</td></tr>
+    <tr><td>Amine</td><td>–NH₂</td><td>-amine</td><td>Methylamine</td></tr>
+    <tr><td>Amide</td><td>–CONH₂</td><td>-amide</td><td>Ethanamide</td></tr>
+    <tr><td>Ether</td><td>R–O–R</td><td>-oxy-</td><td>Diethyl ether</td></tr>
+    <tr><td>Halide</td><td>–X (X=F,Cl,Br,I)</td><td>halo-</td><td>Chloromethane</td></tr>
+  </table>
+
+  <h3>Naming Alkanes (IUPAC)</h3>
+  <p>Rules: 1) Find longest carbon chain (parent chain). 2) Number from end closest to substituent. 3) Name substituents as prefixes. 4) Alphabetize substituents; use multipliers (di-, tri-).</p>
+
+  <table>
+    <tr><th>n (carbons)</th><th>Prefix</th><th>Alkane name</th><th>Formula</th><th>bp (°C)</th></tr>
+    <tr><td>1</td><td>meth-</td><td>Methane</td><td>CH₄</td><td>−161</td></tr>
+    <tr><td>2</td><td>eth-</td><td>Ethane</td><td>C₂H₆</td><td>−89</td></tr>
+    <tr><td>3</td><td>prop-</td><td>Propane</td><td>C₃H₈</td><td>−42</td></tr>
+    <tr><td>4</td><td>but-</td><td>Butane</td><td>C₄H₁₀</td><td>−1</td></tr>
+    <tr><td>5</td><td>pent-</td><td>Pentane</td><td>C₅H₁₂</td><td>36</td></tr>
+    <tr><td>6</td><td>hex-</td><td>Hexane</td><td>C₆H₁₄</td><td>69</td></tr>
+    <tr><td>7</td><td>hept-</td><td>Heptane</td><td>C₇H₁₆</td><td>98</td></tr>
+    <tr><td>8</td><td>oct-</td><td>Octane</td><td>C₈H₁₈</td><td>126</td></tr>
+    <tr><td>9</td><td>non-</td><td>Nonane</td><td>C₉H₂₀</td><td>151</td></tr>
+    <tr><td>10</td><td>dec-</td><td>Decane</td><td>C₁₀H₂₂</td><td>174</td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>Isomers:</strong> Compounds with the same molecular formula but different structural arrangements. Example: butane (C₄H₁₀) has two isomers: n-butane (straight chain) and 2-methylpropane (isobutane, branched). Branched isomers have lower boiling points (less surface area, weaker London forces).
+  </div>
+
+  <h3>Alkenes &amp; Alkynes</h3>
+  <p>Alkenes have one C=C double bond (general formula C_nH_{2n}). Alkynes have one C≡C triple bond (C_nH_{2n-2}). Both undergo addition reactions (H₂, HX, X₂, H₂O) across the multiple bond. Alkenes can show geometric (cis/trans) isomerism when each C of the double bond carries two different groups.</p>
+
+  <!-- ======================== TOOL ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="tool">Interactive Tool: Molar Mass Calculator</h2>
+
+  <div class="tool-box">
+    <h3>Molar Mass Calculator</h3>
+    <p style="opacity:.85;margin-bottom:16px">Enter a chemical formula (e.g. H2O, C6H12O6, Ca(OH)2, Al2(SO4)3) to calculate its molar mass.</p>
+    <input type="text" id="formulaInput" placeholder="e.g. H2O, NaCl, C6H12O6, Ca(OH)2" />
+    <button onclick="calcMolarMass()">Calculate</button>
+    <button onclick="document.getElementById('formulaInput').value=''; document.getElementById('mmResult').innerHTML='';">Clear</button>
+    <div class="tool-result" id="mmResult">Enter a formula above and press Calculate.</div>
+  </div>
+
+  <script>
+  const ATOMIC_MASSES = {
+    H:1.008, He:4.003, Li:6.941, Be:9.012, B:10.811, C:12.011, N:14.007, O:15.999,
+    F:18.998, Ne:20.180, Na:22.990, Mg:24.305, Al:26.982, Si:28.086, P:30.974,
+    S:32.065, Cl:35.453, Ar:39.948, K:39.098, Ca:40.078, Sc:44.956, Ti:47.867,
+    V:50.942, Cr:51.996, Mn:54.938, Fe:55.845, Co:58.933, Ni:58.693, Cu:63.546,
+    Zn:65.38, Ga:69.723, Ge:72.640, As:74.922, Se:78.96, Br:79.904, Kr:83.798,
+    Rb:85.468, Sr:87.62, Y:88.906, Zr:91.224, Nb:92.906, Mo:95.96, Tc:98,
+    Ru:101.07, Rh:102.906, Pd:106.42, Ag:107.868, Cd:112.411, In:114.818, Sn:118.710,
+    Sb:121.760, Te:127.60, I:126.904, Xe:131.293, Cs:132.905, Ba:137.327, La:138.905,
+    Ce:140.116, Pr:140.908, Nd:144.242, Pm:145, Sm:150.36, Eu:151.964, Gd:157.25,
+    Tb:158.925, Dy:162.500, Ho:164.930, Er:167.259, Tm:168.934, Yb:173.054, Lu:174.967,
+    Hf:178.49, Ta:180.948, W:183.84, Re:186.207, Os:190.23, Ir:192.217, Pt:195.084,
+    Au:196.967, Hg:200.59, Tl:204.383, Pb:207.2, Bi:208.980, Po:209, At:210, Rn:222,
+    Fr:223, Ra:226, Ac:227, Th:232.038, Pa:231.036, U:238.029, Np:237, Pu:244,
+    Am:243, Cm:247, Bk:247, Cf:251, Es:252, Fm:257, Md:258, No:259, Lr:262
+  };
+
+  function parseFormula(formula) {
+    // Iterative parser handling nested parentheses
+    function parseHelper(str, idx) {
+      let counts = {};
+      while (idx < str.length) {
+        if (str[idx] === '(') {
+          let res = parseHelper(str, idx + 1);
+          idx = res.idx;
+          let num = '';
+          while (idx < str.length && /\d/.test(str[idx])) { num += str[idx++]; }
+          let mult = num ? parseInt(num) : 1;
+          for (let el in res.counts) {
+            counts[el] = (counts[el] || 0) + res.counts[el] * mult;
+          }
+        } else if (str[idx] === ')') {
+          return { counts, idx: idx + 1 };
+        } else if (/[A-Z]/.test(str[idx])) {
+          let el = str[idx++];
+          while (idx < str.length && /[a-z]/.test(str[idx])) { el += str[idx++]; }
+          let num = '';
+          while (idx < str.length && /\d/.test(str[idx])) { num += str[idx++]; }
+          let count = num ? parseInt(num) : 1;
+          counts[el] = (counts[el] || 0) + count;
+        } else {
+          idx++;
+        }
+      }
+      return { counts, idx };
+    }
+    return parseHelper(formula, 0).counts;
+  }
+
+  function calcMolarMass() {
+    const formula = document.getElementById('formulaInput').value.trim();
+    const resultEl = document.getElementById('mmResult');
+    if (!formula) { resultEl.innerHTML = 'Please enter a chemical formula.'; return; }
+    try {
+      const counts = parseFormula(formula);
+      let total = 0;
+      let breakdown = [];
+      let unknowns = [];
+      for (let el in counts) {
+        if (!ATOMIC_MASSES[el]) { unknowns.push(el); continue; }
+        let contrib = ATOMIC_MASSES[el] * counts[el];
+        total += contrib;
+        breakdown.push(el + ': ' + counts[el] + ' × ' + ATOMIC_MASSES[el].toFixed(3) + ' = ' + contrib.toFixed(3) + ' g/mol');
+      }
+      if (unknowns.length > 0) {
+        resultEl.innerHTML = 'Unknown element(s): ' + unknowns.join(', ') + '. Check your formula.';
+        return;
+      }
+      resultEl.innerHTML = '<strong style="color:#a5d6a7;font-size:1.1em">M(' + formula + ') = ' + total.toFixed(3) + ' g/mol</strong><br><br>' +
+        breakdown.join('<br>') + '<br><br><em>Avogadro: 1 mole = 6.022×10²³ formula units</em>';
+    } catch(e) {
+      resultEl.innerHTML = 'Error parsing formula. Try: H2O, NaCl, C6H12O6, Ca(OH)2';
+    }
+  }
+
+  document.getElementById('formulaInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') calcMolarMass();
+  });
+  </script>
+
+  <!-- ======================== PRACTICE PROBLEMS ======================== -->
+  <div class="section-divider"></div>
+  <h2 id="practice">Practice Problems (25+) with Solutions</h2>
+
+  <h3>Atomic Structure &amp; Periodic Trends</h3>
+
+  <div class="practice-q">
+    <div class="q">Q1. Write the ground-state electron configuration for Cl (Z=17) and identify its valence electrons.</div>
+    <div class="ans"><strong>Answer:</strong> 1s² 2s² 2p⁶ 3s² 3p⁵. Valence electrons: 3s² 3p⁵ = 7 valence e⁻. Cl is in Group 17 (halogens) and needs 1 more electron to complete its octet.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q2. Which has the larger atomic radius: Na or Cl? Explain.</div>
+    <div class="ans"><strong>Answer:</strong> Na (Group 1, Period 3). Across Period 3, nuclear charge increases from Na (Z=11) to Cl (Z=17), pulling electrons closer. Na has the largest radius in Period 3 among these two.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q3. Which element has the highest first ionization energy: Li, Na, K, or Rb?</div>
+    <div class="ans"><strong>Answer:</strong> Li. All are in Group 1, and IE₁ decreases down a group as the valence electron is farther from the nucleus and more shielded. Li has the smallest atom, strongest effective nuclear charge on valence electron.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q4. How many neutrons does ⁵⁶Fe have?</div>
+    <div class="ans"><strong>Answer:</strong> A = 56, Z(Fe) = 26. Neutrons = A − Z = 56 − 26 = <strong>30 neutrons</strong>.</div>
+  </div>
+
+  <h3>Chemical Bonding</h3>
+
+  <div class="practice-q">
+    <div class="q">Q5. Predict the molecular geometry and polarity of NH₃.</div>
+    <div class="ans"><strong>Answer:</strong> N has 4 electron pairs (3 bonding + 1 lone pair) → trigonal pyramidal shape. N is more electronegative than H, so N–H bonds are polar. The dipoles do not cancel (lone pair asymmetry). NH₃ is <strong>polar</strong> with a trigonal pyramidal geometry.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q6. Why does water have an unusually high boiling point for its molar mass?</div>
+    <div class="ans"><strong>Answer:</strong> Water (M=18 g/mol) boils at 100°C, far above comparable hydrides (H₂S bp=−60°C). This is due to extensive <strong>hydrogen bonding</strong> between O–H···O. Each water molecule can form up to 4 H-bonds, requiring significant energy to overcome.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q7. Classify the bond in HF: ionic or covalent? Polar or nonpolar?</div>
+    <div class="ans"><strong>Answer:</strong> ΔEN = 4.0 − 2.2 = 1.8 (near the ionic/covalent boundary, but HF is a discrete molecule). HF forms a <strong>polar covalent</strong> bond. F pulls electron density strongly, giving F a partial negative charge (δ−) and H a partial positive (δ+). HF also forms strong hydrogen bonds.</div>
+  </div>
+
+  <h3>Reactions &amp; Balancing</h3>
+
+  <div class="practice-q">
+    <div class="q">Q8. Balance: C₂H₆ + O₂ → CO₂ + H₂O</div>
+    <div class="ans"><strong>Answer:</strong> C: 2 left → 2CO₂. H: 6 left → 3H₂O. O: 4+3=7 right, odd → multiply everything by 2: 2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O. Check: C 4=4 ✓, H 12=12 ✓, O 14=14 ✓. <strong>2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O</strong></div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q9. Classify this reaction: 2Na + 2H₂O → 2NaOH + H₂</div>
+    <div class="ans"><strong>Answer:</strong> <strong>Single displacement</strong> (and also a redox reaction). Na displaces H from water. Na is oxidized (0→+1); H is reduced (+1→0).</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q10. Will a precipitate form when solutions of Na₂SO₄ and BaCl₂ are mixed? If so, what is it?</div>
+    <div class="ans"><strong>Answer:</strong> Possible products: BaSO₄ and NaCl. BaSO₄ is listed as insoluble (solubility rules). <strong>Yes, BaSO₄ (barium sulfate) precipitates.</strong> Net ionic: Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)</div>
+  </div>
+
+  <h3>Mole &amp; Stoichiometry</h3>
+
+  <div class="practice-q">
+    <div class="q">Q11. Calculate the molar mass of glucose (C₆H₁₂O₆).</div>
+    <div class="ans"><strong>Answer:</strong> C: 12.011×6=72.066 | H: 1.008×12=12.096 | O: 15.999×6=95.994. Total = <strong>180.156 g/mol ≈ 180.2 g/mol</strong></div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q12. How many moles are in 50.0 g of NaCl?</div>
+    <div class="ans"><strong>Answer:</strong> M(NaCl) = 22.99+35.45 = 58.44 g/mol. n = 50.0/58.44 = <strong>0.855 mol</strong></div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q13. For 2H₂ + O₂ → 2H₂O: you have 8.0 g H₂ and 48.0 g O₂. Find the limiting reagent and theoretical yield of water.</div>
+    <div class="ans"><strong>Answer:</strong> n(H₂)=8.0/2.016=3.97 mol; n(O₂)=48.0/32.00=1.50 mol. Ratio needed: 2:1. H₂ needed for 1.50 mol O₂ = 3.00 mol. Available H₂ = 3.97 mol &gt; 3.00 → <strong>O₂ is limiting</strong>. Water produced: 1.50 × 2 = 3.00 mol = 3.00×18.02 = <strong>54.1 g H₂O</strong></div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q14. A reaction has a theoretical yield of 45.0 g and an actual yield of 38.7 g. What is the percent yield?</div>
+    <div class="ans"><strong>Answer:</strong> % yield = (38.7/45.0) × 100% = <strong>86.0%</strong></div>
+  </div>
+
+  <h3>Acid-Base &amp; pH</h3>
+
+  <div class="practice-q">
+    <div class="q">Q15. Calculate the pH of a 0.020 M HCl solution.</div>
+    <div class="ans"><strong>Answer:</strong> HCl is a strong acid → [H⁺] = 0.020 M. pH = −log(0.020) = −log(2.0×10⁻²) = 2 − log(2.0) = 2 − 0.301 = <strong>1.70</strong></div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q16. A solution has [OH⁻] = 2.5×10⁻⁴ M. Find pH.</div>
+    <div class="ans"><strong>Answer:</strong> pOH = −log(2.5×10⁻⁴) = 3.60. pH = 14 − 3.60 = <strong>10.40</strong> (basic solution)</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q17. A buffer contains 0.30 M CH₃COOH and 0.20 M CH₃COO⁻. pKa = 4.74. Calculate pH.</div>
+    <div class="ans"><strong>Answer:</strong> Henderson-Hasselbalch: pH = 4.74 + log(0.20/0.30) = 4.74 + log(0.667) = 4.74 − 0.176 = <strong>4.56</strong></div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q18. 30.0 mL of 0.200 M H₂SO₄ is titrated with 0.300 M NaOH. What volume of NaOH is needed?</div>
+    <div class="ans"><strong>Answer:</strong> H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O. Moles H₂SO₄ = 0.030×0.200 = 0.00600 mol. Moles NaOH needed = 0.00600×2 = 0.0120 mol. V(NaOH) = 0.0120/0.300 = <strong>0.0400 L = 40.0 mL</strong></div>
+  </div>
+
+  <h3>Gas Laws</h3>
+
+  <div class="practice-q">
+    <div class="q">Q19. A gas occupies 5.0 L at 2.0 atm. What volume does it occupy at 0.50 atm (constant T)?</div>
+    <div class="ans"><strong>Answer:</strong> Boyle's Law: P₁V₁ = P₂V₂ → V₂ = (2.0×5.0)/0.50 = <strong>20.0 L</strong></div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q20. A gas at 27°C occupies 4.0 L. What volume at 127°C at the same pressure?</div>
+    <div class="ans"><strong>Answer:</strong> Charles's Law: T₁=300K, T₂=400K. V₂ = V₁×T₂/T₁ = 4.0×400/300 = <strong>5.33 L</strong></div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q21. Find the pressure of 2.50 mol of gas at 25°C in an 8.00 L container (ideal gas).</div>
+    <div class="ans"><strong>Answer:</strong> PV=nRT → P = nRT/V = (2.50×0.08206×298)/8.00 = 61.14/8.00 = <strong>7.64 atm</strong></div>
+  </div>
+
+  <h3>Thermodynamics</h3>
+
+  <div class="practice-q">
+    <div class="q">Q22. For a reaction: ΔH = −200 kJ/mol, ΔS = −0.150 kJ/(mol·K). At 25°C, is it spontaneous?</div>
+    <div class="ans"><strong>Answer:</strong> ΔG = ΔH − TΔS = −200 − (298)(−0.150) = −200 + 44.7 = −155.3 kJ/mol. ΔG &lt; 0 → <strong>spontaneous at 25°C</strong>. At T = ΔH/ΔS = 200/0.150 = 1333 K, reaction becomes non-spontaneous above this temperature.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q23. Calculate q when 200 g of water cools from 85°C to 25°C. (c = 4.184 J/g·°C)</div>
+    <div class="ans"><strong>Answer:</strong> q = mcΔT = 200 × 4.184 × (25−85) = 200 × 4.184 × (−60) = <strong>−50,208 J ≈ −50.2 kJ</strong> (heat released by water)</div>
+  </div>
+
+  <h3>Organic Chemistry</h3>
+
+  <div class="practice-q">
+    <div class="q">Q24. Name the compound: CH₃CH₂CH₂CH₂OH</div>
+    <div class="ans"><strong>Answer:</strong> 4-carbon chain with –OH at C1 → <strong>1-butanol (butan-1-ol)</strong>. It is a primary alcohol.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q25. What is the molecular formula of hexene? What type of isomerism can it show?</div>
+    <div class="ans"><strong>Answer:</strong> Alkene formula: C_nH_{2n}. Hexene (n=6): <strong>C₆H₁₂</strong>. Hexene can show: (1) positional isomerism (1-hexene, 2-hexene, 3-hexene), (2) cis/trans (geometric) isomerism around the double bond when each carbon bears two different groups.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q26. What functional group is present in CH₃COOH, and what makes it acidic?</div>
+    <div class="ans"><strong>Answer:</strong> CH₃COOH contains a <strong>carboxyl group (–COOH)</strong>. It is acidic because the O–H bond is weakened by the adjacent C=O group (resonance stabilizes the resulting carboxylate anion CH₃COO⁻), making proton donation favorable. pKa ≈ 4.74.</div>
+  </div>
+
+  <div class="practice-q">
+    <div class="q">Q27. What is the product of the complete combustion of ethanol (C₂H₅OH)?</div>
+    <div class="ans"><strong>Answer:</strong> Complete combustion: C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O. Products: <strong>carbon dioxide and water</strong>. Balance check: C 2=2 ✓, H 6=6 ✓, O 7=7 ✓.</div>
+  </div>
+
+  <div class="section-divider"></div>
+  <div class="summary-box">
+    <strong style="font-size:1.1em">Formula Quick Reference</strong>
+    <h3>Atomic &amp; Mole</h3>
+    <div class="f">n = m/M &nbsp;|&nbsp; particles = n × 6.022×10²³ &nbsp;|&nbsp; V_STP = n × 22.4 L</div>
+    <h3>Gas Laws</h3>
+    <div class="f">P₁V₁ = P₂V₂ (Boyle) &nbsp;|&nbsp; V₁/T₁ = V₂/T₂ (Charles) &nbsp;|&nbsp; PV = nRT</div>
+    <h3>Acid-Base</h3>
+    <div class="f">pH = −log[H⁺] &nbsp;|&nbsp; pH+pOH=14 &nbsp;|&nbsp; pH = pKa + log([A⁻]/[HA])</div>
+    <h3>Thermodynamics</h3>
+    <div class="f">ΔG = ΔH − TΔS &nbsp;|&nbsp; q = mcΔT &nbsp;|&nbsp; ΔH = ΣΔH_f(prod) − ΣΔH_f(react)</div>
+    <h3>Stoichiometry</h3>
+    <div class="f">% yield = (actual/theoretical) × 100% &nbsp;|&nbsp; M₁V₁ = M₂V₂ (titration)</div>
+  </div>
+
+  <p style="margin-top:32px"><a href="index.html" style="color:#1b5e20;font-weight:700;">← Back to Science Hub</a> &nbsp;|&nbsp; <a href="../index.html" style="color:#1b5e20;">Home</a></p>
+
+</div>
+</body>
+</html>
