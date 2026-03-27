@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Online Study Tools - Calculator, Unit Converter, Timer & GPA Calculator | GlobalStudentHub</title>
+<meta name="description" content="Free online study tools for students: scientific calculator, unit converter, GPA calculator, Pomodoro timer, grade calculator, flashcard maker, periodic table and more.">
+<meta name="keywords" content="online scientific calculator free, unit converter online, GPA calculator, grade calculator, pomodoro timer, CGPA calculator, percentage calculator, study timer, flashcard maker, periodic table interactive">
+<meta property="og:title" content="Free Study Tools - Calculator, Converter & Timer | GlobalStudentHub">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root{--primary:#00695c;--accent:#ff6f00;--bg:#f5f5f5}
+body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:#222;margin:0}
+nav{background:#00695c;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:0.9em;padding:4px 8px;border-radius:4px}
+nav a:hover{background:rgba(255,255,255,0.2)}
+.hero{background:linear-gradient(135deg,#00695c,#00897b);color:#fff;padding:40px 24px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:2em}
+.container{max-width:1200px;margin:0 auto;padding:24px 16px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px}
+.tool-card{background:#fff;border-radius:10px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,0.1);border-top:4px solid var(--primary)}
+.tool-card h2{margin:0 0 4px;font-size:1.2em;color:#00695c;display:flex;align-items:center;gap:8px}
+.tool-card p.desc{color:#666;font-size:0.88em;margin:0 0 14px}
+.tool-card.wide{grid-column:span 2}
+/* Calculator */
+.calc-display{background:#1e1e1e;color:#fff;padding:12px;border-radius:8px;margin-bottom:10px;text-align:right;min-height:60px}
+.calc-expr{color:#aaa;font-size:0.85em;min-height:20px}
+.calc-result{font-size:1.6em;font-weight:bold;word-break:break-all}
+.calc-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.btn{padding:10px 6px;border:none;border-radius:6px;cursor:pointer;font-size:0.9em;font-weight:bold;transition:all 0.15s}
+.btn:hover{filter:brightness(1.1)}
+.btn-num{background:#e8eaf6;color:#222}
+.btn-op{background:#1565c0;color:#fff}
+.btn-fn{background:#00695c;color:#fff;font-size:0.78em}
+.btn-eq{background:#ff6f00;color:#fff;grid-row:span 2}
+.btn-clear{background:#c62828;color:#fff}
+/* Converter */
+.conv-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.conv-tab{padding:6px 12px;border:2px solid #00695c;border-radius:20px;cursor:pointer;font-size:0.82em;background:#fff;color:#00695c;font-weight:bold;transition:all 0.2s}
+.conv-tab.active,.conv-tab:hover{background:#00695c;color:#fff}
+.conv-hidden{display:none}
+.conv-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.conv-row input{flex:1;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:0.95em}
+.conv-row select{flex:1;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:0.88em}
+.conv-row span{color:#00695c;font-weight:bold;font-size:1.2em;cursor:pointer}
+/* GPA */
+.gpa-course{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-bottom:6px;align-items:center}
+.gpa-course input,.gpa-course select{padding:7px;border:1px solid #ccc;border-radius:6px;font-size:0.88em}
+.gpa-result{background:linear-gradient(135deg,#00695c,#00897b);color:#fff;padding:16px;border-radius:8px;text-align:center;margin-top:10px}
+.gpa-result .gpa-num{font-size:2.5em;font-weight:bold}
+/* Timer */
+.timer-display{font-size:3.5em;font-weight:bold;text-align:center;color:#00695c;font-family:monospace;letter-spacing:4px;margin:16px 0}
+.timer-mode-btns{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.mode-btn{padding:8px 16px;border:2px solid #00695c;border-radius:20px;cursor:pointer;background:#fff;color:#00695c;font-weight:bold}
+.mode-btn.active{background:#00695c;color:#fff}
+.timer-controls{display:flex;gap:8px;justify-content:center}
+.timer-btn{padding:10px 24px;border:none;border-radius:8px;font-size:1em;font-weight:bold;cursor:pointer}
+.t-start{background:#00695c;color:#fff}
+.t-pause{background:#ff6f00;color:#fff}
+.t-reset{background:#ccc;color:#333}
+.progress-ring{display:flex;justify-content:center;margin:8px 0}
+/* Grade calculator */
+.grade-input-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-bottom:6px}
+.grade-input-row input{padding:7px;border:1px solid #ccc;border-radius:6px;font-size:0.88em}
+/* Flashcards */
+.flashcard{width:100%;height:160px;perspective:600px;cursor:pointer;margin:12px 0}
+.flashcard-inner{width:100%;height:100%;transition:transform 0.5s;transform-style:preserve-3d;position:relative}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;border-radius:8px;text-align:center;font-size:1.1em}
+.flashcard-front{background:linear-gradient(135deg,#00695c,#00897b);color:#fff}
+.flashcard-back{background:linear-gradient(135deg,#1565c0,#1976d2);color:#fff;transform:rotateY(180deg)}
+/* Percentage */
+.pct-modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pct-mode{padding:6px 12px;border:2px solid #00695c;border-radius:20px;cursor:pointer;font-size:0.82em;background:#fff;color:#00695c}
+.pct-mode.active{background:#00695c;color:#fff}
+.pct-panel{display:none}
+.pct-panel.active{display:block}
+.pct-row{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.pct-row input{padding:8px;border:1px solid #ccc;border-radius:6px;width:90px;font-size:0.95em}
+.pct-answer{font-size:1.4em;font-weight:bold;color:#00695c;margin-top:8px}
+/* Word counter */
+#textInput{width:100%;height:150px;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:0.9em;resize:vertical;box-sizing:border-box}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stat-box{background:#e0f2f1;border-radius:6px;padding:10px;text-align:center}
+.stat-box .stat-num{font-size:1.6em;font-weight:bold;color:#00695c}
+.stat-box .stat-label{font-size:0.78em;color:#555}
+/* Common */
+input[type=text],input[type=number],select,textarea{font-family:inherit}
+.result-box{background:#e0f2f1;border-radius:8px;padding:12px;margin-top:10px;font-size:1.1em;font-weight:bold;color:#00695c;text-align:center}
+.btn-small{padding:6px 14px;border:none;border-radius:6px;cursor:pointer;font-size:0.85em;font-weight:bold}
+.btn-add{background:#00695c;color:#fff}
+.btn-remove{background:#e53935;color:#fff;padding:6px 10px}
+.btn-calc{background:#ff6f00;color:#fff;width:100%;padding:10px;border:none;border-radius:8px;font-size:1em;font-weight:bold;cursor:pointer;margin-top:8px}
+.btn-calc:hover{background:#e65100}
+@media(max-width:700px){.tool-grid{grid-template-columns:1fr}.tool-card.wide{grid-column:span 1}.calc-btns{grid-template-columns:repeat(4,1fr)}.gpa-course{grid-template-columns:1fr 1fr}.grade-input-row{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html">🏠 Home</a>
+  <a href="../math/index.html">📐 Math</a>
+  <a href="../science/index.html">⚗️ Science</a>
+  <a href="../languages/index.html">🌐 Languages</a>
+  <a href="../history/index.html">🏛️ History</a>
+  <a href="../geography/index.html">🌍 Geography</a>
+  <a href="../coding/index.html">💻 Coding</a>
+  <a href="../exam-prep/index.html">📝 Exam Prep</a>
+</nav>
+<div class="hero">
+  <h1>🛠️ Free Study Tools</h1>
+  <p>Scientific Calculator • Unit Converter • GPA Calculator • Pomodoro Timer • Flashcards • and more</p>
+</div>
+<div class="container">
+<div class="tool-grid">
+
+<!-- SCIENTIFIC CALCULATOR -->
+<div class="tool-card">
+<h2>🔢 Scientific Calculator</h2>
+<p class="desc">Full-featured calculator with trig, logarithms, memory</p>
+<div class="calc-display">
+  <div class="calc-expr" id="calcExpr"></div>
+  <div class="calc-result" id="calcResult">0</div>
+</div>
+<div class="calc-btns">
+  <button class="btn btn-clear" onclick="calcClear()">AC</button>
+  <button class="btn btn-fn" onclick="calcOp('(')">(</button>
+  <button class="btn btn-fn" onclick="calcOp(')')">)</button>
+  <button class="btn btn-op" onclick="calcOp('%')">%</button>
+
+  <button class="btn btn-fn" onclick="calcFn('sin(','sin')" title="sin">sin</button>
+  <button class="btn btn-fn" onclick="calcFn('cos(','cos')" title="cos">cos</button>
+  <button class="btn btn-fn" onclick="calcFn('tan(','tan')" title="tan">tan</button>
+  <button class="btn btn-op" onclick="calcOp('/')">÷</button>
+
+  <button class="btn btn-num" onclick="calcNum('7')">7</button>
+  <button class="btn btn-num" onclick="calcNum('8')">8</button>
+  <button class="btn btn-num" onclick="calcNum('9')">9</button>
+  <button class="btn btn-op" onclick="calcOp('*')">×</button>
+
+  <button class="btn btn-num" onclick="calcNum('4')">4</button>
+  <button class="btn btn-num" onclick="calcNum('5')">5</button>
+  <button class="btn btn-num" onclick="calcNum('6')">6</button>
+  <button class="btn btn-op" onclick="calcOp('-')">−</button>
+
+  <button class="btn btn-num" onclick="calcNum('1')">1</button>
+  <button class="btn btn-num" onclick="calcNum('2')">2</button>
+  <button class="btn btn-num" onclick="calcNum('3')">3</button>
+  <button class="btn btn-op" onclick="calcOp('+')">+</button>
+
+  <button class="btn btn-fn" onclick="calcFn('Math.sqrt(','√')">√x</button>
+  <button class="btn btn-num" onclick="calcNum('0')">0</button>
+  <button class="btn btn-num" onclick="calcNum('.')">.</button>
+  <button class="btn btn-eq" onclick="calcEquals()">=</button>
+
+  <button class="btn btn-fn" onclick="calcFn('Math.log10(','log')">log</button>
+  <button class="btn btn-fn" onclick="calcFn('Math.log(','ln')">ln</button>
+  <button class="btn btn-fn" onclick="calcPi()">π</button>
+  <button class="btn btn-fn" onclick="calcE()">e</button>
+
+  <button class="btn btn-fn" onclick="calcPow2()">x²</button>
+  <button class="btn btn-fn" onclick="calcOp('**')">xʸ</button>
+  <button class="btn btn-fn" onclick="calcInv()">1/x</button>
+  <button class="btn btn-clear" onclick="calcDel()">⌫</button>
+</div>
+<div style="margin-top:8px;font-size:0.8em;color:#666">Deg mode | sin/cos/tan use degrees</div>
+</div>
+
+<!-- UNIT CONVERTER -->
+<div class="tool-card">
+<h2>📏 Unit Converter</h2>
+<p class="desc">Length, weight, temperature, area, volume, speed, data, time</p>
+<div class="conv-tabs">
+  <div class="conv-tab active" onclick="showConv('length',this)">Length</div>
+  <div class="conv-tab" onclick="showConv('weight',this)">Weight</div>
+  <div class="conv-tab" onclick="showConv('temp',this)">Temp</div>
+  <div class="conv-tab" onclick="showConv('area',this)">Area</div>
+  <div class="conv-tab" onclick="showConv('volume',this)">Volume</div>
+  <div class="conv-tab" onclick="showConv('speed',this)">Speed</div>
+  <div class="conv-tab" onclick="showConv('data',this)">Data</div>
+  <div class="conv-tab" onclick="showConv('time',this)">Time</div>
+</div>
+<div id="conv-length">
+  <div class="conv-row"><input type="number" id="convFrom" oninput="doConvert()" placeholder="Enter value"><select id="convFromUnit" onchange="doConvert()"></select></div>
+  <div class="conv-row"><span onclick="swapUnits()">⇅</span><span style="flex:1;text-align:center;color:#555;font-size:0.9em">converts to</span></div>
+  <div class="conv-row"><input type="number" id="convTo" readonly placeholder="Result"><select id="convToUnit" onchange="doConvert()"></select></div>
+</div>
+</div>
+
+<!-- GPA CALCULATOR -->
+<div class="tool-card">
+<h2>🎓 GPA Calculator</h2>
+<p class="desc">Calculate semester and cumulative GPA with credit hours</p>
+<div style="display:flex;gap:8px;margin-bottom:10px;align-items:center">
+  <label style="font-size:0.88em">Scale:</label>
+  <select id="gpaScale" onchange="calcGPA()" style="padding:6px;border:1px solid #ccc;border-radius:6px;font-size:0.88em">
+    <option value="4.0">4.0 Standard</option>
+    <option value="4.3">4.3 (with +/-)</option>
+  </select>
+</div>
+<div id="gpaCourses">
+  <div class="gpa-course">
+    <input type="text" placeholder="Course name" value="Math 101">
+    <select onchange="calcGPA()" class="gpa-grade">
+      <option value="4.0">A</option><option value="3.7" selected>A-</option><option value="3.3">B+</option>
+      <option value="3.0">B</option><option value="2.7">B-</option><option value="2.3">C+</option>
+      <option value="2.0">C</option><option value="1.7">C-</option><option value="1.3">D+</option>
+      <option value="1.0">D</option><option value="0.0">F</option>
+    </select>
+    <input type="number" class="gpa-credits" value="3" min="1" max="6" onchange="calcGPA()">
+    <button class="btn-remove" onclick="removeCourse(this)">✕</button>
+  </div>
+  <div class="gpa-course">
+    <input type="text" placeholder="Course name" value="English 101">
+    <select onchange="calcGPA()" class="gpa-grade">
+      <option value="4.0" selected>A</option><option value="3.7">A-</option><option value="3.3">B+</option>
+      <option value="3.0">B</option><option value="2.7">B-</option><option value="2.3">C+</option>
+      <option value="2.0">C</option><option value="1.7">C-</option><option value="1.3">D+</option>
+      <option value="1.0">D</option><option value="0.0">F</option>
+    </select>
+    <input type="number" class="gpa-credits" value="3" min="1" max="6" onchange="calcGPA()">
+    <button class="btn-remove" onclick="removeCourse(this)">✕</button>
+  </div>
+</div>
+<button class="btn-small btn-add" onclick="addCourse()" style="margin:8px 0">+ Add Course</button>
+<div class="gpa-result" id="gpaResult">
+  <div>Semester GPA</div>
+  <div class="gpa-num" id="gpaValue">—</div>
+  <div id="gpaStatus"></div>
+</div>
+</div>
+
+<!-- PERCENTAGE CALCULATOR -->
+<div class="tool-card">
+<h2>📊 Percentage Calculator</h2>
+<p class="desc">4 types of percentage calculations</p>
+<div class="pct-modes">
+  <div class="pct-mode active" onclick="showPct(0,this)">X% of Y</div>
+  <div class="pct-mode" onclick="showPct(1,this)">X of Y = ?%</div>
+  <div class="pct-mode" onclick="showPct(2,this)">% Change</div>
+  <div class="pct-mode" onclick="showPct(3,this)">Grade %</div>
+</div>
+<div class="pct-panel active" id="pct0">
+  <div class="pct-row">What is <input type="number" id="p0a" placeholder="25"> % of <input type="number" id="p0b" placeholder="200"> ?</div>
+  <button class="btn-calc" onclick="calcPct0()">Calculate</button>
+  <div class="pct-answer" id="pct0res"></div>
+</div>
+<div class="pct-panel" id="pct1">
+  <div class="pct-row"><input type="number" id="p1a" placeholder="45"> is what % of <input type="number" id="p1b" placeholder="180"> ?</div>
+  <button class="btn-calc" onclick="calcPct1()">Calculate</button>
+  <div class="pct-answer" id="pct1res"></div>
+</div>
+<div class="pct-panel" id="pct2">
+  <div class="pct-row">From <input type="number" id="p2a" placeholder="100"> to <input type="number" id="p2b" placeholder="120"> — % change?</div>
+  <button class="btn-calc" onclick="calcPct2()">Calculate</button>
+  <div class="pct-answer" id="pct2res"></div>
+</div>
+<div class="pct-panel" id="pct3">
+  <div class="pct-row">Score: <input type="number" id="p3a" placeholder="85"> out of <input type="number" id="p3b" placeholder="100"></div>
+  <button class="btn-calc" onclick="calcPct3()">Calculate</button>
+  <div class="pct-answer" id="pct3res"></div>
+</div>
+</div>
+
+<!-- POMODORO TIMER -->
+<div class="tool-card">
+<h2>⏱️ Pomodoro Study Timer</h2>
+<p class="desc">25/5/15 minute focus cycles to maximize productivity</p>
+<div class="timer-mode-btns">
+  <div class="mode-btn active" onclick="setMode('work',this)">🎯 Focus (25m)</div>
+  <div class="mode-btn" onclick="setMode('short',this)">☕ Short Break (5m)</div>
+  <div class="mode-btn" onclick="setMode('long',this)">🛌 Long Break (15m)</div>
+</div>
+<div class="timer-display" id="timerDisplay">25:00</div>
+<div style="text-align:center;margin-bottom:10px">
+  <div id="sessionCounter" style="font-size:0.9em;color:#666">Session 1 of 4</div>
+  <div id="taskLabel" style="font-size:0.85em;margin-top:4px"></div>
+</div>
+<input type="text" id="taskInput" placeholder="What are you working on?" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;margin-bottom:10px;font-size:0.9em">
+<div class="timer-controls">
+  <button class="timer-btn t-start" id="timerBtn" onclick="toggleTimer()">▶ Start</button>
+  <button class="timer-btn t-reset" onclick="resetTimer()">↺ Reset</button>
+</div>
+<div style="margin-top:10px;font-size:0.85em;color:#555;text-align:center" id="pomodoroStats">Sessions today: 0 | Focus time: 0 min</div>
+</div>
+
+<!-- GRADE CALCULATOR -->
+<div class="tool-card">
+<h2>📈 Grade Calculator</h2>
+<p class="desc">What do I need on the final exam? Weighted grade average.</p>
+<h4 style="margin:0 0 8px;font-size:0.95em;color:#555">Final Exam Needed:</h4>
+<div class="pct-row">Current grade: <input type="number" id="gc1" placeholder="75" style="width:70px">%</div>
+<div class="pct-row">Desired grade: <input type="number" id="gc2" placeholder="80" style="width:70px">%</div>
+<div class="pct-row">Final exam weight: <input type="number" id="gc3" placeholder="30" style="width:70px">%</div>
+<button class="btn-calc" onclick="calcNeeded()" style="margin-top:6px">Calculate Needed Score</button>
+<div class="pct-answer" id="gradeNeeded"></div>
+<hr style="margin:16px 0;border:none;border-top:1px solid #eee">
+<h4 style="margin:0 0 8px;font-size:0.95em;color:#555">Weighted Average:</h4>
+<div id="gradeRows">
+  <div class="grade-input-row">
+    <input type="text" placeholder="Assignment" value="Homework"><input type="number" placeholder="Score" value="90"><input type="number" placeholder="Weight %" value="20"><button class="btn-remove" onclick="this.parentElement.remove();calcWeighted()">✕</button>
+  </div>
+  <div class="grade-input-row">
+    <input type="text" placeholder="Assignment" value="Midterm"><input type="number" placeholder="Score" value="78"><input type="number" placeholder="Weight %" value="30"><button class="btn-remove" onclick="this.parentElement.remove();calcWeighted()">✕</button>
+  </div>
+</div>
+<button class="btn-small btn-add" onclick="addGradeRow()" style="margin:6px 0">+ Add</button>
+<button class="btn-calc" onclick="calcWeighted()">Calculate Weighted Grade</button>
+<div class="pct-answer" id="weightedResult"></div>
+</div>
+
+<!-- FLASHCARD CREATOR -->
+<div class="tool-card">
+<h2>🃏 Flashcard Creator</h2>
+<p class="desc">Create and review flashcards with flip animation</p>
+<div style="display:flex;gap:8px;margin-bottom:10px">
+  <input type="text" id="fcFront" placeholder="Question / Front" style="flex:1;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:0.9em">
+  <input type="text" id="fcBack" placeholder="Answer / Back" style="flex:1;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:0.9em">
+</div>
+<button class="btn-calc" onclick="addFlashcard()" style="margin-bottom:10px">+ Add Card</button>
+<div class="flashcard" id="flashcard" onclick="flipCard()" style="display:none">
+  <div class="flashcard-inner">
+    <div class="flashcard-front" id="fcFrontDisplay">Tap to start</div>
+    <div class="flashcard-back" id="fcBackDisplay"></div>
+  </div>
+</div>
+<div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap" id="fcControls" style="display:none">
+  <button class="btn-small btn-add" onclick="prevCard()">◀ Prev</button>
+  <button class="btn-small" style="background:#555;color:#fff;padding:6px 14px;border:none;border-radius:6px;cursor:pointer" onclick="flipCard()">🔄 Flip</button>
+  <button class="btn-small btn-add" onclick="nextCard()">Next ▶</button>
+  <button class="btn-small" style="background:#ff6f00;color:#fff;padding:6px 14px;border:none;border-radius:6px;cursor:pointer" onclick="shuffleCards()">🔀 Shuffle</button>
+</div>
+<div style="text-align:center;font-size:0.85em;color:#666;margin-top:8px" id="fcProgress"></div>
+</div>
+
+<!-- WORD COUNTER -->
+<div class="tool-card">
+<h2>📝 Word Counter &amp; Text Analyzer</h2>
+<p class="desc">Count words, characters, estimate reading time</p>
+<textarea id="textInput" placeholder="Paste or type your text here..." oninput="analyzeText()"></textarea>
+<div class="stats-grid">
+  <div class="stat-box"><div class="stat-num" id="wc-words">0</div><div class="stat-label">Words</div></div>
+  <div class="stat-box"><div class="stat-num" id="wc-chars">0</div><div class="stat-label">Characters</div></div>
+  <div class="stat-box"><div class="stat-num" id="wc-sentences">0</div><div class="stat-label">Sentences</div></div>
+  <div class="stat-box"><div class="stat-num" id="wc-paragraphs">0</div><div class="stat-label">Paragraphs</div></div>
+  <div class="stat-box"><div class="stat-num" id="wc-read">0s</div><div class="stat-label">Reading Time</div></div>
+  <div class="stat-box"><div class="stat-num" id="wc-speak">0s</div><div class="stat-label">Speaking Time</div></div>
+</div>
+<button class="btn-calc" onclick="document.getElementById('textInput').value='';analyzeText()" style="background:#888;margin-top:8px">Clear</button>
+</div>
+
+<!-- RANDOM TOOLS -->
+<div class="tool-card">
+<h2>🎲 Random Tools</h2>
+<p class="desc">Coin flip, dice roller, random number generator</p>
+<div style="display:grid;gap:12px">
+  <div style="background:#f5f5f5;padding:12px;border-radius:8px">
+    <strong>🪙 Coin Flip</strong><br>
+    <div id="coinResult" style="font-size:2em;text-align:center;margin:8px 0">—</div>
+    <div id="coinStats" style="text-align:center;font-size:0.85em;color:#666">H: 0 | T: 0</div>
+    <button class="btn-calc" onclick="flipCoin()" style="margin-top:8px">Flip Coin</button>
+  </div>
+  <div style="background:#f5f5f5;padding:12px;border-radius:8px">
+    <strong>🎲 Dice Roller</strong><br>
+    <div style="display:flex;gap:8px;align-items:center;margin:8px 0">
+      <label>Dice:</label>
+      <select id="diceCount" style="padding:6px;border:1px solid #ccc;border-radius:6px">
+        <option>1</option><option>2</option><option>3</option><option>4</option>
+      </select>
+      <label>Sides:</label>
+      <select id="diceSides" style="padding:6px;border:1px solid #ccc;border-radius:6px">
+        <option>6</option><option>4</option><option>8</option><option>10</option><option>12</option><option>20</option><option>100</option>
+      </select>
+    </div>
+    <div id="diceResult" style="font-size:1.5em;text-align:center;font-weight:bold">Roll!</div>
+    <button class="btn-calc" onclick="rollDice()" style="margin-top:6px">🎲 Roll</button>
+  </div>
+  <div style="background:#f5f5f5;padding:12px;border-radius:8px">
+    <strong>🔢 Random Number</strong><br>
+    <div style="display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap">
+      <span>From</span><input type="number" id="rndMin" value="1" style="width:70px;padding:6px;border:1px solid #ccc;border-radius:6px">
+      <span>To</span><input type="number" id="rndMax" value="100" style="width:70px;padding:6px;border:1px solid #ccc;border-radius:6px">
+    </div>
+    <div id="rndResult" style="font-size:2em;font-weight:bold;text-align:center;color:#00695c">—</div>
+    <button class="btn-calc" onclick="genRandom()" style="margin-top:6px">Generate</button>
+  </div>
+</div>
+</div>
+
+<!-- BINARY HEX CONVERTER -->
+<div class="tool-card">
+<h2>💾 Number Base Converter</h2>
+<p class="desc">Convert between Decimal, Binary, Hexadecimal, Octal</p>
+<div style="display:grid;gap:8px">
+  <div><label style="font-size:0.85em;color:#555">Decimal (Base 10)</label>
+    <input type="number" id="baseDec" oninput="convertBase('dec')" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box"></div>
+  <div><label style="font-size:0.85em;color:#555">Binary (Base 2)</label>
+    <input type="text" id="baseBin" oninput="convertBase('bin')" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;font-family:monospace"></div>
+  <div><label style="font-size:0.85em;color:#555">Hexadecimal (Base 16)</label>
+    <input type="text" id="baseHex" oninput="convertBase('hex')" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;font-family:monospace;text-transform:uppercase"></div>
+  <div><label style="font-size:0.85em;color:#555">Octal (Base 8)</label>
+    <input type="text" id="baseOct" oninput="convertBase('oct')" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;font-family:monospace"></div>
+  <div><label style="font-size:0.85em;color:#555">ASCII Character</label>
+    <input type="text" id="baseAscii" oninput="convertBase('ascii')" placeholder="Enter char or decimal 0-127" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box"></div>
+</div>
+</div>
+
+</div><!-- end tool-grid -->
+</div><!-- end container -->
+
+<footer style="background:#00695c;color:#fff;padding:24px;text-align:center;margin-top:24px">
+<p>🛠️ GlobalStudentHub — Free online study tools for students worldwide</p>
+<p><a href="../index.html" style="color:#b2dfdb">← Back to Main Hub</a> | <a href="../math/index.html" style="color:#b2dfdb">Math</a> | <a href="../exam-prep/index.html" style="color:#b2dfdb">Exam Prep</a></p>
+</footer>
+
+<script>
+// ========== CALCULATOR ==========
+let calcExpr = '';
+let calcDisplay = '';
+
+function calcNum(n) { calcDisplay += n; updateCalc(); }
+function calcOp(op) { calcDisplay += op; updateCalc(); }
+function calcFn(fn, label) { calcDisplay += fn; updateCalc(); }
+function calcPi() { calcDisplay += 'Math.PI'; updateCalc(); }
+function calcE() { calcDisplay += 'Math.E'; updateCalc(); }
+function calcPow2() { calcDisplay += '**2'; updateCalc(); }
+function calcInv() { calcDisplay = '1/(' + calcDisplay + ')'; updateCalc(); }
+function calcClear() { calcDisplay = ''; calcExpr = ''; document.getElementById('calcResult').textContent = '0'; document.getElementById('calcExpr').textContent = ''; }
+function calcDel() { calcDisplay = calcDisplay.slice(0,-1); updateCalc(); }
+
+function updateCalc() {
+  let display = calcDisplay.replace(/Math\.PI/g,'π').replace(/Math\.E/g,'e').replace(/Math\.sqrt\(/g,'√(').replace(/Math\.log10\(/g,'log(').replace(/Math\.log\(/g,'ln(').replace(/Math\.sin\(/g,'sin(').replace(/Math\.cos\(/g,'cos(').replace(/Math\.tan\(/g,'tan(').replace(/\*\*/g,'^').replace(/\*/g,'×').replace(/\//g,'÷');
+  document.getElementById('calcExpr').textContent = display;
+}
+
+function calcEquals() {
+  try {
+    let expr = calcDisplay.replace(/Math\.sin\(/g, 'Math.sin(Math.PI/180*').replace(/Math\.cos\(/g,'Math.cos(Math.PI/180*').replace(/Math\.tan\(/g,'Math.tan(Math.PI/180*');
+    let result = Function('"use strict"; return (' + expr + ')')();
+    if (!isFinite(result)) { document.getElementById('calcResult').textContent = 'Error'; return; }
+    result = Math.round(result * 1e10) / 1e10;
+    document.getElementById('calcExpr').textContent = updateCalc() || calcDisplay;
+    document.getElementById('calcResult').textContent = result;
+    calcDisplay = String(result);
+  } catch(e) { document.getElementById('calcResult').textContent = 'Error'; }
+}
+
+// ========== UNIT CONVERTER ==========
+const convData = {
+  length: {units:['nm','μm','mm','cm','m','km','inch','foot','yard','mile','nautical mile'],toBase:[1e-9,1e-6,0.001,0.01,1,1000,0.0254,0.3048,0.9144,1609.344,1852]},
+  weight: {units:['mg','g','kg','metric ton','oz','lb','stone'],toBase:[1e-6,0.001,1,1000,0.028349523,0.453592,6.35029]},
+  area: {units:['mm²','cm²','m²','km²','inch²','ft²','acre','hectare'],toBase:[1e-6,0.0001,1,1e6,0.00064516,0.092903,4046.86,10000]},
+  volume: {units:['mL','L','m³','tsp','tbsp','fl oz','cup','pint','quart','US gallon'],toBase:[0.001,1,1000,0.00492892,0.0147868,0.0295735,0.236588,0.473176,0.946353,3.78541]},
+  speed: {units:['m/s','km/h','mph','ft/s','knots'],toBase:[1,1/3.6,0.44704,0.3048,0.514444]},
+  data: {units:['bit','byte','KB','MB','GB','TB'],toBase:[0.125,1,1024,1048576,1073741824,1099511627776]},
+  time: {units:['second','minute','hour','day','week','month','year'],toBase:[1,60,3600,86400,604800,2592000,31536000]},
+};
+
+let currentConvType = 'length';
+
+function showConv(type, tab) {
+  currentConvType = type;
+  document.querySelectorAll('.conv-tab').forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  const data = convData[type];
+  populateConvSelects(data.units);
+  doConvert();
+}
+
+function populateConvSelects(units) {
+  const from = document.getElementById('convFromUnit');
+  const to = document.getElementById('convToUnit');
+  from.innerHTML = units.map((u,i)=>`<option value="${i}">${u}</option>`).join('');
+  to.innerHTML = units.map((u,i)=>`<option value="${i}">${u}</option>`).join('');
+  from.value = 0; to.value = 1;
+}
+
+function doConvert() {
+  if (currentConvType === 'temp') { doTempConvert(); return; }
+  const data = convData[currentConvType];
+  const val = parseFloat(document.getElementById('convFrom').value);
+  const fi = parseInt(document.getElementById('convFromUnit').value);
+  const ti = parseInt(document.getElementById('convToUnit').value);
+  if (isNaN(val)) { document.getElementById('convTo').value=''; return; }
+  const base = val * data.toBase[fi];
+  const result = base / data.toBase[ti];
+  document.getElementById('convTo').value = parseFloat(result.toPrecision(8));
+}
+
+function doTempConvert() {
+  const val = parseFloat(document.getElementById('convFrom').value);
+  const fu = document.getElementById('convFromUnit').value;
+  const tu = document.getElementById('convToUnit').value;
+  if (isNaN(val)) return;
+  let celsius;
+  if (fu==='0') celsius=val; else if (fu==='1') celsius=(val-32)*5/9; else celsius=val-273.15;
+  let result;
+  if (tu==='0') result=celsius; else if (tu==='1') result=celsius*9/5+32; else result=celsius+273.15;
+  document.getElementById('convTo').value = parseFloat(result.toPrecision(6));
+}
+
+function swapUnits() {
+  const f = document.getElementById('convFromUnit').value;
+  const t = document.getElementById('convToUnit').value;
+  document.getElementById('convFromUnit').value = t;
+  document.getElementById('convToUnit').value = f;
+  doConvert();
+}
+
+// Init converter
+const lengthData = convData.length;
+populateConvSelects(lengthData.units);
+
+// Handle temp separately
+const tempPanel = document.getElementById('conv-length');
+// Add temp to convData
+convData.temp = {units:['Celsius','Fahrenheit','Kelvin'],toBase:[1,1,1]};
+document.getElementById('convFromUnit').addEventListener('change', doConvert);
+document.getElementById('convToUnit').addEventListener('change', doConvert);
+
+// ========== GPA CALCULATOR ==========
+function calcGPA() {
+  const grades = document.querySelectorAll('.gpa-grade');
+  const credits = document.querySelectorAll('.gpa-credits');
+  let totalPoints = 0, totalCredits = 0;
+  grades.forEach((g, i) => {
+    const pts = parseFloat(g.value);
+    const cr = parseFloat(credits[i].value) || 0;
+    totalPoints += pts * cr;
+    totalCredits += cr;
+  });
+  const gpa = totalCredits ? (totalPoints/totalCredits).toFixed(2) : 0;
+  document.getElementById('gpaValue').textContent = gpa;
+  let status = gpa >= 3.9 ? "🌟 Summa Cum Laude" : gpa >= 3.7 ? "🏆 Magna Cum Laude" : gpa >= 3.5 ? "🎓 Dean's List" : gpa >= 3.0 ? "✅ Good Standing" : "📚 Keep working hard!";
+  document.getElementById('gpaStatus').textContent = status;
+}
+
+function addCourse() {
+  const div = document.createElement('div');
+  div.className = 'gpa-course';
+  div.innerHTML = `<input type="text" placeholder="Course name"><select onchange="calcGPA()" class="gpa-grade"><option value="4.0">A</option><option value="3.7">A-</option><option value="3.3">B+</option><option value="3.0" selected>B</option><option value="2.7">B-</option><option value="2.3">C+</option><option value="2.0">C</option><option value="1.7">C-</option><option value="1.0">D</option><option value="0.0">F</option></select><input type="number" class="gpa-credits" value="3" min="1" max="6" onchange="calcGPA()"><button class="btn-remove" onclick="removeCourse(this)">✕</button>`;
+  document.getElementById('gpaCourses').appendChild(div);
+  calcGPA();
+}
+
+function removeCourse(btn) {
+  btn.parentElement.remove();
+  calcGPA();
+}
+calcGPA();
+
+// ========== PERCENTAGE CALCULATOR ==========
+function showPct(idx, tab) {
+  document.querySelectorAll('.pct-mode').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.pct-panel').forEach(p=>p.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById('pct'+idx).classList.add('active');
+}
+function calcPct0() { const r=parseFloat(document.getElementById('p0a').value)*parseFloat(document.getElementById('p0b').value)/100; document.getElementById('pct0res').textContent=isNaN(r)?'':'= '+r.toFixed(4); }
+function calcPct1() { const r=parseFloat(document.getElementById('p1a').value)/parseFloat(document.getElementById('p1b').value)*100; document.getElementById('pct1res').textContent=isNaN(r)?'':'= '+r.toFixed(2)+'%'; }
+function calcPct2() { const a=parseFloat(document.getElementById('p2a').value),b=parseFloat(document.getElementById('p2b').value); const r=(b-a)/a*100; document.getElementById('pct2res').textContent=isNaN(r)?'':'= '+(r>0?'+':'')+r.toFixed(2)+'% '+(r>0?'increase':'decrease'); }
+function calcPct3() {
+  const s=parseFloat(document.getElementById('p3a').value),t=parseFloat(document.getElementById('p3b').value);
+  const r=s/t*100;
+  if(isNaN(r)){document.getElementById('pct3res').textContent='';return;}
+  const grade = r>=90?'A':r>=80?'B':r>=70?'C':r>=60?'D':'F';
+  document.getElementById('pct3res').textContent = `= ${r.toFixed(2)}% (${grade})`;
+}
+
+// ========== POMODORO TIMER ==========
+let timerInterval = null, timerSeconds = 25*60, timerRunning = false;
+let pomodoroMode = 'work', pomodoroSession = 1, pomodoroTotal = 0;
+const modeSeconds = {work:25*60, short:5*60, long:15*60};
+
+function setMode(mode, btn) {
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  pomodoroMode = mode;
+  resetTimer();
+}
+
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.getElementById('timerBtn').textContent = '▶ Resume';
+  } else {
+    timerInterval = setInterval(tickTimer, 1000);
+    timerRunning = true;
+    document.getElementById('timerBtn').textContent = '⏸ Pause';
+    const task = document.getElementById('taskInput').value;
+    document.getElementById('taskLabel').textContent = task ? '📌 ' + task : '';
+  }
+}
+
+function tickTimer() {
+  timerSeconds--;
+  updateTimerDisplay();
+  if (timerSeconds <= 0) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.getElementById('timerBtn').textContent = '▶ Start';
+    if (pomodoroMode === 'work') {
+      pomodoroSession++; pomodoroTotal++;
+      document.getElementById('pomodoroStats').textContent = `Sessions today: ${pomodoroTotal} | Focus time: ${pomodoroTotal*25} min`;
+      alert('🎉 Focus session complete! Time for a break.');
+    } else {
+      alert('Break over! Time to focus.');
+    }
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = modeSeconds[pomodoroMode];
+  updateTimerDisplay();
+  document.getElementById('timerBtn').textContent = '▶ Start';
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timerSeconds/60).toString().padStart(2,'0');
+  const s = (timerSeconds%60).toString().padStart(2,'0');
+  document.getElementById('timerDisplay').textContent = m+':'+s;
+  document.getElementById('sessionCounter').textContent = `Session ${pomodoroSession} of 4`;
+}
+
+// ========== GRADE CALCULATOR ==========
+function calcNeeded() {
+  const cur=parseFloat(document.getElementById('gc1').value);
+  const desired=parseFloat(document.getElementById('gc2').value);
+  const weight=parseFloat(document.getElementById('gc3').value)/100;
+  if([cur,desired,weight].some(isNaN)){return;}
+  const needed = (desired - cur*(1-weight)) / weight;
+  let msg = `You need ${needed.toFixed(1)}% on the final`;
+  if(needed>100) msg+=' — Very challenging!';
+  else if(needed<0) msg+=' — You\'ve already achieved your goal!';
+  document.getElementById('gradeNeeded').textContent = msg;
+}
+
+function addGradeRow() {
+  const div=document.createElement('div');div.className='grade-input-row';
+  div.innerHTML=`<input type="text" placeholder="Assignment"><input type="number" placeholder="Score" value="80"><input type="number" placeholder="Weight %" value="10"><button class="btn-remove" onclick="this.parentElement.remove()">✕</button>`;
+  document.getElementById('gradeRows').appendChild(div);
+}
+
+function calcWeighted() {
+  const rows = document.querySelectorAll('#gradeRows .grade-input-row');
+  let totalWeight=0, weightedSum=0;
+  rows.forEach(row=>{
+    const inputs=row.querySelectorAll('input[type=number]');
+    const score=parseFloat(inputs[0].value)||0;
+    const weight=parseFloat(inputs[1].value)||0;
+    weightedSum+=score*weight; totalWeight+=weight;
+  });
+  if(!totalWeight){document.getElementById('weightedResult').textContent='';return;}
+  const avg=weightedSum/totalWeight;
+  const grade=avg>=90?'A':avg>=80?'B':avg>=70?'C':avg>=60?'D':'F';
+  document.getElementById('weightedResult').textContent = `Weighted Average: ${avg.toFixed(2)}% (${grade})`;
+}
+
+// ========== FLASHCARDS ==========
+let flashcards = [], fcIndex = 0;
+
+function addFlashcard() {
+  const front = document.getElementById('fcFront').value.trim();
+  const back = document.getElementById('fcBack').value.trim();
+  if(!front||!back){alert('Please enter both front and back');return;}
+  flashcards.push({front,back});
+  document.getElementById('fcFront').value='';
+  document.getElementById('fcBack').value='';
+  document.getElementById('flashcard').style.display='block';
+  document.getElementById('fcControls').style.display='flex';
+  showCard(flashcards.length-1);
+}
+
+function showCard(idx) {
+  fcIndex = idx;
+  document.getElementById('fcFrontDisplay').textContent = flashcards[idx].front;
+  document.getElementById('fcBackDisplay').textContent = flashcards[idx].back;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('fcProgress').textContent = `Card ${idx+1} of ${flashcards.length}`;
+}
+
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+function nextCard() { showCard((fcIndex+1)%flashcards.length); }
+function prevCard() { showCard((fcIndex-1+flashcards.length)%flashcards.length); }
+function shuffleCards() { for(let i=flashcards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flashcards[i],flashcards[j]]=[flashcards[j],flashcards[i]];} showCard(0); }
+
+// Add demo cards
+flashcards = [{front:"What is Newton's 2nd Law?",back:"F = ma (Force = mass × acceleration)"},{front:"What is the chemical formula for water?",back:"H₂O (2 hydrogen atoms + 1 oxygen atom)"},{front:"What year did WWII end?",back:"1945 (V-E Day: May 8; V-J Day: September 2)"}];
+document.getElementById('flashcard').style.display='block';
+document.getElementById('fcControls').style.display='flex';
+showCard(0);
+
+// ========== WORD COUNTER ==========
+function analyzeText() {
+  const text = document.getElementById('textInput').value;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const chars = text.length;
+  const sentences = text.split(/[.!?]+/).filter(s=>s.trim()).length;
+  const paragraphs = text.split(/\n\n+/).filter(p=>p.trim()).length || (text.trim()?1:0);
+  const readSec = Math.ceil(words/250*60);
+  const speakSec = Math.ceil(words/130*60);
+  document.getElementById('wc-words').textContent = words;
+  document.getElementById('wc-chars').textContent = chars;
+  document.getElementById('wc-sentences').textContent = sentences;
+  document.getElementById('wc-paragraphs').textContent = paragraphs;
+  document.getElementById('wc-read').textContent = readSec<60?readSec+'s':Math.ceil(readSec/60)+'m';
+  document.getElementById('wc-speak').textContent = speakSec<60?speakSec+'s':Math.ceil(speakSec/60)+'m';
+}
+
+// ========== RANDOM TOOLS ==========
+let coinH=0, coinT=0;
+function flipCoin() {
+  const r=Math.random()<0.5;
+  document.getElementById('coinResult').textContent = r?'🪙 HEADS':'🪙 TAILS';
+  if(r) coinH++; else coinT++;
+  document.getElementById('coinStats').textContent = `H: ${coinH} | T: ${coinT}`;
+}
+function rollDice() {
+  const count=parseInt(document.getElementById('diceCount').value);
+  const sides=parseInt(document.getElementById('diceSides').value);
+  const results=Array.from({length:count},()=>Math.floor(Math.random()*sides)+1);
+  const sum=results.reduce((a,b)=>a+b,0);
+  document.getElementById('diceResult').textContent = count>1?`[${results.join(', ')}] = ${sum}`:results[0];
+}
+function genRandom() {
+  const min=parseInt(document.getElementById('rndMin').value)||1;
+  const max=parseInt(document.getElementById('rndMax').value)||100;
+  document.getElementById('rndResult').textContent = Math.floor(Math.random()*(max-min+1))+min;
+}
+
+// ========== BASE CONVERTER ==========
+let converting = false;
+function convertBase(from) {
+  if(converting) return; converting=true;
+  try {
+    let dec;
+    if(from==='dec') { dec=parseInt(document.getElementById('baseDec').value); }
+    else if(from==='bin') { dec=parseInt(document.getElementById('baseBin').value,2); }
+    else if(from==='hex') { dec=parseInt(document.getElementById('baseHex').value,16); }
+    else if(from==='oct') { dec=parseInt(document.getElementById('baseOct').value,8); }
+    else if(from==='ascii') {
+      const v=document.getElementById('baseAscii').value;
+      dec = v.length===1 ? v.charCodeAt(0) : parseInt(v);
+    }
+    if(!isNaN(dec) && dec>=0) {
+      document.getElementById('baseDec').value=from!=='dec'?dec:'';
+      document.getElementById('baseBin').value=from!=='bin'?dec.toString(2):'';
+      document.getElementById('baseHex').value=from!=='hex'?dec.toString(16).toUpperCase():'';
+      document.getElementById('baseOct').value=from!=='oct'?dec.toString(8):'';
+      document.getElementById('baseAscii').value=from!=='ascii'?(dec>=32&&dec<=126?String.fromCharCode(dec):dec):'';
+    }
+  } catch(e){}
+  converting=false;
+}
+</script>
+</body>
+</html>

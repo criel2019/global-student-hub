@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Disallow admin or draft paths if any
+Disallow: /drafts/
+Disallow: /private/
+Disallow: /*.json$
+
+# Crawl-delay (optional, courteous to bots)
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://criel2019.github.io/global-student-hub/sitemap.xml

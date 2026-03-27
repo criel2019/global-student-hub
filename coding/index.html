@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Science & Programming Study Guide for Students | GlobalStudentHub</title>
+<meta name="description" content="Free programming study guide: Python, JavaScript, data structures, algorithms, SQL, web development. Complete beginner to advanced computer science notes.">
+<meta name="keywords" content="Python tutorial for beginners, JavaScript basics, data structures explained, sorting algorithms, Big O notation, SQL queries, web development guide, programming for students, coding study guide">
+<meta property="og:title" content="Computer Science & Programming Study Guide | GlobalStudentHub">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root{--primary:#0d47a1;--accent:#ff6f00}
+body{font-family:'Segoe UI',sans-serif;background:#f5f5f5;color:#222;margin:0}
+nav{background:#0d47a1;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:0.9em;padding:4px 8px;border-radius:4px}
+nav a:hover{background:rgba(255,255,255,0.2)}
+.hero{background:linear-gradient(135deg,#0d47a1,#1976d2);color:#fff;padding:40px 24px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:2em}
+.container{max-width:1100px;margin:0 auto;padding:24px 16px}
+.section{background:#fff;border-radius:8px;padding:24px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.section h2{color:#0d47a1;border-bottom:3px solid #ff6f00;padding-bottom:8px;margin-top:0}
+.section h3{color:#333;margin-top:20px}
+pre{background:#1e1e1e;color:#d4d4d4;padding:16px;border-radius:8px;overflow-x:auto;font-size:0.88em;line-height:1.6;margin:10px 0}
+.kw{color:#569cd6} /* keyword */
+.str{color:#ce9178} /* string */
+.cmt{color:#6a9955} /* comment */
+.fn{color:#dcdcaa} /* function */
+.num{color:#b5cea8} /* number */
+.cl{color:#4ec9b0} /* class */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:0.88em}
+th{background:#0d47a1;color:#fff;padding:8px 10px;text-align:left}
+td{padding:7px 10px;border-bottom:1px solid #eee}
+tr:nth-child(even) td{background:#e3f2fd}
+.key-fact{background:#e3f2fd;border-left:4px solid #0d47a1;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.complexity{display:inline-block;padding:2px 8px;border-radius:12px;font-weight:bold;font-size:0.85em}
+.o1{background:#c8e6c9;color:#1b5e20}
+.olog{background:#dcedc8;color:#33691e}
+.on{background:#fff9c4;color:#f57f17}
+.onlog{background:#ffe0b2;color:#e65100}
+.on2{background:#ffccbc;color:#bf360c}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html">🏠 Home</a>
+  <a href="../math/index.html">📐 Math</a>
+  <a href="../science/index.html">⚗️ Science</a>
+  <a href="../languages/index.html">🌐 Languages</a>
+  <a href="../history/index.html">🏛️ History</a>
+  <a href="../geography/index.html">🌍 Geography</a>
+  <a href="../exam-prep/index.html">📝 Exam Prep</a>
+  <a href="../tools/index.html">🛠️ Tools</a>
+</nav>
+<div class="hero">
+  <h1>💻 Computer Science & Programming</h1>
+  <p>Python • JavaScript • HTML/CSS • Data Structures • Algorithms • SQL</p>
+</div>
+<div class="container">
+
+<!-- INTRO -->
+<div class="section">
+<h2>🚀 Introduction to Programming</h2>
+<h3>Popular Languages and Their Uses</h3>
+<table>
+<tr><th>Language</th><th>Primary Use</th><th>Difficulty</th><th>Key Framework/Tool</th></tr>
+<tr><td>🐍 Python</td><td>Data Science, AI/ML, Web, Automation, Education</td><td>Beginner-friendly</td><td>Django, Flask, TensorFlow, Pandas</td></tr>
+<tr><td>🟨 JavaScript</td><td>Web (frontend &amp; backend), Mobile, Desktop</td><td>Beginner-friendly</td><td>React, Node.js, Vue, Angular</td></tr>
+<tr><td>☕ Java</td><td>Android apps, Enterprise software, Backend</td><td>Intermediate</td><td>Spring, Android SDK</td></tr>
+<tr><td>⚡ C++</td><td>Systems programming, Games, Competitive programming</td><td>Advanced</td><td>STL, Unreal Engine, OpenCV</td></tr>
+<tr><td>🦀 Rust</td><td>Systems programming, WebAssembly, Safety-critical</td><td>Advanced</td><td>Cargo, Tokio, Actix</td></tr>
+<tr><td>🐘 PHP</td><td>Web backend, WordPress</td><td>Beginner</td><td>Laravel, WordPress</td></tr>
+<tr><td>💎 Ruby</td><td>Web development, scripting</td><td>Beginner-friendly</td><td>Ruby on Rails</td></tr>
+<tr><td>🐹 Go</td><td>Cloud services, Microservices, CLI tools</td><td>Intermediate</td><td>Gin, gRPC</td></tr>
+</table>
+<div class="key-fact"><strong>Compiled vs Interpreted:</strong> Compiled languages (C, C++, Rust, Java) are translated to machine code before running — faster execution. Interpreted languages (Python, JavaScript, Ruby) are executed line-by-line at runtime — faster development cycle.</div>
+</div>
+
+<!-- PYTHON -->
+<div class="section">
+<h2>🐍 Python Complete Reference</h2>
+
+<h3>Variables &amp; Data Types</h3>
+<pre><span class="cmt"># Basic data types</span>
+x = <span class="num">10</span>            <span class="cmt"># int</span>
+pi = <span class="num">3.14</span>         <span class="cmt"># float</span>
+name = <span class="str">"Alice"</span>    <span class="cmt"># str</span>
+is_student = <span class="kw">True</span>  <span class="cmt"># bool</span>
+nothing = <span class="kw">None</span>    <span class="cmt"># NoneType</span>
+
+<span class="cmt"># Collections</span>
+nums = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>]          <span class="cmt"># list — ordered, mutable</span>
+coords = (<span class="num">10.5</span>, <span class="num">20.3</span>)        <span class="cmt"># tuple — ordered, immutable</span>
+unique = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>}           <span class="cmt"># set — unordered, unique</span>
+info = {<span class="str">"name"</span>: <span class="str">"Alice"</span>, <span class="str">"age"</span>: <span class="num">20</span>}  <span class="cmt"># dict — key-value pairs</span>
+
+<span class="cmt"># Type conversion</span>
+<span class="fn">int</span>(<span class="str">"42"</span>)   <span class="cmt"># → 42</span>
+<span class="fn">str</span>(<span class="num">42</span>)     <span class="cmt"># → "42"</span>
+<span class="fn">float</span>(<span class="str">"3.14"</span>) <span class="cmt"># → 3.14</span>
+<span class="fn">list</span>({<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>})  <span class="cmt"># → [1, 2, 3]</span></pre>
+
+<h3>Control Flow</h3>
+<pre><span class="cmt"># If-elif-else</span>
+score = <span class="num">85</span>
+<span class="kw">if</span> score >= <span class="num">90</span>:
+    grade = <span class="str">"A"</span>
+<span class="kw">elif</span> score >= <span class="num">80</span>:
+    grade = <span class="str">"B"</span>
+<span class="kw">elif</span> score >= <span class="num">70</span>:
+    grade = <span class="str">"C"</span>
+<span class="kw">else</span>:
+    grade = <span class="str">"F"</span>
+
+<span class="cmt"># For loops</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):          <span class="cmt"># 0,1,2,3,4</span>
+    <span class="fn">print</span>(i)
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">11</span>, <span class="num">2</span>):   <span class="cmt"># 1,3,5,7,9 (start,stop,step)</span>
+    <span class="fn">print</span>(i)
+<span class="kw">for</span> idx, val <span class="kw">in</span> <span class="fn">enumerate</span>([<span class="str">"a"</span>, <span class="str">"b"</span>, <span class="str">"c"</span>]):
+    <span class="fn">print</span>(idx, val)            <span class="cmt"># 0 a, 1 b, 2 c</span>
+
+<span class="cmt"># While loop</span>
+count = <span class="num">0</span>
+<span class="kw">while</span> count < <span class="num">5</span>:
+    <span class="fn">print</span>(count)
+    count += <span class="num">1</span>
+
+<span class="cmt"># Exception handling</span>
+<span class="kw">try</span>:
+    result = <span class="num">10</span> / <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter a number: "</span>))
+<span class="kw">except</span> <span class="cl">ValueError</span>:
+    <span class="fn">print</span>(<span class="str">"Not a valid number!"</span>)
+<span class="kw">except</span> <span class="cl">ZeroDivisionError</span>:
+    <span class="fn">print</span>(<span class="str">"Cannot divide by zero!"</span>)
+<span class="kw">finally</span>:
+    <span class="fn">print</span>(<span class="str">"Always runs"</span>)</pre>
+
+<h3>Functions</h3>
+<pre><span class="cmt"># Basic function</span>
+<span class="kw">def</span> <span class="fn">greet</span>(name, greeting=<span class="str">"Hello"</span>):
+    <span class="kw">return</span> <span class="str">f"</span>{greeting}<span class="str">, </span>{name}<span class="str">!"</span>
+
+<span class="fn">print</span>(<span class="fn">greet</span>(<span class="str">"Alice"</span>))             <span class="cmt"># Hello, Alice!</span>
+<span class="fn">print</span>(<span class="fn">greet</span>(<span class="str">"Bob"</span>, <span class="str">"Hi"</span>))         <span class="cmt"># Hi, Bob!</span>
+
+<span class="cmt"># *args and **kwargs</span>
+<span class="kw">def</span> <span class="fn">sum_all</span>(*args):
+    <span class="kw">return</span> <span class="fn">sum</span>(args)
+<span class="fn">print</span>(<span class="fn">sum_all</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>))        <span class="cmt"># 10</span>
+
+<span class="kw">def</span> <span class="fn">print_info</span>(**kwargs):
+    <span class="kw">for</span> k, v <span class="kw">in</span> kwargs.items():
+        <span class="fn">print</span>(<span class="str">f"</span>{k}<span class="str">: </span>{v}<span class="str">"</span>)
+<span class="fn">print_info</span>(name=<span class="str">"Alice"</span>, age=<span class="num">20</span>)  <span class="cmt"># name: Alice, age: 20</span>
+
+<span class="cmt"># Lambda functions</span>
+square = <span class="kw">lambda</span> x: x ** <span class="num">2</span>
+<span class="fn">print</span>(<span class="fn">square</span>(<span class="num">5</span>))                   <span class="cmt"># 25</span>
+
+double = <span class="kw">lambda</span> x: x * <span class="num">2</span>
+evens = <span class="fn">list</span>(<span class="fn">filter</span>(<span class="kw">lambda</span> x: x % <span class="num">2</span> == <span class="num">0</span>, <span class="fn">range</span>(<span class="num">10</span>)))
+<span class="fn">print</span>(evens)                        <span class="cmt"># [0, 2, 4, 6, 8]</span></pre>
+
+<h3>List Methods Cheat Sheet</h3>
+<pre><span class="cmt"># List methods</span>
+nums = [<span class="num">3</span>, <span class="num">1</span>, <span class="num">4</span>, <span class="num">1</span>, <span class="num">5</span>, <span class="num">9</span>]
+nums.append(<span class="num">2</span>)        <span class="cmt"># [3,1,4,1,5,9,2] — add to end</span>
+nums.insert(<span class="num">0</span>, <span class="num">0</span>)     <span class="cmt"># [0,3,1,4,1,5,9,2] — insert at index</span>
+nums.remove(<span class="num">1</span>)        <span class="cmt"># removes first occurrence of 1</span>
+nums.pop()             <span class="cmt"># removes and returns last item</span>
+nums.pop(<span class="num">0</span>)           <span class="cmt"># removes and returns item at index 0</span>
+nums.sort()            <span class="cmt"># sort in place ascending</span>
+nums.sort(reverse=<span class="kw">True</span>) <span class="cmt"># sort descending</span>
+nums.reverse()         <span class="cmt"># reverse in place</span>
+nums.index(<span class="num">4</span>)         <span class="cmt"># returns index of first 4</span>
+nums.count(<span class="num">1</span>)         <span class="cmt"># count occurrences of 1</span>
+<span class="fn">len</span>(nums)              <span class="cmt"># length</span>
+nums.copy()            <span class="cmt"># shallow copy</span>
+
+<span class="cmt"># List slicing</span>
+lst = [<span class="num">0</span>,<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>]
+lst[<span class="num">1</span>:<span class="num">3</span>]    <span class="cmt"># [1, 2] — from index 1 to 2</span>
+lst[::<span class="num">2</span>]   <span class="cmt"># [0, 2, 4] — every 2nd element</span>
+lst[::-<span class="num">1</span>]  <span class="cmt"># [4, 3, 2, 1, 0] — reversed</span>
+
+<span class="cmt"># List comprehensions</span>
+squares = [x**<span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>)]
+evens   = [x <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="num">20</span>) <span class="kw">if</span> x % <span class="num">2</span> == <span class="num">0</span>]
+matrix  = [[i*j <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>,<span class="num">4</span>)] <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>,<span class="num">4</span>)]</pre>
+
+<h3>Object-Oriented Programming</h3>
+<pre><span class="kw">class</span> <span class="cl">Animal</span>:
+    species_count = <span class="num">0</span>   <span class="cmt"># class variable</span>
+
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name, sound):   <span class="cmt"># constructor</span>
+        self.name = name       <span class="cmt"># instance variable</span>
+        self.sound = sound
+        <span class="cl">Animal</span>.species_count += <span class="num">1</span>
+
+    <span class="kw">def</span> <span class="fn">speak</span>(self):
+        <span class="kw">return</span> <span class="str">f"</span>{self.name}<span class="str"> says </span>{self.sound}<span class="str">"</span>
+
+    <span class="kw">def</span> <span class="fn">__str__</span>(self):              <span class="cmt"># string representation</span>
+        <span class="kw">return</span> self.name
+
+    <span class="kw">def</span> <span class="fn">__repr__</span>(self):
+        <span class="kw">return</span> <span class="str">f"Animal(</span>{self.name!r}<span class="str">)"</span>
+
+<span class="kw">class</span> <span class="cl">Dog</span>(<span class="cl">Animal</span>):              <span class="cmt"># inheritance</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name):
+        <span class="fn">super</span>().__init__(name, <span class="str">"Woof"</span>)  <span class="cmt"># call parent constructor</span>
+
+    <span class="kw">def</span> <span class="fn">fetch</span>(self, item):
+        <span class="kw">return</span> <span class="str">f"</span>{self.name}<span class="str"> fetches the </span>{item}<span class="str">"</span>
+
+    <span class="kw">def</span> <span class="fn">speak</span>(self):              <span class="cmt"># method overriding</span>
+        <span class="kw">return</span> <span class="str">f"</span>{self.name}<span class="str"> barks: Woof woof!"</span>
+
+rex = <span class="cl">Dog</span>(<span class="str">"Rex"</span>)
+<span class="fn">print</span>(rex.speak())               <span class="cmt"># Rex barks: Woof woof!</span>
+<span class="fn">print</span>(rex.fetch(<span class="str">"ball"</span>))         <span class="cmt"># Rex fetches the ball</span>
+<span class="fn">print</span>(<span class="cl">Animal</span>.species_count)      <span class="cmt"># 1</span></pre>
+</div>
+
+<!-- JAVASCRIPT -->
+<div class="section">
+<h2>🟨 JavaScript (ES6+) Reference</h2>
+
+<h3>Core Concepts</h3>
+<pre><span class="cmt">// Variable declarations</span>
+<span class="kw">var</span> x = <span class="num">1</span>;    <span class="cmt">// function-scoped, avoid using</span>
+<span class="kw">let</span> y = <span class="num">2</span>;    <span class="cmt">// block-scoped, can reassign</span>
+<span class="kw">const</span> z = <span class="num">3</span>; <span class="cmt">// block-scoped, cannot reassign</span>
+
+<span class="cmt">// Arrow functions</span>
+<span class="kw">const</span> add = (a, b) => a + b;
+<span class="kw">const</span> square = x => x ** <span class="num">2</span>;
+<span class="kw">const</span> greet = (name = <span class="str">"World"</span>) => <span class="str">`Hello </span>${name}<span class="str">!`</span>;
+
+<span class="cmt">// Destructuring</span>
+<span class="kw">const</span> {name, age, city = <span class="str">"Unknown"</span>} = person;
+<span class="kw">const</span> [first, second, ...rest] = array;
+
+<span class="cmt">// Spread and rest</span>
+<span class="kw">const</span> merged = {...obj1, ...obj2};
+<span class="kw">const</span> combined = [...arr1, ...arr2];
+
+<span class="cmt">// Optional chaining &amp; nullish coalescing</span>
+<span class="kw">const</span> street = user?.address?.street;       <span class="cmt">// no error if undefined</span>
+<span class="kw">const</span> name2 = user.name ?? <span class="str">"Anonymous"</span>;   <span class="cmt">// default if null/undefined</span></pre>
+
+<h3>Array Methods</h3>
+<pre><span class="kw">const</span> nums = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>];
+
+<span class="cmt">// map — transform each element</span>
+<span class="kw">const</span> doubled = nums.map(x => x * <span class="num">2</span>);         <span class="cmt">// [2,4,6,8,10]</span>
+
+<span class="cmt">// filter — keep elements matching condition</span>
+<span class="kw">const</span> evens = nums.filter(x => x % <span class="num">2</span> === <span class="num">0</span>);  <span class="cmt">// [2,4]</span>
+
+<span class="cmt">// reduce — accumulate to single value</span>
+<span class="kw">const</span> sum = nums.reduce((acc, x) => acc + x, <span class="num">0</span>); <span class="cmt">// 15</span>
+
+<span class="cmt">// find &amp; findIndex</span>
+<span class="kw">const</span> found = nums.find(x => x > <span class="num">3</span>);         <span class="cmt">// 4</span>
+<span class="kw">const</span> idx = nums.findIndex(x => x > <span class="num">3</span>);      <span class="cmt">// 3</span>
+
+<span class="cmt">// some &amp; every</span>
+nums.some(x => x > <span class="num">4</span>)   <span class="cmt">// true — at least one</span>
+nums.every(x => x > <span class="num">0</span>)  <span class="cmt">// true — all match</span>
+
+<span class="cmt">// flat &amp; flatMap</span>
+[<span class="num">1</span>, [<span class="num">2</span>, <span class="num">3</span>], [<span class="num">4</span>]].flat()            <span class="cmt">// [1,2,3,4]</span>
+[<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>].flatMap(x => [x, x*<span class="num">2</span>])  <span class="cmt">// [1,2,2,4,3,6]</span></pre>
+
+<h3>Async/Await &amp; Promises</h3>
+<pre><span class="cmt">// Promise chain</span>
+<span class="fn">fetch</span>(<span class="str">'/api/users'</span>)
+  .then(res => res.json())
+  .then(data => <span class="fn">console</span>.log(data))
+  .catch(err => <span class="fn">console</span>.error(<span class="str">'Error:'</span>, err))
+  .finally(() => <span class="fn">console</span>.log(<span class="str">'Done'</span>));
+
+<span class="cmt">// async/await (cleaner syntax)</span>
+<span class="kw">async function</span> <span class="fn">getUsers</span>() {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/api/users'</span>);
+    <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> <span class="cl">Error</span>(<span class="str">`HTTP </span>${res.status}<span class="str">`</span>);
+    <span class="kw">const</span> data = <span class="kw">await</span> res.json();
+    <span class="kw">return</span> data;
+  } <span class="kw">catch</span> (err) {
+    <span class="fn">console</span>.error(err);
+  }
+}
+
+<span class="cmt">// Promise.all — run in parallel</span>
+<span class="kw">const</span> [users, posts] = <span class="kw">await</span> <span class="cl">Promise</span>.all([
+  <span class="fn">fetch</span>(<span class="str">'/api/users'</span>).then(r => r.json()),
+  <span class="fn">fetch</span>(<span class="str">'/api/posts'</span>).then(r => r.json()),
+]);</pre>
+</div>
+
+<!-- DATA STRUCTURES -->
+<div class="section">
+<h2>📊 Data Structures &amp; Big O Notation</h2>
+
+<h3>Big O Complexity Chart</h3>
+<table>
+<tr><th>Notation</th><th>Name</th><th>Example Operation</th><th>Performance</th></tr>
+<tr><td><span class="complexity o1">O(1)</span></td><td>Constant</td><td>Array index access, hash table lookup</td><td>Best — doesn't grow with input</td></tr>
+<tr><td><span class="complexity olog">O(log n)</span></td><td>Logarithmic</td><td>Binary search, balanced BST operations</td><td>Excellent — halves problem each step</td></tr>
+<tr><td><span class="complexity on">O(n)</span></td><td>Linear</td><td>Linear search, traversing array</td><td>Good — proportional to input</td></tr>
+<tr><td><span class="complexity onlog">O(n log n)</span></td><td>Linearithmic</td><td>Merge sort, Quick sort (avg)</td><td>Good for sorting</td></tr>
+<tr><td><span class="complexity on2">O(n²)</span></td><td>Quadratic</td><td>Nested loops, Bubble sort</td><td>Poor for large inputs</td></tr>
+<tr><td><span class="complexity on2">O(2ⁿ)</span></td><td>Exponential</td><td>Recursive fibonacci (naive)</td><td>Terrible — avoid</td></tr>
+</table>
+
+<h3>Data Structure Operations Complexity</h3>
+<table>
+<tr><th>Structure</th><th>Access</th><th>Search</th><th>Insert</th><th>Delete</th><th>Use When</th></tr>
+<tr><td>Array/List</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(n)</td><td>Random access, simple data</td></tr>
+<tr><td>Linked List</td><td>O(n)</td><td>O(n)</td><td>O(1)</td><td>O(1)</td><td>Frequent insert/delete at ends</td></tr>
+<tr><td>Stack</td><td>O(n)</td><td>O(n)</td><td>O(1)</td><td>O(1)</td><td>Undo/redo, DFS, expression eval</td></tr>
+<tr><td>Queue</td><td>O(n)</td><td>O(n)</td><td>O(1)</td><td>O(1)</td><td>BFS, task scheduling, buffering</td></tr>
+<tr><td>Hash Table</td><td>N/A</td><td>O(1) avg</td><td>O(1) avg</td><td>O(1) avg</td><td>Fast lookup, counting, caching</td></tr>
+<tr><td>Binary Search Tree</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>Ordered data, range queries</td></tr>
+<tr><td>Heap</td><td>O(1) top</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td><td>Priority queues, heap sort</td></tr>
+</table>
+
+<h3>Stack Implementation (Python)</h3>
+<pre><span class="kw">class</span> <span class="cl">Stack</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.items = []
+
+    <span class="kw">def</span> <span class="fn">push</span>(self, item):
+        self.items.append(item)
+
+    <span class="kw">def</span> <span class="fn">pop</span>(self):
+        <span class="kw">if not</span> self.is_empty():
+            <span class="kw">return</span> self.items.pop()
+
+    <span class="kw">def</span> <span class="fn">peek</span>(self):
+        <span class="kw">if not</span> self.is_empty():
+            <span class="kw">return</span> self.items[-<span class="num">1</span>]
+
+    <span class="kw">def</span> <span class="fn">is_empty</span>(self):
+        <span class="kw">return</span> <span class="fn">len</span>(self.items) == <span class="num">0</span>
+
+    <span class="kw">def</span> <span class="fn">size</span>(self):
+        <span class="kw">return</span> <span class="fn">len</span>(self.items)
+
+<span class="cmt"># Usage: Check balanced parentheses</span>
+<span class="kw">def</span> <span class="fn">is_balanced</span>(s):
+    stack = <span class="cl">Stack</span>()
+    pairs = {<span class="str">')'</span>:<span class="str">'('</span>, <span class="str">']'</span>:<span class="str">'['</span>, <span class="str">'}'</span>:<span class="str">'{'</span>}
+    <span class="kw">for</span> ch <span class="kw">in</span> s:
+        <span class="kw">if</span> ch <span class="kw">in</span> <span class="str">'([{'</span>:
+            stack.push(ch)
+        <span class="kw">elif</span> ch <span class="kw">in</span> <span class="str">')]}'</span>:
+            <span class="kw">if</span> stack.is_empty() <span class="kw">or</span> stack.pop() != pairs[ch]:
+                <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">return</span> stack.is_empty()</pre>
+</div>
+
+<!-- SORTING -->
+<div class="section">
+<h2>🔄 Sorting Algorithms</h2>
+
+<h3>Algorithms Comparison</h3>
+<table>
+<tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable</th></tr>
+<tr><td>Bubble Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td></tr>
+<tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes — best for nearly sorted data</td></tr>
+<tr><td>Selection Sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>No</td></tr>
+<tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Yes — best for linked lists</td></tr>
+<tr><td>Quick Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>No — fastest in practice</td></tr>
+<tr><td>Heap Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>No</td></tr>
+</table>
+
+<h3>Merge Sort (Python)</h3>
+<pre><span class="kw">def</span> <span class="fn">merge_sort</span>(arr):
+    <span class="kw">if</span> <span class="fn">len</span>(arr) <= <span class="num">1</span>:
+        <span class="kw">return</span> arr
+
+    mid = <span class="fn">len</span>(arr) // <span class="num">2</span>
+    left = <span class="fn">merge_sort</span>(arr[:mid])
+    right = <span class="fn">merge_sort</span>(arr[mid:])
+    <span class="kw">return</span> <span class="fn">merge</span>(left, right)
+
+<span class="kw">def</span> <span class="fn">merge</span>(left, right):
+    result = []
+    i = j = <span class="num">0</span>
+    <span class="kw">while</span> i < <span class="fn">len</span>(left) <span class="kw">and</span> j < <span class="fn">len</span>(right):
+        <span class="kw">if</span> left[i] <= right[j]:
+            result.append(left[i]); i += <span class="num">1</span>
+        <span class="kw">else</span>:
+            result.append(right[j]); j += <span class="num">1</span>
+    <span class="kw">return</span> result + left[i:] + right[j:]
+
+<span class="cmt"># Test</span>
+arr = [<span class="num">38</span>, <span class="num">27</span>, <span class="num">43</span>, <span class="num">3</span>, <span class="num">9</span>, <span class="num">82</span>, <span class="num">10</span>]
+<span class="fn">print</span>(<span class="fn">merge_sort</span>(arr))  <span class="cmt"># [3, 9, 10, 27, 38, 43, 82]</span></pre>
+
+<h3>Binary Search</h3>
+<pre><span class="kw">def</span> <span class="fn">binary_search</span>(arr, target):
+    left, right = <span class="num">0</span>, <span class="fn">len</span>(arr) - <span class="num">1</span>
+
+    <span class="kw">while</span> left <= right:
+        mid = (left + right) // <span class="num">2</span>
+        <span class="kw">if</span> arr[mid] == target:
+            <span class="kw">return</span> mid          <span class="cmt"># found! return index</span>
+        <span class="kw">elif</span> arr[mid] < target:
+            left = mid + <span class="num">1</span>      <span class="cmt"># search right half</span>
+        <span class="kw">else</span>:
+            right = mid - <span class="num">1</span>     <span class="cmt"># search left half</span>
+
+    <span class="kw">return</span> -<span class="num">1</span>                   <span class="cmt"># not found</span>
+
+<span class="cmt"># O(log n) — extremely fast for sorted arrays</span>
+<span class="cmt"># [1,3,5,7,9,11,13] searching for 7 → only 3 comparisons!</span></pre>
+</div>
+
+<!-- SQL -->
+<div class="section">
+<h2>🗄️ SQL Complete Reference</h2>
+
+<pre><span class="cmt">-- Create table</span>
+<span class="kw">CREATE TABLE</span> students (
+    id <span class="kw">INT PRIMARY KEY AUTO_INCREMENT</span>,
+    name <span class="kw">VARCHAR</span>(<span class="num">100</span>) <span class="kw">NOT NULL</span>,
+    age <span class="kw">INT</span>,
+    gpa <span class="kw">DECIMAL</span>(<span class="num">3</span>,<span class="num">2</span>),
+    major <span class="kw">VARCHAR</span>(<span class="num">50</span>),
+    enrolled_date <span class="kw">DATE</span>
+);
+
+<span class="cmt">-- Insert data</span>
+<span class="kw">INSERT INTO</span> students (name, age, gpa, major)
+<span class="kw">VALUES</span> (<span class="str">'Alice'</span>, <span class="num">20</span>, <span class="num">3.8</span>, <span class="str">'Computer Science'</span>),
+       (<span class="str">'Bob'</span>, <span class="num">22</span>, <span class="num">3.2</span>, <span class="str">'Mathematics'</span>),
+       (<span class="str">'Carol'</span>, <span class="num">21</span>, <span class="num">3.9</span>, <span class="str">'Physics'</span>);
+
+<span class="cmt">-- SELECT with WHERE, ORDER BY, LIMIT</span>
+<span class="kw">SELECT</span> name, gpa <span class="kw">FROM</span> students
+<span class="kw">WHERE</span> gpa > <span class="num">3.5</span>
+<span class="kw">ORDER BY</span> gpa <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">10</span>;
+
+<span class="cmt">-- Aggregate functions</span>
+<span class="kw">SELECT</span> major,
+       <span class="fn">COUNT</span>(*) <span class="kw">AS</span> num_students,
+       <span class="fn">AVG</span>(gpa) <span class="kw">AS</span> avg_gpa,
+       <span class="fn">MAX</span>(gpa) <span class="kw">AS</span> highest_gpa
+<span class="kw">FROM</span> students
+<span class="kw">GROUP BY</span> major
+<span class="kw">HAVING</span> <span class="fn">AVG</span>(gpa) > <span class="num">3.0</span>
+<span class="kw">ORDER BY</span> avg_gpa <span class="kw">DESC</span>;
+
+<span class="cmt">-- INNER JOIN example</span>
+<span class="kw">SELECT</span> s.name, s.gpa, c.course_name
+<span class="kw">FROM</span> students s
+<span class="kw">INNER JOIN</span> enrollments e <span class="kw">ON</span> s.id = e.student_id
+<span class="kw">INNER JOIN</span> courses c <span class="kw">ON</span> e.course_id = c.id;
+
+<span class="cmt">-- LEFT JOIN (keeps all from left table)</span>
+<span class="kw">SELECT</span> s.name, c.course_name
+<span class="kw">FROM</span> students s
+<span class="kw">LEFT JOIN</span> enrollments e <span class="kw">ON</span> s.id = e.student_id;
+
+<span class="cmt">-- Subquery</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students
+<span class="kw">WHERE</span> gpa = (<span class="kw">SELECT MAX</span>(gpa) <span class="kw">FROM</span> students);
+
+<span class="cmt">-- Update and Delete</span>
+<span class="kw">UPDATE</span> students <span class="kw">SET</span> gpa = <span class="num">4.0</span> <span class="kw">WHERE</span> name = <span class="str">'Alice'</span>;
+<span class="kw">DELETE FROM</span> students <span class="kw">WHERE</span> age > <span class="num">30</span>;</pre>
+
+<h3>JOIN Types Visual Guide</h3>
+<table>
+<tr><th>JOIN Type</th><th>Returns</th><th>Use Case</th></tr>
+<tr><td>INNER JOIN</td><td>Only matching rows in BOTH tables</td><td>Students who ARE enrolled in courses</td></tr>
+<tr><td>LEFT JOIN</td><td>ALL rows from left + matching from right (NULL if no match)</td><td>All students, with courses if enrolled</td></tr>
+<tr><td>RIGHT JOIN</td><td>ALL rows from right + matching from left</td><td>All courses, with students if any enrolled</td></tr>
+<tr><td>FULL OUTER JOIN</td><td>ALL rows from BOTH tables</td><td>All students and all courses regardless</td></tr>
+</table>
+</div>
+
+<!-- DYNAMIC PROGRAMMING -->
+<div class="section">
+<h2>⚡ Competitive Programming Patterns</h2>
+
+<h3>Dynamic Programming — Fibonacci</h3>
+<pre><span class="cmt"># Naive recursion — O(2^n) — SLOW</span>
+<span class="kw">def</span> <span class="fn">fib_slow</span>(n):
+    <span class="kw">if</span> n <= <span class="num">1</span>: <span class="kw">return</span> n
+    <span class="kw">return</span> <span class="fn">fib_slow</span>(n-<span class="num">1</span>) + <span class="fn">fib_slow</span>(n-<span class="num">2</span>)
+
+<span class="cmt"># Memoization (top-down DP) — O(n)</span>
+<span class="kw">from</span> functools <span class="kw">import</span> lru_cache
+
+@<span class="fn">lru_cache</span>(maxsize=<span class="kw">None</span>)
+<span class="kw">def</span> <span class="fn">fib_memo</span>(n):
+    <span class="kw">if</span> n <= <span class="num">1</span>: <span class="kw">return</span> n
+    <span class="kw">return</span> <span class="fn">fib_memo</span>(n-<span class="num">1</span>) + <span class="fn">fib_memo</span>(n-<span class="num">2</span>)
+
+<span class="cmt"># Tabulation (bottom-up DP) — O(n) time, O(1) space</span>
+<span class="kw">def</span> <span class="fn">fib_tab</span>(n):
+    <span class="kw">if</span> n <= <span class="num">1</span>: <span class="kw">return</span> n
+    a, b = <span class="num">0</span>, <span class="num">1</span>
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="num">2</span>, n+<span class="num">1</span>):
+        a, b = b, a + b
+    <span class="kw">return</span> b</pre>
+
+<h3>Two Pointers Pattern</h3>
+<pre><span class="cmt"># Find pair with target sum in sorted array</span>
+<span class="kw">def</span> <span class="fn">two_sum_sorted</span>(arr, target):
+    left, right = <span class="num">0</span>, <span class="fn">len</span>(arr) - <span class="num">1</span>
+    <span class="kw">while</span> left < right:
+        s = arr[left] + arr[right]
+        <span class="kw">if</span> s == target:
+            <span class="kw">return</span> [left, right]
+        <span class="kw">elif</span> s < target:
+            left += <span class="num">1</span>
+        <span class="kw">else</span>:
+            right -= <span class="num">1</span>
+    <span class="kw">return</span> []</pre>
+
+<h3>Sliding Window Pattern</h3>
+<pre><span class="cmt"># Max sum of subarray of size k</span>
+<span class="kw">def</span> <span class="fn">max_subarray_sum</span>(arr, k):
+    window_sum = <span class="fn">sum</span>(arr[:k])
+    max_sum = window_sum
+
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(k, <span class="fn">len</span>(arr)):
+        window_sum += arr[i] - arr[i - k]  <span class="cmt"># slide window</span>
+        max_sum = <span class="fn">max</span>(max_sum, window_sum)
+
+    <span class="kw">return</span> max_sum</pre>
+</div>
+
+</div>
+<footer style="background:#0d47a1;color:#fff;padding:24px;text-align:center;margin-top:24px">
+<p>💻 GlobalStudentHub — Free programming and computer science resources for students worldwide</p>
+<p><a href="../index.html" style="color:#90caf9">← Back to Main Hub</a> | <a href="../math/index.html" style="color:#90caf9">Math</a> | <a href="../exam-prep/index.html" style="color:#90caf9">Exam Prep</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathematics Study Guide - Formulas, Examples &amp; Practice Problems | GlobalStudentHub</title>
+  <meta name="description" content="Comprehensive mathematics study guide covering algebra formulas, geometry theorems, calculus derivatives, trigonometry identities, statistics, and 20+ practice problems with step-by-step solutions." />
+  <meta name="keywords" content="algebra formulas, geometry theorems, calculus derivatives, math problems, trigonometry, quadratic formula, pythagorean theorem, calculus integrals, statistics, probability, math study guide" />
+  <meta name="author" content="GlobalStudentHub" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Mathematics Study Guide - Formulas, Examples &amp; Practice Problems | GlobalStudentHub" />
+  <meta property="og:description" content="Complete math reference with algebra, geometry, trigonometry, calculus, statistics — with worked examples and interactive calculators." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://globalstudentHub.com/math/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mathematics Study Guide | GlobalStudentHub" />
+  <meta name="twitter:description" content="Master algebra, geometry, calculus, trig and statistics with formulas, examples, and practice problems." />
+  <link rel="canonical" href="https://globalstudentHub.com/math/" />
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Mathematics Study Guide",
+    "description": "Comprehensive mathematics study guide covering algebra, geometry, trigonometry, calculus, statistics and probability.",
+    "url": "https://globalstudentHub.com/math/",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://globalstudentHub.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Mathematics", "item": "https://globalstudentHub.com/math/"}
+      ]
+    },
+    "mainEntity": {
+      "@type": "Course",
+      "name": "Complete Mathematics Study Guide",
+      "description": "Algebra, Geometry, Trigonometry, Calculus, Statistics",
+      "provider": {"@type": "Organization", "name": "GlobalStudentHub"}
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the quadratic formula?",
+        "acceptedAnswer": {"@type": "Answer", "text": "The quadratic formula is x = (-b ± √(b²-4ac)) / 2a, used to solve any quadratic equation ax² + bx + c = 0."}
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Pythagorean theorem?",
+        "acceptedAnswer": {"@type": "Answer", "text": "In a right triangle, a² + b² = c², where c is the hypotenuse and a, b are the other two sides."}
+      },
+      {
+        "@type": "Question",
+        "name": "What are the basic derivative rules in calculus?",
+        "acceptedAnswer": {"@type": "Answer", "text": "The main rules are: Power Rule d/dx(xⁿ) = nxⁿ⁻¹, Product Rule, Quotient Rule, and Chain Rule for composite functions."}
+      },
+      {
+        "@type": "Question",
+        "name": "What is SOH-CAH-TOA?",
+        "acceptedAnswer": {"@type": "Answer", "text": "SOH-CAH-TOA is a mnemonic: Sine = Opposite/Hypotenuse, Cosine = Adjacent/Hypotenuse, Tangent = Opposite/Adjacent."}
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between permutations and combinations?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Permutations nPr = n!/(n-r)! consider order; combinations nCr = n!/[r!(n-r)!] do not consider order."}
+      },
+      {
+        "@type": "Question",
+        "name": "What is L'Hopital's rule?",
+        "acceptedAnswer": {"@type": "Answer", "text": "L'Hopital's rule states that if lim f(x)/g(x) gives 0/0 or ∞/∞, then lim f(x)/g(x) = lim f'(x)/g'(x)."}
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Fundamental Theorem of Calculus?",
+        "acceptedAnswer": {"@type": "Answer", "text": "The FTC has two parts: Part 1 says d/dx[∫ₐˣ f(t)dt] = f(x). Part 2 says ∫ₐᵇ f(x)dx = F(b) - F(a) where F is an antiderivative of f."}
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate standard deviation?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Standard deviation σ = √[Σ(xᵢ - μ)²/N] for a population, or s = √[Σ(xᵢ - x̄)²/(n-1)] for a sample."}
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      line-height: 1.7;
+    }
+
+    /* ===== NAV ===== */
+    .site-nav {
+      background: #1a1d2e;
+      border-bottom: 1px solid #2d3748;
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo { font-size: 1.25rem; font-weight: 700; color: #7c3aed; text-decoration: none; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: #a0aec0; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: #7c3aed; }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb {
+      background: #1a1d2e;
+      padding: 0.6rem 2rem;
+      font-size: 0.85rem;
+      color: #718096;
+      border-bottom: 1px solid #2d3748;
+    }
+    .breadcrumb a { color: #7c3aed; text-decoration: none; }
+    .breadcrumb span { margin: 0 0.4rem; }
+
+    /* ===== HERO ===== */
+    .page-hero {
+      background: linear-gradient(135deg, #1a1d2e 0%, #2d1b69 50%, #1a1d2e 100%);
+      padding: 4rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid #2d3748;
+    }
+    .page-hero .subject-icon { font-size: 4rem; display: block; margin-bottom: 1rem; }
+    .page-hero h1 { font-size: 2.8rem; font-weight: 800; color: #fff; margin-bottom: 1rem; }
+    .page-hero p { font-size: 1.1rem; color: #a0aec0; max-width: 700px; margin: 0 auto 1.5rem; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+    .hero-tag {
+      background: rgba(124,58,237,0.2);
+      color: #a78bfa;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(124,58,237,0.3);
+    }
+
+    /* ===== LAYOUT ===== */
+    .page-container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    .toc-sidebar {
+      position: sticky;
+      top: 80px;
+      background: #1a1d2e;
+      border: 1px solid #2d3748;
+      border-radius: 12px;
+      padding: 1.5rem;
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+    }
+    .toc-sidebar h3 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; color: #718096; margin-bottom: 1rem; }
+    .toc-sidebar ol { list-style: none; padding: 0; }
+    .toc-sidebar li { margin-bottom: 0.4rem; }
+    .toc-sidebar a { color: #a0aec0; text-decoration: none; font-size: 0.875rem; display: block; padding: 0.2rem 0.5rem; border-radius: 6px; transition: all 0.2s; }
+    .toc-sidebar a:hover { background: rgba(124,58,237,0.15); color: #a78bfa; }
+    .main-content-wrapper { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: start; }
+    @media (max-width: 900px) { .main-content-wrapper { grid-template-columns: 1fr; } .toc-sidebar { position: static; max-height: none; } }
+
+    /* ===== SECTIONS ===== */
+    .study-section {
+      background: #1a1d2e;
+      border: 1px solid #2d3748;
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #7c3aed;
+    }
+    .section-icon { font-size: 2rem; }
+    .section-header h2 { font-size: 1.9rem; font-weight: 700; color: #fff; }
+    .subsection { margin-bottom: 2rem; }
+    .subsection h3 { font-size: 1.25rem; font-weight: 600; color: #a78bfa; margin-bottom: 1rem; padding-left: 0.75rem; border-left: 3px solid #7c3aed; }
+    .subsection h4 { font-size: 1rem; font-weight: 600; color: #e2e8f0; margin: 1rem 0 0.5rem; }
+
+    /* ===== CALLOUT BOXES ===== */
+    .box-formula {
+      background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(124,58,237,0.05));
+      border: 1px solid rgba(124,58,237,0.4);
+      border-left: 4px solid #7c3aed;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1rem 0;
+    }
+    .box-formula .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: #7c3aed; font-weight: 700; margin-bottom: 0.5rem; }
+    .box-example {
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.3);
+      border-left: 4px solid #10b981;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1rem 0;
+    }
+    .box-example .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: #10b981; font-weight: 700; margin-bottom: 0.5rem; }
+    .box-solution {
+      background: rgba(245,158,11,0.08);
+      border: 1px solid rgba(245,158,11,0.3);
+      border-left: 4px solid #f59e0b;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1rem 0;
+    }
+    .box-solution .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: #f59e0b; font-weight: 700; margin-bottom: 0.5rem; }
+    .box-tip {
+      background: rgba(59,130,246,0.08);
+      border: 1px solid rgba(59,130,246,0.3);
+      border-left: 4px solid #3b82f6;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1rem 0;
+    }
+    .box-tip .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: #3b82f6; font-weight: 700; margin-bottom: 0.5rem; }
+    .box-warning {
+      background: rgba(239,68,68,0.08);
+      border: 1px solid rgba(239,68,68,0.3);
+      border-left: 4px solid #ef4444;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1rem 0;
+    }
+
+    /* ===== MATH DISPLAY ===== */
+    .math-eq {
+      font-family: 'Courier New', 'Consolas', monospace;
+      font-size: 1.1rem;
+      color: #f0e68c;
+      background: #0d1117;
+      padding: 0.8rem 1.2rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 0.3rem 0;
+    }
+    .math-block {
+      font-family: 'Courier New', 'Consolas', monospace;
+      font-size: 1rem;
+      color: #f0e68c;
+      background: #0d1117;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      display: block;
+      margin: 0.5rem 0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .math-inline { font-family: 'Courier New', monospace; color: #f0e68c; font-size: 0.95em; }
+
+    /* ===== TABLES ===== */
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .formula-table th {
+      background: #2d3748;
+      color: #e2e8f0;
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      border: 1px solid #4a5568;
+    }
+    .formula-table td {
+      padding: 0.65rem 1rem;
+      border: 1px solid #2d3748;
+      color: #cbd5e0;
+      vertical-align: top;
+    }
+    .formula-table tr:nth-child(even) td { background: rgba(45,55,72,0.4); }
+    .formula-table tr:hover td { background: rgba(124,58,237,0.1); }
+    .formula-table .formula-cell { font-family: 'Courier New', monospace; color: #f0e68c; }
+
+    /* ===== UNIT CIRCLE ===== */
+    .unit-circle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .uc-card {
+      background: #0d1117;
+      border: 1px solid #2d3748;
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .uc-card .angle { font-weight: 700; color: #a78bfa; font-size: 0.95rem; }
+    .uc-card .coords { color: #f0e68c; font-family: 'Courier New', monospace; font-size: 0.8rem; }
+
+    /* ===== PRACTICE PROBLEMS ===== */
+    .problem-card {
+      background: #0d1117;
+      border: 1px solid #2d3748;
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .problem-card .problem-num {
+      display: inline-block;
+      background: #7c3aed;
+      color: #fff;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 28px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-right: 0.5rem;
+    }
+    .problem-card .problem-text { color: #e2e8f0; font-size: 0.95rem; }
+    details.solution-toggle { margin-top: 0.75rem; }
+    details.solution-toggle summary {
+      cursor: pointer;
+      color: #a78bfa;
+      font-size: 0.85rem;
+      user-select: none;
+      padding: 0.4rem 0.8rem;
+      background: rgba(124,58,237,0.1);
+      border-radius: 6px;
+      display: inline-block;
+    }
+    details.solution-toggle .solution-content {
+      background: rgba(16,185,129,0.07);
+      border: 1px solid rgba(16,185,129,0.2);
+      border-radius: 6px;
+      padding: 1rem;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: #a7f3d0;
+    }
+
+    /* ===== CALCULATOR ===== */
+    .calculator-widget {
+      background: #0d1117;
+      border: 1px solid #2d3748;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+    }
+    .calculator-widget h4 { color: #a78bfa; margin-bottom: 1rem; }
+    .calc-inputs { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+    .calc-inputs label { font-size: 0.85rem; color: #a0aec0; display: flex; flex-direction: column; gap: 0.3rem; }
+    .calc-inputs input {
+      background: #1a1d2e;
+      border: 1px solid #4a5568;
+      color: #e2e8f0;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      width: 100px;
+    }
+    .calc-btn {
+      background: #7c3aed;
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .calc-btn:hover { background: #6d28d9; }
+    .calc-result {
+      background: #1a1d2e;
+      border: 1px solid #4a5568;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 0.75rem;
+      font-family: 'Courier New', monospace;
+      color: #f0e68c;
+      min-height: 60px;
+      font-size: 0.95rem;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-item {
+      border: 1px solid #2d3748;
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: #1a1d2e;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-item summary::after { content: '+'; color: #7c3aed; font-size: 1.3rem; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item .faq-body { padding: 1rem 1.25rem; background: #0d1117; color: #a0aec0; font-size: 0.95rem; line-height: 1.7; }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: #1a1d2e;
+      border-top: 1px solid #2d3748;
+      padding: 2rem;
+      text-align: center;
+      color: #718096;
+      font-size: 0.85rem;
+      margin-top: 4rem;
+    }
+    .site-footer a { color: #7c3aed; text-decoration: none; }
+
+    /* ===== UTILITY ===== */
+    p { margin-bottom: 0.75rem; }
+    ul, ol { padding-left: 1.5rem; margin-bottom: 0.75rem; }
+    li { margin-bottom: 0.3rem; color: #cbd5e0; }
+    strong { color: #e2e8f0; }
+    .text-purple { color: #a78bfa; }
+    .text-green { color: #10b981; }
+    .text-yellow { color: #f59e0b; }
+    .step { display: flex; gap: 0.75rem; margin-bottom: 0.5rem; align-items: flex-start; }
+    .step-num {
+      background: #7c3aed;
+      color: white;
+      min-width: 24px; height: 24px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; margin-top: 0.1rem;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+    .highlight { background: rgba(124,58,237,0.15); padding: 0.1rem 0.3rem; border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav" aria-label="Main navigation">
+  <a href="../index.html" class="nav-logo">GlobalStudentHub</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../math/index.html" aria-current="page">Math</a></li>
+    <li><a href="../science/index.html">Science</a></li>
+    <li><a href="../history/index.html">History</a></li>
+    <li><a href="../languages/index.html">Languages</a></li>
+    <li><a href="../coding/index.html">Coding</a></li>
+    <li><a href="../tools/index.html">Tools</a></li>
+  </ul>
+</nav>
+
+<!-- BREADCRUMB -->
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="../index.html">Home</a>
+  <span>›</span>
+  <strong>Mathematics</strong>
+</nav>
+
+<!-- HERO -->
+<header class="page-hero">
+  <span class="subject-icon">∑</span>
+  <h1>Mathematics Study Guide</h1>
+  <p>Complete reference for Algebra, Geometry, Trigonometry, Calculus, and Statistics — with worked examples, formula tables, and interactive calculators.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">Algebra</span>
+    <span class="hero-tag">Geometry</span>
+    <span class="hero-tag">Trigonometry</span>
+    <span class="hero-tag">Calculus</span>
+    <span class="hero-tag">Statistics</span>
+    <span class="hero-tag">Practice Problems</span>
+    <span class="hero-tag">Worked Examples</span>
+  </div>
+</header>
+
+<div class="page-container">
+  <div class="main-content-wrapper">
+
+    <!-- TOC SIDEBAR -->
+    <aside class="toc-sidebar" aria-label="Table of contents">
+      <h3>Contents</h3>
+      <ol>
+        <li><a href="#algebra">1. Algebra</a></li>
+        <li><a href="#geometry">2. Geometry</a></li>
+        <li><a href="#trigonometry">3. Trigonometry</a></li>
+        <li><a href="#calculus">4. Calculus</a></li>
+        <li><a href="#statistics">5. Statistics &amp; Probability</a></li>
+        <li><a href="#calculators">6. Calculators</a></li>
+        <li><a href="#practice">7. Practice Problems</a></li>
+        <li><a href="#faq">8. FAQ</a></li>
+      </ol>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+
+      <!-- ========================================================
+           SECTION 1: ALGEBRA
+      ======================================================== -->
+      <section class="study-section" id="algebra">
+        <div class="section-header">
+          <span class="section-icon">𝑥</span>
+          <h2>Algebra</h2>
+        </div>
+
+        <!-- 1.1 Linear Equations -->
+        <div class="subsection">
+          <h3>1.1 Linear Equations</h3>
+          <p>A <strong>linear equation</strong> in one variable has the form <span class="math-inline">ax + b = c</span>, where <em>a</em>, <em>b</em>, <em>c</em> are constants and <em>a ≠ 0</em>.</p>
+
+          <div class="box-formula">
+            <div class="label">Key Formula</div>
+            <span class="math-eq">ax + b = c  →  x = (c − b) / a</span>
+          </div>
+
+          <h4>Steps to Solve a Linear Equation</h4>
+          <div class="step"><div class="step-num">1</div><div>Simplify both sides (distribute, combine like terms).</div></div>
+          <div class="step"><div class="step-num">2</div><div>Move variable terms to one side using addition/subtraction.</div></div>
+          <div class="step"><div class="step-num">3</div><div>Move constant terms to the other side.</div></div>
+          <div class="step"><div class="step-num">4</div><div>Divide (or multiply) both sides by the coefficient of <em>x</em>.</div></div>
+          <div class="step"><div class="step-num">5</div><div>Check your answer by substituting back into the original equation.</div></div>
+
+          <div class="box-example">
+            <div class="label">Example</div>
+            <strong>Solve: 3x + 7 = 22</strong>
+          </div>
+          <div class="box-solution">
+            <div class="label">Solution</div>
+            <div class="math-block">3x + 7 = 22
+3x = 22 − 7  =  15
+x  = 15 / 3  =  5
+Check: 3(5) + 7 = 15 + 7 = 22  ✓</div>
+          </div>
+
+          <div class="box-example">
+            <div class="label">Example — Two-step with fractions</div>
+            <strong>Solve: (2x/3) − 4 = 10</strong>
+          </div>
+          <div class="box-solution">
+            <div class="label">Solution</div>
+            <div class="math-block">2x/3 − 4 = 10
+2x/3     = 14
+2x       = 42
+x        = 21</div>
+          </div>
+        </div>
+
+        <!-- 1.2 Quadratic Formula -->
+        <div class="subsection">
+          <h3>1.2 Quadratic Formula</h3>
+          <p>A <strong>quadratic equation</strong> has the form <span class="math-inline">ax² + bx + c = 0</span> (a ≠ 0). The solutions are given by:</p>
+
+          <div class="box-formula">
+            <div class="label">Key Formula — Quadratic Formula</div>
+            <span class="math-eq">x = (−b ± √(b² − 4ac)) / 2a</span>
+            <p style="margin-top:0.75rem; color:#a0aec0; font-size:0.9rem;">The expression <strong>b² − 4ac</strong> is called the <strong>discriminant (Δ)</strong>:
+            <br>• Δ &gt; 0 → two distinct real roots
+            <br>• Δ = 0 → one repeated real root
+            <br>• Δ &lt; 0 → two complex (imaginary) roots</p>
+          </div>
+
+          <div class="box-example">
+            <div class="label">Example 1</div>
+            <strong>Solve: x² − 5x + 6 = 0</strong>
+          </div>
+          <div class="box-solution">
+            <div class="label">Solution</div>
+            <div class="math-block">a = 1, b = −5, c = 6
+Δ = (−5)² − 4(1)(6) = 25 − 24 = 1
+x = (5 ± √1) / 2
+x = (5 + 1)/2 = 3   or   x = (5 − 1)/2 = 2
+Solutions: x = 3, x = 2</div>
+          </div>
+
+          <div class="box-example">
+            <div class="label">Example 2</div>
+            <strong>Solve: 2x² + 3x − 2 = 0</strong>
+          </div>
+          <div class="box-solution">
+            <div class="label">Solution</div>
+            <div class="math-block">a = 2, b = 3, c = −2
+Δ = 9 − 4(2)(−2) = 9 + 16 = 25
+x = (−3 ± 5) / 4
+x = (−3 + 5)/4 = 1/2   or   x = (−3 − 5)/4 = −2
+Solutions: x = 0.5, x = −2</div>
+          </div>
+
+          <div class="box-example">
+            <div class="label">Example 3 — Complex roots</div>
+            <strong>Solve: x² + 2x + 5 = 0</strong>
+          </div>
+          <div class="box-solution">
+            <div class="label">Solution</div>
+            <div class="math-block">a = 1, b = 2, c = 5
+Δ = 4 − 20 = −16  (negative → complex roots)
+x = (−2 ± √−16) / 2
+x = (−2 ± 4i) / 2
+Solutions: x = −1 + 2i,  x = −1 − 2i</div>
+          </div>
+        </div>
+
+        <!-- 1.3 Systems of Equations -->
+        <div class="subsection">
+          <h3>1.3 Systems of Equations</h3>
+          <p>A system of equations is a set of two or more equations sharing the same variables. Main solving methods: <strong>substitution</strong> and <strong>elimination</strong>.</p>
+
+          <div class="two-col">
+            <div>
+              <div class="box-formula">
+                <div class="label">Substitution Method</div>
+                <ol>
+                  <li>Solve one equation for one variable.</li>
+                  <li>Substitute into the other equation.</li>
+                  <li>Solve for the remaining variable.</li>
+                  <li>Back-substitute to find the first variable.</li>
+                </ol>
+              </div>
+            </div>
+            <div>
+              <div class="box-formula">
+                <div class="label">Elimination Method</div>
+                <ol>
+                  <li>Multiply equations to match coefficients.</li>
+                  <li>Add or subtract equations to eliminate a variable.</li>
+                  <li>Solve the resulting single-variable equation.</li>
+                  <li>Back-substitute to find the other variable.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="box-example">
+            <div class="label">Example — Elimination</div>
+            <strong>Solve: 2x + 3y = 12 and 4x − y = 5</strong>
+          </div>
+          <div class="box-solution">
+            <div class="label">Solution</div>
+            <div class="math-block">Multiply equation 2 by 3:  12x − 3y = 15
+Add to equation 1:        14x     = 27
+x = 27/14 ≈ 1.929
+
+Substitute into eq 1: 2(27/14) + 3y = 12
+                       27/7 + 3y = 12
+                       3y = 12 − 27/7 = 57/7
+                       y = 19/7 ≈ 2.714</div>
+          </div>
+        </div>
+
+        <!-- 1.4 Factoring Polynomials -->
+        <div class="subsection">
+          <h3>1.4 Factoring Polynomials</h3>
+
+          <table class="formula-table">
+            <thead>
+              <tr><th>Pattern</th><th>Formula</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Difference of Squares</td><td class="formula-cell">a² − b² = (a+b)(a−b)</td><td>x²−9 = (x+3)(x−3)</td></tr>
+              <tr><td>Sum of Squares</td><td class="formula-cell">a² + b² (prime over ℝ)</td><td>x²+4 — does not factor over ℝ</td></tr>
+              <tr><td>Perfect Square Trinomial (+)</td><td class="formula-cell">a² + 2ab + b² = (a+b)²</td><td>x²+6x+9 = (x+3)²</td></tr>
+              <tr><td>Perfect Square Trinomial (−)</td><td class="formula-cell">a² − 2ab + b² = (a−b)²</td><td>x²−8x+16 = (x−4)²</td></tr>
+              <tr><td>Difference of Cubes</td><td class="formula-cell">a³−b³ = (a−b)(a²+ab+b²)</td><td>x³−8 = (x−2)(x²+2x+4)</td></tr>
+              <tr><td>Sum of Cubes</td><td class="formula-cell">a³+b³ = (a+b)(a²−ab+b²)</td><td>x³+27 = (x+3)(x²−3x+9)</td></tr>
+              <tr><td>Factor by Grouping</td><td class="formula-cell">Group pairs, factor each</td><td>x³+x²+x+1 = (x+1)(x²+1)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 1.5 Exponential Rules -->
+        <div class="subsection">
+          <h3>1.5 Exponential Rules</h3>
+          <table class="formula-table">
+            <thead>
+              <tr><th>#</th><th>Rule</th><th>Formula</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Product Rule</td><td class="formula-cell">aᵐ × aⁿ = aᵐ⁺ⁿ</td><td>2³ × 2⁴ = 2⁷ = 128</td></tr>
+              <tr><td>2</td><td>Quotient Rule</td><td class="formula-cell">aᵐ / aⁿ = aᵐ⁻ⁿ</td><td>x⁵/x² = x³</td></tr>
+              <tr><td>3</td><td>Power Rule</td><td class="formula-cell">(aᵐ)ⁿ = aᵐⁿ</td><td>(x²)³ = x⁶</td></tr>
+              <tr><td>4</td><td>Product to Power</td><td class="formula-cell">(ab)ⁿ = aⁿbⁿ</td><td>(2x)³ = 8x³</td></tr>
+              <tr><td>5</td><td>Quotient to Power</td><td class="formula-cell">(a/b)ⁿ = aⁿ/bⁿ</td><td>(x/y)² = x²/y²</td></tr>
+              <tr><td>6</td><td>Zero Exponent</td><td class="formula-cell">a⁰ = 1 (a ≠ 0)</td><td>5⁰ = 1</td></tr>
+              <tr><td>7</td><td>Negative Exponent</td><td class="formula-cell">a⁻ⁿ = 1/aⁿ</td><td>x⁻³ = 1/x³</td></tr>
+              <tr><td>8</td><td>Fractional Exponent</td><td class="formula-cell">a^(m/n) = ⁿ√(aᵐ)</td><td>8^(2/3) = (∛8)² = 4</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 1.6 Logarithm Rules -->
+        <div class="subsection">
+          <h3>1.6 Logarithm Rules</h3>
+          <div class="box-tip">
+            <div class="label">Definition</div>
+            <span class="math-eq">logₐ(b) = c  ↔  aᶜ = b</span><br>
+            <span style="color:#a0aec0; font-size:0.9rem;">e.g. log₂(8) = 3  because  2³ = 8</span>
+          </div>
+          <table class="formula-table">
+            <thead>
+              <tr><th>#</th><th>Rule</th><th>Formula</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Product Rule</td><td class="formula-cell">log(ab) = log a + log b</td><td>log(6) = log(2) + log(3)</td></tr>
+              <tr><td>2</td><td>Quotient Rule</td><td class="formula-cell">log(a/b) = log a − log b</td><td>log(5/2) = log 5 − log 2</td></tr>
+              <tr><td>3</td><td>Power Rule</td><td class="formula-cell">log(aⁿ) = n·log a</td><td>log(x³) = 3 log x</td></tr>
+              <tr><td>4</td><td>Change of Base</td><td class="formula-cell">logₐ(b) = log(b)/log(a)</td><td>log₂(10) = log10/log2</td></tr>
+              <tr><td>5</td><td>Log of 1</td><td class="formula-cell">logₐ(1) = 0</td><td>log₅(1) = 0</td></tr>
+              <tr><td>6</td><td>Log of Base</td><td class="formula-cell">logₐ(a) = 1</td><td>log₁₀(10) = 1</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 1.7 Binomial Theorem -->
+        <div class="subsection">
+          <h3>1.7 Binomial Theorem</h3>
+          <div class="box-formula">
+            <div class="label">Key Formula</div>
+            <span class="math-eq">(a + b)ⁿ = Σ C(n,k) · aⁿ⁻ᵏ · bᵏ  (k = 0 to n)</span>
+            <p style="margin-top:0.75rem; color:#a0aec0; font-size:0.9rem;">where <span class="math-inline">C(n,k) = n! / (k! × (n−k)!)</span></p>
+          </div>
+          <div class="box-example">
+            <div class="label">Example</div>
+            <strong>Expand (x + 2)³</strong>
+          </div>
+          <div class="box-solution">
+            <div class="label">Solution</div>
+            <div class="math-block">(x + 2)³ = C(3,0)x³(2⁰) + C(3,1)x²(2¹) + C(3,2)x¹(2²) + C(3,3)x⁰(2³)
+         = 1·x³·1  + 3·x²·2  + 3·x·4  + 1·1·8
+         = x³ + 6x² + 12x + 8</div>
+          </div>
+          <h4>Pascal's Triangle (first 6 rows)</h4>
+          <div class="math-block">         1
+        1   1
+       1   2   1
+      1   3   3   1
+     1   4   6   4   1
+    1   5  10  10   5   1</div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 2: GEOMETRY
+      ======================================================== -->
+      <section class="study-section" id="geometry">
+        <div class="section-header">
+          <span class="section-icon">△</span>
+          <h2>Geometry</h2>
+        </div>
+
+        <!-- 2.1 Pythagorean Theorem -->
+        <div class="subsection">
+          <h3>2.1 Pythagorean Theorem</h3>
+          <div class="box-formula">
+            <div class="label">Key Formula</div>
+            <span class="math-eq">a² + b² = c²</span>
+            <p style="margin-top:0.5rem; color:#a0aec0; font-size:0.9rem;">Where <em>c</em> is the hypotenuse (longest side) and <em>a</em>, <em>b</em> are the legs of a right triangle.</p>
+          </div>
+          <div class="box-example">
+            <div class="label">Example</div>
+            <p>A right triangle has legs a = 6 and b = 8. Find the hypotenuse.</p>
+          </div>
+          <div class="box-solution">
+            <div class="label">Solution</div>
+            <div class="math-block">c² = 6² + 8² = 36 + 64 = 100
+c  = √100 = 10</div>
+          </div>
+          <h4>Common Pythagorean Triples</h4>
+          <table class="formula-table">
+            <thead><tr><th>a</th><th>b</th><th>c</th></tr></thead>
+            <tbody>
+              <tr><td>3</td><td>4</td><td>5</td></tr>
+              <tr><td>5</td><td>12</td><td>13</td></tr>
+              <tr><td>8</td><td>15</td><td>17</td></tr>
+              <tr><td>7</td><td>24</td><td>25</td></tr>
+              <tr><td>6</td><td>8</td><td>10</td></tr>
+              <tr><td>9</td><td>40</td><td>41</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2.2 Area Formulas -->
+        <div class="subsection">
+          <h3>2.2 Area Formulas (2D Shapes)</h3>
+          <table class="formula-table">
+            <thead>
+              <tr><th>Shape</th><th>Formula</th><th>Variables</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Circle</td><td class="formula-cell">A = πr²</td><td>r = radius</td></tr>
+              <tr><td>Triangle</td><td class="formula-cell">A = ½bh</td><td>b = base, h = height</td></tr>
+              <tr><td>Triangle (sides)</td><td class="formula-cell">A = √[s(s−a)(s−b)(s−c)]</td><td>s = (a+b+c)/2 (Heron's)</td></tr>
+              <tr><td>Rectangle</td><td class="formula-cell">A = lw</td><td>l = length, w = width</td></tr>
+              <tr><td>Square</td><td class="formula-cell">A = s²</td><td>s = side length</td></tr>
+              <tr><td>Parallelogram</td><td class="formula-cell">A = bh</td><td>b = base, h = perpendicular height</td></tr>
+              <tr><td>Trapezoid</td><td class="formula-cell">A = ½(b₁ + b₂)h</td><td>b₁, b₂ = parallel bases</td></tr>
+              <tr><td>Rhombus</td><td class="formula-cell">A = ½d₁d₂</td><td>d₁, d₂ = diagonals</td></tr>
+              <tr><td>Regular Polygon</td><td class="formula-cell">A = ½ × perimeter × apothem</td><td>apothem = center to midpoint of side</td></tr>
+              <tr><td>Ellipse</td><td class="formula-cell">A = πab</td><td>a = semi-major, b = semi-minor axis</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2.3 Volume and Surface Area -->
+        <div class="subsection">
+          <h3>2.3 Volume &amp; Surface Area (3D Shapes)</h3>
+          <table class="formula-table">
+            <thead>
+              <tr><th>Shape</th><th>Volume</th><th>Surface Area</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sphere</td><td class="formula-cell">V = (4/3)πr³</td><td class="formula-cell">SA = 4πr²</td></tr>
+              <tr><td>Cylinder</td><td class="formula-cell">V = πr²h</td><td class="formula-cell">SA = 2πr² + 2πrh</td></tr>
+              <tr><td>Cone</td><td class="formula-cell">V = (1/3)πr²h</td><td class="formula-cell">SA = πr² + πrl (l = slant height)</td></tr>
+              <tr><td>Cube</td><td class="formula-cell">V = s³</td><td class="formula-cell">SA = 6s²</td></tr>
+              <tr><td>Rectangular Prism</td><td class="formula-cell">V = lwh</td><td class="formula-cell">SA = 2(lw + lh + wh)</td></tr>
+              <tr><td>Square Pyramid</td><td class="formula-cell">V = (1/3)s²h</td><td class="formula-cell">SA = s² + 2sl</td></tr>
+              <tr><td>Triangular Prism</td><td class="formula-cell">V = ½bhl</td><td class="formula-cell">SA = bh + (b₁+b₂+b₃)l</td></tr>
+              <tr><td>Torus</td><td class="formula-cell">V = 2π²Rr²</td><td class="formula-cell">SA = 4π²Rr</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2.4 Circle Theorems -->
+        <div class="subsection">
+          <h3>2.4 Circle Theorems</h3>
+          <table class="formula-table">
+            <thead>
+              <tr><th>#</th><th>Theorem</th><th>Statement</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Central Angle</td><td>Central angle = arc it intercepts</td></tr>
+              <tr><td>2</td><td>Inscribed Angle</td><td>Inscribed angle = ½ × intercepted arc</td></tr>
+              <tr><td>3</td><td>Angle in Semicircle</td><td>Angle inscribed in a semicircle = 90°</td></tr>
+              <tr><td>4</td><td>Same Arc Theorem</td><td>Inscribed angles subtending the same arc are equal</td></tr>
+              <tr><td>5</td><td>Tangent-Radius</td><td>A tangent to a circle is perpendicular to the radius at the point of contact</td></tr>
+              <tr><td>6</td><td>Two Tangents</td><td>Two tangents from an external point are equal in length</td></tr>
+              <tr><td>7</td><td>Chord Bisector</td><td>The perpendicular from the center to a chord bisects the chord</td></tr>
+              <tr><td>8</td><td>Opposite Angles</td><td>Opposite angles of a cyclic quadrilateral sum to 180°</td></tr>
+              <tr><td>9</td><td>Tangent-Chord Angle</td><td>Angle between tangent and chord = inscribed angle in the alternate segment</td></tr>
+              <tr><td>10</td><td>Intersecting Chords</td><td>When two chords intersect: a × b = c × d</td></tr>
+              <tr><td>11</td><td>Secant-Tangent</td><td>tangent² = external × whole secant</td></tr>
+              <tr><td>12</td><td>Arc Length</td><td>L = rθ (θ in radians), or L = (θ/360°) × 2πr</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2.5 Coordinate Geometry -->
+        <div class="subsection">
+          <h3>2.5 Coordinate Geometry</h3>
+          <table class="formula-table">
+            <thead>
+              <tr><th>Formula</th><th>Expression</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Distance</td><td class="formula-cell">d = √[(x₂−x₁)² + (y₂−y₁)²]</td><td>Distance between two points</td></tr>
+              <tr><td>Midpoint</td><td class="formula-cell">M = ((x₁+x₂)/2, (y₁+y₂)/2)</td><td>Midpoint of a segment</td></tr>
+              <tr><td>Slope</td><td class="formula-cell">m = (y₂−y₁) / (x₂−x₁)</td><td>Rise over run</td></tr>
+              <tr><td>Slope-Intercept</td><td class="formula-cell">y = mx + b</td><td>m = slope, b = y-intercept</td></tr>
+              <tr><td>Point-Slope</td><td class="formula-cell">y − y₁ = m(x − x₁)</td><td>Line through (x₁,y₁) with slope m</td></tr>
+              <tr><td>General Form</td><td class="formula-cell">Ax + By + C = 0</td><td>Standard form of a line</td></tr>
+              <tr><td>Circle Equation</td><td class="formula-cell">(x−h)² + (y−k)² = r²</td><td>Center (h,k), radius r</td></tr>
+              <tr><td>Parallel Lines</td><td class="formula-cell">m₁ = m₂</td><td>Same slope</td></tr>
+              <tr><td>Perpendicular Lines</td><td class="formula-cell">m₁ × m₂ = −1</td><td>Slopes are negative reciprocals</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2.6 Triangle Properties -->
+        <div class="subsection">
+          <h3>2.6 Triangle Properties &amp; Congruence Rules</h3>
+          <div class="two-col">
+            <div>
+              <div class="box-formula">
+                <div class="label">Triangle Angle Sum</div>
+                <span class="math-eq">A + B + C = 180°</span>
+              </div>
+              <div class="box-formula">
+                <div class="label">Exterior Angle Theorem</div>
+                <span class="math-eq">Exterior angle = sum of two non-adjacent interior angles</span>
+              </div>
+            </div>
+            <div>
+              <div class="box-formula">
+                <div class="label">Congruence Rules (SSS, SAS, ASA, AAS, HL)</div>
+                <ul style="font-size:0.85rem; margin-top:0.5rem;">
+                  <li><strong>SSS</strong> — Three sides equal</li>
+                  <li><strong>SAS</strong> — Two sides and included angle</li>
+                  <li><strong>ASA</strong> — Two angles and included side</li>
+                  <li><strong>AAS</strong> — Two angles and non-included side</li>
+                  <li><strong>HL</strong> — Hypotenuse-Leg (right triangles)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="box-formula">
+            <div class="label">Similarity Rules (AA, SAS~, SSS~)</div>
+            <p style="font-size:0.9rem;">Two triangles are similar if their corresponding angles are equal (AA), or corresponding sides are proportional (SSS~), or two sides proportional with included angle equal (SAS~).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 3: TRIGONOMETRY
+      ======================================================== -->
+      <section class="study-section" id="trigonometry">
+        <div class="section-header">
+          <span class="section-icon">sin</span>
+          <h2>Trigonometry</h2>
+        </div>
+
+        <!-- 3.1 SOH-CAH-TOA -->
+        <div class="subsection">
+          <h3>3.1 SOH-CAH-TOA</h3>
+          <div class="box-formula">
+            <div class="label">Key Formula — Right Triangle Trig</div>
+            <div class="math-block">SOH: sin(θ) = Opposite / Hypotenuse
+CAH: cos(θ) = Adjacent / Hypotenuse
+TOA: tan(θ) = Opposite / Adjacent</div>
+            <p style="margin-top:0.5rem; color:#a0aec0; font-size:0.9rem;">Reciprocal functions: csc = 1/sin, sec = 1/cos, cot = 1/tan</p>
+          </div>
+        </div>
+
+        <!-- 3.2 Unit Circle -->
+        <div class="subsection">
+          <h3>3.2 Unit Circle — All Key Angles</h3>
+          <p>On the unit circle, a point at angle θ has coordinates <span class="math-inline">(cos θ, sin θ)</span>.</p>
+          <div class="unit-circle-grid">
+            <div class="uc-card"><div class="angle">0° (0)</div><div class="coords">(1, 0)</div></div>
+            <div class="uc-card"><div class="angle">30° (π/6)</div><div class="coords">(√3/2, 1/2)</div></div>
+            <div class="uc-card"><div class="angle">45° (π/4)</div><div class="coords">(√2/2, √2/2)</div></div>
+            <div class="uc-card"><div class="angle">60° (π/3)</div><div class="coords">(1/2, √3/2)</div></div>
+            <div class="uc-card"><div class="angle">90° (π/2)</div><div class="coords">(0, 1)</div></div>
+            <div class="uc-card"><div class="angle">120° (2π/3)</div><div class="coords">(−1/2, √3/2)</div></div>
+            <div class="uc-card"><div class="angle">135° (3π/4)</div><div class="coords">(−√2/2, √2/2)</div></div>
+            <div class="uc-card"><div class="angle">150° (5π/6)</div><div class="coords">(−√3/2, 1/2)</div></div>
+            <div class="uc-card"><div class="angle">180° (π)</div><div class="coords">(−1, 0)</div></div>
+            <div class="uc-card"><div class="angle">210° (7π/6)</div><div class="coords">(−√3/2, −1/2)</div></div>
+            <div class="uc-card"><div class="angle">225° (5π/4)</div><div class="coords">(−√2/2, −√2/2)</div></div>
+            <div class="uc-card"><div class="angle">240° (4π/3)</div><div class="coords">(−1/2, −√3/2)</div></div>
+            <div class="uc-card"><div class="angle">270° (3π/2)</div><div class="coords">(0, −1)</div></div>
+            <div class="uc-card"><div class="angle">300° (5π/3)</div><div class="coords">(1/2, −√3/2)</div></div>
+            <div class="uc-card"><div class="angle">315° (7π/4)</div><div class="coords">(√2/2, −√2/2)</div></div>
+            <div class="uc-card"><div class="angle">330° (11π/6)</div><div class="coords">(√3/2, −1/2)</div></div>
+            <div class="uc-card"><div class="angle">360° (2π)</div><div class="coords">(1, 0)</div></div>
+          </div>
+        </div>
+
+        <!-- 3.3 Trig Identities -->
+        <div class="subsection">
+          <h3>3.3 Trigonometric Identities</h3>
+          <table class="formula-table">
+            <thead>
+              <tr><th>Identity Type</th><th>Formula</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Pythagorean 1</td><td class="formula-cell">sin²x + cos²x = 1</td></tr>
+              <tr><td>Pythagorean 2</td><td class="formula-cell">1 + tan²x = sec²x</td></tr>
+              <tr><td>Pythagorean 3</td><td class="formula-cell">1 + cot²x = csc²x</td></tr>
+              <tr><td>Quotient</td><td class="formula-cell">tan x = sin x / cos x</td></tr>
+              <tr><td>Quotient</td><td class="formula-cell">cot x = cos x / sin x</td></tr>
+              <tr><td>Reciprocal</td><td class="formula-cell">csc x = 1/sin x,  sec x = 1/cos x,  cot x = 1/tan x</td></tr>
+              <tr><td>Even/Odd — cos</td><td class="formula-cell">cos(−x) = cos x  (even)</td></tr>
+              <tr><td>Even/Odd — sin</td><td class="formula-cell">sin(−x) = −sin x  (odd)</td></tr>
+              <tr><td>Even/Odd — tan</td><td class="formula-cell">tan(−x) = −tan x  (odd)</td></tr>
+              <tr><td>Co-function</td><td class="formula-cell">sin(90°−x) = cos x,  cos(90°−x) = sin x</td></tr>
+            </tbody>
+          </table>
+
+          <h4>Sum &amp; Difference Formulas</h4>
+          <div class="box-formula">
+            <div class="label">Sum / Difference</div>
+            <div class="math-block">sin(A ± B) = sin A cos B ± cos A sin B
+cos(A ± B) = cos A cos B ∓ sin A sin B
+tan(A ± B) = (tan A ± tan B) / (1 ∓ tan A tan B)</div>
+          </div>
+
+          <h4>Double Angle Formulas</h4>
+          <div class="box-formula">
+            <div class="label">Double Angle</div>
+            <div class="math-block">sin(2x) = 2 sin x cos x
+cos(2x) = cos²x − sin²x = 2cos²x − 1 = 1 − 2sin²x
+tan(2x) = 2tan x / (1 − tan²x)</div>
+          </div>
+
+          <h4>Half Angle Formulas</h4>
+          <div class="box-formula">
+            <div class="label">Half Angle</div>
+            <div class="math-block">sin(x/2) = ±√[(1 − cos x)/2]
+cos(x/2) = ±√[(1 + cos x)/2]
+tan(x/2) = sin x / (1 + cos x) = (1 − cos x) / sin x</div>
+          </div>
+        </div>
+
+        <!-- 3.4 Law of Sines and Cosines -->
+        <div class="subsection">
+          <h3>3.4 Law of Sines &amp; Law of Cosines</h3>
+          <div class="two-col">
+            <div>
+              <div class="box-formula">
+                <div class="label">Law of Sines</div>
+                <span class="math-eq">a/sin A = b/sin B = c/sin C</span>
+                <p style="font-size:0.85rem; color:#a0aec0; margin-top:0.5rem;">Use when you know: AAS, ASA, or SSA (ambiguous case)</p>
+              </div>
+            </div>
+            <div>
+              <div class="box-formula">
+                <div class="label">Law of Cosines</div>
+                <span class="math-eq">c² = a² + b² − 2ab cos C</span>
+                <p style="font-size:0.85rem; color:#a0aec0; margin-top:0.5rem;">Use when you know: SAS or SSS</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 4: CALCULUS
+      ======================================================== -->
+      <section class="study-section" id="calculus">
+        <div class="section-header">
+          <span class="section-icon">∫</span>
+          <h2>Calculus</h2>
+        </div>
+
+        <!-- 4.1 Limits -->
+        <div class="subsection">
+          <h3>4.1 Limits</h3>
+          <div class="box-formula">
+            <div class="label">Definition of a Limit</div>
+            <span class="math-eq">lim[x→a] f(x) = L</span>
+            <p style="font-size:0.85rem; color:#a0aec0; margin-top:0.5rem;">Means: as x approaches a (but ≠ a), f(x) gets arbitrarily close to L.</p>
+          </div>
+          <h4>Key Limit Rules</h4>
+          <table class="formula-table">
+            <thead><tr><th>Rule</th><th>Formula</th></tr></thead>
+            <tbody>
+              <tr><td>Sum Rule</td><td class="formula-cell">lim[f(x) + g(x)] = lim f(x) + lim g(x)</td></tr>
+              <tr><td>Product Rule</td><td class="formula-cell">lim[f(x)·g(x)] = lim f(x) · lim g(x)</td></tr>
+              <tr><td>Quotient Rule</td><td class="formula-cell">lim[f(x)/g(x)] = lim f(x) / lim g(x)  (if lim g ≠ 0)</td></tr>
+              <tr><td>L'Hôpital's Rule</td><td class="formula-cell">If 0/0 or ∞/∞: lim f/g = lim f'/g'</td></tr>
+              <tr><td>Squeeze Theorem</td><td class="formula-cell">If g ≤ f ≤ h and lim g = lim h = L, then lim f = L</td></tr>
+            </tbody>
+          </table>
+          <div class="box-example">
+            <div class="label">Important Limit</div>
+            <span class="math-eq">lim[x→0] sin(x)/x = 1</span>
+          </div>
+        </div>
+
+        <!-- 4.2 Derivatives -->
+        <div class="subsection">
+          <h3>4.2 Derivatives</h3>
+          <div class="box-formula">
+            <div class="label">Definition — Derivative</div>
+            <span class="math-eq">f'(x) = lim[h→0] [f(x+h) − f(x)] / h</span>
+          </div>
+
+          <h4>Derivative Rules</h4>
+          <table class="formula-table">
+            <thead><tr><th>Rule</th><th>Formula</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Constant Rule</td><td class="formula-cell">d/dx[c] = 0</td><td>d/dx[5] = 0</td></tr>
+              <tr><td>Power Rule</td><td class="formula-cell">d/dx[xⁿ] = nxⁿ⁻¹</td><td>d/dx[x⁴] = 4x³</td></tr>
+              <tr><td>Constant Multiple</td><td class="formula-cell">d/dx[c·f] = c·f'</td><td>d/dx[3x²] = 6x</td></tr>
+              <tr><td>Sum/Difference</td><td class="formula-cell">d/dx[f ± g] = f' ± g'</td><td>d/dx[x³ + x] = 3x² + 1</td></tr>
+              <tr><td>Product Rule</td><td class="formula-cell">d/dx[fg] = f'g + fg'</td><td>d/dx[x²·sin x] = 2x·sin x + x²·cos x</td></tr>
+              <tr><td>Quotient Rule</td><td class="formula-cell">d/dx[f/g] = (f'g − fg') / g²</td><td>d/dx[sin x / x] = (x cos x − sin x) / x²</td></tr>
+              <tr><td>Chain Rule</td><td class="formula-cell">d/dx[f(g(x))] = f'(g(x)) · g'(x)</td><td>d/dx[sin(x²)] = cos(x²)·2x</td></tr>
+            </tbody>
+          </table>
+
+          <h4>Common Derivatives Table</h4>
+          <table class="formula-table">
+            <thead><tr><th>f(x)</th><th>f'(x)</th></tr></thead>
+            <tbody>
+              <tr><td class="formula-cell">xⁿ</td><td class="formula-cell">nxⁿ⁻¹</td></tr>
+              <tr><td class="formula-cell">eˣ</td><td class="formula-cell">eˣ</td></tr>
+              <tr><td class="formula-cell">aˣ</td><td class="formula-cell">aˣ ln a</td></tr>
+              <tr><td class="formula-cell">ln x</td><td class="formula-cell">1/x</td></tr>
+              <tr><td class="formula-cell">log_a(x)</td><td class="formula-cell">1/(x ln a)</td></tr>
+              <tr><td class="formula-cell">sin x</td><td class="formula-cell">cos x</td></tr>
+              <tr><td class="formula-cell">cos x</td><td class="formula-cell">−sin x</td></tr>
+              <tr><td class="formula-cell">tan x</td><td class="formula-cell">sec²x</td></tr>
+              <tr><td class="formula-cell">cot x</td><td class="formula-cell">−csc²x</td></tr>
+              <tr><td class="formula-cell">sec x</td><td class="formula-cell">sec x tan x</td></tr>
+              <tr><td class="formula-cell">csc x</td><td class="formula-cell">−csc x cot x</td></tr>
+              <tr><td class="formula-cell">arcsin x</td><td class="formula-cell">1/√(1−x²)</td></tr>
+              <tr><td class="formula-cell">arccos x</td><td class="formula-cell">−1/√(1−x²)</td></tr>
+              <tr><td class="formula-cell">arctan x</td><td class="formula-cell">1/(1+x²)</td></tr>
+              <tr><td class="formula-cell">sinh x</td><td class="formula-cell">cosh x</td></tr>
+              <tr><td class="formula-cell">cosh x</td><td class="formula-cell">sinh x</td></tr>
+              <tr><td class="formula-cell">√x</td><td class="formula-cell">1/(2√x)</td></tr>
+              <tr><td class="formula-cell">1/x</td><td class="formula-cell">−1/x²</td></tr>
+              <tr><td class="formula-cell">|x|</td><td class="formula-cell">x/|x|  (x ≠ 0)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4.3 Integration -->
+        <div class="subsection">
+          <h3>4.3 Integration</h3>
+          <div class="box-formula">
+            <div class="label">Key Formula — Basic Integration Rules</div>
+            <div class="math-block">∫ xⁿ dx = xⁿ⁺¹/(n+1) + C    (n ≠ −1)
+∫ 1/x dx = ln|x| + C
+∫ eˣ dx = eˣ + C
+∫ aˣ dx = aˣ/ln a + C</div>
+          </div>
+
+          <h4>Common Integrals Table</h4>
+          <table class="formula-table">
+            <thead><tr><th>∫ f(x) dx</th><th>= F(x) + C</th></tr></thead>
+            <tbody>
+              <tr><td class="formula-cell">∫ sin x dx</td><td class="formula-cell">−cos x + C</td></tr>
+              <tr><td class="formula-cell">∫ cos x dx</td><td class="formula-cell">sin x + C</td></tr>
+              <tr><td class="formula-cell">∫ tan x dx</td><td class="formula-cell">ln|sec x| + C</td></tr>
+              <tr><td class="formula-cell">∫ sec²x dx</td><td class="formula-cell">tan x + C</td></tr>
+              <tr><td class="formula-cell">∫ csc²x dx</td><td class="formula-cell">−cot x + C</td></tr>
+              <tr><td class="formula-cell">∫ sec x tan x dx</td><td class="formula-cell">sec x + C</td></tr>
+              <tr><td class="formula-cell">∫ 1/√(1−x²) dx</td><td class="formula-cell">arcsin x + C</td></tr>
+              <tr><td class="formula-cell">∫ 1/(1+x²) dx</td><td class="formula-cell">arctan x + C</td></tr>
+              <tr><td class="formula-cell">∫ eˣ dx</td><td class="formula-cell">eˣ + C</td></tr>
+              <tr><td class="formula-cell">∫ ln x dx</td><td class="formula-cell">x ln x − x + C</td></tr>
+            </tbody>
+          </table>
+
+          <h4>Integration Techniques</h4>
+          <div class="box-formula">
+            <div class="label">U-Substitution</div>
+            <p style="font-size:0.9rem;">Let u = g(x), du = g'(x)dx. Then ∫f(g(x))g'(x)dx = ∫f(u)du</p>
+            <div class="math-block">Example: ∫ 2x·sin(x²) dx
+Let u = x²,  du = 2x dx
+= ∫ sin(u) du = −cos(u) + C = −cos(x²) + C</div>
+          </div>
+          <div class="box-formula">
+            <div class="label">Integration by Parts</div>
+            <span class="math-eq">∫ u dv = uv − ∫ v du</span>
+            <p style="font-size:0.85rem; color:#a0aec0; margin-top:0.5rem;">LIATE mnemonic for choosing u: Logarithmic, Inverse trig, Algebraic, Trig, Exponential</p>
+          </div>
+        </div>
+
+        <!-- 4.4 Fundamental Theorem of Calculus -->
+        <div class="subsection">
+          <h3>4.4 Fundamental Theorem of Calculus</h3>
+          <div class="box-formula">
+            <div class="label">FTC Part 1</div>
+            <span class="math-eq">d/dx [∫ₐˣ f(t) dt] = f(x)</span>
+          </div>
+          <div class="box-formula">
+            <div class="label">FTC Part 2</div>
+            <span class="math-eq">∫ₐᵇ f(x) dx = F(b) − F(a)</span>
+            <p style="font-size:0.85rem; color:#a0aec0; margin-top:0.4rem;">where F is any antiderivative of f.</p>
+          </div>
+          <div class="box-example">
+            <div class="label">Example</div>
+            <strong>Evaluate ∫₀² (3x² + 2x) dx</strong>
+          </div>
+          <div class="box-solution">
+            <div class="label">Solution</div>
+            <div class="math-block">F(x) = x³ + x²
+∫₀² (3x² + 2x) dx = F(2) − F(0)
+                  = (8 + 4) − (0 + 0) = 12</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 5: STATISTICS & PROBABILITY
+      ======================================================== -->
+      <section class="study-section" id="statistics">
+        <div class="section-header">
+          <span class="section-icon">σ</span>
+          <h2>Statistics &amp; Probability</h2>
+        </div>
+
+        <!-- 5.1 Descriptive Statistics -->
+        <div class="subsection">
+          <h3>5.1 Descriptive Statistics</h3>
+          <table class="formula-table">
+            <thead>
+              <tr><th>Measure</th><th>Formula</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mean (Population)</td><td class="formula-cell">μ = Σxᵢ / N</td><td>Sum of all values divided by count</td></tr>
+              <tr><td>Mean (Sample)</td><td class="formula-cell">x̄ = Σxᵢ / n</td><td>Sample mean</td></tr>
+              <tr><td>Median</td><td>Middle value when sorted</td><td>If even n, average of two middle values</td></tr>
+              <tr><td>Mode</td><td>Most frequent value</td><td>Can have multiple modes</td></tr>
+              <tr><td>Range</td><td class="formula-cell">R = max − min</td><td>Spread of data</td></tr>
+              <tr><td>Variance (Pop.)</td><td class="formula-cell">σ² = Σ(xᵢ − μ)² / N</td><td>Average squared deviation from mean</td></tr>
+              <tr><td>Variance (Sample)</td><td class="formula-cell">s² = Σ(xᵢ − x̄)² / (n−1)</td><td>Uses n−1 (Bessel's correction)</td></tr>
+              <tr><td>Std Deviation (Pop.)</td><td class="formula-cell">σ = √[Σ(xᵢ − μ)²/N]</td><td>Square root of population variance</td></tr>
+              <tr><td>Std Deviation (Sample)</td><td class="formula-cell">s = √[Σ(xᵢ − x̄)²/(n−1)]</td><td>Square root of sample variance</td></tr>
+              <tr><td>Z-score</td><td class="formula-cell">z = (x − μ) / σ</td><td>Standard deviations from mean</td></tr>
+              <tr><td>IQR</td><td class="formula-cell">IQR = Q3 − Q1</td><td>Interquartile range</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.2 Probability -->
+        <div class="subsection">
+          <h3>5.2 Probability Rules</h3>
+          <table class="formula-table">
+            <thead>
+              <tr><th>Rule</th><th>Formula</th><th>When to Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Basic Probability</td><td class="formula-cell">P(A) = favorable / total outcomes</td><td>Simple events</td></tr>
+              <tr><td>Complement Rule</td><td class="formula-cell">P(A') = 1 − P(A)</td><td>"Not A" probability</td></tr>
+              <tr><td>Addition (Mutually Exclusive)</td><td class="formula-cell">P(A∪B) = P(A) + P(B)</td><td>A and B cannot both occur</td></tr>
+              <tr><td>Addition (General)</td><td class="formula-cell">P(A∪B) = P(A) + P(B) − P(A∩B)</td><td>A and B can both occur</td></tr>
+              <tr><td>Multiplication (Independent)</td><td class="formula-cell">P(A∩B) = P(A) × P(B)</td><td>A and B are independent</td></tr>
+              <tr><td>Conditional Probability</td><td class="formula-cell">P(A|B) = P(A∩B) / P(B)</td><td>Probability of A given B occurred</td></tr>
+              <tr><td>Bayes' Theorem</td><td class="formula-cell">P(A|B) = P(B|A)·P(A) / P(B)</td><td>Reversing conditional probabilities</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.3 Permutations and Combinations -->
+        <div class="subsection">
+          <h3>5.3 Permutations &amp; Combinations</h3>
+          <div class="two-col">
+            <div>
+              <div class="box-formula">
+                <div class="label">Permutations — Order Matters</div>
+                <span class="math-eq">nPr = n! / (n−r)!</span>
+                <p style="font-size:0.85rem; color:#a0aec0; margin-top:0.4rem;">Arrangements of r items from n</p>
+              </div>
+            </div>
+            <div>
+              <div class="box-formula">
+                <div class="label">Combinations — Order Does NOT Matter</div>
+                <span class="math-eq">nCr = n! / [r! × (n−r)!]</span>
+                <p style="font-size:0.85rem; color:#a0aec0; margin-top:0.4rem;">Selections of r items from n</p>
+              </div>
+            </div>
+          </div>
+          <div class="box-example">
+            <div class="label">Example</div>
+            <strong>How many ways can you choose 3 students from a group of 10?</strong>
+          </div>
+          <div class="box-solution">
+            <div class="label">Solution</div>
+            <div class="math-block">10C3 = 10! / (3! × 7!)
+     = (10 × 9 × 8) / (3 × 2 × 1)
+     = 720 / 6 = 120 ways</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 6: INTERACTIVE CALCULATORS
+      ======================================================== -->
+      <section class="study-section" id="calculators">
+        <div class="section-header">
+          <span class="section-icon">🖩</span>
+          <h2>Interactive Calculators</h2>
+        </div>
+
+        <!-- Quadratic Solver -->
+        <div class="calculator-widget">
+          <h4>Quadratic Equation Solver — ax² + bx + c = 0</h4>
+          <div class="calc-inputs">
+            <label>a (coefficient of x²)
+              <input type="number" id="qa" value="1" step="any" />
+            </label>
+            <label>b (coefficient of x)
+              <input type="number" id="qb" value="-5" step="any" />
+            </label>
+            <label>c (constant)
+              <input type="number" id="qc" value="6" step="any" />
+            </label>
+            <label style="justify-content:flex-end;">
+              <button class="calc-btn" onclick="solveQuadratic()">Solve</button>
+            </label>
+          </div>
+          <div class="calc-result" id="quadResult">Enter values above and click Solve.</div>
+        </div>
+
+        <!-- Statistics Calculator -->
+        <div class="calculator-widget">
+          <h4>Basic Statistics Calculator</h4>
+          <div style="margin-bottom: 0.75rem;">
+            <label style="font-size:0.85rem; color:#a0aec0;">Enter numbers (comma-separated):</label>
+            <input type="text" id="statsInput" value="4, 8, 6, 5, 3, 2, 8, 9, 2, 5"
+              style="width:100%; background:#1a1d2e; border:1px solid #4a5568; color:#e2e8f0; padding:0.5rem 0.75rem; border-radius:6px; font-size:0.9rem; margin-top:0.3rem;" />
+          </div>
+          <button class="calc-btn" onclick="calcStats()">Calculate</button>
+          <div class="calc-result" id="statsResult">Enter numbers above and click Calculate.</div>
+        </div>
+
+        <!-- Unit Circle Display -->
+        <div class="calculator-widget">
+          <h4>Unit Circle — Angle Lookup</h4>
+          <div class="calc-inputs">
+            <label>Angle (degrees)
+              <input type="number" id="ucAngle" value="45" min="0" max="360" step="1" />
+            </label>
+            <label style="justify-content:flex-end;">
+              <button class="calc-btn" onclick="lookupUnitCircle()">Look Up</button>
+            </label>
+          </div>
+          <div class="calc-result" id="ucResult">Enter an angle and click Look Up.</div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 7: PRACTICE PROBLEMS
+      ======================================================== -->
+      <section class="study-section" id="practice">
+        <div class="section-header">
+          <span class="section-icon">✏</span>
+          <h2>Practice Problems</h2>
+        </div>
+        <p style="color:#a0aec0; margin-bottom:1.5rem;">Click "Show Solution" to reveal the answer after attempting each problem.</p>
+
+        <!-- Algebra Problems -->
+        <h3 style="color:#a78bfa; margin-bottom:1rem; font-size:1.1rem;">Algebra</h3>
+
+        <div class="problem-card">
+          <span class="problem-num">1</span>
+          <span class="problem-text">Solve for x: 5x − 3 = 2x + 9</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">3x = 12 → <strong>x = 4</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">2</span>
+          <span class="problem-text">Solve: x² − 7x + 12 = 0 (use factoring)</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">(x − 3)(x − 4) = 0 → <strong>x = 3 or x = 4</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">3</span>
+          <span class="problem-text">Solve using the quadratic formula: 2x² + 4x − 6 = 0</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">a=2, b=4, c=−6. Δ = 16+48 = 64. x = (−4 ± 8)/4 → <strong>x = 1 or x = −3</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">4</span>
+          <span class="problem-text">Factor completely: 9x² − 25</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">Difference of squares: <strong>(3x + 5)(3x − 5)</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">5</span>
+          <span class="problem-text">Simplify: (x³ · x⁻¹) / x⁴</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">x³⁻¹ = x², then x²/x⁴ = <strong>x⁻² = 1/x²</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">6</span>
+          <span class="problem-text">Solve: log₃(x) = 4</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">3⁴ = x → <strong>x = 81</strong></div>
+          </details>
+        </div>
+
+        <!-- Geometry Problems -->
+        <h3 style="color:#a78bfa; margin: 1.5rem 0 1rem; font-size:1.1rem;">Geometry</h3>
+
+        <div class="problem-card">
+          <span class="problem-num">7</span>
+          <span class="problem-text">A right triangle has legs 9 and 12. Find the hypotenuse.</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">c² = 81 + 144 = 225 → <strong>c = 15</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">8</span>
+          <span class="problem-text">Find the area of a circle with radius 7 cm. (Use π ≈ 3.14159)</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">A = πr² = π × 49 ≈ <strong>153.94 cm²</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">9</span>
+          <span class="problem-text">Find the volume of a cylinder with radius 5 and height 10.</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">V = πr²h = π × 25 × 10 = <strong>250π ≈ 785.4</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">10</span>
+          <span class="problem-text">Find the distance between points (1, 2) and (7, 10).</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">d = √[(7−1)² + (10−2)²] = √[36 + 64] = √100 = <strong>10</strong></div>
+          </details>
+        </div>
+
+        <!-- Trigonometry Problems -->
+        <h3 style="color:#a78bfa; margin: 1.5rem 0 1rem; font-size:1.1rem;">Trigonometry</h3>
+
+        <div class="problem-card">
+          <span class="problem-num">11</span>
+          <span class="problem-text">Find sin(60°) exactly.</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">From unit circle: <strong>sin(60°) = √3/2</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">12</span>
+          <span class="problem-text">Verify the identity: (sin²x + cos²x) / cos²x = sec²x</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">LHS = sin²x/cos²x + 1 = tan²x + 1 = sec²x = RHS. <strong>Verified.</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">13</span>
+          <span class="problem-text">Find cos(75°) using sum formula.</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">cos(45° + 30°) = cos45·cos30 − sin45·sin30 = (√2/2)(√3/2) − (√2/2)(1/2) = <strong>(√6 − √2)/4</strong></div>
+          </details>
+        </div>
+
+        <!-- Calculus Problems -->
+        <h3 style="color:#a78bfa; margin: 1.5rem 0 1rem; font-size:1.1rem;">Calculus</h3>
+
+        <div class="problem-card">
+          <span class="problem-num">14</span>
+          <span class="problem-text">Find d/dx [x⁵ − 3x³ + 2x − 7]</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content"><strong>5x⁴ − 9x² + 2</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">15</span>
+          <span class="problem-text">Differentiate: f(x) = sin(3x²)</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">Chain rule: f'(x) = cos(3x²) · 6x = <strong>6x cos(3x²)</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">16</span>
+          <span class="problem-text">Evaluate: ∫(4x³ + 6x) dx</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content"><strong>x⁴ + 3x² + C</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">17</span>
+          <span class="problem-text">Compute: ∫₁³ (2x + 1) dx</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">F(x) = x² + x. F(3) − F(1) = (9+3) − (1+1) = 12 − 2 = <strong>10</strong></div>
+          </details>
+        </div>
+
+        <!-- Statistics Problems -->
+        <h3 style="color:#a78bfa; margin: 1.5rem 0 1rem; font-size:1.1rem;">Statistics &amp; Probability</h3>
+
+        <div class="problem-card">
+          <span class="problem-num">18</span>
+          <span class="problem-text">Find the mean, median, and mode of: {3, 7, 5, 7, 2, 8, 7}</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">Mean = (3+7+5+7+2+8+7)/7 = 39/7 ≈ <strong>5.57</strong>. Sorted: {2,3,5,7,7,7,8} → Median = <strong>7</strong>. Mode = <strong>7</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">19</span>
+          <span class="problem-text">A bag has 5 red and 3 blue balls. What is P(drawing red)?</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">P(red) = 5/8 = <strong>0.625 (62.5%)</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">20</span>
+          <span class="problem-text">How many 3-digit PINs (0–9) with no repeated digits?</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">10P3 = 10!/(10−3)! = 10×9×8 = <strong>720</strong></div>
+          </details>
+        </div>
+
+        <div class="problem-card">
+          <span class="problem-num">21</span>
+          <span class="problem-text">Use Bayes' theorem: P(Disease|+Test) if P(+Test|Disease)=0.95, P(Disease)=0.01, P(+Test)=0.06</span>
+          <details class="solution-toggle"><summary>Show Solution</summary>
+            <div class="solution-content">P(Disease|+Test) = (0.95 × 0.01) / 0.06 = 0.0095/0.06 ≈ <strong>0.158 (15.8%)</strong></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 8: FAQ
+      ======================================================== -->
+      <section class="study-section" id="faq">
+        <div class="section-header">
+          <span class="section-icon">?</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <details class="faq-item">
+          <summary>What is the quadratic formula and when do I use it?</summary>
+          <div class="faq-body">The quadratic formula x = (−b ± √(b²−4ac)) / 2a solves any equation of the form ax² + bx + c = 0. Use it when the quadratic cannot be easily factored. The discriminant (b²−4ac) tells you the nature of the roots: positive = two real roots, zero = one repeated root, negative = two complex roots.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the Pythagorean Theorem and does it only apply to right triangles?</summary>
+          <div class="faq-body">Yes — a² + b² = c² only applies to right triangles, where c is the hypotenuse. For non-right triangles, use the Law of Cosines: c² = a² + b² − 2ab cos C. The Pythagorean theorem is a special case of the Law of Cosines when C = 90° (since cos 90° = 0).</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the easiest way to remember trig identities?</summary>
+          <div class="faq-body">Start with sin²x + cos²x = 1, which can be derived from the Pythagorean theorem on the unit circle. Divide by cos²x to get 1 + tan²x = sec²x, and divide by sin²x to get cot²x + 1 = csc²x. For sum formulas, the trick is: sin(A+B) "mixes" sin and cos with alternating signs, while cos(A+B) keeps sin·sin and cos·cos separated.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the difference between a derivative and an integral?</summary>
+          <div class="faq-body">A derivative measures the instantaneous rate of change of a function (slope of the tangent line). An integral accumulates the function's values over an interval (area under the curve). They are inverses of each other: this is the Fundamental Theorem of Calculus. If F'(x) = f(x), then ∫f(x)dx = F(x) + C.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>When do I use the chain rule vs product rule?</summary>
+          <div class="faq-body">Use the <strong>chain rule</strong> for composite functions: f(g(x)) — one function inside another. Example: sin(x²). Use the <strong>product rule</strong> for two separate functions being multiplied: f(x)·g(x). Example: x²·sin(x). Sometimes you need both — e.g., (x²·sin(x))³ requires chain rule, and inside you'd use product rule for the base.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is L'Hôpital's Rule and when can I use it?</summary>
+          <div class="faq-body">L'Hôpital's Rule states: if lim f(x)/g(x) results in an indeterminate form (0/0 or ∞/∞), then lim f(x)/g(x) = lim f'(x)/g'(x). You must verify the indeterminate form first before applying it. You can apply it repeatedly until the limit resolves. Other indeterminate forms (0·∞, ∞−∞, 0⁰, etc.) must first be rewritten as 0/0 or ∞/∞.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the difference between permutations and combinations?</summary>
+          <div class="faq-body">Both count ways to select items from a set, but: <strong>permutations (nPr)</strong> count arrangements where order matters (e.g., first/second/third place in a race). <strong>Combinations (nCr)</strong> count selections where order does not matter (e.g., a committee of 3 from 10 people). Since nCr = nPr / r!, combinations are always ≤ permutations.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How is standard deviation different from variance?</summary>
+          <div class="faq-body">Variance (σ²) is the average of squared deviations from the mean. Standard deviation (σ) is the square root of variance. Standard deviation is in the same units as the original data (e.g., meters), while variance is in squared units (e.g., meters²). For comparing spread to the mean, standard deviation is more interpretable. Use population formulas when you have the full dataset; use sample formulas (divide by n−1) when working with a sample to estimate the population.</div>
+        </details>
+      </section>
+
+    </main>
+  </div><!-- .main-content-wrapper -->
+</div><!-- .page-container -->
+
+<footer class="site-footer">
+  <p><a href="../index.html">GlobalStudentHub</a> — Free study resources for students worldwide.</p>
+  <p style="margin-top:0.5rem;">Mathematics Study Guide · Algebra · Geometry · Trigonometry · Calculus · Statistics</p>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  /* ---- Quadratic Solver ---- */
+  function solveQuadratic() {
+    const a = parseFloat(document.getElementById('qa').value);
+    const b = parseFloat(document.getElementById('qb').value);
+    const c = parseFloat(document.getElementById('qc').value);
+    const out = document.getElementById('quadResult');
+    if (isNaN(a) || isNaN(b) || isNaN(c)) { out.textContent = 'Please enter valid numbers for a, b, and c.'; return; }
+    if (a === 0) { out.textContent = 'a cannot be 0 (that would be a linear equation).'; return; }
+    const disc = b * b - 4 * a * c;
+    if (disc > 0) {
+      const x1 = (-b + Math.sqrt(disc)) / (2 * a);
+      const x2 = (-b - Math.sqrt(disc)) / (2 * a);
+      out.textContent = `Discriminant Δ = ${disc.toFixed(4)} (two real roots)\nx₁ = ${x1.toFixed(6)}\nx₂ = ${x2.toFixed(6)}`;
+    } else if (disc === 0) {
+      const x = -b / (2 * a);
+      out.textContent = `Discriminant Δ = 0 (one repeated root)\nx = ${x.toFixed(6)}`;
+    } else {
+      const realPart = (-b / (2 * a)).toFixed(6);
+      const imagPart = (Math.sqrt(-disc) / (2 * a)).toFixed(6);
+      out.textContent = `Discriminant Δ = ${disc.toFixed(4)} (complex roots)\nx₁ = ${realPart} + ${imagPart}i\nx₂ = ${realPart} - ${imagPart}i`;
+    }
+  }
+
+  /* ---- Stats Calculator ---- */
+  function calcStats() {
+    const raw = document.getElementById('statsInput').value;
+    const nums = raw.split(',').map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
+    const out = document.getElementById('statsResult');
+    if (nums.length === 0) { out.textContent = 'Please enter valid numbers.'; return; }
+    const n = nums.length;
+    const mean = nums.reduce((a, b) => a + b, 0) / n;
+    const sorted = [...nums].sort((a, b) => a - b);
+    const median = n % 2 === 0 ? (sorted[n/2-1] + sorted[n/2]) / 2 : sorted[Math.floor(n/2)];
+    const freq = {};
+    nums.forEach(v => freq[v] = (freq[v] || 0) + 1);
+    const maxFreq = Math.max(...Object.values(freq));
+    const modes = Object.keys(freq).filter(k => freq[k] === maxFreq).map(Number);
+    const variance = nums.reduce((s, x) => s + (x - mean) ** 2, 0) / n;
+    const sampleVar = nums.reduce((s, x) => s + (x - mean) ** 2, 0) / (n - 1);
+    const stdDev = Math.sqrt(variance);
+    const range = sorted[n-1] - sorted[0];
+    const q1 = sorted[Math.floor(n/4)];
+    const q3 = sorted[Math.floor(3*n/4)];
+    out.textContent =
+      `Count: ${n}\nMean: ${mean.toFixed(4)}\nMedian: ${median.toFixed(4)}\nMode: ${modes.join(', ')}\n` +
+      `Range: ${range.toFixed(4)}\nMin: ${sorted[0]}  Max: ${sorted[n-1]}\n` +
+      `Population Variance: ${variance.toFixed(4)}\nSample Variance: ${sampleVar.toFixed(4)}\n` +
+      `Population Std Dev (σ): ${stdDev.toFixed(4)}\nSample Std Dev (s): ${Math.sqrt(sampleVar).toFixed(4)}\n` +
+      `Q1: ${q1}  Q3: ${q3}  IQR: ${q3 - q1}`;
+  }
+
+  /* ---- Unit Circle Lookup ---- */
+  function lookupUnitCircle() {
+    const table = {
+      0:   [1, 0],
+      30:  ['√3/2', '1/2'],
+      45:  ['√2/2', '√2/2'],
+      60:  ['1/2', '√3/2'],
+      90:  [0, 1],
+      120: ['-1/2', '√3/2'],
+      135: ['-√2/2', '√2/2'],
+      150: ['-√3/2', '1/2'],
+      180: [-1, 0],
+      210: ['-√3/2', '-1/2'],
+      225: ['-√2/2', '-√2/2'],
+      240: ['-1/2', '-√3/2'],
+      270: [0, -1],
+      300: ['1/2', '-√3/2'],
+      315: ['√2/2', '-√2/2'],
+      330: ['√3/2', '-1/2'],
+      360: [1, 0]
+    };
+    const deg = parseInt(document.getElementById('ucAngle').value);
+    const out = document.getElementById('ucResult');
+    const normalized = ((deg % 360) + 360) % 360;
+    const degToRad = (d) => (d * Math.PI / 180).toFixed(4);
+    if (table[normalized] !== undefined) {
+      const [cx, cy] = table[normalized];
+      const rad = degToRad(normalized);
+      out.textContent =
+        `Angle: ${normalized}° = ${rad} rad\ncos(${normalized}°) = ${cx}\nsin(${normalized}°) = ${cy}\ntan(${normalized}°) = ${cy === 0 ? '0' : cx === 0 ? 'undefined' : '(sin/cos)'}`;
+    } else {
+      const rad = deg * Math.PI / 180;
+      out.textContent =
+        `Angle: ${deg}° = ${degToRad(deg)} rad\ncos(${deg}°) ≈ ${Math.cos(rad).toFixed(6)}\nsin(${deg}°) ≈ ${Math.sin(rad).toFixed(6)}\ntan(${deg}°) ≈ ${Math.tan(rad).toFixed(6)}`;
+    }
+  }
+</script>
+
+</body>
+</html>
