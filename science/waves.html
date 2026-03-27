@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waves - Sound, Light &amp; Wave Properties Physics Guide | GlobalStudentHub</title>
+  <meta name="description" content="Complete waves guide: amplitude, wavelength, frequency, v=f&lambda;, transverse vs longitudinal, sound waves, Doppler effect, electromagnetic spectrum, Snell's law, diffraction, interference, wave-particle duality, and interactive wave calculator.">
+  <meta name="keywords" content="waves physics, sound waves, light waves, electromagnetic spectrum, Snell's law, Doppler effect, diffraction, interference, wave properties, wavelength frequency">
+  <meta name="author" content="GlobalStudentHub">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/waves.html">
+  <meta property="og:title" content="Waves - Sound, Light &amp; Wave Properties Physics Guide">
+  <meta property="og:description" content="Master waves: all properties, sound, light, electromagnetic spectrum, reflection, refraction (Snell's law), diffraction, and interactive calculator.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/waves.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GlobalStudentHub">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #e0f2f1; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #004d40; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #e0f2f1; padding: 10px 24px; font-size: .85em; color: #555; }
+    .breadcrumb a { color: #004d40; text-decoration: none; }
+    .hero { background: linear-gradient(135deg, #004d40 0%, #00695c 60%, #00796b 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #004d40; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #f57f17; padding-left: 12px; }
+    h3 { color: #00695c; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .equation-box { background: #004d40; color: #fff; border-radius: 10px; padding: 22px 28px; text-align: center; font-size: 1.5em; font-weight: 700; margin: 24px 0; box-shadow: 0 4px 18px rgba(0,77,64,0.3); }
+    .equation-box .label { font-size: .55em; font-weight: 400; margin-top: 8px; opacity: .85; display: block; letter-spacing: 0; }
+    .formula-box { background: #e0f2f1; border: 1.5px solid #80cbc4; border-radius: 8px; padding: 12px 18px; margin: 12px 0; font-family: 'Courier New', monospace; font-size: 1.05em; }
+    .card { background: #fff; border-radius: 10px; padding: 20px 24px; margin: 16px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #004d40; }
+    .card-orange { border-top-color: #f57f17; }
+    .card-blue { border-top-color: #1565c0; }
+    .card-purple { border-top-color: #6a1b9a; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .91em; }
+    th { background: #004d40; color: #fff; padding: 10px 12px; text-align: left; }
+    td { padding: 9px 12px; border-bottom: 1px solid #b2dfdb; }
+    tr:nth-child(even) td { background: #f0faf9; }
+    .highlight { background: #fff9c4; border-left: 4px solid #f57f17; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 14px 0; }
+    @media(max-width:640px){ .two-col, .three-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #e0f2f1; color: #004d40; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .wave-diagram { background: #e0f2f1; border: 2px dashed #80cbc4; border-radius: 10px; padding: 20px; text-align: center; margin: 18px 0; }
+    .wave-svg { max-width: 100%; }
+    .practice-q { background: #fff; border-radius: 8px; padding: 16px 20px; margin: 12px 0; box-shadow: 0 1px 6px rgba(0,0,0,0.07); border-left: 4px solid #00695c; }
+    .practice-q strong { color: #004d40; }
+    details summary { cursor: pointer; color: #00695c; font-weight: 600; padding: 6px 0; user-select: none; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 12px 16px; margin-top: 8px; font-size: .95em; }
+    #wave-calc { background: #fff; border-radius: 12px; padding: 26px; box-shadow: 0 4px 20px rgba(0,77,64,0.12); border: 2px solid #00695c; margin: 24px 0; }
+    .wc-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    @media(max-width:500px){ .wc-grid { grid-template-columns: 1fr; } }
+    .wc-field { display: flex; flex-direction: column; gap: 4px; }
+    .wc-field label { font-size: .85em; font-weight: 600; color: #555; }
+    .wc-field input { padding: 10px 14px; border: 1.5px solid #80cbc4; border-radius: 6px; font-size: 1em; }
+    .wc-field input:focus { outline: none; border-color: #004d40; }
+    .calc-btn { background: #004d40; color: #fff; border: none; border-radius: 8px; padding: 11px 26px; font-size: 1em; font-weight: 700; cursor: pointer; margin-right: 8px; }
+    .calc-btn:hover { background: #00695c; }
+    .calc-result { background: #e0f2f1; border-radius: 8px; padding: 16px 20px; margin-top: 14px; font-size: .97em; display: none; }
+    .calc-result.show { display: block; }
+    .em-spectrum { overflow-x: auto; }
+    footer { background: #004d40; color: rgba(255,255,255,0.85); text-align: center; padding: 20px; font-size: .88em; margin-top: 40px; }
+    footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="index.html">Science</a>
+  <a href="physics.html">Physics</a>
+  <a href="chemistry.html">Chemistry</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Waves
+</div>
+
+<div class="hero">
+  <h1>Waves</h1>
+  <p>Sound, Light, Electromagnetic Spectrum, Wave Properties, Doppler Effect, Snell's Law &amp; Wave-Particle Duality</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Physics</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Waves &amp; Optics</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Grade 9-12</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <p style="margin-bottom:8px"><a href="index.html" style="color:#004d40;font-weight:600;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. Fundamental Wave Properties</h2>
+  <p>A wave is a disturbance that transfers energy through matter or space without permanently displacing the medium.</p>
+
+  <div class="wave-diagram">
+    <svg class="wave-svg" viewBox="0 0 600 180" width="600" height="180">
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#004d40"/>
+        </marker>
+      </defs>
+      <!-- Baseline -->
+      <line x1="20" y1="90" x2="580" y2="90" stroke="#aaa" stroke-width="1" stroke-dasharray="4,4"/>
+      <!-- Wave -->
+      <path d="M20,90 Q70,20 120,90 Q170,160 220,90 Q270,20 320,90 Q370,160 420,90 Q470,20 520,90 Q570,160 580,120" fill="none" stroke="#004d40" stroke-width="3"/>
+      <!-- Amplitude arrows -->
+      <line x1="70" y1="90" x2="70" y2="20" stroke="#f57f17" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="75" y="55" fill="#f57f17" font-size="13" font-weight="bold">Amplitude (A)</text>
+      <!-- Wavelength arrow -->
+      <line x1="120" y1="155" x2="320" y2="155" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+      <line x1="120" y1="148" x2="120" y2="162" stroke="#1565c0" stroke-width="2"/>
+      <line x1="320" y1="148" x2="320" y2="162" stroke="#1565c0" stroke-width="2"/>
+      <text x="175" y="174" fill="#1565c0" font-size="13" font-weight="bold">Wavelength (&lambda;)</text>
+      <!-- Labels -->
+      <text x="20" y="15" fill="#004d40" font-size="12" font-weight="600">Wave Anatomy</text>
+      <text x="60" y="10" fill="#888" font-size="10">Crest</text>
+      <text x="170" y="175" fill="#888" font-size="10"></text>
+    </svg>
+  </div>
+
+  <table>
+    <tr><th>Property</th><th>Symbol</th><th>Definition</th><th>Unit</th></tr>
+    <tr><td>Amplitude</td><td>A</td><td>Maximum displacement from equilibrium</td><td>metres (m)</td></tr>
+    <tr><td>Wavelength</td><td>&lambda; (lambda)</td><td>Distance between two identical points on the wave (e.g., crest to crest)</td><td>metres (m)</td></tr>
+    <tr><td>Frequency</td><td>f</td><td>Number of complete waves passing a point per second</td><td>Hertz (Hz)</td></tr>
+    <tr><td>Period</td><td>T</td><td>Time for one complete wave cycle</td><td>seconds (s)</td></tr>
+    <tr><td>Wave speed</td><td>v</td><td>Distance travelled by the wave per second</td><td>m/s</td></tr>
+  </table>
+
+  <div class="equation-box">
+    v = f &lambda;
+    <span class="label">Wave speed = Frequency &times; Wavelength &nbsp;&nbsp;|&nbsp;&nbsp; T = 1/f (Period = 1/Frequency)</span>
+  </div>
+
+  <h2>2. Transverse vs Longitudinal Waves</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Transverse Waves</h3>
+      <p>The oscillation (vibration) is <strong>perpendicular</strong> to the direction of wave travel.</p>
+      <ul>
+        <li>Have crests (peaks) and troughs</li>
+        <li>Examples: all electromagnetic waves (light, radio, X-rays), waves on water surfaces, seismic S-waves</li>
+        <li>Can travel through solids and in a vacuum (EM waves)</li>
+      </ul>
+      <p>Diagram: <span style="font-family:monospace">→ direction: ~~~ (oscillates up/down)</span></p>
+    </div>
+    <div class="card card-orange">
+      <h3>Longitudinal Waves</h3>
+      <p>The oscillation is <strong>parallel</strong> to the direction of wave travel — creates compressions and rarefactions.</p>
+      <ul>
+        <li>Have compressions (regions of high pressure) and rarefactions (low pressure)</li>
+        <li>Examples: sound waves, ultrasound, seismic P-waves, slinky pushed along its length</li>
+        <li>Require a medium — cannot travel through a vacuum</li>
+      </ul>
+      <p>Diagram: <span style="font-family:monospace">→ direction: |||  ||| (density varies)</span></p>
+    </div>
+  </div>
+
+  <h2>3. Sound Waves</h2>
+
+  <h3>Speed of Sound in Different Media</h3>
+  <table>
+    <tr><th>Medium</th><th>Speed of Sound (m/s)</th><th>Notes</th></tr>
+    <tr><td>Air (20°C)</td><td>343</td><td>Increases ~0.6 m/s per °C rise</td></tr>
+    <tr><td>Water (25°C)</td><td>1,498</td><td>~4x faster than air</td></tr>
+    <tr><td>Seawater</td><td>1,530</td><td>Salt and pressure increase speed</td></tr>
+    <tr><td>Steel</td><td>5,960</td><td>~17x faster than air</td></tr>
+    <tr><td>Concrete</td><td>3,200</td><td>Used in non-destructive testing</td></tr>
+    <tr><td>Wood (oak)</td><td>~3,850</td><td>Varies with grain direction</td></tr>
+    <tr><td>Vacuum</td><td>0</td><td>Sound CANNOT travel in vacuum</td></tr>
+  </table>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Sound Characteristics</h3>
+      <ul>
+        <li><strong>Pitch:</strong> Determined by frequency. High frequency = high pitch</li>
+        <li><strong>Loudness:</strong> Determined by amplitude. Larger amplitude = louder sound</li>
+        <li><strong>Timbre:</strong> Quality/colour of sound determined by harmonic overtones. Why a piano and violin playing the same note sound different</li>
+        <li>Human hearing range: 20 Hz – 20,000 Hz (20 kHz)</li>
+        <li>Ultrasound: &gt;20,000 Hz (medical imaging, sonar, cleaning)</li>
+        <li>Infrasound: &lt;20 Hz (elephants, earthquakes, whales)</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <h3>Decibel Scale</h3>
+      <table>
+        <tr><th>Sound</th><th>dB</th></tr>
+        <tr><td>Threshold of hearing</td><td>0 dB</td></tr>
+        <tr><td>Whisper</td><td>30 dB</td></tr>
+        <tr><td>Normal conversation</td><td>60 dB</td></tr>
+        <tr><td>City traffic</td><td>80 dB</td></tr>
+        <tr><td>Power tools</td><td>100 dB</td></tr>
+        <tr><td>Rock concert</td><td>110 dB</td></tr>
+        <tr><td>Threshold of pain</td><td>130 dB</td></tr>
+        <tr><td>Jet engine (close)</td><td>150 dB</td></tr>
+      </table>
+      <p style="font-size:.85em;margin-top:8px">Every 10 dB increase = 10× the intensity.</p>
+    </div>
+  </div>
+
+  <h3>Doppler Effect</h3>
+  <p>The Doppler effect is the change in observed frequency when the source or observer is moving relative to the other.</p>
+  <div class="formula-box">f<sub>obs</sub> = f<sub>s</sub> &times; (v + v<sub>obs</sub>) / (v - v<sub>s</sub>)
+<em>where v = speed of sound, v_obs = observer speed (+ toward source), v_s = source speed (+ toward observer)</em></div>
+  <ul>
+    <li>Source moving toward you: higher frequency (blue-shifted)</li>
+    <li>Source moving away: lower frequency (red-shifted)</li>
+    <li>Applications: police radar, weather radar, medical ultrasound (blood flow), astronomy (redshift of galaxies)</li>
+  </ul>
+
+  <h3>Resonance and Standing Waves</h3>
+  <p>When a wave reflects and interferes with itself, <strong>standing waves</strong> form with fixed nodes (zero amplitude) and antinodes (maximum amplitude).</p>
+  <ul>
+    <li><strong>Fundamental frequency (1st harmonic):</strong> f₁ = v/(2L) for a string fixed at both ends</li>
+    <li><strong>Harmonics:</strong> fₙ = nf₁</li>
+    <li>Musical instruments use standing waves: string length, air column length determine pitch</li>
+    <li><strong>Resonance:</strong> When driving frequency matches natural frequency, amplitude grows dramatically (bridges, wine glasses, radio tuning)</li>
+  </ul>
+
+  <h2>4. Light Waves — Reflection and Refraction</h2>
+
+  <h3>Electromagnetic Spectrum</h3>
+  <div class="em-spectrum">
+  <table>
+    <tr><th>Type</th><th>Wavelength Range</th><th>Frequency Range</th><th>Key Uses</th></tr>
+    <tr><td>Radio waves</td><td>&gt;10 cm</td><td>&lt;3 GHz</td><td>TV, radio broadcasts, MRI scanners</td></tr>
+    <tr><td>Microwaves</td><td>1 mm – 10 cm</td><td>3–300 GHz</td><td>Microwave ovens, WiFi, satellite communication, radar</td></tr>
+    <tr><td>Infrared (IR)</td><td>700 nm – 1 mm</td><td>300 GHz – 430 THz</td><td>Thermal cameras, remote controls, heat lamps, fibre optics</td></tr>
+    <tr><td>Visible light</td><td>400–700 nm</td><td>430–750 THz</td><td>Human vision; ROYGBIV (red 700nm → violet 400nm)</td></tr>
+    <tr><td>Ultraviolet (UV)</td><td>10–400 nm</td><td>750 THz – 30 PHz</td><td>Sterilisation, vitamin D synthesis, fluorescence, sun tanning</td></tr>
+    <tr><td>X-rays</td><td>0.01–10 nm</td><td>30 PHz – 30 EHz</td><td>Medical imaging, airport security, crystallography</td></tr>
+    <tr><td>Gamma rays</td><td>&lt;0.01 nm</td><td>&gt;30 EHz</td><td>Cancer radiotherapy, sterilising food/equipment, nuclear reactions</td></tr>
+  </table>
+  </div>
+  <p>All EM waves travel at c = 3×10⁸ m/s in a vacuum. Relationship: c = f&lambda;</p>
+
+  <h3>Reflection</h3>
+  <p>When light hits a smooth surface: <strong>angle of incidence = angle of reflection</strong> (both measured from the normal to the surface).</p>
+  <ul>
+    <li>Specular reflection: mirror-smooth surface (regular reflection)</li>
+    <li>Diffuse reflection: rough surface scatters light in all directions</li>
+    <li>Mirrors, retroreflectors (road markings), optical instruments</li>
+  </ul>
+
+  <h3>Refraction — Snell's Law</h3>
+  <p>Light bends when it crosses from one medium to another with different optical density. The refractive index n = c/v (c = speed in vacuum, v = speed in medium).</p>
+
+  <div class="equation-box">
+    n<sub>1</sub> sin&theta;<sub>1</sub> = n<sub>2</sub> sin&theta;<sub>2</sub>
+    <span class="label">Snell's Law: n = refractive index; &theta; = angle from the normal</span>
+  </div>
+
+  <table>
+    <tr><th>Medium</th><th>Refractive Index (n)</th></tr>
+    <tr><td>Vacuum</td><td>1.000</td></tr>
+    <tr><td>Air</td><td>1.0003 (≈1)</td></tr>
+    <tr><td>Water</td><td>1.333</td></tr>
+    <tr><td>Glass (crown)</td><td>1.520</td></tr>
+    <tr><td>Glass (flint)</td><td>1.620</td></tr>
+    <tr><td>Diamond</td><td>2.417</td></tr>
+  </table>
+
+  <div class="card card-blue">
+    <h3>Total Internal Reflection</h3>
+    <p>When light in a denser medium hits the boundary at an angle greater than the <strong>critical angle</strong>, all light is reflected internally — none refracts out.</p>
+    <div class="formula-box">sin &theta;<sub>c</sub> = n<sub>2</sub>/n<sub>1</sub> (where n₁ > n₂)</div>
+    <p>Applications: <strong>optical fibers</strong> (internet cables, endoscopes), diamonds sparkle, mirages.</p>
+    <p>Critical angle for glass-air: sin⁻¹(1/1.52) ≈ 41.1°</p>
+  </div>
+
+  <h2>5. Diffraction and Interference</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Diffraction</h3>
+      <p>Waves bend and spread when passing through an opening or around an obstacle. Diffraction is most pronounced when the wavelength is similar in size to the opening.</p>
+      <ul>
+        <li>Sound diffracts around corners easily (long wavelength)</li>
+        <li>Light diffracts through narrow slits (&lt;1 mm)</li>
+        <li>X-ray diffraction used to determine crystal structures (Bragg's law)</li>
+        <li>Radio waves diffract over hills and buildings</li>
+      </ul>
+    </div>
+    <div class="card card-purple">
+      <h3>Interference</h3>
+      <p>When two waves meet, they superpose (add together).</p>
+      <ul>
+        <li><strong>Constructive interference:</strong> Crests align → larger amplitude; path difference = n&lambda;</li>
+        <li><strong>Destructive interference:</strong> Crest meets trough → cancellation; path difference = (n+½)&lambda;</li>
+        <li>Requires coherent sources (same frequency, constant phase difference)</li>
+        <li>Applications: noise-cancelling headphones, thin film colours (soap bubbles, oil slicks), anti-reflective coatings</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Young's Double-Slit Experiment</h3>
+  <p>Thomas Young (1801) passed light through two narrow slits and observed alternating bright and dark fringes on a screen — proving light is a wave.</p>
+  <div class="formula-box">&lambda; = ay/D
+a = slit separation; y = fringe spacing; D = distance to screen</div>
+  <p>The double-slit experiment with electrons (and even single electrons fired one at a time) also produces an interference pattern — demonstrating <strong>wave-particle duality</strong>.</p>
+
+  <h2>6. Wave-Particle Duality</h2>
+  <p>Quantum mechanics reveals that light and matter exhibit both wave and particle behaviour, depending on how they are observed.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Light as Particles (Photons)</h3>
+      <ul>
+        <li><strong>Photoelectric effect</strong> (Einstein, 1905): light ejects electrons from metals — only works above a threshold frequency regardless of intensity, proving light travels in discrete packets (photons)</li>
+        <li>Photon energy: E = hf = hc/&lambda; (h = Planck's constant = 6.63×10⁻³⁴ J·s)</li>
+        <li>Compton scattering: photons bounce off electrons like billiard balls</li>
+      </ul>
+    </div>
+    <div class="card card-orange">
+      <h3>Particles as Waves (de Broglie)</h3>
+      <ul>
+        <li>Louis de Broglie (1924): all matter has an associated wavelength</li>
+        <li>de Broglie wavelength: &lambda; = h/mv (h = Planck's constant; m = mass; v = velocity)</li>
+        <li>Electron diffraction confirms electrons have wave properties</li>
+        <li>Electron microscopes use wave nature (shorter &lambda; → better resolution)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>7. Interactive Wave Calculator</h2>
+  <p>Enter any 2 of the 3 values (v, f, &lambda;) to find the third using v = f&lambda;.</p>
+
+  <div id="wave-calc">
+    <h3 style="color:#004d40;margin-bottom:16px">Wave Speed Calculator (v = f&lambda;)</h3>
+    <div class="wc-grid">
+      <div class="wc-field">
+        <label>Wave Speed v (m/s)</label>
+        <input type="number" id="wcV" placeholder="Leave blank to calculate" min="0" step="any">
+      </div>
+      <div class="wc-field">
+        <label>Frequency f (Hz)</label>
+        <input type="number" id="wcF" placeholder="Leave blank to calculate" min="0" step="any">
+      </div>
+      <div class="wc-field">
+        <label>Wavelength &lambda; (m)</label>
+        <input type="number" id="wcL" placeholder="Leave blank to calculate" min="0" step="any">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcWave()">Calculate</button>
+    <button class="calc-btn" style="background:#555" onclick="clearWave()">Clear</button>
+    <div class="calc-note" style="font-size:.82em;color:#777;margin-top:8px">Enter exactly 2 values. For light, use v = 3×10⁸ m/s.</div>
+    <div class="calc-result" id="wcResult"></div>
+  </div>
+
+  <h2>8. Practice Problems</h2>
+
+  <div class="practice-q">
+    <strong>Q1.</strong> A sound wave has a frequency of 440 Hz (concert A). What is its wavelength in air at 20°C (v = 343 m/s)?
+    <details><summary>Show Solution</summary>
+    <div class="solution">&lambda; = v/f = 343/440 = <strong>0.780 m</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q2.</strong> Red light has a wavelength of 700 nm. What is its frequency? (c = 3×10⁸ m/s)
+    <details><summary>Show Solution</summary>
+    <div class="solution">f = c/&lambda; = 3×10⁸ / (700×10⁻⁹) = 3×10⁸ / 7×10⁻⁷ = <strong>4.29×10¹⁴ Hz</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q3.</strong> What is the period of a wave with frequency 250 Hz?
+    <details><summary>Show Solution</summary>
+    <div class="solution">T = 1/f = 1/250 = <strong>0.004 s = 4 ms</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q4.</strong> Light travels from water (n=1.33) into air (n=1.00) at an angle of incidence of 30°. What is the angle of refraction?
+    <details><summary>Show Solution</summary>
+    <div class="solution">n₁ sin&theta;₁ = n₂ sin&theta;₂<br>1.33 &times; sin30° = 1.00 &times; sin&theta;₂<br>sin&theta;₂ = 1.33 &times; 0.5 = 0.665<br>&theta;₂ = sin⁻¹(0.665) = <strong>41.7°</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q5.</strong> What is the critical angle for glass (n=1.52) against air (n=1.00)?
+    <details><summary>Show Solution</summary>
+    <div class="solution">sin&theta;<sub>c</sub> = n₂/n₁ = 1.00/1.52 = 0.6579<br>&theta;<sub>c</sub> = sin⁻¹(0.6579) = <strong>41.1°</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q6.</strong> An ambulance siren emits 800 Hz while moving toward you at 30 m/s. What frequency do you hear? (v = 340 m/s)
+    <details><summary>Show Solution</summary>
+    <div class="solution">f<sub>obs</sub> = f<sub>s</sub> &times; v/(v - v<sub>s</sub>) = 800 &times; 340/(340-30) = 800 &times; 340/310 = <strong>877 Hz</strong> (higher pitch as it approaches)</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q7.</strong> What is the energy of a UV photon with wavelength 250 nm? (h = 6.63×10⁻³⁴ J·s)
+    <details><summary>Show Solution</summary>
+    <div class="solution">E = hc/&lambda; = (6.63×10⁻³⁴ &times; 3×10⁸) / (250×10⁻⁹)<br>= 1.989×10⁻²⁵ / 2.5×10⁻⁷ = <strong>7.95×10⁻¹⁹ J</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q8.</strong> Explain the difference between constructive and destructive interference.
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      <strong>Constructive interference:</strong> Two waves arrive in phase (crests align) and superpose to give an amplitude equal to the sum — brighter fringes/louder sound. Occurs at path differences of n&lambda;.<br>
+      <strong>Destructive interference:</strong> Two waves arrive out of phase (crest meets trough) and cancel out — dark fringes/silence. Occurs at path differences of (n+½)&lambda;.
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q9.</strong> Why does sound travel faster in steel than in air?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Sound travels faster in materials with higher <strong>stiffness (bulk modulus)</strong> and lower density. Steel has much stronger intermolecular forces than air, so the "restoring force" that propagates the wave is much greater. Higher stiffness-to-density ratio means higher wave speed.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q10.</strong> A guitar string vibrates with a fundamental frequency of 440 Hz when its length is 0.65 m. What is the wave speed in the string?
+    <details><summary>Show Solution</summary>
+    <div class="solution">For fundamental: &lambda; = 2L = 2 &times; 0.65 = 1.3 m<br>v = f&lambda; = 440 &times; 1.3 = <strong>572 m/s</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q11.</strong> Distinguish between transverse and longitudinal waves with examples.
+    <details><summary>Show Solution</summary>
+    <div class="solution"><strong>Transverse:</strong> Vibration perpendicular to wave direction. Examples: light, radio waves, water surface waves, seismic S-waves. <strong>Longitudinal:</strong> Vibration parallel to wave direction (compressions/rarefactions). Examples: sound, ultrasound, seismic P-waves.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q12.</strong> What evidence supports the wave-particle duality of light?
+    <details><summary>Show Solution</summary>
+    <div class="solution"><strong>Wave evidence:</strong> Young's double-slit experiment (interference and diffraction). <strong>Particle evidence:</strong> Photoelectric effect (Einstein) — photons eject electrons; only works above threshold frequency regardless of intensity. Compton scattering also shows photons behaving as particles with momentum.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q13.</strong> What type of EM radiation is used in each of the following: (a) medical imaging of bones (b) TV broadcasts (c) sterilising surgical equipment (d) TV remote controls?
+    <details><summary>Show Solution</summary>
+    <div class="solution">(a) <strong>X-rays</strong> — penetrate soft tissue, absorbed by dense bone<br>(b) <strong>Radio waves</strong> — long wavelength, broadcast over large areas<br>(c) <strong>Gamma rays</strong> (or UV) — high energy, kill bacteria and microorganisms<br>(d) <strong>Infrared</strong> — short range, line-of-sight invisible light signals</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q14.</strong> In Young's double-slit experiment, light of wavelength 600 nm passes through slits 0.5 mm apart. The screen is 2 m away. Calculate the fringe spacing.
+    <details><summary>Show Solution</summary>
+    <div class="solution">y = &lambda;D/a = (600×10⁻⁹ &times; 2) / (0.5×10⁻³) = 1.2×10⁻⁶ / 5×10⁻⁴ = <strong>2.4×10⁻³ m = 2.4 mm</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q15.</strong> Why does diffraction become most pronounced when the wavelength is similar to the size of the gap?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Each point in the gap acts as a new point source of waves (Huygens' principle). When &lambda; ≈ gap size, the secondary wavelets from different parts of the gap spread at similar angles and overlap significantly throughout the shadow region — producing widespread diffraction. When &lambda; &lt;&lt; gap, the waves mostly continue straight ahead with only minor spreading at edges.</div>
+    </details>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2025 GlobalStudentHub &mdash; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></p>
+</footer>
+
+<script>
+function calcWave() {
+  const v = parseFloat(document.getElementById('wcV').value);
+  const f = parseFloat(document.getElementById('wcF').value);
+  const l = parseFloat(document.getElementById('wcL').value);
+  const res = document.getElementById('wcResult');
+
+  const vK = !isNaN(v) && v > 0;
+  const fK = !isNaN(f) && f > 0;
+  const lK = !isNaN(l) && l > 0;
+  const known = [vK, fK, lK].filter(Boolean).length;
+
+  if (known < 2) {
+    res.className = 'calc-result show'; res.style.background = '#ffebee';
+    res.innerHTML = 'Please enter exactly 2 positive values.'; return;
+  }
+
+  let cv = vK ? v : NaN, cf = fK ? f : NaN, cl = lK ? l : NaN;
+  if (vK && fK) cl = cv / cf;
+  else if (vK && lK) cf = cv / cl;
+  else if (fK && lK) cv = cf * cl;
+
+  res.className = 'calc-result show';
+  res.style.background = '#e0f2f1';
+
+  let period = 1/cf;
+  let waveType = '';
+  if (cv >= 2.9e8 && cv <= 3.1e8) waveType = ' (This matches the speed of light — likely an EM wave!)';
+  else if (cv >= 320 && cv <= 360) waveType = ' (This matches the speed of sound in air)';
+
+  res.innerHTML =
+    '<strong>Results (v = f&lambda;):</strong><br>' +
+    'Wave speed v: <strong>' + cv.toExponential(4) + ' m/s</strong>' + waveType + '<br>' +
+    'Frequency f: <strong>' + cf.toExponential(4) + ' Hz</strong><br>' +
+    'Wavelength &lambda;: <strong>' + cl.toExponential(4) + ' m</strong><br>' +
+    'Period T = 1/f: <strong>' + period.toExponential(4) + ' s</strong>';
+}
+
+function clearWave() {
+  ['wcV','wcF','wcL'].forEach(id => document.getElementById(id).value = '');
+  const r = document.getElementById('wcResult');
+  r.className = 'calc-result'; r.innerHTML = '';
+}
+</script>
+
+</body>
+</html>

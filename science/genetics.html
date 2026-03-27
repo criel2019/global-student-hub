@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genetics - Mendelian Inheritance, DNA &amp; Genetic Disorders | GlobalStudentHub</title>
+  <meta name="description" content="Complete genetics guide: Mendel's laws, Punnett squares, dominance types, sex-linked traits, pedigrees, chromosome structure, genetic disorders, and interactive Punnett square tool.">
+  <meta name="keywords" content="genetics, Mendelian inheritance, Punnett square, dominant recessive, sex-linked traits, genetic disorders, DNA, chromosomes, pedigree chart">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/genetics.html">
+  <meta property="og:title" content="Genetics - Mendelian Inheritance, DNA &amp; Genetic Disorders">
+  <meta property="og:description" content="Master genetics with Punnett squares, Mendel's laws, sex-linked traits, and genetic disorder tables.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/genetics.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f3e5f5; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #4a148c; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #f3e5f5; padding: 10px 24px; font-size: .88em; border-bottom: 1px solid #ce93d8; }
+    .breadcrumb a { color: #4a148c; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(135deg, #4a148c 0%, #6a1b9a 60%, #7b1fa2 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #4a148c; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #ff6f00; padding-left: 12px; }
+    h3 { color: #6a1b9a; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .card { background: #fff; border-radius: 10px; padding: 22px 26px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #4a148c; }
+    .card-orange { border-top-color: #ff6f00; }
+    .card-green { border-top-color: #1b5e20; }
+    .card-red { border-top-color: #b71c1c; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .94em; }
+    th { background: #4a148c; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #e1bee7; vertical-align: top; }
+    tr:nth-child(even) td { background: #f3e5f5; }
+    .highlight { background: #fff9c4; border-left: 4px solid #ff6f00; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    @media(max-width:640px){ .two-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #f3e5f5; color: #4a148c; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .punnett { border-collapse: collapse; margin: 16px auto; font-size: 1.1em; }
+    .punnett th, .punnett td { width: 70px; height: 70px; border: 2px solid #4a148c; text-align: center; vertical-align: middle; font-weight: 700; }
+    .punnett th { background: #4a148c; color: #fff; }
+    .punnett .gamete-row { background: #e8eaf6; }
+    .punnett .pp { color: #1b5e20; }
+    .punnett .rr { color: #b71c1c; }
+    .problem-box { background: #fff; border: 2px solid #4a148c; border-radius: 10px; padding: 20px 24px; margin: 18px 0; }
+    .problem-box h4 { color: #4a148c; margin-bottom: 10px; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 14px 18px; margin-top: 12px; display: none; }
+    .solution.show { display: block; }
+    .btn { background: #4a148c; color: #fff; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: .9em; margin-top: 8px; }
+    .btn:hover { background: #6a1b9a; }
+    .punnett-tool { background: #fff; border: 2px solid #4a148c; border-radius: 12px; padding: 24px; margin: 24px 0; }
+    .punnett-tool input { width: 80px; padding: 8px; border: 2px solid #ce93d8; border-radius: 6px; text-align: center; font-size: 1.1em; font-weight: 700; text-transform: uppercase; margin: 4px; }
+    .punnett-result { margin-top: 20px; overflow-x: auto; }
+    .punnett-dynamic { border-collapse: collapse; margin: 0 auto; }
+    .punnett-dynamic th, .punnett-dynamic td { width: 80px; height: 80px; border: 2px solid #4a148c; text-align: center; vertical-align: middle; font-size: 1.1em; font-weight: 700; }
+    .punnett-dynamic th { background: #4a148c; color: #fff; font-size: 1.2em; }
+    .punnett-dynamic .dom { color: #1b5e20; }
+    .punnett-dynamic .rec { color: #b71c1c; }
+    .ratio-box { background: #e8eaf6; border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 1.05em; }
+    .pedigree { font-family: monospace; background: #f3e5f5; border: 2px dashed #ce93d8; border-radius: 10px; padding: 20px; white-space: pre; overflow-x: auto; font-size: .9em; line-height: 1.9; margin: 16px 0; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="index.html">&#9883;&#65039; Science Hub</a>
+  <a href="biology.html">Biology</a>
+  <a href="evolution.html">Evolution</a>
+  <a href="cell-structure.html">Cell Structure</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Genetics
+</div>
+
+<div class="hero">
+  <h1>Genetics</h1>
+  <p>Mendelian Inheritance, DNA Structure, Genetic Disorders &amp; Interactive Punnett Square Tool</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Biology</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Mendel's Laws</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Punnett Squares</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">DNA</span>
+  </div>
+</div>
+
+<div class="container">
+  <p><a href="index.html" style="color:#4a148c;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. Mendel's Pea Plant Experiments (1850s&ndash;1860s)</h2>
+  <p>Gregor Mendel, an Austrian monk, discovered the laws of inheritance through carefully controlled experiments on pea plants (<em>Pisum sativum</em>). He chose peas because they had distinct, easily observable traits, could be self-fertilized or cross-fertilized, and had short generation times.</p>
+
+  <div class="card">
+    <h3>Seven Traits Mendel Studied</h3>
+    <table>
+      <tr><th>Trait</th><th>Dominant Form</th><th>Recessive Form</th></tr>
+      <tr><td>Seed shape</td><td>Round (R)</td><td>Wrinkled (r)</td></tr>
+      <tr><td>Seed color</td><td>Yellow (Y)</td><td>Green (y)</td></tr>
+      <tr><td>Pod shape</td><td>Inflated (I)</td><td>Constricted (i)</td></tr>
+      <tr><td>Pod color</td><td>Green (G)</td><td>Yellow (g)</td></tr>
+      <tr><td>Flower color</td><td>Purple (P)</td><td>White (p)</td></tr>
+      <tr><td>Flower position</td><td>Axial (A)</td><td>Terminal (a)</td></tr>
+      <tr><td>Plant height</td><td>Tall (T)</td><td>Short (t)</td></tr>
+    </table>
+  </div>
+
+  <h2>2. Mendel's Two Laws</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>Law of Segregation</h3>
+      <p>Each individual has <strong>two alleles</strong> for each gene. During gamete (sex cell) formation, these alleles <strong>separate</strong> from each other so that each gamete carries only one allele for each gene. Which gamete inherits which allele is random.</p>
+      <p><em>Explains monohybrid crosses.</em></p>
+    </div>
+    <div class="card card-green">
+      <h3>Law of Independent Assortment</h3>
+      <p>Alleles for <strong>different genes</strong> are distributed to gametes <strong>independently</strong> of one another (assuming genes are on different chromosomes or far apart on the same chromosome). The inheritance of one trait does not influence the inheritance of another.</p>
+      <p><em>Explains dihybrid crosses. Exception: linked genes on same chromosome.</em></p>
+    </div>
+  </div>
+
+  <h2>3. Punnett Squares</h2>
+
+  <h3>Monohybrid Cross: Tall (Tt) &times; Tall (Tt)</h3>
+  <table class="punnett">
+    <tr><th></th><th>T</th><th>t</th></tr>
+    <tr><th>T</th><td class="pp">TT</td><td class="pp">Tt</td></tr>
+    <tr><th>t</th><td class="pp">Tt</td><td class="rr">tt</td></tr>
+  </table>
+  <p><strong>Genotype ratio:</strong> 1 TT : 2 Tt : 1 tt</p>
+  <p><strong>Phenotype ratio:</strong> 3 Tall : 1 Short (3:1)</p>
+
+  <h3>Dihybrid Cross: RrYy &times; RrYy</h3>
+  <p>Predicting offspring for two traits simultaneously (seed shape R/r and seed color Y/y).</p>
+  <table class="punnett" style="font-size:.85em;">
+    <tr><th></th><th>RY</th><th>Ry</th><th>rY</th><th>ry</th></tr>
+    <tr><th>RY</th><td>RRYY</td><td>RRYy</td><td>RrYY</td><td>RrYy</td></tr>
+    <tr><th>Ry</th><td>RRYy</td><td>RRyy</td><td>RrYy</td><td>Rryy</td></tr>
+    <tr><th>rY</th><td>RrYY</td><td>RrYy</td><td>rrYY</td><td>rrYy</td></tr>
+    <tr><th>ry</th><td>RrYy</td><td>Rryy</td><td>rrYy</td><td>rryy</td></tr>
+  </table>
+  <p><strong>Phenotype ratio:</strong> 9 Round Yellow : 3 Round Green : 3 Wrinkled Yellow : 1 Wrinkled Green (9:3:3:1)</p>
+
+  <h3>Test Cross</h3>
+  <p>A <strong>test cross</strong> is a cross between an individual of unknown genotype and a <strong>homozygous recessive (aa)</strong> individual. The offspring reveal the unknown genotype.</p>
+  <div class="two-col">
+    <div>
+      <p><strong>If parent is TT:</strong> all offspring are Tt (Tall)</p>
+      <table class="punnett"><tr><th></th><th>T</th><th>T</th></tr><tr><th>t</th><td>Tt</td><td>Tt</td></tr><tr><th>t</th><td>Tt</td><td>Tt</td></tr></table>
+      <p>100% Tall &rarr; parent was <strong>TT</strong></p>
+    </div>
+    <div>
+      <p><strong>If parent is Tt:</strong> 50% Tall, 50% Short</p>
+      <table class="punnett"><tr><th></th><th>T</th><th>t</th></tr><tr><th>t</th><td>Tt</td><td>tt</td></tr><tr><th>t</th><td>Tt</td><td>tt</td></tr></table>
+      <p>50% Tall, 50% Short &rarr; parent was <strong>Tt</strong></p>
+    </div>
+  </div>
+
+  <h2>4. Types of Dominance</h2>
+  <table>
+    <tr><th>Type</th><th>Description</th><th>Phenotype of Heterozygote</th><th>Example</th></tr>
+    <tr><td><strong>Complete dominance</strong></td><td>Dominant allele completely masks recessive allele</td><td>Same as dominant homozygote</td><td>Round (RR or Rr) vs Wrinkled (rr) peas</td></tr>
+    <tr><td><strong>Incomplete dominance</strong></td><td>Neither allele completely dominant; blending effect</td><td>Intermediate between both homozygotes</td><td>Red (RR) &times; White (WW) &rarr; Pink (RW) snapdragons; 1:2:1 ratio</td></tr>
+    <tr><td><strong>Codominance</strong></td><td>Both alleles equally expressed simultaneously</td><td>Both phenotypes expressed</td><td>Blood type AB (I<sup>A</sup>I<sup>B</sup>): both A and B antigens present</td></tr>
+    <tr><td><strong>Multiple alleles</strong></td><td>More than two possible alleles for a gene in a population</td><td>Depends on alleles inherited</td><td>ABO blood type: I<sup>A</sup>, I<sup>B</sup>, i (three alleles)</td></tr>
+  </table>
+
+  <div class="card card-orange">
+    <h3>ABO Blood Type Example (Codominance + Multiple Alleles)</h3>
+    <table>
+      <tr><th>Blood Type</th><th>Genotype</th><th>Antigens on RBC</th><th>Antibodies in Plasma</th><th>Can donate to</th></tr>
+      <tr><td>A</td><td>I<sup>A</sup>I<sup>A</sup> or I<sup>A</sup>i</td><td>A</td><td>Anti-B</td><td>A, AB</td></tr>
+      <tr><td>B</td><td>I<sup>B</sup>I<sup>B</sup> or I<sup>B</sup>i</td><td>B</td><td>Anti-A</td><td>B, AB</td></tr>
+      <tr><td>AB</td><td>I<sup>A</sup>I<sup>B</sup></td><td>A and B</td><td>Neither</td><td>AB only (universal recipient)</td></tr>
+      <tr><td>O</td><td>ii</td><td>Neither</td><td>Anti-A and Anti-B</td><td>All types (universal donor)</td></tr>
+    </table>
+  </div>
+
+  <h2>5. Sex-Linked Traits</h2>
+  <p>Genes on the X chromosome are called <strong>X-linked</strong>. Since males (XY) have only one X chromosome, they only need one recessive allele to show the trait (hemizygous). Females (XX) need two recessive alleles.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Red-Green Color Blindness (X-linked recessive)</h3>
+      <p>The gene for color vision is on the X chromosome. The recessive allele (X<sup>b</sup>) causes color blindness.</p>
+      <table>
+        <tr><th>Genotype</th><th>Phenotype</th></tr>
+        <tr><td>X<sup>B</sup>X<sup>B</sup></td><td>Normal female</td></tr>
+        <tr><td>X<sup>B</sup>X<sup>b</sup></td><td>Carrier female (normal vision)</td></tr>
+        <tr><td>X<sup>b</sup>X<sup>b</sup></td><td>Color blind female</td></tr>
+        <tr><td>X<sup>B</sup>Y</td><td>Normal male</td></tr>
+        <tr><td>X<sup>b</sup>Y</td><td>Color blind male</td></tr>
+      </table>
+      <p>~8% of males are color blind, only ~0.4% of females (must have two copies).</p>
+    </div>
+    <div class="card card-red">
+      <h3>Hemophilia (X-linked recessive)</h3>
+      <p>The gene for blood clotting Factor VIII is on the X chromosome. Mutation causes hemophilia A &mdash; blood fails to clot normally.</p>
+      <p><strong>Historical note:</strong> Queen Victoria of England was a carrier and passed hemophilia to several royal families across Europe through her descendants &mdash; known as the "Royal Disease."</p>
+      <p><strong>Cross: Carrier mother &times; Normal father</strong><br>
+      X<sup>H</sup>X<sup>h</sup> &times; X<sup>H</sup>Y &rarr; X<sup>H</sup>X<sup>H</sup> (normal), X<sup>H</sup>X<sup>h</sup> (carrier), X<sup>H</sup>Y (normal), X<sup>h</sup>Y (hemophiliac)</p>
+    </div>
+  </div>
+
+  <h2>6. Pedigree Chart Reading</h2>
+  <div class="pedigree">PEDIGREE CHART KEY:
+  [  ] = Unaffected male     [##] = Affected male
+  (  ) = Unaffected female   (##) = Affected female
+  [  ]----(  ) = Mated pair
+      |
+   --------
+   |      |
+  [  ]   (##)   = Offspring
+
+EXAMPLE PEDIGREE (Autosomal Recessive):
+
+Generation I:   [  ]----(  )
+                    |
+            ________|________
+            |       |       |
+Generation II: [##]  (  )  [  ]----(  )
+                               |
+                         ______|______
+                         |           |
+Generation III:        [  ]        (##)
+
+HOW TO DETERMINE INHERITANCE PATTERN:
+- Affected individual from two unaffected parents? --> AUTOSOMAL RECESSIVE
+- Trait skips generations? --> Likely recessive
+- Trait in every generation? --> Likely dominant
+- Only males affected? --> X-linked recessive
+- Affected father passes to ALL daughters? --> X-linked dominant</div>
+
+  <h2>7. Linkage and Crossing Over</h2>
+  <p>Genes on the <strong>same chromosome</strong> are said to be <strong>linked</strong> and tend to be inherited together, violating the Law of Independent Assortment. However, during meiosis I, homologous chromosomes undergo <strong>crossing over</strong> (chiasmata formation), exchanging segments. This produces recombinant gametes with new allele combinations.</p>
+
+  <div class="highlight">
+    <strong>Map Units (Centimorgans):</strong> The frequency of recombination between two genes gives their map distance. 1% recombination frequency = 1 centimorgan (cM) = 1 map unit. Genes far apart (&gt;50 cM) behave as if unlinked.
+  </div>
+
+  <h2>8. Chromosome Structure and Karyotype</h2>
+  <p>Humans have <strong>46 chromosomes</strong> (23 pairs). Chromosomes 1-22 are <strong>autosomes</strong>; pair 23 are the <strong>sex chromosomes</strong> (XX female, XY male).</p>
+
+  <ul>
+    <li><strong>Chromosome structure:</strong> Two sister chromatids joined at centromere; telomeres at ends; arms labeled p (short) and q (long)</li>
+    <li><strong>Karyotype:</strong> Photograph of chromosomes arranged by size and banding pattern; used to detect chromosomal abnormalities</li>
+    <li><strong>Homologous chromosomes:</strong> Pairs carrying the same genes at the same loci; one from mother, one from father</li>
+  </ul>
+
+  <h2>9. Common Genetic Disorders</h2>
+  <table>
+    <tr><th>Disorder</th><th>Type</th><th>Chromosome</th><th>Description</th><th>Frequency</th></tr>
+    <tr><td>Down Syndrome</td><td>Chromosomal (trisomy 21)</td><td>Extra chromosome 21</td><td>Intellectual disability, distinctive facial features, heart defects; caused by non-disjunction during meiosis</td><td>1 in 700 births</td></tr>
+    <tr><td>Cystic Fibrosis</td><td>Autosomal recessive</td><td>Chromosome 7 (CFTR gene)</td><td>Thick mucus in lungs and digestive tract; recurrent respiratory infections; most common fatal genetic disorder in Caucasians</td><td>1 in 2,500 (Caucasians)</td></tr>
+    <tr><td>Sickle Cell Disease</td><td>Autosomal recessive</td><td>Chromosome 11 (HBB gene)</td><td>Abnormal hemoglobin causes red blood cells to become sickle-shaped; causes pain crises, anemia, organ damage; heterozygotes have some resistance to malaria</td><td>1 in 365 (African Americans)</td></tr>
+    <tr><td>Huntington's Disease</td><td>Autosomal dominant</td><td>Chromosome 4 (HTT gene)</td><td>Progressive neurodegeneration; symptoms appear after age 30-50; no cure; caused by CAG trinucleotide repeat expansion</td><td>1 in 10,000&ndash;20,000</td></tr>
+    <tr><td>Phenylketonuria (PKU)</td><td>Autosomal recessive</td><td>Chromosome 12 (PAH gene)</td><td>Cannot metabolize phenylalanine; causes intellectual disability if untreated; managed with low-phenylalanine diet; screened at birth</td><td>1 in 10,000&ndash;15,000</td></tr>
+    <tr><td>Turner Syndrome</td><td>Sex chromosome (45,X)</td><td>Missing X chromosome</td><td>Female phenotype; short stature; infertility; heart defects; caused by non-disjunction</td><td>1 in 2,500 females</td></tr>
+    <tr><td>Klinefelter Syndrome</td><td>Sex chromosome (47,XXY)</td><td>Extra X chromosome</td><td>Male phenotype; tall; reduced testosterone; infertility; learning difficulties; caused by non-disjunction</td><td>1 in 500&ndash;1,000 males</td></tr>
+    <tr><td>Hemophilia A</td><td>X-linked recessive</td><td>X chromosome (F8 gene)</td><td>Deficiency of blood clotting Factor VIII; prolonged bleeding; managed with factor replacement therapy</td><td>1 in 5,000 males</td></tr>
+  </table>
+
+  <h2>10. Interactive Punnett Square Tool</h2>
+  <div class="punnett-tool">
+    <h3 style="color:#4a148c; margin-bottom:16px;">Monohybrid Punnett Square Generator</h3>
+    <p style="margin-bottom:12px;">Enter one allele for each parent. Use uppercase for dominant, lowercase for recessive.</p>
+    <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:16px;">
+      <div>
+        <label><strong>Parent 1 alleles:</strong></label><br>
+        <input type="text" id="p1a1" maxlength="1" placeholder="e.g. T" oninput="buildPunnett()">
+        <input type="text" id="p1a2" maxlength="1" placeholder="e.g. t" oninput="buildPunnett()">
+      </div>
+      <div style="font-size:1.5em; font-weight:700; color:#4a148c;">&times;</div>
+      <div>
+        <label><strong>Parent 2 alleles:</strong></label><br>
+        <input type="text" id="p2a1" maxlength="1" placeholder="e.g. T" oninput="buildPunnett()">
+        <input type="text" id="p2a2" maxlength="1" placeholder="e.g. t" oninput="buildPunnett()">
+      </div>
+    </div>
+    <div class="punnett-result" id="punnett-result"></div>
+    <div class="ratio-box" id="ratio-box" style="display:none;"></div>
+  </div>
+
+  <h2>11. Practice Questions</h2>
+
+  <div class="problem-box">
+    <h4>Question 1</h4>
+    <p>In guinea pigs, black fur (B) is dominant over white fur (b). Cross Bb &times; Bb. What is the expected phenotype ratio?</p>
+    <button class="btn" onclick="toggleSol('g1')">Show Answer</button>
+    <div class="solution" id="g1">Punnett square: BB, Bb, Bb, bb &rarr; 3 black : 1 white (75% black, 25% white)</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 2</h4>
+    <p>What genotypic ratio results from a Tt &times; tt cross? What are the phenotypes?</p>
+    <button class="btn" onclick="toggleSol('g2')">Show Answer</button>
+    <div class="solution" id="g2">Offspring: Tt, Tt, tt, tt &rarr; Genotype ratio: 1 Tt : 1 tt (50:50)<br>Phenotype ratio: 1 Tall : 1 Short (this is a test cross result)</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 3</h4>
+    <p>In snapdragons with incomplete dominance, a red (RR) plant is crossed with a white (WW) plant. What color are the F1 offspring? What happens in the F2 generation?</p>
+    <button class="btn" onclick="toggleSol('g3')">Show Answer</button>
+    <div class="solution" id="g3">F1: All RW = <strong>Pink</strong> (incomplete dominance, blending)<br>F2 (RW &times; RW): RR : RW : WW = <strong>1 Red : 2 Pink : 1 White</strong> (1:2:1 phenotype ratio)</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 4</h4>
+    <p>A woman has blood type A (I<sup>A</sup>i) and her partner has blood type B (I<sup>B</sup>i). What blood types are possible in their children?</p>
+    <button class="btn" onclick="toggleSol('g4')">Show Answer</button>
+    <div class="solution" id="g4">I<sup>A</sup>I<sup>B</sup> (AB) : I<sup>A</sup>i (A) : I<sup>B</sup>i (B) : ii (O) = <strong>25% AB : 25% A : 25% B : 25% O</strong><br>All four blood types are possible!</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 5</h4>
+    <p>A carrier woman (X<sup>H</sup>X<sup>h</sup>) has children with a normal man (X<sup>H</sup>Y). What is the probability of having a hemophiliac son?</p>
+    <button class="btn" onclick="toggleSol('g5')">Show Answer</button>
+    <div class="solution" id="g5">Cross: X<sup>H</sup>X<sup>h</sup> &times; X<sup>H</sup>Y<br>Offspring: X<sup>H</sup>X<sup>H</sup>, X<sup>H</sup>X<sup>h</sup>, X<sup>H</sup>Y, X<sup>h</sup>Y<br>Probability of hemophiliac son = 1/4 = <strong>25%</strong><br>Probability of hemophiliac child (any sex) = <strong>25%</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 6</h4>
+    <p>Cystic fibrosis is autosomal recessive. Both parents are carriers (Cc). What is the probability their child will have CF?</p>
+    <button class="btn" onclick="toggleSol('g6')">Show Answer</button>
+    <div class="solution" id="g6">CC : Cc : Cc : cc = 1:2:1<br>Probability of cc (affected) = <strong>1/4 = 25%</strong><br>Probability of Cc (carrier) = <strong>2/4 = 50%</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 7</h4>
+    <p>A dihybrid cross RrYy &times; RrYy is performed. What fraction of offspring will be round and green (R_yy)?</p>
+    <button class="btn" onclick="toggleSol('g7')">Show Answer</button>
+    <div class="solution" id="g7">For round (R_): 3/4 probability<br>For green (yy): 1/4 probability<br>Combined (independent): 3/4 &times; 1/4 = <strong>3/16</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 8</h4>
+    <p>Looking at a pedigree, two unaffected parents have an affected child. What inheritance pattern does this suggest?</p>
+    <button class="btn" onclick="toggleSol('g8')">Show Answer</button>
+    <div class="solution" id="g8"><strong>Autosomal recessive.</strong> Both parents must be carriers (Aa). Since the affected child is aa, they inherited one recessive allele from each parent. If it were dominant, at least one parent would be affected. If it were X-linked recessive, the affected child would likely be male (affected females are rarer).</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 9</h4>
+    <p>Why are males more frequently affected by X-linked recessive disorders than females?</p>
+    <button class="btn" onclick="toggleSol('g9')">Show Answer</button>
+    <div class="solution" id="g9">Males are <strong>hemizygous</strong> for X-linked genes &mdash; they have only one X chromosome. If that X carries the recessive allele, they will express the trait because there is no second X chromosome to provide a dominant allele. Females have two X chromosomes and would need to be homozygous (X<sup>b</sup>X<sup>b</sup>) to show an X-linked recessive trait, which requires inheriting the recessive allele from both parents &mdash; much less common.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 10</h4>
+    <p>What is the difference between a genotype and a phenotype? Give an example.</p>
+    <button class="btn" onclick="toggleSol('g10')">Show Answer</button>
+    <div class="solution" id="g10"><strong>Genotype:</strong> The genetic makeup of an individual &mdash; the specific alleles they carry (e.g., Tt, TT, tt).<br><strong>Phenotype:</strong> The observable physical traits resulting from the genotype and environment (e.g., Tall or Short).<br>Both TT and Tt have the same phenotype (Tall) but different genotypes. The same phenotype can result from different genotypes when one allele is dominant.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 11</h4>
+    <p>What is the genetic basis for sickle cell disease? Why do heterozygotes have an advantage in malaria-endemic regions?</p>
+    <button class="btn" onclick="toggleSol('g11')">Show Answer</button>
+    <div class="solution" id="g11">Sickle cell disease is caused by a <strong>point mutation</strong> in the HBB gene (chromosome 11): a single nucleotide change (A&rarr;T) causes glutamic acid to be replaced by valine in the hemoglobin protein. This causes hemoglobin molecules to polymerize under low oxygen conditions, distorting red blood cells into a sickle shape.<br><strong>Heterozygote advantage (balanced polymorphism):</strong> People with one normal and one sickle allele (Hb<sup>A</sup>Hb<sup>S</sup>) have sufficient normal hemoglobin to be healthy but their red blood cells are inhospitable to the malarial parasite <em>Plasmodium falciparum</em>. This gives them higher survival in malaria-endemic regions, maintaining the sickle allele at high frequency in affected populations.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 12</h4>
+    <p>How does crossing over affect the inheritance of linked genes?</p>
+    <button class="btn" onclick="toggleSol('g12')">Show Answer</button>
+    <div class="solution" id="g12">Without crossing over, linked genes would always be inherited together. <strong>Crossing over</strong> (recombination) occurs during meiosis I when homologous chromosomes exchange segments at chiasmata. This creates new combinations of alleles on chromosomes (<strong>recombinant gametes</strong>). The frequency of recombination depends on the distance between genes &mdash; genes farther apart recombine more often. This is used to create genetic maps (linkage maps).</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 13</h4>
+    <p>What is non-disjunction? What conditions can it cause?</p>
+    <button class="btn" onclick="toggleSol('g13')">Show Answer</button>
+    <div class="solution" id="g13"><strong>Non-disjunction</strong> occurs when chromosomes fail to separate properly during meiosis I or II, resulting in gametes with an abnormal chromosome number. If such a gamete is fertilized:<br>&bull; <strong>Trisomy</strong> (2n+1): e.g., Down syndrome (trisomy 21), Patau syndrome (trisomy 13), Edwards syndrome (trisomy 18)<br>&bull; <strong>Monosomy</strong> (2n&minus;1): e.g., Turner syndrome (45,X)<br>&bull; <strong>Aneuploidy of sex chromosomes:</strong> Klinefelter syndrome (47,XXY), XYY syndrome, Triple X syndrome (47,XXX)</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 14</h4>
+    <p>A true-breeding tall plant is crossed with a true-breeding short plant. The F1 are all tall. Two F1 plants are crossed. What are the genotypic and phenotypic ratios of F2?</p>
+    <button class="btn" onclick="toggleSol('g14')">Show Answer</button>
+    <div class="solution" id="g14">True-breeding tall = TT; true-breeding short = tt<br>F1 = all Tt (tall)<br>F1 &times; F1: Tt &times; Tt<br>F2 genotypes: 1 TT : 2 Tt : 1 tt<br>F2 phenotypes: <strong>3 Tall : 1 Short</strong> (classic 3:1 Mendelian ratio)</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 15</h4>
+    <p>Huntington's disease is autosomal dominant. If one parent has Huntington's (Hh) and the other is unaffected (hh), what is the probability of each child having the disease?</p>
+    <button class="btn" onclick="toggleSol('g15')">Show Answer</button>
+    <div class="solution" id="g15">Cross: Hh &times; hh &rarr; Hh, Hh, hh, hh<br>Probability of having Huntington's (Hh) = <strong>2/4 = 50%</strong><br>Since Huntington's is dominant, one copy of H is sufficient to cause disease. Each child has a 50% chance of inheriting the H allele and eventually developing Huntington's disease (typically onset age 30-50).</div>
+  </div>
+
+  <p style="margin-top:48px;"><a href="index.html" style="color:#4a148c;">&larr; Back to Science Hub</a></p>
+</div>
+
+<script>
+function toggleSol(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+function buildPunnett() {
+  const a1 = document.getElementById('p1a1').value.trim();
+  const a2 = document.getElementById('p1a2').value.trim();
+  const b1 = document.getElementById('p2a1').value.trim();
+  const b2 = document.getElementById('p2a2').value.trim();
+  const resultDiv = document.getElementById('punnett-result');
+  const ratioDiv = document.getElementById('ratio-box');
+
+  if (!a1 || !a2 || !b1 || !b2) { resultDiv.innerHTML = ''; ratioDiv.style.display='none'; return; }
+
+  const gamP1 = [a1, a2];
+  const gamP2 = [b1, b2];
+
+  let html = '<table class="punnett-dynamic"><tr><th></th>';
+  gamP1.forEach(g => { html += `<th>${g}</th>`; });
+  html += '</tr>';
+
+  const genotypes = [];
+  gamP2.forEach(g2 => {
+    html += `<tr><th>${g2}</th>`;
+    gamP1.forEach(g1 => {
+      const combo = sortAlleles(g1 + g2);
+      genotypes.push(combo);
+      const cls = isHom(combo) ? (isRecessive(combo) ? 'rec' : 'dom') : '';
+      html += `<td class="${cls}">${combo}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</table>';
+
+  resultDiv.innerHTML = html;
+
+  // Calculate ratios
+  const counts = {};
+  genotypes.forEach(g => { counts[g] = (counts[g] || 0) + 1; });
+  const genoRatio = Object.entries(counts).map(([k,v]) => v + ' ' + k).join(' : ');
+
+  // Phenotype ratio
+  const phenoCounts = {};
+  genotypes.forEach(g => {
+    const pheno = hasDominant(g) ? 'Dominant phenotype' : 'Recessive phenotype';
+    phenoCounts[pheno] = (phenoCounts[pheno] || 0) + 1;
+  });
+  const phenoRatio = Object.entries(phenoCounts).map(([k,v]) => v + ' ' + k).join(' : ');
+
+  ratioDiv.innerHTML = '<strong>Genotype ratio:</strong> ' + genoRatio + '<br><strong>Phenotype ratio:</strong> ' + phenoRatio;
+  ratioDiv.style.display = 'block';
+}
+
+function sortAlleles(pair) {
+  const [a, b] = pair.split('');
+  if (a === a.toUpperCase() && b !== b.toUpperCase()) return a + b;
+  if (b === b.toUpperCase() && a !== a.toUpperCase()) return b + a;
+  if (a.toUpperCase() === b.toUpperCase()) {
+    if (a === a.toUpperCase()) return a + b;
+    return b + a;
+  }
+  return a <= b ? a + b : b + a;
+}
+
+function isRecessive(g) { return g === g.toLowerCase(); }
+function isHom(g) { return g[0].toLowerCase() === g[1].toLowerCase(); }
+function hasDominant(g) { return g[0] === g[0].toUpperCase() || g[1] === g[1].toUpperCase(); }
+</script>
+
+</body>
+</html>

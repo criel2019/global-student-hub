@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravity - Newton's Law of Universal Gravitation &amp; Applications | GlobalStudentHub</title>
+  <meta name="description" content="Complete gravity guide: Newton's law of universal gravitation, weight vs mass, orbital mechanics, Kepler's laws, escape velocity, tides, Einstein's general relativity, and interactive gravity calculator.">
+  <meta name="keywords" content="gravity, Newton's law of gravitation, orbital mechanics, Kepler's laws, escape velocity, tides, gravitational field, general relativity, black holes">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/gravity.html">
+  <meta property="og:title" content="Gravity - Newton's Law of Universal Gravitation &amp; Applications">
+  <meta property="og:description" content="Master gravitational physics with Newton's law, orbital mechanics, Kepler's laws, and worked problems.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/gravity.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #e8eaf6; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #1a237e; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #e8eaf6; padding: 10px 24px; font-size: .88em; border-bottom: 1px solid #9fa8da; }
+    .breadcrumb a { color: #1a237e; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(135deg, #1a237e 0%, #283593 60%, #303f9f 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #1a237e; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #ff6f00; padding-left: 12px; }
+    h3 { color: #283593; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .equation-box { background: #1a237e; color: #fff; border-radius: 10px; padding: 24px 32px; text-align: center; font-size: 1.5em; font-weight: 700; margin: 28px 0; box-shadow: 0 4px 18px rgba(26,35,126,0.25); }
+    .equation-box .label { font-size: .62em; font-weight: 400; margin-top: 10px; opacity: .85; display: block; }
+    .formula-box { background: #e8eaf6; border: 1.5px solid #5c6bc0; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-family: 'Courier New', monospace; font-size: 1.05em; }
+    .card { background: #fff; border-radius: 10px; padding: 22px 26px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #1a237e; }
+    .card-orange { border-top-color: #ff6f00; }
+    .card-green { border-top-color: #1b5e20; }
+    .card-red { border-top-color: #b71c1c; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .95em; }
+    th { background: #1a237e; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #c5cae9; vertical-align: top; }
+    tr:nth-child(even) td { background: #e8eaf6; }
+    .highlight { background: #fff9c4; border-left: 4px solid #ff6f00; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    @media(max-width:640px){ .two-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #e8eaf6; color: #1a237e; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .diagram-box { background: #e8eaf6; border: 2px dashed #5c6bc0; border-radius: 10px; padding: 24px; font-family: monospace; font-size: .9em; margin: 20px 0; white-space: pre; overflow-x: auto; line-height: 1.8; text-align: center; }
+    .problem-box { background: #fff; border: 2px solid #1a237e; border-radius: 10px; padding: 20px 24px; margin: 18px 0; }
+    .problem-box h4 { color: #1a237e; margin-bottom: 10px; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 14px 18px; margin-top: 12px; display: none; }
+    .solution.show { display: block; }
+    .btn { background: #1a237e; color: #fff; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: .9em; margin-top: 8px; }
+    .btn:hover { background: #283593; }
+    .calculator-box { background: #fff; border: 2px solid #1a237e; border-radius: 12px; padding: 24px; margin: 24px 0; }
+    .calculator-box input { width: 100%; padding: 10px 14px; border: 1.5px solid #9fa8da; border-radius: 6px; font-size: 1em; margin: 6px 0 12px; }
+    .calc-result { background: #e8eaf6; border-radius: 6px; padding: 12px 16px; margin-top: 12px; font-weight: 700; font-size: 1.05em; min-height: 44px; }
+    .kepler-box { background: #fff; border: 2px solid #283593; border-radius: 10px; padding: 20px; margin: 18px 0; }
+    .kepler-box h4 { color: #1a237e; margin-bottom: 8px; font-size: 1.1em; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="index.html">&#9883;&#65039; Science Hub</a>
+  <a href="physics.html">Physics</a>
+  <a href="newtons-laws.html">Newton's Laws</a>
+  <a href="molar-mass.html">Stoichiometry</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Gravity
+</div>
+
+<div class="hero">
+  <h1>Gravity</h1>
+  <p>Newton's Law of Universal Gravitation, Orbital Mechanics, Kepler's Laws &amp; General Relativity</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Physics</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Newton</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Orbital Mechanics</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Kepler</span>
+  </div>
+</div>
+
+<div class="container">
+  <p><a href="index.html" style="color:#1a237e;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. History of Gravity</h2>
+
+  <table>
+    <tr><th>Scientist</th><th>Period</th><th>Contribution</th></tr>
+    <tr><td><strong>Aristotle</strong></td><td>~350 BCE</td><td>Believed heavier objects fall faster; objects fall toward their "natural place." Wrong, but dominant for 2,000 years.</td></tr>
+    <tr><td><strong>Galileo Galilei</strong></td><td>1589&ndash;1632</td><td>Disproved Aristotle through experiments. Showed all objects fall at the same rate regardless of mass (ignoring air resistance). Famously dropped balls from the Leaning Tower of Pisa.</td></tr>
+    <tr><td><strong>Johannes Kepler</strong></td><td>1609&ndash;1619</td><td>Described planetary motion mathematically with three laws. Showed planets move in ellipses, not circles. Did not explain WHY.</td></tr>
+    <tr><td><strong>Isaac Newton</strong></td><td>1687</td><td>Published <em>Principia Mathematica</em>. Provided the mathematical law of universal gravitation that unified terrestrial and celestial mechanics. The apple story!</td></tr>
+    <tr><td><strong>Albert Einstein</strong></td><td>1915</td><td>General Theory of Relativity: gravity is not a force but a curvature of spacetime caused by mass and energy. Predicted gravitational lensing, gravitational waves, black holes.</td></tr>
+  </table>
+
+  <h2>2. Newton's Law of Universal Gravitation</h2>
+
+  <div class="equation-box">
+    F = GMm / r&sup2;
+    <span class="label">
+      F = Gravitational force (N) &nbsp;|&nbsp; G = Gravitational constant = 6.674 &times; 10<sup>&minus;11</sup> N&middot;m&sup2;/kg&sup2;<br>
+      M = Mass of object 1 (kg) &nbsp;|&nbsp; m = Mass of object 2 (kg) &nbsp;|&nbsp; r = Distance between centres (m)
+    </span>
+  </div>
+
+  <div class="highlight">
+    <strong>Key features:</strong> Gravity is always <em>attractive</em>. Force is proportional to the product of masses (F &prop; Mm) and inversely proportional to the square of the distance (F &prop; 1/r&sup2;). This is the <strong>inverse square law</strong>: doubling the distance reduces force by a factor of 4.
+  </div>
+
+  <h3>Implications of the Inverse Square Law</h3>
+  <table>
+    <tr><th>Distance multiplied by</th><th>Force changes by factor of</th><th>Force compared to original</th></tr>
+    <tr><td>2 (doubled)</td><td>1/4</td><td>25% of original</td></tr>
+    <tr><td>3 (tripled)</td><td>1/9</td><td>11.1% of original</td></tr>
+    <tr><td>4</td><td>1/16</td><td>6.25% of original</td></tr>
+    <tr><td>1/2 (halved)</td><td>4</td><td>400% of original</td></tr>
+    <tr><td>10</td><td>1/100</td><td>1% of original</td></tr>
+  </table>
+
+  <h2>3. Weight vs Mass</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>Mass</h3>
+      <p>The amount of matter in an object. Measured in <strong>kilograms (kg)</strong>. Mass is constant regardless of location &mdash; it doesn't change whether you are on Earth, the Moon, or in deep space.</p>
+    </div>
+    <div class="card card-orange">
+      <h3>Weight</h3>
+      <p>The gravitational force acting on an object. Measured in <strong>Newtons (N)</strong>. Weight = mg, where g is the gravitational field strength at the location. Weight varies with location (you weigh less on the Moon).</p>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    Weight W = mg<br><br>
+    On Earth's surface: g = 9.81 m/s&sup2; (often approximated as 10 m/s&sup2;)<br>
+    On Moon's surface: g = 1.62 m/s&sup2;<br>
+    On Mars surface: g = 3.72 m/s&sup2;<br><br>
+    Gravitational field strength: g = GM/r&sup2;<br>
+    For Earth: g = (6.674&times;10<sup>&minus;11</sup> &times; 5.972&times;10<sup>24</sup>) / (6.371&times;10<sup>6</sup>)&sup2; = 9.81 m/s&sup2;
+  </div>
+
+  <table>
+    <tr><th>Location</th><th>g (m/s&sup2;)</th><th>Weight of 70kg person (N)</th></tr>
+    <tr><td>Earth (surface)</td><td>9.81</td><td>686.7</td></tr>
+    <tr><td>Moon (surface)</td><td>1.62</td><td>113.4</td></tr>
+    <tr><td>Mars (surface)</td><td>3.72</td><td>260.4</td></tr>
+    <tr><td>Jupiter (surface)</td><td>24.79</td><td>1735.3</td></tr>
+    <tr><td>Sun (surface)</td><td>274</td><td>19,180</td></tr>
+    <tr><td>Deep space (far from all masses)</td><td>&asymp; 0</td><td>&asymp; 0 (weightless)</td></tr>
+  </table>
+
+  <h2>4. Kepler's Three Laws of Planetary Motion</h2>
+
+  <div class="kepler-box">
+    <h4>First Law &mdash; Law of Ellipses (1609)</h4>
+    <p>Each planet orbits the Sun in an <strong>ellipse</strong>, with the Sun at one of the two foci (not the center).</p>
+    <div class="diagram-box">         .   .   .
+       .           .
+      .    Focus    .    &larr; Sun at focus F1
+      .   F1 &bull;  F2 &bull;  .    F2 = empty focus
+      .             .
+       .           .
+         .   .   .
+    Nearest point = perihelion; Farthest = aphelion</div>
+  </div>
+
+  <div class="kepler-box">
+    <h4>Second Law &mdash; Law of Equal Areas (1609)</h4>
+    <p>A line connecting a planet to the Sun sweeps out <strong>equal areas in equal times</strong>. Consequence: planets move <em>faster</em> when closer to the Sun (perihelion) and <em>slower</em> when farther (aphelion).</p>
+  </div>
+
+  <div class="kepler-box">
+    <h4>Third Law &mdash; Law of Harmonies (1619)</h4>
+    <p>The square of a planet's orbital period (T) is proportional to the cube of the semi-major axis (a) of its orbit.</p>
+    <div class="formula-box">T&sup2; &prop; a&sup3; &nbsp;&nbsp;&nbsp;&nbsp; T&sup2; = (4&pi;&sup2; / GM) &times; a&sup3; &nbsp;&nbsp;&nbsp;&nbsp; or &nbsp;&nbsp;&nbsp;&nbsp; T&sup2;/a&sup3; = constant</div>
+    <p>For solar system orbits: if T is in Earth years and a is in Astronomical Units (AU): <strong>T&sup2; = a&sup3;</strong></p>
+  </div>
+
+  <table>
+    <tr><th>Planet</th><th>Semi-major axis (AU)</th><th>Period T (years)</th><th>T&sup2;</th><th>a&sup3;</th></tr>
+    <tr><td>Mercury</td><td>0.387</td><td>0.241</td><td>0.058</td><td>0.058</td></tr>
+    <tr><td>Venus</td><td>0.723</td><td>0.615</td><td>0.378</td><td>0.378</td></tr>
+    <tr><td>Earth</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td></tr>
+    <tr><td>Mars</td><td>1.524</td><td>1.881</td><td>3.538</td><td>3.540</td></tr>
+    <tr><td>Jupiter</td><td>5.203</td><td>11.86</td><td>140.7</td><td>140.8</td></tr>
+    <tr><td>Saturn</td><td>9.537</td><td>29.46</td><td>867.9</td><td>867.0</td></tr>
+  </table>
+
+  <h2>5. Orbital Mechanics</h2>
+
+  <h3>Circular Orbit Condition</h3>
+  <p>For a circular orbit, the gravitational force provides the centripetal force:</p>
+
+  <div class="formula-box">
+    Gravitational force = Centripetal force<br>
+    GMm/r&sup2; = mv&sup2;/r<br><br>
+    Solving for orbital velocity: v = &radic;(GM/r)<br><br>
+    Orbital period: T = 2&pi;r/v = 2&pi;r / &radic;(GM/r) = 2&pi; &radic;(r&sup3;/GM)<br><br>
+    For low Earth orbit (r &asymp; 6,371 km): v &asymp; 7.9 km/s
+  </div>
+
+  <div class="highlight">
+    <strong>Key insight:</strong> Orbital speed decreases with increasing orbital radius (v &prop; 1/&radic;r). The ISS at 408 km altitude orbits at ~7.66 km/s and completes one orbit every 92 minutes. GPS satellites at 20,200 km orbit at ~3.87 km/s with a period of 12 hours.
+  </div>
+
+  <h2>6. Escape Velocity</h2>
+  <p>Escape velocity is the minimum speed needed to escape a gravitational field without further propulsion (ignoring air resistance).</p>
+
+  <div class="formula-box">
+    v<sub>escape</sub> = &radic;(2GM/r)<br><br>
+    Earth: v<sub>escape</sub> = &radic;(2 &times; 6.674&times;10<sup>&minus;11</sup> &times; 5.972&times;10<sup>24</sup> / 6.371&times;10<sup>6</sup>) = <strong>11.2 km/s</strong><br>
+    Moon: v<sub>escape</sub> = <strong>2.38 km/s</strong><br>
+    Sun: v<sub>escape</sub> = <strong>617.5 km/s</strong><br>
+    Note: v<sub>escape</sub> = &radic;2 &times; v<sub>orbital</sub>
+  </div>
+
+  <h2>7. Tides</h2>
+  <p>Tides are caused primarily by the Moon's gravitational pull, with a smaller contribution from the Sun. The Moon pulls more strongly on the near side of Earth than on the far side, creating a <strong>tidal bulge</strong> on both sides of Earth.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Spring Tides</h3>
+      <p>Occur when the Sun, Earth, and Moon are aligned (new moon and full moon). Gravitational forces of Sun and Moon add together. Result: <strong>highest high tides and lowest low tides</strong> (greatest tidal range).</p>
+    </div>
+    <div class="card card-orange">
+      <h3>Neap Tides</h3>
+      <p>Occur when the Sun, Earth, and Moon form a right angle (first and third quarter moon). The Sun's gravity partially cancels the Moon's. Result: <strong>lowest high tides and highest low tides</strong> (smallest tidal range).</p>
+    </div>
+  </div>
+
+  <h2>8. Gravitational Potential Energy</h2>
+
+  <div class="formula-box">
+    Near Earth's surface (approximation): PE = mgh<br><br>
+    Universal formula (exact): PE = &minus;GMm/r<br>
+    (Negative because gravity is attractive; zero at infinite separation)<br><br>
+    Change in PE when moving from r1 to r2:<br>
+    &Delta;PE = &minus;GMm(1/r2 &minus; 1/r1) = GMm(1/r1 &minus; 1/r2)
+  </div>
+
+  <h2>9. Einstein's General Relativity (Preview)</h2>
+  <p>Einstein's 1915 General Theory of Relativity reimagines gravity not as a force but as the <strong>curvature of spacetime</strong>. Massive objects bend the fabric of spacetime; other objects follow curved paths through this warped spacetime.</p>
+
+  <div class="card card-green">
+    <h3>Key Predictions of General Relativity</h3>
+    <ul>
+      <li><strong>Gravitational time dilation:</strong> Clocks run slower in stronger gravitational fields. GPS satellites must correct for this effect to remain accurate.</li>
+      <li><strong>Gravitational lensing:</strong> Light bends around massive objects (confirmed during 1919 solar eclipse by Eddington).</li>
+      <li><strong>Gravitational waves:</strong> Ripples in spacetime from accelerating masses. First detected by LIGO in 2015 from merging black holes.</li>
+      <li><strong>Black holes:</strong> Predicted by GR as regions where spacetime curvature becomes infinite. First image of a black hole (M87*) captured in 2019.</li>
+      <li><strong>Precession of Mercury:</strong> Mercury's orbit precesses 43 arcseconds per century more than Newtonian mechanics predicts &mdash; explained exactly by GR.</li>
+    </ul>
+  </div>
+
+  <h2>10. Black Holes</h2>
+  <p>A black hole forms when a massive star collapses under its own gravity at the end of its life. The escape velocity exceeds the speed of light, so nothing &mdash; not even light &mdash; can escape from within the <strong>event horizon</strong>.</p>
+
+  <div class="formula-box">
+    Schwarzschild radius (event horizon): r<sub>s</sub> = 2GM/c&sup2;<br><br>
+    For Earth: r<sub>s</sub> = 8.87 mm (Earth compressed to marble size!)<br>
+    For Sun: r<sub>s</sub> = 2.95 km<br>
+    For M87* (supermassive black hole): r<sub>s</sub> &approx; 10 billion km
+  </div>
+
+  <h2>11. Interactive Gravity Calculator</h2>
+  <div class="calculator-box">
+    <h3 style="color:#1a237e; margin-bottom:16px;">Gravitational Force Calculator</h3>
+    <p>Calculate the gravitational force between two masses (F = GMm/r&sup2;)</p>
+    <label><strong>Mass 1 (kg):</strong></label>
+    <input type="number" id="mass1" placeholder="e.g. 5.972e24 (Earth)" step="any" oninput="calcGravity()">
+    <label><strong>Mass 2 (kg):</strong></label>
+    <input type="number" id="mass2" placeholder="e.g. 70 (person)" step="any" oninput="calcGravity()">
+    <label><strong>Distance between centres (m):</strong></label>
+    <input type="number" id="dist" placeholder="e.g. 6.371e6 (Earth radius)" step="any" oninput="calcGravity()">
+    <div class="calc-result" id="grav-result">Enter values to calculate gravitational force...</div>
+  </div>
+
+  <h2>12. Practice Problems</h2>
+
+  <div class="problem-box">
+    <h4>Problem 1</h4>
+    <p>Calculate the gravitational force between two 1 kg masses separated by 1 m. (G = 6.674 &times; 10<sup>&minus;11</sup> N&middot;m&sup2;/kg&sup2;)</p>
+    <button class="btn" onclick="toggleSol('gv1')">Show Solution</button>
+    <div class="solution" id="gv1">F = GMm/r&sup2; = (6.674&times;10<sup>&minus;11</sup> &times; 1 &times; 1) / 1&sup2; = <strong>6.674 &times; 10<sup>&minus;11</sup> N</strong><br>(Extremely small &mdash; gravity is the weakest fundamental force!)</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 2</h4>
+    <p>A person has a mass of 65 kg. Calculate their weight on (a) Earth (g = 9.81 m/s&sup2;) and (b) the Moon (g = 1.62 m/s&sup2;).</p>
+    <button class="btn" onclick="toggleSol('gv2')">Show Solution</button>
+    <div class="solution" id="gv2">(a) W = mg = 65 &times; 9.81 = <strong>637.7 N</strong><br>(b) W = 65 &times; 1.62 = <strong>105.3 N</strong><br>Mass remains 65 kg in both cases.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 3</h4>
+    <p>If the distance between Earth and the Moon doubles, by what factor does the gravitational force change?</p>
+    <button class="btn" onclick="toggleSol('gv3')">Show Solution</button>
+    <div class="solution" id="gv3">F &prop; 1/r&sup2;. If r doubles (r &rarr; 2r): F &rarr; 1/(2r)&sup2; = 1/4r&sup2;<br>Force decreases by a factor of <strong>4</strong> (reduced to 25% of original).</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 4</h4>
+    <p>Calculate the orbital velocity for a satellite in low Earth orbit (r = 6.571 &times; 10<sup>6</sup> m, M<sub>Earth</sub> = 5.972 &times; 10<sup>24</sup> kg).</p>
+    <button class="btn" onclick="toggleSol('gv4')">Show Solution</button>
+    <div class="solution" id="gv4">v = &radic;(GM/r) = &radic;(6.674&times;10<sup>&minus;11</sup> &times; 5.972&times;10<sup>24</sup> / 6.571&times;10<sup>6</sup>)<br>= &radic;(6.068&times;10<sup>7</sup>) = <strong>7.790 km/s</strong><br>Orbital period T = 2&pi;r/v = 2&pi;&times;6.571&times;10<sup>6</sup>/7790 = 5303 s &asymp; 88.4 minutes</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 5</h4>
+    <p>Mars has a period of 1.881 years. Using Kepler's Third Law (T&sup2; = a&sup3;), find Mars's semi-major axis in AU.</p>
+    <button class="btn" onclick="toggleSol('gv5')">Show Solution</button>
+    <div class="solution" id="gv5">T&sup2; = a&sup3;<br>(1.881)&sup2; = a&sup3;<br>3.538 = a&sup3;<br>a = (3.538)<sup>1/3</sup> = <strong>1.524 AU</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 6</h4>
+    <p>What is the escape velocity from Earth? (M = 5.972&times;10<sup>24</sup> kg, R = 6.371&times;10<sup>6</sup> m)</p>
+    <button class="btn" onclick="toggleSol('gv6')">Show Solution</button>
+    <div class="solution" id="gv6">v<sub>esc</sub> = &radic;(2GM/R) = &radic;(2 &times; 6.674&times;10<sup>&minus;11</sup> &times; 5.972&times;10<sup>24</sup> / 6.371&times;10<sup>6</sup>)<br>= &radic;(1.254&times;10<sup>8</sup>) = <strong>11,200 m/s = 11.2 km/s</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 7</h4>
+    <p>A planet has mass 2&times;10<sup>24</sup> kg and radius 5&times;10<sup>6</sup> m. Calculate g on its surface.</p>
+    <button class="btn" onclick="toggleSol('gv7')">Show Solution</button>
+    <div class="solution" id="gv7">g = GM/r&sup2; = (6.674&times;10<sup>&minus;11</sup> &times; 2&times;10<sup>24</sup>) / (5&times;10<sup>6</sup>)&sup2;<br>= (1.335&times;10<sup>14</sup>) / (2.5&times;10<sup>13</sup>) = <strong>5.34 m/s&sup2;</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 8</h4>
+    <p>The ISS orbits at altitude 408 km. Find its orbital period. (R<sub>Earth</sub> = 6371 km, M<sub>Earth</sub> = 5.972&times;10<sup>24</sup> kg)</p>
+    <button class="btn" onclick="toggleSol('gv8')">Show Solution</button>
+    <div class="solution" id="gv8">r = 6371 + 408 = 6779 km = 6.779&times;10<sup>6</sup> m<br>T = 2&pi;&radic;(r&sup3;/GM)<br>= 2&pi;&radic;((6.779&times;10<sup>6</sup>)&sup3; / (6.674&times;10<sup>&minus;11</sup>&times;5.972&times;10<sup>24</sup>))<br>= 2&pi;&radic;(3.112&times;10<sup>20</sup> / 3.986&times;10<sup>14</sup>)<br>= 2&pi;&radic;(7.808&times;10<sup>5</sup>) = 2&pi; &times; 883.6 = <strong>5551 s &asymp; 92.5 minutes</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 9</h4>
+    <p>Two asteroids, each of mass 10<sup>12</sup> kg, are 1000 m apart. Find the gravitational force between them.</p>
+    <button class="btn" onclick="toggleSol('gv9')">Show Solution</button>
+    <div class="solution" id="gv9">F = GMm/r&sup2; = (6.674&times;10<sup>&minus;11</sup> &times; 10<sup>12</sup> &times; 10<sup>12</sup>) / (1000)&sup2;<br>= (6.674&times;10<sup>13</sup>) / 10<sup>6</sup> = <strong>6.674 &times; 10<sup>7</sup> N = 66.7 MN</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 10</h4>
+    <p>A satellite at distance 3R from Earth's center has orbital speed v. What is its orbital speed at distance 12R?</p>
+    <button class="btn" onclick="toggleSol('gv10')">Show Solution</button>
+    <div class="solution" id="gv10">v = &radic;(GM/r) &rarr; v &prop; 1/&radic;r<br>New speed v' = v &times; &radic;(3R/12R) = v &times; &radic;(1/4) = <strong>v/2</strong><br>Quadrupling the orbital radius halves the orbital speed.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 11</h4>
+    <p>Why do astronauts on the ISS appear weightless even though Earth's gravity is still significant there (g &asymp; 8.7 m/s&sup2;)?</p>
+    <button class="btn" onclick="toggleSol('gv11')">Show Solution</button>
+    <div class="solution" id="gv11">Astronauts on the ISS are in <strong>free fall</strong> &mdash; they are falling toward Earth at the same rate as the ISS. Both the ISS and the astronauts are in continuous orbital free fall. There is no normal force from the floor to give the sensation of weight. This "weightlessness" is technically <strong>microgravity</strong> &mdash; gravity is still present and responsible for the orbit itself.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 12</h4>
+    <p>A planet is 4 AU from its star. Using Kepler's Third Law, what is its orbital period in Earth years?</p>
+    <button class="btn" onclick="toggleSol('gv12')">Show Solution</button>
+    <div class="solution" id="gv12">T&sup2; = a&sup3; = 4&sup3; = 64<br>T = &radic;64 = <strong>8 Earth years</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 13</h4>
+    <p>Calculate the Schwarzschild radius of a black hole with mass equal to that of the Sun (M<sub>Sun</sub> = 1.989&times;10<sup>30</sup> kg, c = 3&times;10<sup>8</sup> m/s).</p>
+    <button class="btn" onclick="toggleSol('gv13')">Show Solution</button>
+    <div class="solution" id="gv13">r<sub>s</sub> = 2GM/c&sup2; = (2 &times; 6.674&times;10<sup>&minus;11</sup> &times; 1.989&times;10<sup>30</sup>) / (3&times;10<sup>8</sup>)&sup2;<br>= (2.654&times;10<sup>20</sup>) / (9&times;10<sup>16</sup>) = <strong>2950 m &asymp; 2.95 km</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 14</h4>
+    <p>Earth's radius is 6,371 km. If Earth's mass were doubled but radius unchanged, how would surface gravity change?</p>
+    <button class="btn" onclick="toggleSol('gv14')">Show Solution</button>
+    <div class="solution" id="gv14">g = GM/r&sup2;. If M &rarr; 2M while r is unchanged:<br>g' = G(2M)/r&sup2; = 2(GM/r&sup2;) = 2g<br>Surface gravity would <strong>double to 19.62 m/s&sup2;</strong>. A 70 kg person would weigh 1373 N instead of 687 N.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 15</h4>
+    <p>Explain why, in a binary star system, both stars orbit the center of mass (not the more massive star).</p>
+    <button class="btn" onclick="toggleSol('gv15')">Show Solution</button>
+    <div class="solution" id="gv15">Newton's Third Law: the gravitational force that star A exerts on star B is equal and opposite to the force star B exerts on star A. Both stars experience gravitational forces directed toward each other. They both orbit the system's <strong>center of mass (barycenter)</strong>. For two equal masses, the barycenter is midway between them. For unequal masses, the barycenter is closer to the more massive star. Even our Sun moves slightly due to Jupiter's gravitational pull.</div>
+  </div>
+
+  <p style="margin-top:48px;"><a href="index.html" style="color:#1a237e;">&larr; Back to Science Hub</a></p>
+</div>
+
+<script>
+function toggleSol(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+function calcGravity() {
+  const G = 6.674e-11;
+  const m1 = parseFloat(document.getElementById('mass1').value);
+  const m2 = parseFloat(document.getElementById('mass2').value);
+  const r = parseFloat(document.getElementById('dist').value);
+  const result = document.getElementById('grav-result');
+  if (!m1 || !m2 || !r || m1 <= 0 || m2 <= 0 || r <= 0) {
+    result.textContent = 'Enter all values to calculate...';
+    return;
+  }
+  const F = G * m1 * m2 / (r * r);
+  const g1 = G * m1 / (r * r); // field from m1 at distance r
+  result.innerHTML = 'F = ' + F.toExponential(4) + ' N<br>' +
+    'Gravitational field strength (g from M at distance r) = ' + g1.toExponential(4) + ' m/s&sup2;<br>' +
+    'Weight of m2 in this field = ' + (m2 * g1).toExponential(4) + ' N';
+}
+</script>
+
+</body>
+</html>

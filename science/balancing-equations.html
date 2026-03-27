@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balancing Chemical Equations - Step-by-Step Guide | GlobalStudentHub</title>
+  <meta name="description" content="Learn to balance chemical equations step by step: inspection method, redox half-reaction method, ionic equations, 15 worked examples, and 20 practice problems with interactive checker.">
+  <meta name="keywords" content="balancing chemical equations, conservation of mass, inspection method, half-reaction method, net ionic equations, redox balancing, stoichiometry">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/balancing-equations.html">
+  <meta property="og:title" content="Balancing Chemical Equations - Step-by-Step Guide">
+  <meta property="og:description" content="Master balancing chemical equations with 15 worked examples and interactive practice.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/balancing-equations.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #fce4ec; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #880e4f; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #fce4ec; padding: 10px 24px; font-size: .88em; border-bottom: 1px solid #f48fb1; }
+    .breadcrumb a { color: #880e4f; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(135deg, #880e4f 0%, #ad1457 60%, #c2185b 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #880e4f; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #ff6f00; padding-left: 12px; }
+    h3 { color: #ad1457; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .equation-box { background: #880e4f; color: #fff; border-radius: 10px; padding: 20px 28px; text-align: center; font-size: 1.3em; font-weight: 700; margin: 22px 0; box-shadow: 0 4px 18px rgba(136,14,79,0.2); font-family: monospace; }
+    .eq-unbalanced { background: #b71c1c; color: #fff; border-radius: 6px; padding: 14px 20px; margin: 10px 0; font-family: monospace; font-size: 1.1em; }
+    .eq-balanced { background: #1b5e20; color: #fff; border-radius: 6px; padding: 14px 20px; margin: 10px 0; font-family: monospace; font-size: 1.1em; }
+    .card { background: #fff; border-radius: 10px; padding: 22px 26px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #880e4f; }
+    .card-orange { border-top-color: #ff6f00; }
+    .card-green { border-top-color: #1b5e20; }
+    .card-blue { border-top-color: #0d47a1; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .95em; }
+    th { background: #880e4f; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #f8bbd0; }
+    tr:nth-child(even) td { background: #fce4ec; }
+    .highlight { background: #fff9c4; border-left: 4px solid #ff6f00; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    @media(max-width:640px){ .two-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #fce4ec; color: #880e4f; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; margin: 12px 0; }
+    .step-num { background: #880e4f; color: #fff; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+    .problem-box { background: #fff; border: 2px solid #880e4f; border-radius: 10px; padding: 20px 24px; margin: 18px 0; }
+    .problem-box h4 { color: #880e4f; margin-bottom: 10px; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 14px 18px; margin-top: 12px; display: none; font-family: monospace; font-size: .95em; }
+    .solution.show { display: block; }
+    .btn { background: #880e4f; color: #fff; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: .9em; margin-top: 8px; }
+    .btn:hover { background: #ad1457; }
+    .checker-box { background: #fff; border: 2px solid #880e4f; border-radius: 12px; padding: 24px; margin: 24px 0; }
+    .coeff-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 16px 0; font-size: 1.1em; }
+    .coeff-input { width: 52px; padding: 8px; border: 2px solid #f48fb1; border-radius: 6px; text-align: center; font-size: 1em; }
+    .chem-label { font-family: monospace; font-size: 1.1em; font-weight: 600; }
+    .checker-result { border-radius: 6px; padding: 12px 16px; margin-top: 12px; font-weight: 600; min-height: 44px; }
+    .correct { background: #c8e6c9; color: #1b5e20; }
+    .incorrect { background: #ffcdd2; color: #b71c1c; }
+    .atom-table { font-family: monospace; font-size: .9em; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="index.html">&#9883;&#65039; Science Hub</a>
+  <a href="chemistry.html">Chemistry</a>
+  <a href="acids-bases.html">Acids &amp; Bases</a>
+  <a href="molar-mass.html">Stoichiometry</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Balancing Chemical Equations
+</div>
+
+<div class="hero">
+  <h1>Balancing Chemical Equations</h1>
+  <p>Step-by-Step Guide with 15 Worked Examples, Redox Methods &amp; Interactive Practice</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Chemistry</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Stoichiometry</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Redox</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Conservation of Mass</span>
+  </div>
+</div>
+
+<div class="container">
+  <p><a href="index.html" style="color:#880e4f;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. Why Must We Balance Equations?</h2>
+  <p>Chemical equations must be balanced because of the <strong>Law of Conservation of Mass</strong> (Antoine Lavoisier, 1789): matter cannot be created or destroyed in a chemical reaction. The total mass of reactants must equal the total mass of products.</p>
+  <p>Coefficients (the numbers in front of formulas) are adjusted to ensure equal numbers of each type of atom on both sides of the equation. We <strong>never</strong> change subscripts (that would change the chemical identity of substances).</p>
+
+  <div class="highlight">
+    <strong>Key Rule:</strong> Balance by adjusting <em>coefficients only</em> — never subscripts. A coefficient applies to the entire formula that follows it.
+  </div>
+
+  <h2>2. The Inspection (Trial and Error) Method</h2>
+
+  <div class="card">
+    <h3>Step-by-Step Procedure</h3>
+    <div class="step"><div class="step-num">1</div><div>Write the unbalanced equation with correct formulas for all reactants and products.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Count atoms of each element on each side.</div></div>
+    <div class="step"><div class="step-num">3</div><div>Start with the most complex molecule or the element that appears in the fewest formulas.</div></div>
+    <div class="step"><div class="step-num">4</div><div>Balance metals and non-metals first; save hydrogen and oxygen for last.</div></div>
+    <div class="step"><div class="step-num">5</div><div>Balance hydrogen next, then oxygen.</div></div>
+    <div class="step"><div class="step-num">6</div><div>Verify by counting all atoms on both sides. Reduce coefficients to lowest whole-number ratio if needed.</div></div>
+  </div>
+
+  <h2>3. Worked Examples</h2>
+
+  <div class="problem-box">
+    <h4>Example 1: Simple Synthesis</h4>
+    <div class="eq-unbalanced">H&#8322; + O&#8322; &rarr; H&#8322;O</div>
+    <p>Count: Left: 2H, 2O | Right: 2H, 1O (oxygen not balanced)</p>
+    <p>Put coefficient 2 in front of H<sub>2</sub>O: H&#8322; + O&#8322; &rarr; 2H&#8322;O &rarr; now need 2H<sub>2</sub>: </p>
+    <div class="eq-balanced">2H&#8322; + O&#8322; &rarr; 2H&#8322;O &#10003;</div>
+    <p>Check: Left: 4H, 2O | Right: 4H, 2O &#10003;</p>
+  </div>
+
+  <div class="problem-box">
+    <h4>Example 2: Decomposition of Water</h4>
+    <div class="eq-unbalanced">H&#8322;O &rarr; H&#8322; + O&#8322;</div>
+    <div class="eq-balanced">2H&#8322;O &rarr; 2H&#8322; + O&#8322; &#10003;</div>
+    <p>Check: Left: 4H, 2O | Right: 4H, 2O &#10003;</p>
+  </div>
+
+  <div class="problem-box">
+    <h4>Example 3: Combustion of Methane</h4>
+    <div class="eq-unbalanced">CH&#8324; + O&#8322; &rarr; CO&#8322; + H&#8322;O</div>
+    <p>Balance C: 1 on each side (done). Balance H: 4H on left, 2H on right &rarr; put 2 in front of H<sub>2</sub>O.</p>
+    <p>Balance O: Left 2O, Right 2+2=4O &rarr; put 2 in front of O<sub>2</sub>.</p>
+    <div class="eq-balanced">CH&#8324; + 2O&#8322; &rarr; CO&#8322; + 2H&#8322;O &#10003;</div>
+    <p>Check: Left: 1C, 4H, 4O | Right: 1C, 4H, 4O &#10003;</p>
+  </div>
+
+  <div class="problem-box">
+    <h4>Example 4: Combustion of Propane</h4>
+    <div class="eq-unbalanced">C&#8323;H&#8328; + O&#8322; &rarr; CO&#8322; + H&#8322;O</div>
+    <p>Balance C: 3CO&#8322;. Balance H: 4H&#8322;O. Balance O: 3(2)+4(1)=10 O on right &rarr; 5O&#8322;.</p>
+    <div class="eq-balanced">C&#8323;H&#8328; + 5O&#8322; &rarr; 3CO&#8322; + 4H&#8322;O &#10003;</div>
+    <p>Check: Left: 3C, 8H, 10O | Right: 3C, 8H, 10O &#10003;</p>
+  </div>
+
+  <div class="problem-box">
+    <h4>Example 5: Iron Rusting (Formation of Iron(III) Oxide)</h4>
+    <div class="eq-unbalanced">Fe + O&#8322; &rarr; Fe&#8322;O&#8323;</div>
+    <p>Fe<sub>2</sub>O<sub>3</sub> needs even number of Fe and O atoms. LCM of 2(Fe) and 3(O) and 2(O<sub>2</sub>) = 4Fe, 3O<sub>2</sub>, 2Fe<sub>2</sub>O<sub>3</sub>.</p>
+    <div class="eq-balanced">4Fe + 3O&#8322; &rarr; 2Fe&#8322;O&#8323; &#10003;</div>
+    <p>Check: Left: 4Fe, 6O | Right: 4Fe, 6O &#10003;</p>
+  </div>
+
+  <div class="problem-box">
+    <h4>Example 6: Combustion of Glucose</h4>
+    <div class="eq-unbalanced">C&#8326;H&#8321;&#8322;O&#8326; + O&#8322; &rarr; CO&#8322; + H&#8322;O</div>
+    <p>Balance C: 6CO<sub>2</sub>. Balance H: 6H<sub>2</sub>O. Count O on right: 12+6=18 O. On left: 6O from glucose, need 12 more &rarr; 6O<sub>2</sub>.</p>
+    <div class="eq-balanced">C&#8326;H&#8321;&#8322;O&#8326; + 6O&#8322; &rarr; 6CO&#8322; + 6H&#8322;O &#10003;</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Example 7: Double Displacement (Precipitation)</h4>
+    <div class="eq-unbalanced">AgNO&#8323; + NaCl &rarr; AgCl + NaNO&#8323;</div>
+    <p>Already balanced! Each element has 1 on each side.</p>
+    <div class="eq-balanced">AgNO&#8323; + NaCl &rarr; AgCl + NaNO&#8323; &#10003;</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Example 8: Aluminum Reacting with HCl</h4>
+    <div class="eq-unbalanced">Al + HCl &rarr; AlCl&#8323; + H&#8322;</div>
+    <p>Balance Al: 1 each (done). Balance Cl: 3 on right &rarr; 3HCl. Balance H: 3H on left &rarr; need 3/2 H<sub>2</sub> &rarr; multiply everything by 2.</p>
+    <div class="eq-balanced">2Al + 6HCl &rarr; 2AlCl&#8323; + 3H&#8322; &#10003;</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Example 9: Decomposition of Potassium Chlorate</h4>
+    <div class="eq-unbalanced">KClO&#8323; &rarr; KCl + O&#8322;</div>
+    <p>Balance O: 3 on left, 2 on right. LCM(3,2) = 6 &rarr; 2KClO<sub>3</sub> &rarr; 2KCl + 3O<sub>2</sub>.</p>
+    <div class="eq-balanced">2KClO&#8323; &rarr; 2KCl + 3O&#8322; &#10003;</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Example 10: Nitrogen Gas Reaction</h4>
+    <div class="eq-unbalanced">N&#8322; + H&#8322; &rarr; NH&#8323;</div>
+    <p>Balance N: 2 on left &rarr; 2NH<sub>3</sub>. Balance H: 6H on right &rarr; 3H<sub>2</sub>.</p>
+    <div class="eq-balanced">N&#8322; + 3H&#8322; &rarr; 2NH&#8323; &#10003;</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Example 11: Combustion of Ethanol</h4>
+    <div class="eq-unbalanced">C&#8322;H&#8325;OH + O&#8322; &rarr; CO&#8322; + H&#8322;O</div>
+    <p>C: 2CO<sub>2</sub>. H: 3H<sub>2</sub>O. O on right: 4+3=7. O from ethanol: 1. Extra O needed: 3 &rarr; 3O<sub>2</sub>.</p>
+    <div class="eq-balanced">C&#8322;H&#8325;OH + 3O&#8322; &rarr; 2CO&#8322; + 3H&#8322;O &#10003;</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Example 12: Magnesium Oxide Formation</h4>
+    <div class="eq-unbalanced">Mg + O&#8322; &rarr; MgO</div>
+    <div class="eq-balanced">2Mg + O&#8322; &rarr; 2MgO &#10003;</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Example 13: Iron + Sulfuric Acid</h4>
+    <div class="eq-unbalanced">Fe + H&#8322;SO&#8324; &rarr; FeSO&#8324; + H&#8322;</div>
+    <p>Already balanced (1:1:1:1 ratio).</p>
+    <div class="eq-balanced">Fe + H&#8322;SO&#8324; &rarr; FeSO&#8324; + H&#8322; &#10003;</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Example 14: Copper(II) Oxide Reduction</h4>
+    <div class="eq-unbalanced">CuO + H&#8322; &rarr; Cu + H&#8322;O</div>
+    <p>Already balanced.</p>
+    <div class="eq-balanced">CuO + H&#8322; &rarr; Cu + H&#8322;O &#10003;</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Example 15: Combustion of Octane (Gasoline)</h4>
+    <div class="eq-unbalanced">C&#8328;H&#8321;&#8328; + O&#8322; &rarr; CO&#8322; + H&#8322;O</div>
+    <p>C: 8CO<sub>2</sub>. H: 9H<sub>2</sub>O. O on right: 16+9=25. Need 25/2 O<sub>2</sub>. Multiply all by 2: 2C<sub>8</sub>H<sub>18</sub>, 25O<sub>2</sub>, 16CO<sub>2</sub>, 18H<sub>2</sub>O.</p>
+    <div class="eq-balanced">2C&#8328;H&#8321;&#8328; + 25O&#8322; &rarr; 16CO&#8322; + 18H&#8322;O &#10003;</div>
+  </div>
+
+  <h2>4. Types of Chemical Reactions</h2>
+  <table>
+    <tr><th>Type</th><th>General Form</th><th>Example</th></tr>
+    <tr><td>Synthesis (Combination)</td><td>A + B &rarr; AB</td><td>2Na + Cl<sub>2</sub> &rarr; 2NaCl</td></tr>
+    <tr><td>Decomposition</td><td>AB &rarr; A + B</td><td>2H<sub>2</sub>O<sub>2</sub> &rarr; 2H<sub>2</sub>O + O<sub>2</sub></td></tr>
+    <tr><td>Single Displacement</td><td>A + BC &rarr; AC + B</td><td>Zn + 2HCl &rarr; ZnCl<sub>2</sub> + H<sub>2</sub></td></tr>
+    <tr><td>Double Displacement</td><td>AB + CD &rarr; AD + CB</td><td>AgNO<sub>3</sub> + NaCl &rarr; AgCl + NaNO<sub>3</sub></td></tr>
+    <tr><td>Combustion</td><td>Fuel + O<sub>2</sub> &rarr; CO<sub>2</sub> + H<sub>2</sub>O</td><td>CH<sub>4</sub> + 2O<sub>2</sub> &rarr; CO<sub>2</sub> + 2H<sub>2</sub>O</td></tr>
+    <tr><td>Acid-Base Neutralization</td><td>Acid + Base &rarr; Salt + H<sub>2</sub>O</td><td>HCl + NaOH &rarr; NaCl + H<sub>2</sub>O</td></tr>
+    <tr><td>Oxidation-Reduction</td><td>Involves electron transfer</td><td>2Fe<sup>3+</sup> + Sn<sup>2+</sup> &rarr; 2Fe<sup>2+</sup> + Sn<sup>4+</sup></td></tr>
+  </table>
+
+  <h2>5. Ionic Equations and Net Ionic Equations</h2>
+  <p>Ionic equations show all soluble ionic compounds as their separate ions. The <strong>net ionic equation</strong> eliminates spectator ions (ions that appear unchanged on both sides).</p>
+
+  <div class="card card-blue">
+    <h3>Example: AgNO&#8323;(aq) + NaCl(aq) &rarr; AgCl(s) + NaNO&#8323;(aq)</h3>
+    <p><strong>Full ionic equation:</strong></p>
+    <p>Ag<sup>+</sup>(aq) + NO<sub>3</sub><sup>&minus;</sup>(aq) + Na<sup>+</sup>(aq) + Cl<sup>&minus;</sup>(aq) &rarr; AgCl(s) + Na<sup>+</sup>(aq) + NO<sub>3</sub><sup>&minus;</sup>(aq)</p>
+    <p><strong>Spectator ions:</strong> Na<sup>+</sup> and NO<sub>3</sub><sup>&minus;</sup> (appear on both sides)</p>
+    <p><strong>Net ionic equation:</strong> Ag<sup>+</sup>(aq) + Cl<sup>&minus;</sup>(aq) &rarr; AgCl(s)</p>
+  </div>
+
+  <h2>6. Balancing Redox Reactions: Half-Reaction Method</h2>
+  <p>Oxidation-reduction reactions involve electron transfer. Use the half-reaction method in acidic or basic solution.</p>
+
+  <div class="card card-orange">
+    <h3>Steps for Acidic Solution</h3>
+    <div class="step"><div class="step-num">1</div><div>Assign oxidation numbers; identify oxidized and reduced species.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Write separate half-reactions for oxidation and reduction.</div></div>
+    <div class="step"><div class="step-num">3</div><div>Balance atoms other than O and H in each half-reaction.</div></div>
+    <div class="step"><div class="step-num">4</div><div>Balance O by adding H<sub>2</sub>O to the deficient side.</div></div>
+    <div class="step"><div class="step-num">5</div><div>Balance H by adding H<sup>+</sup> to the deficient side.</div></div>
+    <div class="step"><div class="step-num">6</div><div>Balance charge by adding electrons (e<sup>&minus;</sup>) to the more positive side.</div></div>
+    <div class="step"><div class="step-num">7</div><div>Multiply half-reactions so electrons cancel, then add them together.</div></div>
+    <div class="step"><div class="step-num">8</div><div>Simplify by canceling species that appear on both sides.</div></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Redox Example: MnO&#8324;<sup>&minus;</sup> + Fe<sup>2+</sup> in acidic solution</h4>
+    <p>MnO<sub>4</sub><sup>&minus;</sup> + Fe<sup>2+</sup> &rarr; Mn<sup>2+</sup> + Fe<sup>3+</sup> (acidic solution)</p>
+    <button class="btn" onclick="toggleSol('redox1')">Show Solution</button>
+    <div class="solution" id="redox1">
+      Oxidation: Fe<sup>2+</sup> &rarr; Fe<sup>3+</sup> + e<sup>&minus;</sup> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&times;5<br>
+      Reduction: MnO<sub>4</sub><sup>&minus;</sup> + 8H<sup>+</sup> + 5e<sup>&minus;</sup> &rarr; Mn<sup>2+</sup> + 4H<sub>2</sub>O &nbsp;&times;1<br><br>
+      Combined:<br>
+      MnO<sub>4</sub><sup>&minus;</sup> + 5Fe<sup>2+</sup> + 8H<sup>+</sup> &rarr; Mn<sup>2+</sup> + 5Fe<sup>3+</sup> + 4H<sub>2</sub>O &#10003;
+    </div>
+  </div>
+
+  <h2>7. Tips for Tricky Cases</h2>
+  <table>
+    <tr><th>Situation</th><th>Strategy</th></tr>
+    <tr><td>Odd/even problem (fractional coefficient)</td><td>Use fractions first, then multiply through to clear</td></tr>
+    <tr><td>Polyatomic ions stay together</td><td>Treat SO<sub>4</sub><sup>2&minus;</sup>, NO<sub>3</sub><sup>&minus;</sup> etc. as a unit if they appear unchanged</td></tr>
+    <tr><td>Element appears in many compounds</td><td>Leave it until last; usually O and H</td></tr>
+    <tr><td>Both sides identical (already balanced)</td><td>Still double-check all atoms and charges</td></tr>
+    <tr><td>Combustion with odd H count</td><td>Allow fraction for O<sub>2</sub>, then multiply by 2</td></tr>
+  </table>
+
+  <h2>8. Interactive Equation Checker</h2>
+  <div class="checker-box">
+    <h3 style="color:#880e4f; margin-bottom:16px;">Balance This Equation</h3>
+    <p id="checker-prompt" style="font-size:1.1em; margin-bottom:16px;"></p>
+    <div class="coeff-row" id="coeff-row"></div>
+    <button class="btn" onclick="checkBalance()">Check Balance</button>
+    <button class="btn" style="background:#555; margin-left:8px;" onclick="nextEquation()">Next Equation</button>
+    <div class="checker-result" id="checker-result"></div>
+  </div>
+
+  <h2>9. Practice Problems (Balance these equations)</h2>
+
+  <div class="problem-box"><h4>1. Sodium + Chlorine &rarr; Sodium Chloride</h4>
+    <div class="eq-unbalanced">Na + Cl&#8322; &rarr; NaCl</div>
+    <button class="btn" onclick="toggleSol('eq1')">Show Answer</button>
+    <div class="solution" id="eq1">2Na + Cl&#8322; &rarr; 2NaCl</div>
+  </div>
+
+  <div class="problem-box"><h4>2. Hydrogen Peroxide Decomposition</h4>
+    <div class="eq-unbalanced">H&#8322;O&#8322; &rarr; H&#8322;O + O&#8322;</div>
+    <button class="btn" onclick="toggleSol('eq2')">Show Answer</button>
+    <div class="solution" id="eq2">2H&#8322;O&#8322; &rarr; 2H&#8322;O + O&#8322;</div>
+  </div>
+
+  <div class="problem-box"><h4>3. Zinc + Hydrochloric Acid</h4>
+    <div class="eq-unbalanced">Zn + HCl &rarr; ZnCl&#8322; + H&#8322;</div>
+    <button class="btn" onclick="toggleSol('eq3')">Show Answer</button>
+    <div class="solution" id="eq3">Zn + 2HCl &rarr; ZnCl&#8322; + H&#8322;</div>
+  </div>
+
+  <div class="problem-box"><h4>4. Calcium Carbonate Decomposition</h4>
+    <div class="eq-unbalanced">CaCO&#8323; &rarr; CaO + CO&#8322;</div>
+    <button class="btn" onclick="toggleSol('eq4')">Show Answer</button>
+    <div class="solution" id="eq4">CaCO&#8323; &rarr; CaO + CO&#8322; (already balanced)</div>
+  </div>
+
+  <div class="problem-box"><h4>5. Combustion of Butane (C&#8324;H&#8321;&#8320;)</h4>
+    <div class="eq-unbalanced">C&#8324;H&#8321;&#8320; + O&#8322; &rarr; CO&#8322; + H&#8322;O</div>
+    <button class="btn" onclick="toggleSol('eq5')">Show Answer</button>
+    <div class="solution" id="eq5">2C&#8324;H&#8321;&#8320; + 13O&#8322; &rarr; 8CO&#8322; + 10H&#8322;O</div>
+  </div>
+
+  <div class="problem-box"><h4>6. Iron + Copper(II) Sulfate</h4>
+    <div class="eq-unbalanced">Fe + CuSO&#8324; &rarr; FeSO&#8324; + Cu</div>
+    <button class="btn" onclick="toggleSol('eq6')">Show Answer</button>
+    <div class="solution" id="eq6">Fe + CuSO&#8324; &rarr; FeSO&#8324; + Cu (already balanced)</div>
+  </div>
+
+  <div class="problem-box"><h4>7. Phosphorus + Oxygen</h4>
+    <div class="eq-unbalanced">P&#8324; + O&#8322; &rarr; P&#8322;O&#8325;</div>
+    <button class="btn" onclick="toggleSol('eq7')">Show Answer</button>
+    <div class="solution" id="eq7">P&#8324; + 5O&#8322; &rarr; 2P&#8322;O&#8325;</div>
+  </div>
+
+  <div class="problem-box"><h4>8. Barium Chloride + Sodium Sulfate</h4>
+    <div class="eq-unbalanced">BaCl&#8322; + Na&#8322;SO&#8324; &rarr; BaSO&#8324; + NaCl</div>
+    <button class="btn" onclick="toggleSol('eq8')">Show Answer</button>
+    <div class="solution" id="eq8">BaCl&#8322; + Na&#8322;SO&#8324; &rarr; BaSO&#8324; + 2NaCl</div>
+  </div>
+
+  <div class="problem-box"><h4>9. Calcium + Water</h4>
+    <div class="eq-unbalanced">Ca + H&#8322;O &rarr; Ca(OH)&#8322; + H&#8322;</div>
+    <button class="btn" onclick="toggleSol('eq9')">Show Answer</button>
+    <div class="solution" id="eq9">Ca + 2H&#8322;O &rarr; Ca(OH)&#8322; + H&#8322;</div>
+  </div>
+
+  <div class="problem-box"><h4>10. Copper + Silver Nitrate</h4>
+    <div class="eq-unbalanced">Cu + AgNO&#8323; &rarr; Cu(NO&#8323;)&#8322; + Ag</div>
+    <button class="btn" onclick="toggleSol('eq10')">Show Answer</button>
+    <div class="solution" id="eq10">Cu + 2AgNO&#8323; &rarr; Cu(NO&#8323;)&#8322; + 2Ag</div>
+  </div>
+
+  <div class="problem-box"><h4>11. Potassium Permanganate + HCl</h4>
+    <div class="eq-unbalanced">KMnO&#8324; + HCl &rarr; KCl + MnCl&#8322; + H&#8322;O + Cl&#8322;</div>
+    <button class="btn" onclick="toggleSol('eq11')">Show Answer</button>
+    <div class="solution" id="eq11">2KMnO&#8324; + 16HCl &rarr; 2KCl + 2MnCl&#8322; + 8H&#8322;O + 5Cl&#8322;</div>
+  </div>
+
+  <div class="problem-box"><h4>12. Aluminum + Iron(III) Oxide (Thermite)</h4>
+    <div class="eq-unbalanced">Al + Fe&#8322;O&#8323; &rarr; Al&#8322;O&#8323; + Fe</div>
+    <button class="btn" onclick="toggleSol('eq12')">Show Answer</button>
+    <div class="solution" id="eq12">2Al + Fe&#8322;O&#8323; &rarr; Al&#8322;O&#8323; + 2Fe</div>
+  </div>
+
+  <div class="problem-box"><h4>13. Glucose Fermentation</h4>
+    <div class="eq-unbalanced">C&#8326;H&#8321;&#8322;O&#8326; &rarr; C&#8322;H&#8325;OH + CO&#8322;</div>
+    <button class="btn" onclick="toggleSol('eq13')">Show Answer</button>
+    <div class="solution" id="eq13">C&#8326;H&#8321;&#8322;O&#8326; &rarr; 2C&#8322;H&#8325;OH + 2CO&#8322;</div>
+  </div>
+
+  <div class="problem-box"><h4>14. Magnesium + Nitrogen</h4>
+    <div class="eq-unbalanced">Mg + N&#8322; &rarr; Mg&#8323;N&#8322;</div>
+    <button class="btn" onclick="toggleSol('eq14')">Show Answer</button>
+    <div class="solution" id="eq14">3Mg + N&#8322; &rarr; Mg&#8323;N&#8322;</div>
+  </div>
+
+  <div class="problem-box"><h4>15. Sulfur Trioxide + Water</h4>
+    <div class="eq-unbalanced">SO&#8323; + H&#8322;O &rarr; H&#8322;SO&#8324;</div>
+    <button class="btn" onclick="toggleSol('eq15')">Show Answer</button>
+    <div class="solution" id="eq15">SO&#8323; + H&#8322;O &rarr; H&#8322;SO&#8324; (already balanced)</div>
+  </div>
+
+  <div class="problem-box"><h4>16. Chromate Redox (basic solution)</h4>
+    <div class="eq-unbalanced">Cr(OH)&#8323; + Br&#8322; &rarr; CrO&#8324;&#178;&#8315; + Br&#8315; (basic)</div>
+    <button class="btn" onclick="toggleSol('eq16')">Show Answer</button>
+    <div class="solution" id="eq16">2Cr(OH)&#8323; + 3Br&#8322; + 4OH&#8315; &rarr; 2CrO&#8324;&#178;&#8315; + 6Br&#8315; + 5H&#8322;O</div>
+  </div>
+
+  <div class="problem-box"><h4>17. Ferric Chloride + Potassium Iodide</h4>
+    <div class="eq-unbalanced">FeCl&#8323; + KI &rarr; FeCl&#8322; + KCl + I&#8322;</div>
+    <button class="btn" onclick="toggleSol('eq17')">Show Answer</button>
+    <div class="solution" id="eq17">2FeCl&#8323; + 2KI &rarr; 2FeCl&#8322; + 2KCl + I&#8322;</div>
+  </div>
+
+  <div class="problem-box"><h4>18. Sodium Bicarbonate + Acetic Acid</h4>
+    <div class="eq-unbalanced">NaHCO&#8323; + CH&#8323;COOH &rarr; CH&#8323;COONa + H&#8322;O + CO&#8322;</div>
+    <button class="btn" onclick="toggleSol('eq18')">Show Answer</button>
+    <div class="solution" id="eq18">NaHCO&#8323; + CH&#8323;COOH &rarr; CH&#8323;COONa + H&#8322;O + CO&#8322; (already balanced)</div>
+  </div>
+
+  <div class="problem-box"><h4>19. Dichromate in Acidic Solution</h4>
+    <div class="eq-unbalanced">Cr&#8322;O&#8327;&#178;&#8315; + C&#8322;H&#8325;OH &rarr; Cr&#179;&#8314; + CH&#8323;COOH (acidic)</div>
+    <button class="btn" onclick="toggleSol('eq19')">Show Answer</button>
+    <div class="solution" id="eq19">2Cr&#8322;O&#8327;&#178;&#8315; + 3C&#8322;H&#8325;OH + 16H&#8314; &rarr; 4Cr&#179;&#8314; + 3CH&#8323;COOH + 11H&#8322;O</div>
+  </div>
+
+  <div class="problem-box"><h4>20. Combustion of Acetylene (C&#8322;H&#8322;)</h4>
+    <div class="eq-unbalanced">C&#8322;H&#8322; + O&#8322; &rarr; CO&#8322; + H&#8322;O</div>
+    <button class="btn" onclick="toggleSol('eq20')">Show Answer</button>
+    <div class="solution" id="eq20">2C&#8322;H&#8322; + 5O&#8322; &rarr; 4CO&#8322; + 2H&#8322;O</div>
+  </div>
+
+  <p style="margin-top:48px;"><a href="index.html" style="color:#880e4f;">&larr; Back to Science Hub</a></p>
+</div>
+
+<script>
+function toggleSol(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+const equations = [
+  { prompt: "Balance: _Na + _Cl₂ → _NaCl", labels: ["Na","Cl₂","NaCl"], answer: [2,1,2] },
+  { prompt: "Balance: _H₂ + _O₂ → _H₂O", labels: ["H₂","O₂","H₂O"], answer: [2,1,2] },
+  { prompt: "Balance: _Fe + _O₂ → _Fe₂O₃", labels: ["Fe","O₂","Fe₂O₃"], answer: [4,3,2] },
+  { prompt: "Balance: _CH₄ + _O₂ → _CO₂ + _H₂O", labels: ["CH₄","O₂","CO₂","H₂O"], answer: [1,2,1,2] },
+  { prompt: "Balance: _N₂ + _H₂ → _NH₃", labels: ["N₂","H₂","NH₃"], answer: [1,3,2] },
+  { prompt: "Balance: _KClO₃ → _KCl + _O₂", labels: ["KClO₃","KCl","O₂"], answer: [2,2,3] },
+];
+
+let currentEq = 0;
+
+function renderEquation() {
+  const eq = equations[currentEq];
+  document.getElementById('checker-prompt').textContent = eq.prompt;
+  const row = document.getElementById('coeff-row');
+  row.innerHTML = '';
+  eq.labels.forEach((lbl, i) => {
+    if (i > 0) { const sp = document.createElement('span'); sp.textContent = ' + '; row.appendChild(sp); }
+    if (i === Math.floor(eq.labels.length / 2) && eq.labels.length > 2) {
+      // arrow in middle for longer ones
+    }
+    const inp = document.createElement('input');
+    inp.type = 'number'; inp.min = 1; inp.max = 20; inp.value = '';
+    inp.className = 'coeff-input'; inp.id = 'coeff' + i;
+    const span = document.createElement('span');
+    span.className = 'chem-label'; span.textContent = lbl;
+    row.appendChild(inp); row.appendChild(span);
+  });
+  const arrow = document.createElement('span');
+  arrow.textContent = ' → '; arrow.style.fontWeight = '700'; arrow.style.fontSize = '1.3em';
+  // Insert arrow roughly in middle
+  const mid = Math.floor(eq.labels.length / 2);
+  const children = [...row.children];
+  const midChild = children[mid * 2];
+  if (midChild) row.insertBefore(arrow, midChild);
+  document.getElementById('checker-result').textContent = '';
+  document.getElementById('checker-result').className = 'checker-result';
+}
+
+function nextEquation() {
+  currentEq = (currentEq + 1) % equations.length;
+  renderEquation();
+}
+
+function checkBalance() {
+  const eq = equations[currentEq];
+  const coeffs = eq.labels.map((_, i) => parseInt(document.getElementById('coeff'+i).value));
+  if (coeffs.some(isNaN)) { showResult('Please fill in all coefficients.', false); return; }
+  // Check if user's coefficients are proportional to the answer
+  const ratio = coeffs[0] / eq.answer[0];
+  const balanced = eq.answer.every((a, i) => Math.abs(coeffs[i] / a - ratio) < 0.001) && coeffs.every(c => c > 0);
+  if (balanced) {
+    showResult('Correct! The equation is balanced. The simplest ratio is: ' + eq.answer.join(' : '), true);
+  } else {
+    // Show current atom counts
+    showResult('Not quite right. Check your atom counts on each side. Answer ratio: ' + eq.answer.join(' : '), false);
+  }
+}
+
+function showResult(msg, correct) {
+  const el = document.getElementById('checker-result');
+  el.textContent = msg;
+  el.className = 'checker-result ' + (correct ? 'correct' : 'incorrect');
+}
+
+renderEquation();
+</script>
+
+</body>
+</html>

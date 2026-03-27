@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Einstein's Theory of Relativity - Special and General | GlobalStudentHub</title>
+  <meta name="description" content="Complete guide to Einstein's Special and General Relativity: time dilation, length contraction, E=mc², GPS corrections, gravitational waves, black holes, Lorentz factor table, and 10 thought experiments with interactive time dilation calculator.">
+  <meta name="keywords" content="special relativity, general relativity, time dilation, length contraction, E=mc2, Lorentz factor, gravitational waves, black holes, twin paradox, GPS relativity">
+  <meta name="author" content="GlobalStudentHub">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/relativity.html">
+  <meta property="og:title" content="Einstein's Theory of Relativity - Special and General">
+  <meta property="og:description" content="Master Einstein's relativity: time dilation, length contraction, E=mc², gravitational waves, black holes, and 10 thought experiments explained clearly.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/relativity.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GlobalStudentHub">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #e8eaf6; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #0d47a1; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #e8eaf6; padding: 10px 24px; font-size: .85em; color: #555; }
+    .breadcrumb a { color: #0d47a1; text-decoration: none; }
+    .hero { background: linear-gradient(135deg, #0d47a1 0%, #1565c0 60%, #1976d2 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #0d47a1; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #e65100; padding-left: 12px; }
+    h3 { color: #1565c0; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .equation-box { background: #0d47a1; color: #fff; border-radius: 10px; padding: 22px 28px; text-align: center; font-size: 1.5em; font-weight: 700; margin: 24px 0; box-shadow: 0 4px 18px rgba(13,71,161,0.3); }
+    .equation-box .label { font-size: .55em; font-weight: 400; margin-top: 8px; opacity: .85; display: block; letter-spacing: 0; }
+    .formula-box { background: #e8eaf6; border: 1.5px solid #7986cb; border-radius: 8px; padding: 12px 18px; margin: 12px 0; font-family: 'Courier New', monospace; font-size: 1.05em; }
+    .card { background: #fff; border-radius: 10px; padding: 20px 24px; margin: 16px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #0d47a1; }
+    .card-orange { border-top-color: #e65100; }
+    .card-green { border-top-color: #2e7d32; }
+    .card-dark { border-top-color: #212121; background: #fafafa; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .95em; }
+    th { background: #0d47a1; color: #fff; padding: 10px 12px; text-align: left; }
+    td { padding: 9px 12px; border-bottom: 1px solid #c5cae9; }
+    tr:nth-child(even) td { background: #f5f5ff; }
+    .highlight { background: #fff9c4; border-left: 4px solid #e65100; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .thought { background: #e3f2fd; border-radius: 10px; padding: 18px 22px; margin: 14px 0; border-left: 5px solid #0d47a1; }
+    .thought strong { color: #0d47a1; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    @media(max-width:640px){ .two-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #e8eaf6; color: #0d47a1; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .practice-q { background: #fff; border-radius: 8px; padding: 16px 20px; margin: 12px 0; box-shadow: 0 1px 6px rgba(0,0,0,0.07); border-left: 4px solid #1565c0; }
+    .practice-q strong { color: #0d47a1; }
+    details summary { cursor: pointer; color: #1565c0; font-weight: 600; padding: 6px 0; user-select: none; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 12px 16px; margin-top: 8px; font-size: .95em; }
+    #calc-box { background: #fff; border-radius: 12px; padding: 26px; box-shadow: 0 4px 20px rgba(13,71,161,0.15); border: 2px solid #1565c0; margin: 24px 0; }
+    .calc-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+    .calc-field label { font-size: .85em; font-weight: 600; color: #555; }
+    .calc-field input, .calc-field select { padding: 10px 14px; border: 1.5px solid #c5cae9; border-radius: 6px; font-size: 1em; }
+    .calc-field input:focus { outline: none; border-color: #1565c0; }
+    .calc-btn { background: #0d47a1; color: #fff; border: none; border-radius: 8px; padding: 11px 26px; font-size: 1em; font-weight: 700; cursor: pointer; margin-right: 8px; }
+    .calc-btn:hover { background: #1565c0; }
+    .calc-result { background: #e8eaf6; border-radius: 8px; padding: 16px 20px; margin-top: 14px; font-size: .97em; display: none; }
+    .calc-result.show { display: block; }
+    footer { background: #0d47a1; color: rgba(255,255,255,0.85); text-align: center; padding: 20px; font-size: .88em; margin-top: 40px; }
+    footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="index.html">Science</a>
+  <a href="physics.html">Physics</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Einstein's Theory of Relativity
+</div>
+
+<div class="hero">
+  <h1>Einstein's Theory of Relativity</h1>
+  <p>Special Relativity, General Relativity, Time Dilation, E=mc², Gravitational Waves &amp; Black Holes</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Physics</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Modern Physics</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Grade 11-University</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <p style="margin-bottom:8px"><a href="index.html" style="color:#0d47a1;font-weight:600;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. Limitations of Newtonian Physics</h2>
+  <p>For 200 years, Newton's laws described motion perfectly — for everyday speeds and scales. But by the late 1800s, experiments revealed cracks in the Newtonian framework:</p>
+  <ul>
+    <li><strong>Michelson-Morley experiment (1887):</strong> Found no evidence for the "luminiferous aether" — the speed of light appeared the same regardless of Earth's motion</li>
+    <li><strong>Maxwell's equations</strong> predicted that light travels at a fixed speed c ≈ 3×10⁸ m/s — but fixed relative to what?</li>
+    <li>Newtonian mechanics predicted that velocity should simply add up — but this broke down for objects moving near the speed of light</li>
+    <li>Mercury's orbit precessed slightly more than Newtonian gravity predicted</li>
+  </ul>
+  <p>Albert Einstein resolved these issues in 1905 (Special Relativity) and 1915 (General Relativity).</p>
+
+  <h2>2. Special Relativity — Einstein's Two Postulates (1905)</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Postulate 1: The Principle of Relativity</h3>
+      <p>The laws of physics are the <strong>same in all inertial reference frames</strong> (frames moving at constant velocity relative to each other).</p>
+      <p>There is no experiment you can do inside a smoothly moving vehicle to determine your absolute speed — only relative motion matters.</p>
+    </div>
+    <div class="card card-orange">
+      <h3>Postulate 2: Constancy of the Speed of Light</h3>
+      <p>The speed of light in a vacuum, c = 299,792,458 m/s, is <strong>the same for all observers</strong> regardless of the motion of the light source or the observer.</p>
+      <p>This was the revolutionary, counterintuitive claim that upended all of classical physics.</p>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Consequence:</strong> Because the speed of light must be constant, space and time must flex to accommodate it. Time slows down and lengths shrink for fast-moving objects — these are not illusions but real physical effects.
+  </div>
+
+  <h2>3. The Lorentz Factor (&gamma;)</h2>
+  <p>All relativistic effects involve the Lorentz factor &gamma; (gamma), which becomes large as velocity approaches c:</p>
+
+  <div class="equation-box">
+    &gamma; = 1 / &radic;(1 - v&sup2;/c&sup2;)
+    <span class="label">Lorentz factor &gamma; — always &ge; 1; approaches infinity as v → c</span>
+  </div>
+
+  <table>
+    <tr><th>Speed (fraction of c)</th><th>v / c</th><th>Lorentz Factor (&gamma;)</th><th>Effect</th></tr>
+    <tr><td>Walking (1.4 m/s)</td><td>~4.7×10⁻⁹</td><td>1.000000000</td><td>Completely negligible</td></tr>
+    <tr><td>Jet aircraft (1000 km/h)</td><td>~9.3×10⁻⁷</td><td>1.0000000004</td><td>Negligible</td></tr>
+    <tr><td>ISS (7.7 km/s)</td><td>~2.6×10⁻⁵</td><td>~1.0000000003</td><td>Tiny but measurable</td></tr>
+    <tr><td>10% of c</td><td>0.1</td><td>1.005</td><td>0.5% effect</td></tr>
+    <tr><td>50% of c</td><td>0.5</td><td>1.155</td><td>15.5% effect</td></tr>
+    <tr><td>80% of c</td><td>0.8</td><td>1.667</td><td>Significant effects</td></tr>
+    <tr><td>90% of c</td><td>0.9</td><td>2.294</td><td>Time halved at 0.9c</td></tr>
+    <tr><td>99% of c</td><td>0.99</td><td>7.089</td><td>Time slows 7-fold</td></tr>
+    <tr><td>99.9% of c</td><td>0.999</td><td>22.37</td><td>Time slows 22-fold</td></tr>
+    <tr><td>99.99% of c</td><td>0.9999</td><td>70.71</td><td>Time slows 70-fold</td></tr>
+  </table>
+
+  <h2>4. Time Dilation</h2>
+  <p>A moving clock runs <em>slower</em> than a stationary clock — time literally passes more slowly for fast-moving objects. This is called time dilation.</p>
+
+  <div class="equation-box">
+    &Delta;t' = &gamma; &Delta;t<sub>0</sub>
+    <span class="label">&Delta;t' = dilated time (moving frame); &Delta;t₀ = proper time (rest frame); &gamma; = Lorentz factor</span>
+  </div>
+
+  <div class="card card-orange">
+    <h3>The Twin Paradox</h3>
+    <p>Twin A stays on Earth. Twin B travels in a spaceship at 0.9c to a star 4.5 light-years away and returns.</p>
+    <p><strong>From Earth's perspective:</strong> The journey takes 10 years (4.5 ÷ 0.9 × 2 = 10 years).</p>
+    <p><strong>For Twin B:</strong> &gamma; = 2.294, so B experiences 10 / 2.294 ≈ 4.36 years.</p>
+    <p><strong>Result:</strong> Twin B returns younger than Twin A! B has aged ~4.4 years; A has aged 10 years.</p>
+    <p><em>This is not a paradox — B undergoes acceleration (turning around), breaking the symmetry between the twins. B's frame is not inertial throughout.</em></p>
+  </div>
+
+  <p><strong>Experimental confirmation:</strong> Atomic clocks flown around the world on jets show measurable time dilation compared to ground-based clocks (Hafele-Keating experiment, 1971). Muons created in the upper atmosphere (travelling at 0.998c) survive long enough to reach Earth's surface — impossible without time dilation.</p>
+
+  <h2>5. Length Contraction</h2>
+  <p>Objects moving at high speed are measured to be shorter in the direction of motion. The <em>proper length</em> L₀ is measured in the object's rest frame.</p>
+
+  <div class="equation-box">
+    L = L<sub>0</sub> / &gamma;
+    <span class="label">L = contracted length (measured by moving observer); L₀ = proper/rest length; &gamma; = Lorentz factor</span>
+  </div>
+
+  <p>At 99% of c (&gamma; = 7.09), an object appears about 7 times shorter in the direction of travel. Length contraction is only in the direction of motion — perpendicular dimensions are unaffected.</p>
+
+  <h2>6. Relativistic Mass and E = mc²</h2>
+  <p>Einstein showed that mass and energy are equivalent — two faces of the same physical reality. This is the most famous equation in science:</p>
+
+  <div class="equation-box">
+    E = mc&sup2;
+    <span class="label">E = energy (Joules); m = mass (kg); c = speed of light = 2.998 × 10⁸ m/s</span>
+  </div>
+
+  <p><strong>Meaning:</strong> Mass is a form of stored energy. A small amount of mass contains an enormous amount of energy (c² ≈ 9×10¹⁶ J/kg).</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Practical Implications</h3>
+      <ul>
+        <li><strong>Nuclear fission:</strong> Uranium nucleus splits; products have slightly less mass; missing mass converts to ~200 MeV of energy per fission event</li>
+        <li><strong>Nuclear fusion:</strong> H → He releases even more energy per kg; powers the Sun and H-bombs</li>
+        <li><strong>Antimatter:</strong> Matter and antimatter annihilate entirely to pure energy: e⁻ + e⁺ → 2 photons (gamma rays)</li>
+        <li><strong>PET scans:</strong> Use positron-electron annihilation (E=mc²) for medical imaging</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <h3>Derivation Concept</h3>
+      <p>Einstein derived E=mc² by considering the momentum of light and the work-energy theorem in a relativistic framework.</p>
+      <p>The full relativistic energy is: E² = (pc)² + (m₀c²)²</p>
+      <p>For a stationary particle (p=0): E = m₀c²</p>
+      <p>For a moving particle: <strong>E = &gamma;m₀c²</strong></p>
+      <p>The kinetic energy is: KE = (&gamma; - 1)m₀c²</p>
+    </div>
+  </div>
+
+  <h2>7. GPS Satellites Need Relativity</h2>
+  <p>GPS satellites orbit at ~20,200 km altitude and travel at ~3.9 km/s. Two relativistic effects apply simultaneously:</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Special Relativistic Effect</h3>
+      <p>Satellites move fast (~3.9 km/s) relative to Earth's surface. By time dilation, satellite clocks run <strong>slower by ~7 microseconds/day</strong>.</p>
+    </div>
+    <div class="card card-orange">
+      <h3>General Relativistic Effect</h3>
+      <p>Satellites are higher in Earth's gravitational field (weaker gravity). Gravitational time dilation means their clocks run <strong>faster by ~45 microseconds/day</strong>.</p>
+    </div>
+  </div>
+
+  <p><strong>Net effect:</strong> +45 - 7 = <strong>+38 microseconds/day faster</strong> than ground clocks. Without correction, GPS positions would drift by ~10 km per day! GPS systems apply a built-in relativistic correction factor to remain accurate.</p>
+
+  <h2>8. General Relativity — Gravity as Curved Spacetime (1915)</h2>
+  <p>Special Relativity applies only to inertial (non-accelerating) frames. General Relativity (GR) extends this to accelerating frames and explains gravity fundamentally.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>The Equivalence Principle</h3>
+      <p>Einstein's key insight: <strong>A gravitational field is locally indistinguishable from an accelerating reference frame.</strong></p>
+      <p>Standing on Earth's surface feels identical to being in a rocket accelerating at 9.8 m/s². There is no experiment inside a sealed room that can tell the difference.</p>
+    </div>
+    <div class="card card-orange">
+      <h3>Gravity = Curved Spacetime</h3>
+      <p>Massive objects curve the four-dimensional fabric of spacetime. Other objects move along the "straightest possible paths" (geodesics) through this curved spacetime — this is what we observe as gravitational attraction.</p>
+      <p><em>"Matter tells spacetime how to curve; spacetime tells matter how to move." — John Wheeler</em></p>
+    </div>
+  </div>
+
+  <h3>Gravitational Time Dilation</h3>
+  <p>Clocks run <em>slower</em> in stronger gravitational fields. A clock at Earth's sea level runs slightly slower than a clock on a mountain top.</p>
+  <div class="formula-box">t<sub>far</sub> / t<sub>near</sub> = &radic;(1 - 2GM/rc²) ... simplified for weak fields</div>
+
+  <h3>Light Bending by Gravity</h3>
+  <p>Light follows geodesics in curved spacetime, so it bends around massive objects. Einstein predicted that starlight passing near the Sun would bend by 1.75 arcseconds. This was confirmed dramatically by Arthur Eddington's eclipse expedition in 1919, making Einstein world-famous overnight.</p>
+  <p>Gravitational lensing — where a massive foreground galaxy bends and amplifies light from a background galaxy — is now a powerful tool in cosmology.</p>
+
+  <h2>9. Gravitational Waves and LIGO</h2>
+  <p>General Relativity predicts that accelerating masses produce ripples in spacetime — gravitational waves. These propagate at the speed of light and stretch and compress space perpendicular to their direction of travel.</p>
+  <ul>
+    <li><strong>LIGO (Laser Interferometer Gravitational-Wave Observatory)</strong> first detected gravitational waves on September 14, 2015 (announced 2016)</li>
+    <li>The signal came from two black holes, ~36 and ~29 solar masses, merging 1.3 billion light-years away</li>
+    <li>The peak power emitted was ~3.6×10⁴⁹ W — more than all stars in the observable universe combined, for a fraction of a second</li>
+    <li>LIGO detects length changes of 1/1000th the diameter of a proton</li>
+    <li>VIRGO (Europe) and KAGRA (Japan) now form a global network</li>
+    <li>Gravitational wave astronomy is a new window onto the universe, detecting mergers of black holes and neutron stars</li>
+  </ul>
+
+  <h2>10. Black Holes and the Event Horizon</h2>
+  <p>General Relativity predicts that sufficiently massive objects collapse into black holes — regions where spacetime curvature becomes so extreme that not even light can escape.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Schwarzschild Radius</h3>
+      <p>The radius at which an object becomes a black hole:</p>
+      <div class="formula-box">r<sub>s</sub> = 2GM/c²</div>
+      <p>For Earth: r<sub>s</sub> ≈ 9 mm (Earth would need to be compressed to a marble)</p>
+      <p>For the Sun: r<sub>s</sub> ≈ 3 km</p>
+      <p>For a 10 solar mass black hole: r<sub>s</sub> ≈ 30 km</p>
+    </div>
+    <div class="card card-dark">
+      <h3>Event Horizon &amp; Singularity</h3>
+      <p>The <strong>event horizon</strong> is the point of no return — any matter or light crossing inward cannot escape.</p>
+      <p>At the centre lies a <strong>singularity</strong> — a point of infinite density where our current equations break down; quantum gravity is needed.</p>
+      <p><strong>Hawking radiation:</strong> Quantum effects cause black holes to slowly evaporate by emitting thermal radiation; predicted by Stephen Hawking in 1974.</p>
+    </div>
+  </div>
+
+  <p>The first image of a black hole's shadow (M87*, 6.5 billion solar masses) was captured by the Event Horizon Telescope in April 2019, confirming GR predictions with precision.</p>
+
+  <h2>11. 10 Thought Experiments Explained</h2>
+
+  <div class="thought">
+    <strong>1. The Light Clock:</strong> Imagine a clock that counts time by bouncing light between two mirrors. For a moving observer, the light travels a longer diagonal path — so the clock ticks slower. This is the geometric origin of time dilation.
+  </div>
+
+  <div class="thought">
+    <strong>2. The Train and Lightning Bolts:</strong> Two lightning bolts hit both ends of a train simultaneously according to a platform observer. For a passenger on the moving train, the front bolt strikes first. Simultaneity is relative — events simultaneous in one frame are not in another.
+  </div>
+
+  <div class="thought">
+    <strong>3. The Pole-Barn Paradox:</strong> A 20m pole moves at 0.9c into a 10m barn. To the barn, the contracted pole fits inside. To the pole, the contracted barn is only 4.4m. Who's right? Both — the front and back doors open/close at different times in each frame. Length contraction and simultaneity are reconciled.
+  </div>
+
+  <div class="thought">
+    <strong>4. Riding a Light Beam:</strong> Einstein asked at age 16: what would a light wave look like if you rode alongside it at c? Maxwell's equations would look different — violating the principle of relativity. This paradox led Einstein to Special Relativity.
+  </div>
+
+  <div class="thought">
+    <strong>5. The Elevator in Free Fall:</strong> Einstein realised a person in free fall (e.g., in an orbiting spacecraft) feels weightless — gravity is "cancelled" by the acceleration of free fall. This is the equivalence principle that underlies General Relativity.
+  </div>
+
+  <div class="thought">
+    <strong>6. The Expanding Universe:</strong> If spacetime can curve (GR), it can also expand. Galaxies move apart not because they travel through space, but because space itself expands. Light from distant galaxies is redshifted — the Doppler effect of expanding spacetime.
+  </div>
+
+  <div class="thought">
+    <strong>7. Mass Increasing with Speed:</strong> As a particle accelerates toward c, its kinetic energy increases without bound. This energy has mass (E=mc²), making the particle effectively heavier. This is why nothing with mass can reach the speed of light — infinite energy would be required.
+  </div>
+
+  <div class="thought">
+    <strong>8. Spaceships and Headlights:</strong> A spaceship travels at 0.8c and fires headlights forward. Naively, you'd expect the light to move at 0.8c + c = 1.8c. But Einstein's velocity addition formula gives exactly c. The light still travels at c — time dilation and length contraction conspire to make this work.
+  </div>
+
+  <div class="thought">
+    <strong>9. The Black Hole Approach:</strong> As you fall into a black hole, an outside observer sees you slow down and freeze at the event horizon (due to extreme time dilation), gradually redshifting to invisibility. From your perspective, you cross the horizon in finite time and notice nothing special — until tidal forces become catastrophic.
+  </div>
+
+  <div class="thought">
+    <strong>10. Gravitational Wave Detection:</strong> Two black holes spiral inward and merge. The spacetime disturbance ripples outward at c. LIGO detects arms of a laser interferometer stretching and compressing by a fraction of a proton's diameter — a real-time observation of the most violent event in the known universe.
+  </div>
+
+  <h2>12. Interactive Time Dilation Calculator</h2>
+
+  <div id="calc-box">
+    <h3 style="color:#0d47a1;margin-bottom:16px">Time Dilation Calculator</h3>
+    <div class="calc-field">
+      <label>Velocity (as fraction of c, e.g. 0.9 for 90% of c)</label>
+      <input type="number" id="tdV" placeholder="e.g. 0.9" min="0" max="0.9999999" step="0.01">
+    </div>
+    <div class="calc-field">
+      <label>Proper Time (time measured by moving observer, e.g. years)</label>
+      <input type="number" id="tdT0" placeholder="e.g. 10" min="0" step="any">
+    </div>
+    <button class="calc-btn" onclick="calcTimeDilation()">Calculate</button>
+    <button class="calc-btn" style="background:#555" onclick="clearTD()">Clear</button>
+    <div class="calc-result" id="tdResult"></div>
+  </div>
+
+  <h2>13. Practice Problems</h2>
+
+  <div class="practice-q">
+    <strong>Q1.</strong> What are Einstein's two postulates of Special Relativity?
+    <details><summary>Show Solution</summary>
+    <div class="solution">(1) The laws of physics are the same in all inertial reference frames. (2) The speed of light in a vacuum is constant (c ≈ 3×10⁸ m/s) for all observers, regardless of the motion of the source or observer.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q2.</strong> Calculate the Lorentz factor for a spaceship moving at 0.6c.
+    <details><summary>Show Solution</summary>
+    <div class="solution">&gamma; = 1/&radic;(1 - 0.6²) = 1/&radic;(1-0.36) = 1/&radic;0.64 = 1/0.8 = <strong>1.25</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q3.</strong> A muon has a half-life of 1.5 &mu;s in its rest frame. It travels at 0.99c. What is its half-life as measured on Earth?
+    <details><summary>Show Solution</summary>
+    <div class="solution">&gamma; = 1/&radic;(1-0.99²) = 1/&radic;(0.0199) = 1/0.141 ≈ 7.09<br>&Delta;t' = &gamma; &times; &Delta;t₀ = 7.09 &times; 1.5 = <strong>10.6 &mu;s</strong> as measured on Earth</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q4.</strong> A rocket is 100 m long at rest. It travels at 0.8c. What length does an Earth observer measure?
+    <details><summary>Show Solution</summary>
+    <div class="solution">&gamma; = 1/&radic;(1-0.64) = 1/0.6 ≈ 1.667<br>L = L₀/&gamma; = 100/1.667 = <strong>60 m</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q5.</strong> How much energy is released if 1 gram of matter is completely converted to energy?
+    <details><summary>Show Solution</summary>
+    <div class="solution">E = mc² = 0.001 kg &times; (3×10⁸)² = 0.001 &times; 9×10¹⁶ = <strong>9×10¹³ J</strong> = 90 terajoules (equivalent to about 21.5 kilotons of TNT — a small nuclear bomb)</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q6.</strong> Why do GPS satellites need relativistic corrections?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Special relativity: satellite clocks run ~7 &mu;s/day slower due to their speed. General relativity: clocks run ~45 &mu;s/day faster due to weaker gravity at altitude. Net effect: +38 &mu;s/day. Without correction, GPS would accumulate ~10 km positional error per day.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q7.</strong> Explain the equivalence principle and its significance.
+    <details><summary>Show Solution</summary>
+    <div class="solution">The equivalence principle states that a gravitational field is locally indistinguishable from an accelerating reference frame. Its significance: it allowed Einstein to apply Special Relativity to gravitational scenarios, leading to General Relativity. It predicts gravitational time dilation and light bending by gravity.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q8.</strong> What is the Schwarzschild radius of the Sun (M = 2×10³⁰ kg)?
+    <details><summary>Show Solution</summary>
+    <div class="solution">r<sub>s</sub> = 2GM/c² = 2 &times; 6.67×10⁻¹¹ &times; 2×10³⁰ / (3×10⁸)²<br>= 2.668×10²⁰ / 9×10¹⁶ ≈ <strong>2966 m ≈ 3 km</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q9.</strong> A twin leaves Earth at 0.9c and returns after 10 Earth-years. How much has the travelling twin aged?
+    <details><summary>Show Solution</summary>
+    <div class="solution">&gamma; at 0.9c = 1/&radic;(1-0.81) = 1/&radic;0.19 ≈ 2.294<br>Travelling twin's time = 10 / 2.294 ≈ <strong>4.36 years</strong> — the travelling twin is younger upon return.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q10.</strong> When were gravitational waves first directly detected and what generated them?
+    <details><summary>Show Solution</summary>
+    <div class="solution">First detected on <strong>September 14, 2015</strong> by LIGO (announced February 2016). Generated by the merger of two black holes (~36 and ~29 solar masses) approximately 1.3 billion light-years away. The signal was named GW150914.</div>
+    </details>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2025 GlobalStudentHub &mdash; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></p>
+</footer>
+
+<script>
+function calcTimeDilation() {
+  const v = parseFloat(document.getElementById('tdV').value);
+  const t0 = parseFloat(document.getElementById('tdT0').value);
+  const res = document.getElementById('tdResult');
+
+  if (isNaN(v) || v <= 0 || v >= 1) {
+    res.className = 'calc-result show'; res.style.background = '#ffebee';
+    res.innerHTML = 'Please enter a velocity between 0 and 1 (exclusive). E.g., 0.9 for 90% of c.'; return;
+  }
+  if (isNaN(t0) || t0 <= 0) {
+    res.className = 'calc-result show'; res.style.background = '#ffebee';
+    res.innerHTML = 'Please enter a positive proper time value.'; return;
+  }
+
+  const gamma = 1 / Math.sqrt(1 - v * v);
+  const tDilated = gamma * t0;
+  const lengthFactor = 1 / gamma;
+
+  res.className = 'calc-result show';
+  res.style.background = '#e8eaf6';
+  res.innerHTML =
+    '<strong>Results for v = ' + (v * 100).toFixed(2) + '% of c:</strong><br><br>' +
+    'Lorentz factor (&gamma;): <strong>' + gamma.toFixed(6) + '</strong><br>' +
+    'Proper time (moving frame): <strong>' + t0.toFixed(4) + ' units</strong><br>' +
+    'Dilated time (stationary frame): <strong>' + tDilated.toFixed(4) + ' units</strong><br>' +
+    'Time ratio (stationary/moving): <strong>' + gamma.toFixed(4) + 'x</strong><br>' +
+    'Length contraction factor: <strong>' + (lengthFactor * 100).toFixed(2) + '% of rest length</strong><br><br>' +
+    '<em>The stationary observer measures ' + tDilated.toFixed(2) + ' units of time passing while the moving observer measures only ' + t0.toFixed(2) + ' units.</em>';
+}
+
+function clearTD() {
+  document.getElementById('tdV').value = '';
+  document.getElementById('tdT0').value = '';
+  const r = document.getElementById('tdResult');
+  r.className = 'calc-result'; r.innerHTML = '';
+}
+</script>
+
+</body>
+</html>

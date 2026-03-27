@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Molar Mass and Stoichiometry - Chemistry Calculations Guide | GlobalStudentHub</title>
+  <meta name="description" content="Complete stoichiometry guide: molar mass, Avogadro's number, mole calculations, limiting reagents, percent yield, empirical formulas, molarity, dilutions, and interactive molar mass calculator.">
+  <meta name="keywords" content="molar mass, stoichiometry, Avogadro number, mole, limiting reagent, percent yield, empirical formula, molarity, dilution, chemistry calculations">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/molar-mass.html">
+  <meta property="og:title" content="Molar Mass and Stoichiometry - Chemistry Calculations Guide">
+  <meta property="og:description" content="Master molar mass and stoichiometry with Avogadro's number, limiting reagents, percent yield, and interactive calculator.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/molar-mass.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #e0f7fa; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #006064; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #e0f7fa; padding: 10px 24px; font-size: .88em; border-bottom: 1px solid #80deea; }
+    .breadcrumb a { color: #006064; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(135deg, #006064 0%, #00838f 60%, #0097a7 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #006064; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #ff6f00; padding-left: 12px; }
+    h3 { color: #00838f; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .equation-box { background: #006064; color: #fff; border-radius: 10px; padding: 24px 32px; text-align: center; font-size: 1.4em; font-weight: 700; margin: 28px 0; box-shadow: 0 4px 18px rgba(0,96,100,0.25); }
+    .equation-box .label { font-size: .62em; font-weight: 400; margin-top: 10px; opacity: .85; display: block; }
+    .formula-box { background: #e0f7fa; border: 1.5px solid #26c6da; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-family: 'Courier New', monospace; font-size: 1.05em; }
+    .card { background: #fff; border-radius: 10px; padding: 22px 26px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #006064; }
+    .card-orange { border-top-color: #ff6f00; }
+    .card-green { border-top-color: #1b5e20; }
+    .card-purple { border-top-color: #4a148c; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .95em; }
+    th { background: #006064; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #b2ebf2; vertical-align: top; }
+    tr:nth-child(even) td { background: #e0f7fa; }
+    .highlight { background: #fff9c4; border-left: 4px solid #ff6f00; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    @media(max-width:640px){ .two-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #e0f7fa; color: #006064; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .diagram-box { background: #e0f7fa; border: 2px dashed #26c6da; border-radius: 10px; padding: 24px; font-family: monospace; font-size: .9em; margin: 20px 0; white-space: pre; overflow-x: auto; line-height: 1.8; text-align: center; }
+    .problem-box { background: #fff; border: 2px solid #006064; border-radius: 10px; padding: 20px 24px; margin: 18px 0; }
+    .problem-box h4 { color: #006064; margin-bottom: 10px; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 14px 18px; margin-top: 12px; display: none; }
+    .solution.show { display: block; }
+    .btn { background: #006064; color: #fff; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: .9em; margin-top: 8px; }
+    .btn:hover { background: #00838f; }
+    .calculator-box { background: #fff; border: 2px solid #006064; border-radius: 12px; padding: 24px; margin: 24px 0; }
+    .calculator-box input { width: 100%; padding: 10px 14px; border: 1.5px solid #80deea; border-radius: 6px; font-size: 1em; margin: 6px 0 12px; }
+    .calc-result { background: #e0f7fa; border-radius: 6px; padding: 12px 16px; margin-top: 12px; font-size: 1em; min-height: 44px; }
+    .mole-triangle { display: flex; justify-content: center; margin: 24px 0; }
+    .triangle-container { position: relative; }
+    .tri-svg { display: block; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="index.html">&#9883;&#65039; Science Hub</a>
+  <a href="chemistry.html">Chemistry</a>
+  <a href="acids-bases.html">Acids &amp; Bases</a>
+  <a href="balancing-equations.html">Balancing Equations</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Molar Mass and Stoichiometry
+</div>
+
+<div class="hero">
+  <h1>Molar Mass and Stoichiometry</h1>
+  <p>Moles, Avogadro's Number, Limiting Reagents, Empirical Formulas &amp; Interactive Calculator</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Chemistry</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Stoichiometry</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Molar Mass</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Calculations</span>
+  </div>
+</div>
+
+<div class="container">
+  <p><a href="index.html" style="color:#006064;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. The Mole and Avogadro's Number</h2>
+  <p>The <strong>mole</strong> is the SI unit for amount of substance. One mole contains exactly <strong>6.022 &times; 10<sup>23</sup></strong> entities (atoms, molecules, ions, etc.). This number is called <strong>Avogadro's number (N<sub>A</sub>)</strong>.</p>
+
+  <div class="equation-box">
+    N<sub>A</sub> = 6.022 &times; 10<sup>23</sup> mol<sup>&minus;1</sup>
+    <span class="label">Avogadro's Number &mdash; the number of particles in one mole of any substance</span>
+  </div>
+
+  <div class="card">
+    <h3>Visualizing Avogadro's Number</h3>
+    <ul>
+      <li>1 mole of sand grains would cover the entire Earth to a depth of several meters</li>
+      <li>1 mole of seconds = 4 &times; 10<sup>15</sup> times the age of the universe</li>
+      <li>1 mole of water = 18 mL (just over a tablespoon)</li>
+      <li>1 mole of gold atoms = 197 g (about the size of a golf ball)</li>
+      <li>Counting 1 mole of atoms at 10 billion per second would take 2 billion years</li>
+    </ul>
+  </div>
+
+  <h2>2. Molar Mass</h2>
+  <p>The <strong>molar mass</strong> of a substance is the mass (in grams) of one mole of that substance. It numerically equals the atomic mass (in amu) found on the periodic table.</p>
+
+  <div class="formula-box">
+    Molar mass (M) = sum of (atomic mass &times; number of atoms) for all elements<br><br>
+    n (moles) = m (mass in grams) / M (molar mass in g/mol)<br>
+    m = n &times; M<br>
+    N (number of particles) = n &times; N<sub>A</sub>
+  </div>
+
+  <h3>10 Worked Examples: Calculating Molar Mass</h3>
+  <table>
+    <tr><th>#</th><th>Compound</th><th>Formula</th><th>Calculation</th><th>Molar Mass (g/mol)</th></tr>
+    <tr><td>1</td><td>Water</td><td>H<sub>2</sub>O</td><td>2(1.008) + 16.00</td><td>18.02</td></tr>
+    <tr><td>2</td><td>Carbon dioxide</td><td>CO<sub>2</sub></td><td>12.01 + 2(16.00)</td><td>44.01</td></tr>
+    <tr><td>3</td><td>Sodium chloride</td><td>NaCl</td><td>22.99 + 35.45</td><td>58.44</td></tr>
+    <tr><td>4</td><td>Glucose</td><td>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></td><td>6(12.01) + 12(1.008) + 6(16.00)</td><td>180.16</td></tr>
+    <tr><td>5</td><td>Sulfuric acid</td><td>H<sub>2</sub>SO<sub>4</sub></td><td>2(1.008) + 32.07 + 4(16.00)</td><td>98.09</td></tr>
+    <tr><td>6</td><td>Calcium carbonate</td><td>CaCO<sub>3</sub></td><td>40.08 + 12.01 + 3(16.00)</td><td>100.09</td></tr>
+    <tr><td>7</td><td>Ammonia</td><td>NH<sub>3</sub></td><td>14.01 + 3(1.008)</td><td>17.03</td></tr>
+    <tr><td>8</td><td>Ethanol</td><td>C<sub>2</sub>H<sub>5</sub>OH</td><td>2(12.01) + 6(1.008) + 16.00</td><td>46.07</td></tr>
+    <tr><td>9</td><td>Iron(III) oxide</td><td>Fe<sub>2</sub>O<sub>3</sub></td><td>2(55.85) + 3(16.00)</td><td>159.70</td></tr>
+    <tr><td>10</td><td>Potassium permanganate</td><td>KMnO<sub>4</sub></td><td>39.10 + 54.94 + 4(16.00)</td><td>158.04</td></tr>
+  </table>
+
+  <h2>3. The Mole-Mass-Particles Triangle</h2>
+
+  <div class="diagram-box">        MOLE-MASS-PARTICLES TRIANGLE
+
+                   PARTICLES (N)
+                        /\
+                       /  \
+                      /    \
+                    &divide; N&#8336;   &times; N&#8336;
+                    /        \
+                   /          \
+                  /   MOLES    \
+                 /      (n)    \
+                /______________\
+              &times; M               &divide; M
+              /                  \
+    MASS (m)                    MOLAR MASS (M)
+       g                           g/mol
+
+  Conversions:
+  n = m / M     (grams to moles)
+  m = n &times; M     (moles to grams)
+  N = n &times; N&#8336;    (moles to particles)
+  n = N / N&#8336;    (particles to moles)</div>
+
+  <h2>4. Stoichiometry Roadmap</h2>
+
+  <div class="diagram-box">STOICHIOMETRY ROADMAP
+
+  Given mass      Given moles       Given mass
+  of Reactant     of Reactant       of Product
+      |               |                 |
+      | &divide;M             |                 | &divide;M
+      v               |                 v
+  Moles of    ------- +  --------- Moles of
+  Reactant    mole ratio from      Product
+              balanced equation
+                  |                    |
+                  | &times;M<sub>product</sub>         | &times;N&#8336;
+                  v                    v
+              Grams of             Particles of
+              Product               Product</div>
+
+  <h2>5. Limiting Reagent and Percent Yield</h2>
+
+  <div class="highlight">
+    <strong>Limiting reagent (reactant):</strong> The reactant that is completely consumed first, limiting the amount of product formed. All other reactants are in "excess."<br>
+    <strong>Percent yield</strong> = (actual yield / theoretical yield) &times; 100%
+  </div>
+
+  <div class="problem-box">
+    <h4>Worked Problem 1: Limiting Reagent &mdash; Synthesis of Water</h4>
+    <p>2H<sub>2</sub> + O<sub>2</sub> &rarr; 2H<sub>2</sub>O. If 10.0 g of H<sub>2</sub> reacts with 80.0 g of O<sub>2</sub>, which is the limiting reagent? How many grams of water form?</p>
+    <button class="btn" onclick="toggleSol('mm1')">Show Solution</button>
+    <div class="solution" id="mm1">
+      n(H<sub>2</sub>) = 10.0 / 2.016 = 4.96 mol<br>
+      n(O<sub>2</sub>) = 80.0 / 32.00 = 2.50 mol<br><br>
+      From equation: need 2 mol H<sub>2</sub> per 1 mol O<sub>2</sub>.<br>
+      If all O<sub>2</sub> reacts: need 2 &times; 2.50 = 5.00 mol H<sub>2</sub>. But only 4.96 mol available.<br>
+      <strong>H<sub>2</sub> is the limiting reagent.</strong><br><br>
+      Moles of H<sub>2</sub>O = moles of H<sub>2</sub> (1:1 ratio from equation) = 4.96 mol<br>
+      Mass of H<sub>2</sub>O = 4.96 &times; 18.02 = <strong>89.4 g</strong>
+    </div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Worked Problem 2: Percent Yield &mdash; Aspirin Synthesis</h4>
+    <p>The theoretical yield of aspirin (C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>, M = 180.16 g/mol) in a reaction is 5.00 g. The student collects only 3.68 g. Calculate the percent yield.</p>
+    <button class="btn" onclick="toggleSol('mm2')">Show Solution</button>
+    <div class="solution" id="mm2">
+      % yield = (actual / theoretical) &times; 100<br>
+      = (3.68 / 5.00) &times; 100 = <strong>73.6%</strong><br><br>
+      Common reasons for &lt;100% yield: side reactions, incomplete reaction, loss during transfer/filtration/crystallization.
+    </div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Worked Problem 3: Full Stoichiometry with Limiting Reagent</h4>
+    <p>Fe + S &rarr; FeS. 11.2 g of Fe reacts with 6.4 g of S. Find (a) limiting reagent, (b) mass of FeS produced, (c) mass of excess reagent remaining.</p>
+    <button class="btn" onclick="toggleSol('mm3')">Show Solution</button>
+    <div class="solution" id="mm3">
+      M(Fe) = 55.85 g/mol; M(S) = 32.06 g/mol; M(FeS) = 87.91 g/mol<br><br>
+      n(Fe) = 11.2 / 55.85 = 0.2006 mol<br>
+      n(S) = 6.4 / 32.06 = 0.1996 mol<br><br>
+      Ratio needed = 1:1. We have slightly more Fe than S.<br>
+      <strong>Sulfur (S) is the limiting reagent.</strong><br><br>
+      (b) n(FeS) = n(S) = 0.1996 mol<br>
+      Mass FeS = 0.1996 &times; 87.91 = <strong>17.55 g</strong><br><br>
+      (c) Fe consumed = 0.1996 mol; Fe remaining = 0.2006 &minus; 0.1996 = 0.0010 mol<br>
+      Mass Fe remaining = 0.0010 &times; 55.85 = <strong>0.056 g</strong>
+    </div>
+  </div>
+
+  <h2>6. Empirical vs Molecular Formula</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Empirical Formula</h3>
+      <p>The <strong>simplest whole-number ratio</strong> of atoms in a compound. Obtained from percent composition data.</p>
+      <p><strong>Steps:</strong> (1) Assume 100g sample, convert % to grams. (2) Divide each mass by molar mass to get moles. (3) Divide all moles by the smallest. (4) Round to whole numbers or multiply to clear fractions.</p>
+    </div>
+    <div class="card card-orange">
+      <h3>Molecular Formula</h3>
+      <p>The <strong>actual number</strong> of each type of atom. Always a whole-number multiple of the empirical formula.</p>
+      <p><strong>Formula:</strong> Molecular formula = n &times; Empirical formula<br>
+      n = Molar mass / Empirical formula mass</p>
+    </div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Worked Example 1: Empirical Formula from Percent Composition</h4>
+    <p>A compound contains 40.0% C, 6.7% H, 53.3% O by mass. Determine the empirical formula.</p>
+    <button class="btn" onclick="toggleSol('ef1')">Show Solution</button>
+    <div class="solution" id="ef1">
+      Assume 100g: 40.0g C, 6.7g H, 53.3g O<br>
+      n(C) = 40.0/12.01 = 3.33 mol<br>
+      n(H) = 6.7/1.008 = 6.65 mol<br>
+      n(O) = 53.3/16.00 = 3.33 mol<br><br>
+      Divide by smallest (3.33): C:H:O = 1 : 2 : 1<br>
+      <strong>Empirical formula: CH<sub>2</sub>O</strong> (formaldehyde, acetic acid, glucose all share this empirical formula)
+    </div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Worked Example 2: Molecular Formula from Empirical Formula</h4>
+    <p>A compound has empirical formula CH<sub>2</sub>O and molar mass 180.16 g/mol. Find the molecular formula.</p>
+    <button class="btn" onclick="toggleSol('ef2')">Show Solution</button>
+    <div class="solution" id="ef2">
+      M(CH<sub>2</sub>O) = 12.01 + 2(1.008) + 16.00 = 30.03 g/mol<br>
+      n = 180.16 / 30.03 = 6<br>
+      <strong>Molecular formula: C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (glucose)</strong>
+    </div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Worked Example 3: Combustion Analysis</h4>
+    <p>A 1.000 g hydrocarbon (contains only C and H) is combusted and produces 3.297 g CO<sub>2</sub> and 1.350 g H<sub>2</sub>O. Find the empirical formula.</p>
+    <button class="btn" onclick="toggleSol('ef3')">Show Solution</button>
+    <div class="solution" id="ef3">
+      n(CO<sub>2</sub>) = 3.297/44.01 = 0.07491 mol &rarr; n(C) = 0.07491 mol &rarr; m(C) = 0.07491&times;12.01 = 0.8997 g<br>
+      n(H<sub>2</sub>O) = 1.350/18.02 = 0.07492 mol &rarr; n(H) = 2&times;0.07492 = 0.1498 mol &rarr; m(H) = 0.1510 g<br><br>
+      Check: 0.8997 + 0.1510 &asymp; 1.051 g (small rounding error)<br><br>
+      Ratio C:H = 0.07491 : 0.1498 = 1 : 2.00<br>
+      <strong>Empirical formula: CH<sub>2</sub> (alkene series, e.g. ethylene C<sub>2</sub>H<sub>4</sub>)</strong>
+    </div>
+  </div>
+
+  <h2>7. Concentration and Molarity</h2>
+
+  <div class="formula-box">
+    Molarity (M) = moles of solute (n) / volume of solution (V in liters)<br>
+    M = n / V &nbsp;&nbsp;&nbsp; n = MV &nbsp;&nbsp;&nbsp; V = n/M<br><br>
+    Dilution equation: M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub><br>
+    (moles of solute before dilution = moles after dilution)
+  </div>
+
+  <h3>5 Worked Dilution and Concentration Problems</h3>
+
+  <div class="problem-box">
+    <h4>Dilution Problem 1</h4>
+    <p>How many moles of NaCl are in 250 mL of a 0.500 M NaCl solution?</p>
+    <button class="btn" onclick="toggleSol('dl1')">Show Solution</button>
+    <div class="solution" id="dl1">n = MV = 0.500 mol/L &times; 0.250 L = <strong>0.125 mol NaCl</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Dilution Problem 2</h4>
+    <p>How many grams of KOH (M = 56.11 g/mol) are needed to prepare 500 mL of 0.200 M KOH?</p>
+    <button class="btn" onclick="toggleSol('dl2')">Show Solution</button>
+    <div class="solution" id="dl2">n = MV = 0.200 &times; 0.500 = 0.100 mol<br>m = n &times; M = 0.100 &times; 56.11 = <strong>5.61 g KOH</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Dilution Problem 3</h4>
+    <p>What volume of 6.00 M HCl is needed to prepare 2.00 L of 0.500 M HCl?</p>
+    <button class="btn" onclick="toggleSol('dl3')">Show Solution</button>
+    <div class="solution" id="dl3">M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub><br>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>/M<sub>1</sub> = (0.500 &times; 2.00) / 6.00 = <strong>0.167 L = 167 mL</strong><br>Dilute 167 mL of 6.00 M HCl to a total volume of 2.00 L.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Dilution Problem 4</h4>
+    <p>100 mL of 2.0 M NaOH is diluted to 400 mL. What is the new concentration?</p>
+    <button class="btn" onclick="toggleSol('dl4')">Show Solution</button>
+    <div class="solution" id="dl4">M<sub>2</sub> = M<sub>1</sub>V<sub>1</sub>/V<sub>2</sub> = (2.0 &times; 100) / 400 = <strong>0.50 M NaOH</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Dilution Problem 5</h4>
+    <p>A solution contains 5.85 g of NaCl (M = 58.44 g/mol) dissolved in 500 mL. What is its molarity?</p>
+    <button class="btn" onclick="toggleSol('dl5')">Show Solution</button>
+    <div class="solution" id="dl5">n = m/M = 5.85/58.44 = 0.1001 mol<br>M = n/V = 0.1001/0.500 = <strong>0.200 M NaCl</strong></div>
+  </div>
+
+  <h2>8. Colligative Properties (Preview)</h2>
+  <p>Colligative properties depend on the <em>number</em> of solute particles, not their identity. Key examples:</p>
+  <table>
+    <tr><th>Property</th><th>Effect</th><th>Formula</th><th>Example</th></tr>
+    <tr><td>Boiling point elevation</td><td>Adding solute raises boiling point</td><td>&Delta;T<sub>b</sub> = k<sub>b</sub> &times; m</td><td>Salt water boils above 100&deg;C</td></tr>
+    <tr><td>Freezing point depression</td><td>Adding solute lowers freezing point</td><td>&Delta;T<sub>f</sub> = k<sub>f</sub> &times; m</td><td>Salt on roads melts ice; antifreeze</td></tr>
+    <tr><td>Osmotic pressure</td><td>Solute drives water across membrane</td><td>&pi; = MRT</td><td>Cell turgor pressure; reverse osmosis</td></tr>
+  </table>
+
+  <h2>9. Interactive Molar Mass Calculator</h2>
+  <div class="calculator-box">
+    <h3 style="color:#006064; margin-bottom:16px;">Molar Mass Calculator</h3>
+    <p>Enter a chemical formula (e.g., H2O, NaCl, C6H12O6, Ca(OH)2)</p>
+    <label><strong>Chemical Formula:</strong></label>
+    <input type="text" id="formula-input" placeholder="e.g. H2O" oninput="calcMolarMass()">
+    <div class="calc-result" id="mm-result">Enter a formula to calculate molar mass...</div>
+  </div>
+
+  <h2>10. Practice Problems</h2>
+
+  <div class="problem-box">
+    <h4>Problem 1</h4>
+    <p>How many moles are in 36.04 g of water (H<sub>2</sub>O)?</p>
+    <button class="btn" onclick="toggleSol('p1m')">Show Answer</button>
+    <div class="solution" id="p1m">n = m/M = 36.04/18.02 = <strong>2.00 mol H<sub>2</sub>O</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 2</h4>
+    <p>How many molecules are in 0.500 mol CO<sub>2</sub>?</p>
+    <button class="btn" onclick="toggleSol('p2m')">Show Answer</button>
+    <div class="solution" id="p2m">N = n &times; N<sub>A</sub> = 0.500 &times; 6.022&times;10<sup>23</sup> = <strong>3.01 &times; 10<sup>23</sup> molecules</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 3</h4>
+    <p>What is the mass of 3.00 mol Fe<sub>2</sub>O<sub>3</sub> (M = 159.70 g/mol)?</p>
+    <button class="btn" onclick="toggleSol('p3m')">Show Answer</button>
+    <div class="solution" id="p3m">m = n &times; M = 3.00 &times; 159.70 = <strong>479.1 g</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 4</h4>
+    <p>In the reaction N<sub>2</sub> + 3H<sub>2</sub> &rarr; 2NH<sub>3</sub>, how many grams of NH<sub>3</sub> (M = 17.03) are produced from 5.00 g of N<sub>2</sub> (M = 28.02)?</p>
+    <button class="btn" onclick="toggleSol('p4m')">Show Answer</button>
+    <div class="solution" id="p4m">n(N<sub>2</sub>) = 5.00/28.02 = 0.1785 mol<br>n(NH<sub>3</sub>) = 2 &times; n(N<sub>2</sub>) = 0.357 mol (from 1:2 ratio)<br>m(NH<sub>3</sub>) = 0.357 &times; 17.03 = <strong>6.08 g NH<sub>3</sub></strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 5</h4>
+    <p>A compound is 75.0% carbon and 25.0% hydrogen by mass. What is the empirical formula?</p>
+    <button class="btn" onclick="toggleSol('p5m')">Show Answer</button>
+    <div class="solution" id="p5m">n(C) = 75.0/12.01 = 6.25 mol; n(H) = 25.0/1.008 = 24.8 mol<br>Ratio = 6.25 : 24.8; divide by 6.25 = 1 : 3.97 &asymp; 1 : 4<br><strong>Empirical formula: CH<sub>4</sub></strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 6</h4>
+    <p>CH<sub>4</sub> is the empirical formula and the molar mass is 16.04 g/mol. What is the molecular formula?</p>
+    <button class="btn" onclick="toggleSol('p6m')">Show Answer</button>
+    <div class="solution" id="p6m">M(CH<sub>4</sub>) = 16.04 g/mol; n = 16.04/16.04 = 1<br><strong>Molecular formula: CH<sub>4</sub></strong> (methane)</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 7</h4>
+    <p>The percent yield in a reaction is 85%. The theoretical yield was 24.0 g. What was the actual yield?</p>
+    <button class="btn" onclick="toggleSol('p7m')">Show Answer</button>
+    <div class="solution" id="p7m">Actual yield = % yield &times; theoretical yield / 100<br>= 85 &times; 24.0 / 100 = <strong>20.4 g</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 8</h4>
+    <p>What concentration results from dissolving 9.80 g H<sub>2</sub>SO<sub>4</sub> (M = 98.09 g/mol) in water to make 250 mL of solution?</p>
+    <button class="btn" onclick="toggleSol('p8m')">Show Answer</button>
+    <div class="solution" id="p8m">n = 9.80/98.09 = 0.0999 mol<br>M = 0.0999/0.250 = <strong>0.400 mol/L</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 9</h4>
+    <p>How many atoms of oxygen are in 2.00 mol of CaCO<sub>3</sub>?</p>
+    <button class="btn" onclick="toggleSol('p9m')">Show Answer</button>
+    <div class="solution" id="p9m">Each CaCO<sub>3</sub> has 3 O atoms<br>N(O) = 3 &times; 2.00 &times; 6.022&times;10<sup>23</sup> = <strong>3.61 &times; 10<sup>24</sup> atoms</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 10</h4>
+    <p>2 mol of Al reacts with 3 mol of Cl<sub>2</sub> to form AlCl<sub>3</sub>. If 0.54 g of Al and 3.55 g of Cl<sub>2</sub> are mixed, find the limiting reagent. (M<sub>Al</sub> = 26.98, M<sub>Cl2</sub> = 70.90 g/mol)</p>
+    <button class="btn" onclick="toggleSol('p10m')">Show Answer</button>
+    <div class="solution" id="p10m">n(Al) = 0.54/26.98 = 0.0200 mol; n(Cl<sub>2</sub>) = 3.55/70.90 = 0.0501 mol<br>Required ratio: 2 Al : 3 Cl<sub>2</sub><br>For 0.0200 mol Al, need 3/2 &times; 0.0200 = 0.0300 mol Cl<sub>2</sub><br>Have 0.0501 mol Cl<sub>2</sub> (excess)<br><strong>Al is the limiting reagent</strong></div>
+  </div>
+
+  <p style="margin-top:48px;"><a href="index.html" style="color:#006064;">&larr; Back to Science Hub</a></p>
+</div>
+
+<script>
+function toggleSol(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+// Molar mass calculator
+const atomicMasses = {
+  H:1.008, He:4.003, Li:6.941, Be:9.012, B:10.811, C:12.011, N:14.007, O:15.999, F:18.998, Ne:20.180,
+  Na:22.990, Mg:24.305, Al:26.982, Si:28.086, P:30.974, S:32.065, Cl:35.453, Ar:39.948,
+  K:39.098, Ca:40.078, Sc:44.956, Ti:47.867, V:50.942, Cr:51.996, Mn:54.938, Fe:55.845, Co:58.933,
+  Ni:58.693, Cu:63.546, Zn:65.38, Ga:69.723, Ge:72.630, As:74.922, Se:78.971, Br:79.904, Kr:83.798,
+  Rb:85.468, Sr:87.62, Y:88.906, Zr:91.224, Nb:92.906, Mo:95.96, Tc:98, Ru:101.07, Rh:102.906,
+  Pd:106.42, Ag:107.868, Cd:112.411, In:114.818, Sn:118.710, Sb:121.760, Te:127.60, I:126.904, Xe:131.293,
+  Cs:132.905, Ba:137.327, La:138.905, Ce:140.116, Pr:140.908, Nd:144.242, Pm:145, Sm:150.36,
+  Eu:151.964, Gd:157.25, Tb:158.925, Dy:162.500, Ho:164.930, Er:167.259, Tm:168.934, Yb:173.054,
+  Lu:174.967, Hf:178.49, Ta:180.948, W:183.84, Re:186.207, Os:190.23, Ir:192.217, Pt:195.084,
+  Au:196.967, Hg:200.592, Tl:204.383, Pb:207.2, Bi:208.980, Po:209, At:210, Rn:222,
+  Fr:223, Ra:226, Ac:227, Th:232.038, Pa:231.036, U:238.029
+};
+
+function parseFormula(formula) {
+  const result = {};
+  let i = 0;
+  function parse(end) {
+    while (i < end) {
+      if (formula[i] === '(') {
+        i++;
+        const start = i;
+        let depth = 1;
+        while (depth > 0 && i < end) {
+          if (formula[i] === '(') depth++;
+          if (formula[i] === ')') depth--;
+          i++;
+        }
+        const inner = parse(i - 1);
+        // get multiplier after )
+        let numStr = '';
+        while (i < end && /\d/.test(formula[i])) { numStr += formula[i]; i++; }
+        const mult = numStr ? parseInt(numStr) : 1;
+        for (const [el, cnt] of Object.entries(inner)) {
+          result[el] = (result[el] || 0) + cnt * mult;
+        }
+      } else if (/[A-Z]/.test(formula[i])) {
+        let el = formula[i];
+        i++;
+        while (i < end && /[a-z]/.test(formula[i])) { el += formula[i]; i++; }
+        let numStr = '';
+        while (i < end && /\d/.test(formula[i])) { numStr += formula[i]; i++; }
+        const cnt = numStr ? parseInt(numStr) : 1;
+        result[el] = (result[el] || 0) + cnt;
+      } else {
+        i++;
+      }
+    }
+    return result;
+  }
+  parse(formula.length);
+  return result;
+}
+
+function calcMolarMass() {
+  const input = document.getElementById('formula-input').value.trim();
+  const result = document.getElementById('mm-result');
+  if (!input) { result.textContent = 'Enter a formula to calculate molar mass...'; return; }
+  try {
+    const composition = parseFormula(input);
+    let totalMass = 0;
+    let breakdown = '';
+    for (const [el, cnt] of Object.entries(composition)) {
+      const mass = atomicMasses[el];
+      if (!mass) { result.textContent = 'Unknown element: ' + el + '. Check your formula.'; return; }
+      const contribution = mass * cnt;
+      totalMass += contribution;
+      breakdown += el + ': ' + cnt + ' &times; ' + mass.toFixed(3) + ' = ' + contribution.toFixed(3) + ' g/mol<br>';
+    }
+    result.innerHTML = '<strong>Molar mass of ' + input + ' = ' + totalMass.toFixed(3) + ' g/mol</strong><br><br>' +
+      '<em>Breakdown:</em><br>' + breakdown;
+  } catch(e) {
+    result.textContent = 'Could not parse formula. Use standard notation like H2O, Ca(OH)2, etc.';
+  }
+}
+</script>
+
+</body>
+</html>

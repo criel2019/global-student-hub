@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Notes Organizer - Digital Notebook Tool | GlobalStudentHub</title>
+  <meta name="description" content="Free student digital notebook: create, organize, search and export study notes by subject. Rich text editor with auto-save, pinning, word count, and localStorage persistence.">
+  <meta name="keywords" content="student notes organizer, digital notebook, study notes, note taking app, educational tool, notes by subject">
+  <meta name="author" content="GlobalStudentHub">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/tools/notes.html">
+  <meta property="og:title" content="Student Notes Organizer - Digital Notebook Tool">
+  <meta property="og:description" content="Free digital notebook for students: organize notes by subject, rich text editing, search, pin, export, and auto-save with localStorage.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/tools/notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GlobalStudentHub">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --pri: #1565c0; --pri-d: #0d47a1; --pri-l: #e3f2fd;
+      --acc: #f57f17; --acc-l: #fff9c4;
+      --bg: #f5f7fa; --card-bg: #fff;
+      --border: #dde3ec; --text: #1a1a1a; --muted: #666;
+      --green: #2e7d32; --red: #c62828; --purple: #6a1b9a; --teal: #00695c;
+      --orange: #e65100; --pink: #880e4f;
+    }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    nav { background: var(--pri-d); padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #e8f0fe; padding: 8px 24px; font-size: .85em; color: #555; }
+    .breadcrumb a { color: var(--pri); text-decoration: none; }
+    .app-header { background: linear-gradient(135deg, #0d47a1, #1976d2); color: #fff; padding: 28px 24px 22px; }
+    .app-header h1 { font-size: 1.8em; font-weight: 800; margin-bottom: 4px; }
+    .app-header p { font-size: .95em; opacity: .88; }
+    /* Main layout */
+    .app { display: flex; gap: 0; min-height: calc(100vh - 160px); }
+    .sidebar { width: 260px; flex-shrink: 0; background: #fff; border-right: 1px solid var(--border); padding: 16px; overflow-y: auto; max-height: calc(100vh - 160px); position: sticky; top: 0; }
+    .main { flex: 1; padding: 20px 24px; overflow-y: auto; }
+    @media(max-width: 768px) {
+      .app { flex-direction: column; }
+      .sidebar { width: 100%; max-height: none; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    /* Sidebar */
+    .sidebar h3 { font-size: .82em; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 16px 0 8px; }
+    .sidebar h3:first-child { margin-top: 0; }
+    .subject-btn { display: block; width: 100%; text-align: left; padding: 8px 12px; border: none; background: transparent; border-radius: 6px; cursor: pointer; font-size: .92em; color: var(--text); transition: background .15s; margin-bottom: 2px; }
+    .subject-btn:hover { background: var(--pri-l); }
+    .subject-btn.active { background: var(--pri); color: #fff; font-weight: 600; }
+    .subject-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
+    .sb-actions { display: flex; flex-direction: column; gap: 8px; }
+    .sb-btn { padding: 9px 14px; border-radius: 7px; border: none; cursor: pointer; font-size: .88em; font-weight: 600; transition: background .15s; text-align: center; }
+    .sb-btn-new { background: var(--pri); color: #fff; }
+    .sb-btn-new:hover { background: var(--pri-d); }
+    .sb-btn-save { background: var(--green); color: #fff; }
+    .sb-btn-save:hover { background: #1b5e20; }
+    /* Search */
+    .search-wrap { position: relative; margin-bottom: 4px; }
+    .search-wrap input { width: 100%; padding: 8px 12px 8px 32px; border: 1.5px solid var(--border); border-radius: 7px; font-size: .9em; background: var(--bg); }
+    .search-wrap input:focus { outline: none; border-color: var(--pri); background: #fff; }
+    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .9em; pointer-events: none; }
+    /* Status bar */
+    #status-bar { background: #e8f0fe; border-radius: 7px; padding: 6px 12px; font-size: .82em; color: var(--pri-d); margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+    #auto-save-status { font-size: .78em; color: var(--muted); }
+    /* Notes grid */
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    /* Note card */
+    .note-card { background: var(--card-bg); border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); border: 1.5px solid var(--border); cursor: pointer; transition: box-shadow .18s, transform .18s; position: relative; display: flex; flex-direction: column; gap: 8px; }
+    .note-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.12); transform: translateY(-2px); }
+    .note-card.pinned { border-top: 3px solid var(--acc); }
+    .note-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .note-title { font-weight: 700; font-size: 1em; color: var(--text); flex: 1; word-break: break-word; }
+    .note-meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .subject-tag { font-size: .74em; font-weight: 700; border-radius: 20px; padding: 2px 10px; }
+    .note-preview { font-size: .88em; color: var(--muted); line-height: 1.5; max-height: 60px; overflow: hidden; word-break: break-word; }
+    .note-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+    .note-date { font-size: .75em; color: #aaa; }
+    .note-word-count { font-size: .75em; color: #aaa; }
+    .note-actions { display: flex; gap: 6px; }
+    .note-act-btn { background: none; border: none; padding: 4px 7px; border-radius: 5px; cursor: pointer; font-size: .85em; transition: background .15s; }
+    .note-act-btn:hover { background: var(--bg); }
+    .note-act-btn.pin-btn.pinned { color: var(--acc); }
+    .pin-icon { font-size: 1em; }
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+    .empty-state .big-icon { font-size: 3.5em; margin-bottom: 12px; }
+    .empty-state h3 { font-size: 1.2em; margin-bottom: 8px; }
+    .empty-state p { font-size: .92em; }
+    /* Modal */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 1000; align-items: center; justify-content: center; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: #fff; border-radius: 14px; width: 95%; max-width: 720px; max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.2); overflow: hidden; }
+    .modal-header { padding: 18px 22px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+    .modal-title-input { flex: 1; border: none; font-size: 1.2em; font-weight: 700; color: var(--text); padding: 4px 0; outline: none; background: transparent; }
+    .modal-title-input::placeholder { color: #bbb; font-weight: 400; }
+    .modal-close { background: none; border: none; font-size: 1.4em; cursor: pointer; color: var(--muted); padding: 4px 8px; border-radius: 6px; }
+    .modal-close:hover { background: var(--bg); }
+    .modal-toolbar { padding: 8px 22px; border-bottom: 1px solid var(--border); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .tb-btn { background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 5px 10px; font-size: .88em; cursor: pointer; font-weight: 600; transition: background .15s; color: var(--text); }
+    .tb-btn:hover { background: var(--pri-l); border-color: var(--pri); }
+    .tb-sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
+    .tb-select { border: 1px solid var(--border); border-radius: 5px; padding: 5px 8px; font-size: .88em; background: var(--bg); cursor: pointer; }
+    .modal-body { flex: 1; overflow-y: auto; padding: 16px 22px; }
+    .note-editor { width: 100%; min-height: 220px; border: 1.5px solid var(--border); border-radius: 8px; padding: 14px; font-size: .97em; line-height: 1.7; font-family: 'Segoe UI', Arial, sans-serif; resize: none; outline: none; }
+    .note-editor:focus { border-color: var(--pri); }
+    .note-editor[contenteditable] { min-height: 260px; }
+    .modal-footer { padding: 12px 22px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .modal-footer-left { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .modal-footer-right { display: flex; gap: 8px; }
+    .modal-select { border: 1.5px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: .9em; background: #fff; }
+    .modal-select:focus { outline: none; border-color: var(--pri); }
+    .wc-info { font-size: .8em; color: var(--muted); }
+    .ts-info { font-size: .78em; color: #aaa; }
+    .btn { padding: 9px 18px; border-radius: 7px; border: none; cursor: pointer; font-size: .9em; font-weight: 700; transition: background .15s; }
+    .btn-pri { background: var(--pri); color: #fff; }
+    .btn-pri:hover { background: var(--pri-d); }
+    .btn-del { background: var(--red); color: #fff; }
+    .btn-del:hover { background: #b71c1c; }
+    .btn-exp { background: var(--green); color: #fff; }
+    .btn-exp:hover { background: #1b5e20; }
+    .btn-ghost { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-ghost:hover { background: var(--bg); }
+    /* Confirm dialog */
+    .confirm-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; }
+    .confirm-overlay.show { display: flex; }
+    .confirm-box { background: #fff; border-radius: 12px; padding: 28px 32px; max-width: 380px; text-align: center; box-shadow: 0 6px 30px rgba(0,0,0,0.18); }
+    .confirm-box p { margin-bottom: 20px; font-size: .98em; }
+    .confirm-btns { display: flex; gap: 10px; justify-content: center; }
+    /* Toast */
+    #toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 22px; border-radius: 30px; font-size: .9em; z-index: 3000; opacity: 0; transition: opacity .3s; pointer-events: none; }
+    #toast.show { opacity: 1; }
+    /* Subject colours */
+    .sub-math { background: #e3f2fd; color: #0d47a1; }
+    .sub-science { background: #e8f5e9; color: #1b5e20; }
+    .sub-history { background: #fff8e1; color: #e65100; }
+    .sub-languages { background: #f3e5f5; color: #4a148c; }
+    .sub-coding { background: #e0f2f1; color: #004d40; }
+    .sub-other { background: #efebe9; color: #4e342e; }
+    .dot-math { background: #1565c0; }
+    .dot-science { background: #2e7d32; }
+    .dot-history { background: #e65100; }
+    .dot-languages { background: #6a1b9a; }
+    .dot-coding { background: #00695c; }
+    .dot-other { background: #795548; }
+    /* Highlight search */
+    .hl { background: #fff176; border-radius: 2px; }
+    footer { background: #1a237e; color: rgba(255,255,255,0.8); text-align: center; padding: 16px; font-size: .88em; }
+    footer a { color: rgba(255,255,255,0.8); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="../math/index.html">Math</a>
+  <a href="../science/index.html">Science</a>
+  <a href="planner.html">Planner</a>
+  <a href="flashcards.html">Flashcards</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Tools</a> &rsaquo; Notes Organizer
+</div>
+
+<div class="app-header">
+  <h1>Student Notes Organizer</h1>
+  <p>Create, organize, search, and export your study notes — all saved in your browser</p>
+</div>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sb-actions">
+      <button class="sb-btn sb-btn-new" onclick="openNewNote()">+ New Note</button>
+      <button class="sb-btn sb-btn-save" onclick="saveAllNotes()">Save All</button>
+    </div>
+
+    <h3>Search</h3>
+    <div class="search-wrap">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" id="searchInput" placeholder="Search notes..." oninput="renderNotes()">
+    </div>
+
+    <h3>Filter by Subject</h3>
+    <button class="subject-btn active" data-sub="All" onclick="filterSubject(this)">
+      <span class="subject-dot" style="background:#555"></span>All Subjects
+    </button>
+    <button class="subject-btn" data-sub="Math" onclick="filterSubject(this)">
+      <span class="subject-dot dot-math"></span>Math
+    </button>
+    <button class="subject-btn" data-sub="Science" onclick="filterSubject(this)">
+      <span class="subject-dot dot-science"></span>Science
+    </button>
+    <button class="subject-btn" data-sub="History" onclick="filterSubject(this)">
+      <span class="subject-dot dot-history"></span>History
+    </button>
+    <button class="subject-btn" data-sub="Languages" onclick="filterSubject(this)">
+      <span class="subject-dot dot-languages"></span>Languages
+    </button>
+    <button class="subject-btn" data-sub="Coding" onclick="filterSubject(this)">
+      <span class="subject-dot dot-coding"></span>Coding
+    </button>
+    <button class="subject-btn" data-sub="Other" onclick="filterSubject(this)">
+      <span class="subject-dot dot-other"></span>Other
+    </button>
+
+    <h3>Stats</h3>
+    <div style="font-size:.84em;color:var(--muted);line-height:1.8">
+      <div>Total notes: <strong id="stat-total">0</strong></div>
+      <div>Pinned: <strong id="stat-pinned">0</strong></div>
+      <div>Words (all): <strong id="stat-words">0</strong></div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+    <div id="status-bar">
+      <span id="status-msg">Ready — All changes auto-save every 30 seconds</span>
+      <span id="auto-save-status"></span>
+    </div>
+    <div class="notes-grid" id="notesGrid"></div>
+    <div id="emptyState" style="display:none" class="empty-state">
+      <div class="big-icon">&#128196;</div>
+      <h3>No notes yet</h3>
+      <p>Click "+ New Note" to create your first note, or try a different search or filter.</p>
+    </div>
+  </main>
+</div>
+
+<!-- Note Editor Modal -->
+<div class="modal-overlay" id="noteModal" onclick="handleOverlayClick(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <input type="text" class="modal-title-input" id="noteTitle" placeholder="Note title...">
+      <button class="modal-close" onclick="closeModal()" title="Close">&#10005;</button>
+    </div>
+    <div class="modal-toolbar">
+      <button class="tb-btn" onclick="fmt('bold')" title="Bold"><strong>B</strong></button>
+      <button class="tb-btn" onclick="fmt('italic')" title="Italic"><em>I</em></button>
+      <button class="tb-btn" onclick="fmt('underline')" title="Underline"><u>U</u></button>
+      <div class="tb-sep"></div>
+      <button class="tb-btn" onclick="insertBullets()" title="Bullet list">&#8226; List</button>
+      <button class="tb-btn" onclick="insertNumbered()" title="Numbered list">1. List</button>
+      <div class="tb-sep"></div>
+      <button class="tb-btn" onclick="fmt('formatBlock','h3')" title="Heading">H3</button>
+      <button class="tb-btn" onclick="fmt('formatBlock','p')" title="Paragraph">P</button>
+      <div class="tb-sep"></div>
+      <select class="tb-select" onchange="fmt('foreColor', this.value); this.value=''">
+        <option value="">Text colour</option>
+        <option value="#c62828">Red</option>
+        <option value="#1565c0">Blue</option>
+        <option value="#2e7d32">Green</option>
+        <option value="#e65100">Orange</option>
+        <option value="#6a1b9a">Purple</option>
+        <option value="#000000">Black</option>
+      </select>
+      <button class="tb-btn" onclick="fmt('removeFormat')" title="Clear formatting">Clear</button>
+    </div>
+    <div class="modal-body">
+      <div class="note-editor" id="noteEditor" contenteditable="true" oninput="updateWordCount()" onkeydown="handleEditorKey(event)" placeholder="Start writing your notes here..."></div>
+    </div>
+    <div class="modal-footer">
+      <div class="modal-footer-left">
+        <select class="modal-select" id="noteSubject">
+          <option value="Math">Math</option>
+          <option value="Science">Science</option>
+          <option value="History">History</option>
+          <option value="Languages">Languages</option>
+          <option value="Coding">Coding</option>
+          <option value="Other">Other</option>
+        </select>
+        <span class="wc-info" id="wordCountDisplay">0 words</span>
+        <span class="ts-info" id="lastEditedDisplay"></span>
+      </div>
+      <div class="modal-footer-right">
+        <button class="btn btn-exp" onclick="exportCurrentNote()" title="Download as .txt">Export</button>
+        <button class="btn btn-del" onclick="confirmDeleteNote()">Delete</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-pri" onclick="saveCurrentNote()">Save Note</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete Dialog -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <p>Are you sure you want to delete this note? This cannot be undone.</p>
+    <div class="confirm-btns">
+      <button class="btn btn-del" onclick="deleteCurrentNote()">Yes, Delete</button>
+      <button class="btn btn-ghost" onclick="closeConfirm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div id="toast"></div>
+
+<footer>
+  <p>&copy; 2025 GlobalStudentHub &mdash; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></p>
+  <p style="margin-top:4px;font-size:.8em">Notes are stored locally in your browser — no account required</p>
+</footer>
+
+<script>
+// ============================================================
+// State
+// ============================================================
+let notes = [];
+let currentNoteId = null;
+let currentFilter = 'All';
+let autoSaveTimer = null;
+const STORAGE_KEY = 'gsh_notes_v2';
+
+// ============================================================
+// Initialisation
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  loadNotes();
+  renderNotes();
+  startAutoSave();
+  updateStats();
+});
+
+function loadNotes() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    notes = raw ? JSON.parse(raw) : getSampleNotes();
+  } catch(e) {
+    notes = getSampleNotes();
+  }
+}
+
+function getSampleNotes() {
+  return [
+    {
+      id: genId(), title: 'Quadratic Formula',
+      content: '<p>The quadratic formula solves ax² + bx + c = 0:</p><p><strong>x = (-b ± √(b² - 4ac)) / 2a</strong></p><p>The discriminant (b² - 4ac):</p><ul><li>&gt; 0: two real roots</li><li>= 0: one real root</li><li>&lt; 0: no real roots (complex)</li></ul>',
+      subject: 'Math', pinned: true, created: Date.now() - 86400000, updated: Date.now() - 3600000
+    },
+    {
+      id: genId(), title: 'Photosynthesis Overview',
+      content: '<p>Overall equation:</p><p><strong>6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂</strong></p><p>Two stages:</p><ul><li>Light-dependent reactions (thylakoid) — produce ATP and NADPH</li><li>Calvin cycle (stroma) — uses ATP/NADPH to fix CO₂ into glucose</li></ul>',
+      subject: 'Science', pinned: false, created: Date.now() - 172800000, updated: Date.now() - 7200000
+    },
+    {
+      id: genId(), title: 'French Verb Conjugation — être',
+      content: '<p><strong>être (to be) — Present tense:</strong></p><ul><li>je suis (I am)</li><li>tu es (you are)</li><li>il/elle est (he/she is)</li><li>nous sommes (we are)</li><li>vous êtes (you are)</li><li>ils/elles sont (they are)</li></ul>',
+      subject: 'Languages', pinned: false, created: Date.now() - 259200000, updated: Date.now() - 14400000
+    }
+  ];
+}
+
+function saveAllNotes() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+  setStatus('All notes saved!');
+  showToast('Notes saved successfully');
+  updateStats();
+}
+
+function startAutoSave() {
+  setInterval(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+    const now = new Date().toLocaleTimeString();
+    document.getElementById('auto-save-status').textContent = 'Auto-saved at ' + now;
+  }, 30000);
+}
+
+// ============================================================
+// Render
+// ============================================================
+function renderNotes() {
+  const grid = document.getElementById('notesGrid');
+  const empty = document.getElementById('emptyState');
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+  let filtered = notes.filter(n => {
+    const matchSub = currentFilter === 'All' || n.subject === currentFilter;
+    if (!matchSub) return false;
+    if (!q) return true;
+    return n.title.toLowerCase().includes(q) || stripTags(n.content).toLowerCase().includes(q);
+  });
+
+  // Pinned first
+  filtered.sort((a,b) => {
+    if (a.pinned && !b.pinned) return -1;
+    if (!a.pinned && b.pinned) return 1;
+    return b.updated - a.updated;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    grid.innerHTML = filtered.map(n => renderCard(n, q)).join('');
+  }
+  updateStats();
+}
+
+function renderCard(n, q) {
+  const previewText = stripTags(n.content).substring(0, 130);
+  const preview = q ? highlight(previewText, q) : escHtml(previewText);
+  const titleDisplay = q ? highlight(escHtml(n.title), q) : escHtml(n.title);
+  const wc = wordCount(n.content);
+  const date = formatDate(n.updated);
+  const subClass = 'sub-' + n.subject.toLowerCase();
+  const pinClass = n.pinned ? 'pinned' : '';
+  const pinBtnClass = n.pinned ? 'pin-btn pinned' : 'pin-btn';
+  const pinTitle = n.pinned ? 'Unpin' : 'Pin to top';
+  return `
+    <div class="note-card ${pinClass}" onclick="openNote('${n.id}')">
+      <div class="note-card-top">
+        <div class="note-title">${titleDisplay}</div>
+        <div class="note-actions" onclick="event.stopPropagation()">
+          <button class="note-act-btn ${pinBtnClass}" onclick="togglePin('${n.id}')" title="${pinTitle}">
+            ${n.pinned ? '&#128204;' : '&#128203;'}
+          </button>
+          <button class="note-act-btn" onclick="quickDelete('${n.id}')" title="Delete">&#128465;</button>
+        </div>
+      </div>
+      <div class="note-meta">
+        <span class="subject-tag ${subClass}">${escHtml(n.subject)}</span>
+        ${n.pinned ? '<span style="font-size:.75em;color:var(--acc);font-weight:700">Pinned</span>' : ''}
+      </div>
+      <div class="note-preview">${preview}${previewText.length >= 130 ? '…' : ''}</div>
+      <div class="note-footer">
+        <span class="note-date">${date}</span>
+        <span class="note-word-count">${wc} word${wc !== 1 ? 's' : ''}</span>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// Modal
+// ============================================================
+function openNewNote() {
+  currentNoteId = null;
+  document.getElementById('noteTitle').value = '';
+  document.getElementById('noteEditor').innerHTML = '';
+  document.getElementById('noteSubject').value = currentFilter !== 'All' ? currentFilter : 'Math';
+  document.getElementById('wordCountDisplay').textContent = '0 words';
+  document.getElementById('lastEditedDisplay').textContent = '';
+  document.getElementById('noteModal').classList.add('show');
+  document.getElementById('noteTitle').focus();
+}
+
+function openNote(id) {
+  const n = notes.find(x => x.id === id);
+  if (!n) return;
+  currentNoteId = id;
+  document.getElementById('noteTitle').value = n.title;
+  document.getElementById('noteEditor').innerHTML = n.content;
+  document.getElementById('noteSubject').value = n.subject;
+  updateWordCount();
+  document.getElementById('lastEditedDisplay').textContent = 'Last edited: ' + formatDate(n.updated);
+  document.getElementById('noteModal').classList.add('show');
+  document.getElementById('noteTitle').focus();
+}
+
+function closeModal() {
+  document.getElementById('noteModal').classList.remove('show');
+  currentNoteId = null;
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('noteModal')) closeModal();
+}
+
+function saveCurrentNote() {
+  const title = document.getElementById('noteTitle').value.trim() || 'Untitled Note';
+  const content = document.getElementById('noteEditor').innerHTML;
+  const subject = document.getElementById('noteSubject').value;
+  const now = Date.now();
+
+  if (currentNoteId) {
+    const idx = notes.findIndex(n => n.id === currentNoteId);
+    if (idx >= 0) {
+      notes[idx].title = title;
+      notes[idx].content = content;
+      notes[idx].subject = subject;
+      notes[idx].updated = now;
+    }
+  } else {
+    notes.unshift({ id: genId(), title, content, subject, pinned: false, created: now, updated: now });
+  }
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+  renderNotes();
+  closeModal();
+  showToast('Note saved!');
+}
+
+// ============================================================
+// Rich text formatting
+// ============================================================
+function fmt(cmd, val) {
+  document.getElementById('noteEditor').focus();
+  document.execCommand(cmd, false, val || null);
+  updateWordCount();
+}
+
+function insertBullets() {
+  document.getElementById('noteEditor').focus();
+  document.execCommand('insertUnorderedList', false, null);
+  updateWordCount();
+}
+
+function insertNumbered() {
+  document.getElementById('noteEditor').focus();
+  document.execCommand('insertOrderedList', false, null);
+  updateWordCount();
+}
+
+function handleEditorKey(e) {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    document.execCommand('insertHTML', false, '&nbsp;&nbsp;&nbsp;&nbsp;');
+  }
+}
+
+function updateWordCount() {
+  const text = stripTags(document.getElementById('noteEditor').innerHTML);
+  const wc = wordCount(text);
+  document.getElementById('wordCountDisplay').textContent = wc + ' word' + (wc !== 1 ? 's' : '');
+}
+
+// ============================================================
+// Delete
+// ============================================================
+function confirmDeleteNote() {
+  if (!currentNoteId) { closeModal(); return; }
+  document.getElementById('confirmOverlay').classList.add('show');
+}
+
+function closeConfirm() {
+  document.getElementById('confirmOverlay').classList.remove('show');
+}
+
+function deleteCurrentNote() {
+  if (!currentNoteId) { closeConfirm(); return; }
+  notes = notes.filter(n => n.id !== currentNoteId);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+  closeConfirm();
+  closeModal();
+  renderNotes();
+  showToast('Note deleted');
+}
+
+function quickDelete(id) {
+  if (!confirm('Delete this note?')) return;
+  notes = notes.filter(n => n.id !== id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+  renderNotes();
+  showToast('Note deleted');
+}
+
+// ============================================================
+// Pin / Filter
+// ============================================================
+function togglePin(id) {
+  const n = notes.find(x => x.id === id);
+  if (n) {
+    n.pinned = !n.pinned;
+    n.updated = Date.now();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+    renderNotes();
+    showToast(n.pinned ? 'Note pinned!' : 'Note unpinned');
+  }
+}
+
+function filterSubject(btn) {
+  currentFilter = btn.dataset.sub;
+  document.querySelectorAll('.subject-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderNotes();
+}
+
+// ============================================================
+// Export
+// ============================================================
+function exportCurrentNote() {
+  const title = document.getElementById('noteTitle').value.trim() || 'note';
+  const content = stripTags(document.getElementById('noteEditor').innerHTML);
+  const subject = document.getElementById('noteSubject').value;
+  const text = '=== ' + title + ' ===\nSubject: ' + subject + '\nDate: ' + new Date().toLocaleDateString() + '\n\n' + content;
+  const blob = new Blob([text], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = title.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.txt';
+  a.click();
+  showToast('Note exported as .txt');
+}
+
+// ============================================================
+// Stats & UI helpers
+// ============================================================
+function updateStats() {
+  document.getElementById('stat-total').textContent = notes.length;
+  document.getElementById('stat-pinned').textContent = notes.filter(n => n.pinned).length;
+  const totalWords = notes.reduce((s, n) => s + wordCount(n.content), 0);
+  document.getElementById('stat-words').textContent = totalWords.toLocaleString();
+}
+
+function setStatus(msg) {
+  document.getElementById('status-msg').textContent = msg;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ============================================================
+// Utility
+// ============================================================
+function genId() {
+  return 'n_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+}
+
+function stripTags(html) {
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  return d.textContent || d.innerText || '';
+}
+
+function wordCount(content) {
+  const text = typeof content === 'string' ? stripTags(content) : '';
+  const words = text.trim().split(/\s+/).filter(w => w.length > 0);
+  return words.length;
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function highlight(str, q) {
+  if (!q) return str;
+  const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return str.replace(new RegExp('(' + safe + ')', 'gi'), '<mark class="hl">$1</mark>');
+}
+
+function formatDate(ts) {
+  const d = new Date(ts);
+  const now = new Date();
+  const diff = now - d;
+  if (diff < 60000) return 'Just now';
+  if (diff < 3600000) return Math.floor(diff/60000) + 'm ago';
+  if (diff < 86400000) return Math.floor(diff/3600000) + 'h ago';
+  if (diff < 604800000) return Math.floor(diff/86400000) + 'd ago';
+  return d.toLocaleDateString();
+}
+</script>
+
+</body>
+</html>

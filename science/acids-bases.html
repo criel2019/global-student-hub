@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acids and Bases - pH, Titration &amp; Buffer Chemistry Guide | GlobalStudentHub</title>
+  <meta name="description" content="Complete acids and bases guide: Arrhenius, Brønsted-Lowry, Lewis definitions, pH scale, Ka/Kb, buffer solutions, Henderson-Hasselbalch, titration curves, and indicators.">
+  <meta name="keywords" content="acids and bases, pH scale, titration, buffer solutions, Henderson-Hasselbalch, Ka Kb, strong acid weak acid, neutralization">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/acids-bases.html">
+  <meta property="og:title" content="Acids and Bases - pH, Titration &amp; Buffer Chemistry Guide">
+  <meta property="og:description" content="Master acid-base chemistry with complete coverage of pH, titration, buffers, indicators, and worked problems.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/acids-bases.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #e3f2fd; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #0d47a1; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #e8eaf6; padding: 10px 24px; font-size: .88em; }
+    .breadcrumb a { color: #0d47a1; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(135deg, #0d47a1 0%, #1565c0 60%, #1976d2 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #0d47a1; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #f57c00; padding-left: 12px; }
+    h3 { color: #1565c0; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .equation-box { background: #0d47a1; color: #fff; border-radius: 10px; padding: 24px 32px; text-align: center; font-size: 1.5em; font-weight: 700; letter-spacing: 1px; margin: 28px 0; box-shadow: 0 4px 18px rgba(13,71,161,0.25); }
+    .equation-box .label { font-size: .65em; font-weight: 400; margin-top: 8px; opacity: .85; display: block; }
+    .formula-box { background: #e8eaf6; border: 1.5px solid #7986cb; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-family: 'Courier New', monospace; font-size: 1.05em; }
+    .card { background: #fff; border-radius: 10px; padding: 22px 26px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #0d47a1; }
+    .card-orange { border-top-color: #f57c00; }
+    .card-red { border-top-color: #c62828; }
+    .card-green { border-top-color: #2e7d32; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .95em; }
+    th { background: #0d47a1; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #c5cae9; }
+    tr:nth-child(even) td { background: #e8eaf6; }
+    .highlight { background: #fff9c4; border-left: 4px solid #f57c00; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    @media(max-width:640px){ .two-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #e3f2fd; color: #0d47a1; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .diagram-box { background: #e8eaf6; border: 2px dashed #7986cb; border-radius: 10px; padding: 24px; text-align: center; font-family: monospace; font-size: .93em; margin: 20px 0; white-space: pre; overflow-x: auto; line-height: 1.6; }
+    .problem-box { background: #fff; border: 2px solid #0d47a1; border-radius: 10px; padding: 20px 24px; margin: 18px 0; }
+    .problem-box h4 { color: #0d47a1; margin-bottom: 10px; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 14px 18px; margin-top: 12px; display: none; }
+    .solution.show { display: block; }
+    .btn { background: #0d47a1; color: #fff; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: .9em; margin-top: 8px; }
+    .btn:hover { background: #1565c0; }
+    .ph-scale { display: flex; width: 100%; height: 50px; border-radius: 8px; overflow: hidden; margin: 18px 0; }
+    .ph-segment { flex: 1; display: flex; align-items: center; justify-content: center; font-size: .75em; font-weight: 700; color: #fff; }
+    .calculator-box { background: #fff; border: 2px solid #1565c0; border-radius: 12px; padding: 24px; margin: 24px 0; }
+    .calculator-box input { width: 100%; padding: 10px 14px; border: 1.5px solid #90caf9; border-radius: 6px; font-size: 1em; margin: 6px 0 12px; }
+    .calc-result { background: #e3f2fd; border-radius: 6px; padding: 12px 16px; margin-top: 12px; font-weight: 700; font-size: 1.1em; min-height: 44px; }
+    select { padding: 8px 12px; border: 1.5px solid #90caf9; border-radius: 6px; font-size: 1em; margin: 6px 0 12px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="index.html">&#9883;&#65039; Science Hub</a>
+  <a href="chemistry.html">Chemistry</a>
+  <a href="biology.html">Biology</a>
+  <a href="physics.html">Physics</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Acids and Bases
+</div>
+
+<div class="hero">
+  <h1>Acids and Bases</h1>
+  <p>pH, Titration, Buffer Solutions &amp; Complete Chemistry Guide</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Chemistry</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">pH Scale</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Titration</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Buffers</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <p><a href="index.html" style="color:#0d47a1;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. Definitions of Acids and Bases</h2>
+  <p>Three major theoretical frameworks define acids and bases, each progressively broader in scope.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Arrhenius Definition (1887)</h3>
+      <p><strong>Acid:</strong> A substance that produces H<sup>+</sup> (protons) when dissolved in water.</p>
+      <p><strong>Base:</strong> A substance that produces OH<sup>&minus;</sup> (hydroxide ions) when dissolved in water.</p>
+      <p><strong>Example:</strong> HCl &rarr; H<sup>+</sup> + Cl<sup>&minus;</sup> (acid); NaOH &rarr; Na<sup>+</sup> + OH<sup>&minus;</sup> (base)</p>
+      <p><strong>Limitation:</strong> Only applies to aqueous solutions.</p>
+    </div>
+    <div class="card card-orange">
+      <h3>Br&oslash;nsted-Lowry Definition (1923)</h3>
+      <p><strong>Acid:</strong> A proton (H<sup>+</sup>) <em>donor</em>.</p>
+      <p><strong>Base:</strong> A proton (H<sup>+</sup>) <em>acceptor</em>.</p>
+      <p><strong>Example:</strong> In NH<sub>3</sub> + H<sub>2</sub>O &rarr; NH<sub>4</sub><sup>+</sup> + OH<sup>&minus;</sup>, H<sub>2</sub>O donates a proton (acid) and NH<sub>3</sub> accepts (base).</p>
+      <p><strong>Advantage:</strong> Applies to non-aqueous solvents.</p>
+    </div>
+  </div>
+
+  <div class="card card-green">
+    <h3>Lewis Definition (1923)</h3>
+    <p><strong>Acid:</strong> An electron pair <em>acceptor</em>.</p>
+    <p><strong>Base:</strong> An electron pair <em>donor</em>.</p>
+    <p><strong>Example:</strong> BF<sub>3</sub> (Lewis acid) + NH<sub>3</sub> (Lewis base) &rarr; BF<sub>3</sub>&middot;NH<sub>3</sub></p>
+    <p><strong>Advantage:</strong> Broadest definition; explains many reactions with no proton transfer at all, including coordination chemistry and catalysis.</p>
+  </div>
+
+  <h2>2. Strong vs Weak Acids and Bases</h2>
+  <p>Strong acids and bases dissociate <strong>completely</strong> in water. Weak acids and bases only <strong>partially</strong> dissociate, establishing an equilibrium.</p>
+
+  <table>
+    <tr><th>Type</th><th>Name</th><th>Formula</th><th>Notes</th></tr>
+    <tr><td>Strong Acid</td><td>Hydrochloric acid</td><td>HCl</td><td>100% dissociation</td></tr>
+    <tr><td>Strong Acid</td><td>Sulfuric acid</td><td>H<sub>2</sub>SO<sub>4</sub></td><td>Diprotic; first dissociation complete</td></tr>
+    <tr><td>Strong Acid</td><td>Nitric acid</td><td>HNO<sub>3</sub></td><td>Oxidizing acid</td></tr>
+    <tr><td>Strong Acid</td><td>Hydrobromic acid</td><td>HBr</td><td>100% dissociation</td></tr>
+    <tr><td>Strong Acid</td><td>Hydroiodic acid</td><td>HI</td><td>100% dissociation</td></tr>
+    <tr><td>Strong Acid</td><td>Perchloric acid</td><td>HClO<sub>4</sub></td><td>Strongest common acid</td></tr>
+    <tr><td>Weak Acid</td><td>Acetic acid</td><td>CH<sub>3</sub>COOH</td><td>Ka = 1.8&times;10<sup>&minus;5</sup></td></tr>
+    <tr><td>Weak Acid</td><td>Carbonic acid</td><td>H<sub>2</sub>CO<sub>3</sub></td><td>Ka1 = 4.3&times;10<sup>&minus;7</sup></td></tr>
+    <tr><td>Weak Acid</td><td>Hydrofluoric acid</td><td>HF</td><td>Ka = 6.8&times;10<sup>&minus;4</sup></td></tr>
+    <tr><td>Strong Base</td><td>Sodium hydroxide</td><td>NaOH</td><td>100% dissociation</td></tr>
+    <tr><td>Strong Base</td><td>Potassium hydroxide</td><td>KOH</td><td>100% dissociation</td></tr>
+    <tr><td>Strong Base</td><td>Calcium hydroxide</td><td>Ca(OH)<sub>2</sub></td><td>Slightly soluble</td></tr>
+    <tr><td>Weak Base</td><td>Ammonia</td><td>NH<sub>3</sub></td><td>Kb = 1.8&times;10<sup>&minus;5</sup></td></tr>
+    <tr><td>Weak Base</td><td>Methylamine</td><td>CH<sub>3</sub>NH<sub>2</sub></td><td>Kb = 4.4&times;10<sup>&minus;4</sup></td></tr>
+  </table>
+
+  <h2>3. The pH Scale</h2>
+
+  <div class="diagram-box">pH SCALE
+  0    1    2    3    4    5    6    7    8    9   10   11   12   13   14
+  |----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+ STRONGLY               WEAKLY    NEUTRAL    WEAKLY              STRONGLY
+  ACIDIC                ACIDIC               BASIC                BASIC
+
+  Stomach   Lemon  Vinegar  Coffee  Rain   Pure   Blood  Baking  Bleach  Drain
+  acid      juice           Black   water  water         soda            cleaner
+  (pH 1-2)  (2.5)   (3)    (5)    (5.6)  (7.0)  (7.4)   (8.3)  (12.5) (13.5)</div>
+
+  <h3>pH and pOH Formulas</h3>
+  <div class="formula-box">
+    pH = &minus;log[H<sup>+</sup>]<br>
+    pOH = &minus;log[OH<sup>&minus;</sup>]<br>
+    pH + pOH = 14 (at 25&deg;C)<br>
+    [H<sup>+</sup>] = 10<sup>&minus;pH</sup><br>
+    [H<sup>+</sup>][OH<sup>&minus;</sup>] = Kw = 1.0 &times; 10<sup>&minus;14</sup> (at 25&deg;C)
+  </div>
+
+  <div class="ph-scale">
+    <div class="ph-segment" style="background:#b71c1c;">0</div>
+    <div class="ph-segment" style="background:#c62828;">1</div>
+    <div class="ph-segment" style="background:#d32f2f;">2</div>
+    <div class="ph-segment" style="background:#e53935;">3</div>
+    <div class="ph-segment" style="background:#ef6c00;">4</div>
+    <div class="ph-segment" style="background:#f57c00;">5</div>
+    <div class="ph-segment" style="background:#fbc02d;color:#333;">6</div>
+    <div class="ph-segment" style="background:#558b2f;color:#fff;">7</div>
+    <div class="ph-segment" style="background:#388e3c;">8</div>
+    <div class="ph-segment" style="background:#0288d1;">9</div>
+    <div class="ph-segment" style="background:#0277bd;">10</div>
+    <div class="ph-segment" style="background:#01579b;">11</div>
+    <div class="ph-segment" style="background:#1a237e;">12</div>
+    <div class="ph-segment" style="background:#283593;">13</div>
+    <div class="ph-segment" style="background:#311b92;">14</div>
+  </div>
+
+  <h2>4. Acid Dissociation Constant Ka and pKa</h2>
+  <p>For a weak acid HA dissociating: <strong>HA &rightleftharpoons; H<sup>+</sup> + A<sup>&minus;</sup></strong></p>
+
+  <div class="formula-box">
+    Ka = [H<sup>+</sup>][A<sup>&minus;</sup>] / [HA]<br>
+    pKa = &minus;log(Ka)<br><br>
+    For weak base B: B + H<sub>2</sub>O &rightleftharpoons; BH<sup>+</sup> + OH<sup>&minus;</sup><br>
+    Kb = [BH<sup>+</sup>][OH<sup>&minus;</sup>] / [B]<br>
+    pKb = &minus;log(Kb)<br><br>
+    Relationship: Ka &times; Kb = Kw = 1.0 &times; 10<sup>&minus;14</sup><br>
+    Therefore: pKa + pKb = 14
+  </div>
+
+  <table>
+    <tr><th>Acid</th><th>Ka</th><th>pKa</th><th>Strength</th></tr>
+    <tr><td>HCl</td><td>&gt;10<sup>6</sup></td><td>&lt;&minus;6</td><td>Strong</td></tr>
+    <tr><td>H<sub>2</sub>SO<sub>4</sub> (1st)</td><td>&gt;10<sup>3</sup></td><td>&lt;&minus;3</td><td>Strong</td></tr>
+    <tr><td>HF</td><td>6.8&times;10<sup>&minus;4</sup></td><td>3.17</td><td>Weak</td></tr>
+    <tr><td>CH<sub>3</sub>COOH</td><td>1.8&times;10<sup>&minus;5</sup></td><td>4.74</td><td>Weak</td></tr>
+    <tr><td>H<sub>2</sub>CO<sub>3</sub></td><td>4.3&times;10<sup>&minus;7</sup></td><td>6.37</td><td>Weak</td></tr>
+    <tr><td>NH<sub>4</sub><sup>+</sup></td><td>5.6&times;10<sup>&minus;10</sup></td><td>9.25</td><td>Very weak</td></tr>
+    <tr><td>HCN</td><td>6.2&times;10<sup>&minus;10</sup></td><td>9.21</td><td>Very weak</td></tr>
+  </table>
+
+  <h2>5. Conjugate Acid-Base Pairs</h2>
+  <p>In any Br&oslash;nsted-Lowry acid-base reaction, when an acid donates a proton, it forms its <strong>conjugate base</strong>. When a base accepts a proton, it forms its <strong>conjugate acid</strong>.</p>
+
+  <div class="card">
+    <h3>Examples of Conjugate Pairs</h3>
+    <table>
+      <tr><th>Acid</th><th>&rarr;</th><th>Conjugate Base</th></tr>
+      <tr><td>HCl</td><td>&rarr;</td><td>Cl<sup>&minus;</sup></td></tr>
+      <tr><td>H<sub>2</sub>SO<sub>4</sub></td><td>&rarr;</td><td>HSO<sub>4</sub><sup>&minus;</sup></td></tr>
+      <tr><td>CH<sub>3</sub>COOH</td><td>&rarr;</td><td>CH<sub>3</sub>COO<sup>&minus;</sup></td></tr>
+      <tr><td>NH<sub>4</sub><sup>+</sup></td><td>&rarr;</td><td>NH<sub>3</sub></td></tr>
+      <tr><td>H<sub>2</sub>O</td><td>&rarr;</td><td>OH<sup>&minus;</sup></td></tr>
+      <tr><td>H<sub>3</sub>O<sup>+</sup></td><td>&rarr;</td><td>H<sub>2</sub>O</td></tr>
+    </table>
+    <p class="highlight"><strong>Key Rule:</strong> A strong acid has a weak conjugate base. A weak acid has a strong conjugate base. The stronger the acid, the weaker its conjugate base.</p>
+  </div>
+
+  <h2>6. Buffer Solutions and Henderson-Hasselbalch</h2>
+  <p>A <strong>buffer</strong> resists changes in pH when small amounts of acid or base are added. It consists of a weak acid and its conjugate base (or weak base and conjugate acid).</p>
+
+  <div class="equation-box">
+    pH = pKa + log([A<sup>&minus;</sup>]/[HA])
+    <span class="label">Henderson-Hasselbalch Equation</span>
+  </div>
+
+  <div class="card card-orange">
+    <h3>How Buffers Work</h3>
+    <p><strong>Adding acid (H<sup>+</sup>):</strong> The conjugate base A<sup>&minus;</sup> reacts with the added H<sup>+</sup>: A<sup>&minus;</sup> + H<sup>+</sup> &rarr; HA. The pH drops only slightly.</p>
+    <p><strong>Adding base (OH<sup>&minus;</sup>):</strong> The weak acid HA reacts with the added OH<sup>&minus;</sup>: HA + OH<sup>&minus;</sup> &rarr; A<sup>&minus;</sup> + H<sub>2</sub>O. The pH rises only slightly.</p>
+    <p><strong>Buffer capacity</strong> is greatest when [A<sup>&minus;</sup>] = [HA], i.e., when pH = pKa.</p>
+    <p><strong>Effective buffer range:</strong> pKa &plusmn; 1 pH unit.</p>
+  </div>
+
+  <h3>Common Buffer Systems</h3>
+  <table>
+    <tr><th>Buffer System</th><th>Acid Component</th><th>Base Component</th><th>pH Range</th><th>Use</th></tr>
+    <tr><td>Acetic acid/Acetate</td><td>CH<sub>3</sub>COOH</td><td>CH<sub>3</sub>COO<sup>&minus;</sup></td><td>3.7&ndash;5.7</td><td>Food preservation</td></tr>
+    <tr><td>Phosphate</td><td>H<sub>2</sub>PO<sub>4</sub><sup>&minus;</sup></td><td>HPO<sub>4</sub><sup>2&minus;</sup></td><td>6.2&ndash;8.2</td><td>Biological systems</td></tr>
+    <tr><td>Carbonate/Bicarbonate</td><td>H<sub>2</sub>CO<sub>3</sub></td><td>HCO<sub>3</sub><sup>&minus;</sup></td><td>6.1&ndash;7.4</td><td>Blood pH regulation</td></tr>
+    <tr><td>Ammonia/Ammonium</td><td>NH<sub>4</sub><sup>+</sup></td><td>NH<sub>3</sub></td><td>8.2&ndash;10.2</td><td>Lab solutions</td></tr>
+    <tr><td>TRIS</td><td>TRIS&middot;H<sup>+</sup></td><td>TRIS</td><td>7.0&ndash;9.0</td><td>Biochemistry</td></tr>
+  </table>
+
+  <h2>7. Titration Curves and Equivalence Point</h2>
+  <p>A <strong>titration</strong> involves adding a standard solution (titrant) of known concentration to a solution of unknown concentration until the reaction reaches completion (equivalence point).</p>
+
+  <div class="diagram-box">STRONG ACID + STRONG BASE TITRATION CURVE
+  14 |                                          ......................
+  13 |                                     .....
+  12 |                               ......
+  11 |                          .....
+pH 10 |                     .....
+   9 |                  ....
+   8 |               ....
+   7 |..............*  &larr; Equivalence Point (pH = 7.0)
+   6 |           ....
+   5 |       ....
+   4 |    ....
+   3 | ....
+   2 |..
+   1 |
+     |----+----+----+----+----+----+----+---
+     0   5   10   15   20   25   30   35  mL NaOH added</div>
+
+  <div class="diagram-box">WEAK ACID + STRONG BASE TITRATION CURVE (e.g., Acetic acid + NaOH)
+  14 |                                         ......................
+  13 |                                    .....
+  12 |                              ......
+  11 |                         .....
+pH 10 |                     ....
+   9 |                 .....*  &larr; Equivalence Point (pH &gt; 7)
+   8 |            ......
+   7 |         ...
+   6 |      .. *  &larr; Half-equivalence point: pH = pKa = 4.74
+   5 |    ..
+   4 |...
+   3 |
+     |----+----+----+----+----+----+----+---
+     0   5   10   15   20   25   30   35  mL NaOH added</div>
+
+  <h2>8. Acid-Base Indicators</h2>
+  <p>Indicators are weak acids (or bases) whose conjugate acid and base forms have different colors. They change color at specific pH ranges.</p>
+
+  <table>
+    <tr><th>Indicator</th><th>Acid Color</th><th>Base Color</th><th>Transition pH</th><th>Best Used For</th></tr>
+    <tr><td>Litmus</td><td>Red</td><td>Blue</td><td>5.0 &ndash; 8.0</td><td>General acid/base test</td></tr>
+    <tr><td>Phenolphthalein</td><td>Colorless</td><td>Pink/Magenta</td><td>8.2 &ndash; 10.0</td><td>Strong acid/strong base titrations; weak acid/strong base</td></tr>
+    <tr><td>Methyl orange</td><td>Red</td><td>Yellow</td><td>3.1 &ndash; 4.4</td><td>Strong acid/weak base titrations</td></tr>
+    <tr><td>Methyl red</td><td>Red</td><td>Yellow</td><td>4.4 &ndash; 6.2</td><td>Weak acid titrations</td></tr>
+    <tr><td>Bromothymol blue</td><td>Yellow</td><td>Blue</td><td>6.0 &ndash; 7.6</td><td>Neutral pH range detection</td></tr>
+    <tr><td>Universal indicator</td><td>Red&rarr;orange</td><td>Green&rarr;blue&rarr;violet</td><td>1 &ndash; 14</td><td>Approximate pH measurement</td></tr>
+    <tr><td>Thymol blue</td><td>Red</td><td>Blue</td><td>8.0 &ndash; 9.6</td><td>Precise alkaline range</td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>Indicator Selection Rule:</strong> Choose an indicator whose transition range overlaps with the steep region of the titration curve near the equivalence point. For strong acid/strong base titrations, almost any indicator works. For weak acid/strong base, use phenolphthalein. For strong acid/weak base, use methyl orange.
+  </div>
+
+  <h2>9. Neutralization Reactions</h2>
+  <p>Neutralization occurs when an acid and a base react to form a salt and (usually) water.</p>
+
+  <div class="formula-box">
+    General: Acid + Base &rarr; Salt + Water<br><br>
+    HCl(aq) + NaOH(aq) &rarr; NaCl(aq) + H<sub>2</sub>O(l)<br>
+    H<sub>2</sub>SO<sub>4</sub>(aq) + 2KOH(aq) &rarr; K<sub>2</sub>SO<sub>4</sub>(aq) + 2H<sub>2</sub>O(l)<br>
+    CH<sub>3</sub>COOH(aq) + NaOH(aq) &rarr; CH<sub>3</sub>COONa(aq) + H<sub>2</sub>O(l)<br><br>
+    Net ionic equation (strong acid + strong base):<br>
+    H<sup>+</sup>(aq) + OH<sup>&minus;</sup>(aq) &rarr; H<sub>2</sub>O(l)
+  </div>
+
+  <h2>10. Acids and Bases in Daily Life</h2>
+  <table>
+    <tr><th>Substance</th><th>Approximate pH</th><th>Acid/Base/Neutral</th><th>Active Component</th></tr>
+    <tr><td>Stomach acid</td><td>1.5 &ndash; 3.5</td><td>Strong acid</td><td>HCl</td></tr>
+    <tr><td>Lemon juice</td><td>2.0 &ndash; 2.5</td><td>Weak acid</td><td>Citric acid</td></tr>
+    <tr><td>Vinegar</td><td>2.5 &ndash; 3.5</td><td>Weak acid</td><td>Acetic acid</td></tr>
+    <tr><td>Cola drinks</td><td>2.5 &ndash; 3.5</td><td>Weak acid</td><td>Phosphoric acid, CO<sub>2</sub></td></tr>
+    <tr><td>Coffee (black)</td><td>5.0</td><td>Weak acid</td><td>Various organic acids</td></tr>
+    <tr><td>Pure water</td><td>7.0</td><td>Neutral</td><td>&mdash;</td></tr>
+    <tr><td>Human blood</td><td>7.35 &ndash; 7.45</td><td>Slightly basic</td><td>Carbonate/phosphate buffer</td></tr>
+    <tr><td>Baking soda solution</td><td>8.3</td><td>Weak base</td><td>NaHCO<sub>3</sub></td></tr>
+    <tr><td>Seawater</td><td>7.8 &ndash; 8.3</td><td>Slightly basic</td><td>Carbonate salts</td></tr>
+    <tr><td>Bleach</td><td>12.5</td><td>Strong base</td><td>NaOCl</td></tr>
+    <tr><td>Drain cleaner</td><td>13 &ndash; 14</td><td>Strong base</td><td>NaOH</td></tr>
+  </table>
+
+  <h2>11. Interactive pH Calculator</h2>
+  <div class="calculator-box">
+    <h3 style="color:#0d47a1;margin-bottom:16px;">pH Calculator</h3>
+    <label><strong>Calculation Type:</strong></label>
+    <select id="calcType" onchange="updateCalcUI()">
+      <option value="strongAcid">Strong Acid pH from concentration</option>
+      <option value="strongBase">Strong Base pH from concentration</option>
+      <option value="weakAcid">Weak Acid pH from concentration + Ka</option>
+      <option value="buffer">Buffer pH (Henderson-Hasselbalch)</option>
+    </select>
+
+    <div id="strongAcidUI">
+      <label><strong>[H<sup>+</sup>] concentration (mol/L):</strong></label>
+      <input type="number" id="saConc" placeholder="e.g. 0.01" step="any" oninput="calcPH()">
+    </div>
+    <div id="strongBaseUI" style="display:none">
+      <label><strong>[OH<sup>&minus;</sup>] concentration (mol/L):</strong></label>
+      <input type="number" id="sbConc" placeholder="e.g. 0.001" step="any" oninput="calcPH()">
+    </div>
+    <div id="weakAcidUI" style="display:none">
+      <label><strong>Initial concentration of weak acid (mol/L):</strong></label>
+      <input type="number" id="waConc" placeholder="e.g. 0.1" step="any" oninput="calcPH()">
+      <label><strong>Ka value:</strong></label>
+      <input type="number" id="waKa" placeholder="e.g. 1.8e-5" step="any" oninput="calcPH()">
+    </div>
+    <div id="bufferUI" style="display:none">
+      <label><strong>pKa of weak acid:</strong></label>
+      <input type="number" id="bufPKa" placeholder="e.g. 4.74" step="any" oninput="calcPH()">
+      <label><strong>[A<sup>&minus;</sup>] conjugate base (mol/L):</strong></label>
+      <input type="number" id="bufBase" placeholder="e.g. 0.1" step="any" oninput="calcPH()">
+      <label><strong>[HA] weak acid (mol/L):</strong></label>
+      <input type="number" id="bufAcid" placeholder="e.g. 0.1" step="any" oninput="calcPH()">
+    </div>
+
+    <div class="calc-result" id="calcResult">Enter values above to calculate pH...</div>
+  </div>
+
+  <h2>12. Worked Titration Problems</h2>
+
+  <div class="problem-box">
+    <h4>Worked Problem 1: Finding Unknown Concentration</h4>
+    <p>25.00 mL of HCl solution is titrated with 0.100 mol/L NaOH. The equivalence point is reached after adding 18.50 mL of NaOH. Find the concentration of the HCl solution.</p>
+    <button class="btn" onclick="toggleSol('sol1')">Show Solution</button>
+    <div class="solution" id="sol1">
+      <strong>Step 1:</strong> Find moles of NaOH used:<br>
+      n(NaOH) = 0.100 mol/L &times; 0.01850 L = 0.00185 mol<br><br>
+      <strong>Step 2:</strong> At equivalence point, moles acid = moles base (1:1 ratio):<br>
+      n(HCl) = 0.00185 mol<br><br>
+      <strong>Step 3:</strong> Calculate concentration of HCl:<br>
+      c(HCl) = 0.00185 mol / 0.02500 L = <strong>0.0740 mol/L</strong>
+    </div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Worked Problem 2: Weak Acid Titration</h4>
+    <p>A 50.0 mL sample of 0.200 mol/L acetic acid (Ka = 1.8 &times; 10<sup>&minus;5</sup>) is titrated with 0.200 mol/L NaOH. Calculate the pH: (a) before any NaOH is added, (b) at the half-equivalence point, (c) at the equivalence point.</p>
+    <button class="btn" onclick="toggleSol('sol2')">Show Solution</button>
+    <div class="solution" id="sol2">
+      <strong>Part (a) Initial pH:</strong><br>
+      HA &rightleftharpoons; H<sup>+</sup> + A<sup>&minus;</sup>; Ka = x&sup2;/(0.200&minus;x) &approx; x&sup2;/0.200<br>
+      x = [H<sup>+</sup>] = &radic;(1.8&times;10<sup>&minus;5</sup> &times; 0.200) = &radic;(3.6&times;10<sup>&minus;6</sup>) = 1.90&times;10<sup>&minus;3</sup> mol/L<br>
+      pH = &minus;log(1.90&times;10<sup>&minus;3</sup>) = <strong>2.72</strong><br><br>
+      <strong>Part (b) Half-equivalence point</strong> (25.0 mL NaOH added):<br>
+      [HA] = [A<sup>&minus;</sup>], so by Henderson-Hasselbalch:<br>
+      pH = pKa + log(1) = pKa = &minus;log(1.8&times;10<sup>&minus;5</sup>) = <strong>4.74</strong><br><br>
+      <strong>Part (c) Equivalence point</strong> (50.0 mL NaOH added):<br>
+      All HA converted to CH<sub>3</sub>COO<sup>&minus;</sup>. Total volume = 100.0 mL<br>
+      [CH<sub>3</sub>COO<sup>&minus;</sup>] = (0.200 &times; 0.0500) / 0.1000 = 0.100 mol/L<br>
+      Kb(acetate) = Kw/Ka = 10<sup>&minus;14</sup>/1.8&times;10<sup>&minus;5</sup> = 5.56&times;10<sup>&minus;10</sup><br>
+      [OH<sup>&minus;</sup>] = &radic;(5.56&times;10<sup>&minus;10</sup> &times; 0.100) = 7.45&times;10<sup>&minus;6</sup><br>
+      pOH = 5.13; pH = 14 &minus; 5.13 = <strong>8.87</strong>
+    </div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Worked Problem 3: Buffer Preparation</h4>
+    <p>How many grams of sodium acetate (CH<sub>3</sub>COONa, M = 82.03 g/mol) must be added to 500 mL of 0.100 mol/L acetic acid to prepare a buffer of pH 5.00? (Ka = 1.8 &times; 10<sup>&minus;5</sup>, pKa = 4.74)</p>
+    <button class="btn" onclick="toggleSol('sol3')">Show Solution</button>
+    <div class="solution" id="sol3">
+      <strong>Step 1:</strong> Use Henderson-Hasselbalch equation:<br>
+      pH = pKa + log([A<sup>&minus;</sup>]/[HA])<br>
+      5.00 = 4.74 + log([A<sup>&minus;</sup>]/[HA])<br>
+      log([A<sup>&minus;</sup>]/[HA]) = 0.26<br>
+      [A<sup>&minus;</sup>]/[HA] = 10<sup>0.26</sup> = 1.82<br><br>
+      <strong>Step 2:</strong> Moles of acetic acid in 500 mL of 0.100 mol/L:<br>
+      n(HA) = 0.100 &times; 0.500 = 0.0500 mol<br><br>
+      <strong>Step 3:</strong> Find moles of sodium acetate needed:<br>
+      n(A<sup>&minus;</sup>) = 1.82 &times; n(HA) = 1.82 &times; 0.0500 = 0.0910 mol<br><br>
+      <strong>Step 4:</strong> Calculate mass:<br>
+      m = 0.0910 mol &times; 82.03 g/mol = <strong>7.46 g</strong>
+    </div>
+  </div>
+
+  <h2>13. Practice Problems</h2>
+
+  <div class="problem-box">
+    <h4>Problem 1</h4>
+    <p>Calculate the pH of a 0.050 mol/L solution of HCl.</p>
+    <button class="btn" onclick="toggleSol('p1')">Show Answer</button>
+    <div class="solution" id="p1">pH = &minus;log(0.050) = <strong>1.30</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 2</h4>
+    <p>Calculate the pH of a 0.020 mol/L NaOH solution.</p>
+    <button class="btn" onclick="toggleSol('p2')">Show Answer</button>
+    <div class="solution" id="p2">pOH = &minus;log(0.020) = 1.70; pH = 14 &minus; 1.70 = <strong>12.30</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 3</h4>
+    <p>What is [H<sup>+</sup>] in a solution with pH = 3.40?</p>
+    <button class="btn" onclick="toggleSol('p3')">Show Answer</button>
+    <div class="solution" id="p3">[H<sup>+</sup>] = 10<sup>&minus;3.40</sup> = <strong>3.98 &times; 10<sup>&minus;4</sup> mol/L</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 4</h4>
+    <p>Classify the following as Br&oslash;nsted-Lowry acid or base: H<sub>2</sub>O acting in the reaction with NH<sub>3</sub>: NH<sub>3</sub> + H<sub>2</sub>O &rightleftharpoons; NH<sub>4</sub><sup>+</sup> + OH<sup>&minus;</sup></p>
+    <button class="btn" onclick="toggleSol('p4')">Show Answer</button>
+    <div class="solution" id="p4">H<sub>2</sub>O donates a proton to NH<sub>3</sub>, so it acts as a <strong>Br&oslash;nsted-Lowry acid</strong> in this reaction. This shows that H<sub>2</sub>O is amphoteric (can be both acid and base).</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 5</h4>
+    <p>A buffer contains 0.30 mol/L CH<sub>3</sub>COOH and 0.15 mol/L CH<sub>3</sub>COO<sup>&minus;</sup>. Calculate the pH. (pKa = 4.74)</p>
+    <button class="btn" onclick="toggleSol('p5')">Show Answer</button>
+    <div class="solution" id="p5">pH = 4.74 + log(0.15/0.30) = 4.74 + log(0.50) = 4.74 + (&minus;0.30) = <strong>4.44</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 6</h4>
+    <p>Identify the conjugate acid-base pairs in: HSO<sub>4</sub><sup>&minus;</sup> + H<sub>2</sub>O &rightleftharpoons; SO<sub>4</sub><sup>2&minus;</sup> + H<sub>3</sub>O<sup>+</sup></p>
+    <button class="btn" onclick="toggleSol('p6')">Show Answer</button>
+    <div class="solution" id="p6">Pair 1: HSO<sub>4</sub><sup>&minus;</sup> (acid) and SO<sub>4</sub><sup>2&minus;</sup> (conjugate base)<br>Pair 2: H<sub>2</sub>O (base) and H<sub>3</sub>O<sup>+</sup> (conjugate acid)</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 7</h4>
+    <p>Calculate the pH of a 0.100 mol/L solution of ammonia. (Kb = 1.8 &times; 10<sup>&minus;5</sup>)</p>
+    <button class="btn" onclick="toggleSol('p7')">Show Answer</button>
+    <div class="solution" id="p7">Kb = x&sup2;/0.100 &rarr; x = &radic;(1.8&times;10<sup>&minus;6</sup>) = 1.34&times;10<sup>&minus;3</sup> mol/L = [OH<sup>&minus;</sup>]<br>pOH = &minus;log(1.34&times;10<sup>&minus;3</sup>) = 2.87<br>pH = 14 &minus; 2.87 = <strong>11.13</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 8</h4>
+    <p>Which indicator would be most suitable for a titration of a strong base with a weak acid? Explain.</p>
+    <button class="btn" onclick="toggleSol('p8')">Show Answer</button>
+    <div class="solution" id="p8"><strong>Methyl orange</strong> (transition pH 3.1&ndash;4.4) would be suitable. The equivalence point for a strong base + weak acid titration occurs at pH &lt; 7 (acidic), so an indicator that changes in the acidic range is needed.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 9</h4>
+    <p>If Ka for acetic acid is 1.8 &times; 10<sup>&minus;5</sup>, what is Kb for the acetate ion?</p>
+    <button class="btn" onclick="toggleSol('p9')">Show Answer</button>
+    <div class="solution" id="p9">Ka &times; Kb = Kw<br>Kb = 1.0&times;10<sup>&minus;14</sup> / 1.8&times;10<sup>&minus;5</sup> = <strong>5.6 &times; 10<sup>&minus;10</sup></strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 10</h4>
+    <p>A titration requires 22.4 mL of 0.150 mol/L H<sub>2</sub>SO<sub>4</sub> to neutralize 30.0 mL of NaOH solution. Find the concentration of NaOH.</p>
+    <button class="btn" onclick="toggleSol('p10')">Show Answer</button>
+    <div class="solution" id="p10">H<sub>2</sub>SO<sub>4</sub> + 2NaOH &rarr; Na<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O<br>n(H<sub>2</sub>SO<sub>4</sub>) = 0.150 &times; 0.0224 = 3.36&times;10<sup>&minus;3</sup> mol<br>n(NaOH) = 2 &times; 3.36&times;10<sup>&minus;3</sup> = 6.72&times;10<sup>&minus;3</sup> mol<br>c(NaOH) = 6.72&times;10<sup>&minus;3</sup> / 0.0300 = <strong>0.224 mol/L</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 11</h4>
+    <p>What ratio of [A<sup>&minus;</sup>]/[HA] would give a buffer pH of 5.50 for a weak acid with pKa = 5.00?</p>
+    <button class="btn" onclick="toggleSol('p11')">Show Answer</button>
+    <div class="solution" id="p11">5.50 = 5.00 + log([A<sup>&minus;</sup>]/[HA])<br>log([A<sup>&minus;</sup>]/[HA]) = 0.50<br>[A<sup>&minus;</sup>]/[HA] = 10<sup>0.50</sup> = <strong>3.16</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 12</h4>
+    <p>Classify each as Lewis acid or base: (a) AlCl<sub>3</sub> (b) NH<sub>3</sub> (c) BF<sub>3</sub> (d) H<sub>2</sub>O</p>
+    <button class="btn" onclick="toggleSol('p12')">Show Answer</button>
+    <div class="solution" id="p12">(a) AlCl<sub>3</sub> &mdash; <strong>Lewis acid</strong> (empty orbital, electron pair acceptor)<br>(b) NH<sub>3</sub> &mdash; <strong>Lewis base</strong> (lone pair on N, electron pair donor)<br>(c) BF<sub>3</sub> &mdash; <strong>Lewis acid</strong> (incomplete octet on B)<br>(d) H<sub>2</sub>O &mdash; <strong>Lewis base</strong> (lone pairs on O)</div>
+  </div>
+
+  <p style="margin-top:48px;"><a href="index.html" style="color:#0d47a1;">&larr; Back to Science Hub</a></p>
+</div>
+
+<script>
+function toggleSol(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+function updateCalcUI() {
+  const type = document.getElementById('calcType').value;
+  document.getElementById('strongAcidUI').style.display = type === 'strongAcid' ? 'block' : 'none';
+  document.getElementById('strongBaseUI').style.display = type === 'strongBase' ? 'block' : 'none';
+  document.getElementById('weakAcidUI').style.display = type === 'weakAcid' ? 'block' : 'none';
+  document.getElementById('bufferUI').style.display = type === 'buffer' ? 'block' : 'none';
+  document.getElementById('calcResult').textContent = 'Enter values above to calculate pH...';
+}
+
+function calcPH() {
+  const type = document.getElementById('calcType').value;
+  const result = document.getElementById('calcResult');
+  try {
+    if (type === 'strongAcid') {
+      const c = parseFloat(document.getElementById('saConc').value);
+      if (!c || c <= 0) return;
+      const pH = -Math.log10(c);
+      result.innerHTML = 'pH = ' + pH.toFixed(2) + ' &nbsp;&nbsp; [H<sup>+</sup>] = ' + c.toExponential(2) + ' mol/L';
+    } else if (type === 'strongBase') {
+      const c = parseFloat(document.getElementById('sbConc').value);
+      if (!c || c <= 0) return;
+      const pOH = -Math.log10(c);
+      const pH = 14 - pOH;
+      result.innerHTML = 'pOH = ' + pOH.toFixed(2) + ' &rarr; pH = ' + pH.toFixed(2);
+    } else if (type === 'weakAcid') {
+      const c = parseFloat(document.getElementById('waConc').value);
+      const Ka = parseFloat(document.getElementById('waKa').value);
+      if (!c || !Ka || c <= 0 || Ka <= 0) return;
+      const H = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2;
+      const pH = -Math.log10(H);
+      const percentDiss = (H / c * 100).toFixed(1);
+      result.innerHTML = 'pH = ' + pH.toFixed(2) + ' &nbsp;&nbsp; [H<sup>+</sup>] = ' + H.toExponential(3) + ' mol/L &nbsp;&nbsp; % dissociation = ' + percentDiss + '%';
+    } else if (type === 'buffer') {
+      const pKa = parseFloat(document.getElementById('bufPKa').value);
+      const base = parseFloat(document.getElementById('bufBase').value);
+      const acid = parseFloat(document.getElementById('bufAcid').value);
+      if (isNaN(pKa) || !base || !acid || base <= 0 || acid <= 0) return;
+      const pH = pKa + Math.log10(base / acid);
+      result.innerHTML = 'Buffer pH = ' + pH.toFixed(2) + ' &nbsp;&nbsp; (Henderson-Hasselbalch: pH = pKa + log([A<sup>&minus;</sup>]/[HA]))';
+    }
+  } catch(e) {
+    result.textContent = 'Error in calculation. Check input values.';
+  }
+}
+</script>
+
+</body>
+</html>

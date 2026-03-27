@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evolution and Natural Selection - Complete Biology Guide | GlobalStudentHub</title>
+  <meta name="description" content="Complete evolution guide: Darwin's voyage, natural selection, types of selection, genetic drift, Hardy-Weinberg equilibrium, speciation, phylogenetic trees, and evidence for evolution.">
+  <meta name="keywords" content="evolution, natural selection, Darwin, genetic drift, Hardy-Weinberg, speciation, phylogenetic trees, adaptation, evolution evidence">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/evolution.html">
+  <meta property="og:title" content="Evolution and Natural Selection - Complete Biology Guide">
+  <meta property="og:description" content="Master evolutionary biology with Darwin's theory, population genetics, and speciation mechanisms.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/evolution.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff3e0; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #e65100; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #fff3e0; padding: 10px 24px; font-size: .88em; border-bottom: 1px solid #ffcc80; }
+    .breadcrumb a { color: #e65100; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(135deg, #e65100 0%, #f57c00 60%, #ff8f00 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #e65100; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #1b5e20; padding-left: 12px; }
+    h3 { color: #f57c00; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .equation-box { background: #e65100; color: #fff; border-radius: 10px; padding: 24px 32px; text-align: center; font-size: 1.4em; font-weight: 700; margin: 28px 0; box-shadow: 0 4px 18px rgba(230,81,0,0.25); }
+    .equation-box .label { font-size: .65em; font-weight: 400; margin-top: 8px; opacity: .85; display: block; }
+    .formula-box { background: #fff8e1; border: 1.5px solid #ffca28; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-family: 'Courier New', monospace; font-size: 1.05em; }
+    .card { background: #fff; border-radius: 10px; padding: 22px 26px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #e65100; }
+    .card-green { border-top-color: #1b5e20; }
+    .card-blue { border-top-color: #0d47a1; }
+    .card-purple { border-top-color: #6a1b9a; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .95em; }
+    th { background: #e65100; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #ffe0b2; vertical-align: top; }
+    tr:nth-child(even) td { background: #fff3e0; }
+    .highlight { background: #fff9c4; border-left: 4px solid #1b5e20; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    @media(max-width:640px){ .two-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #fff3e0; color: #e65100; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .diagram-box { background: #fff8e1; border: 2px dashed #ffca28; border-radius: 10px; padding: 24px; font-family: monospace; font-size: .9em; margin: 20px 0; white-space: pre; overflow-x: auto; line-height: 1.8; }
+    .problem-box { background: #fff; border: 2px solid #e65100; border-radius: 10px; padding: 20px 24px; margin: 18px 0; }
+    .problem-box h4 { color: #e65100; margin-bottom: 10px; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 14px 18px; margin-top: 12px; display: none; }
+    .solution.show { display: block; }
+    .btn { background: #e65100; color: #fff; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: .9em; margin-top: 8px; }
+    .btn:hover { background: #f57c00; }
+    .timeline { position: relative; padding-left: 30px; }
+    .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 3px; background: #e65100; }
+    .timeline-item { position: relative; margin-bottom: 24px; }
+    .timeline-item::before { content: ''; position: absolute; left: -24px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #e65100; border: 2px solid #fff; }
+    .timeline-year { font-weight: 700; color: #e65100; font-size: .9em; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="index.html">&#9883;&#65039; Science Hub</a>
+  <a href="biology.html">Biology</a>
+  <a href="genetics.html">Genetics</a>
+  <a href="cell-structure.html">Cell Structure</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Evolution and Natural Selection
+</div>
+
+<div class="hero">
+  <h1>Evolution and Natural Selection</h1>
+  <p>Darwin's Theory, Population Genetics, Speciation &amp; Complete Evidence Guide</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Biology</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Darwin</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Natural Selection</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Genetics</span>
+  </div>
+</div>
+
+<div class="container">
+  <p><a href="index.html" style="color:#e65100;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. Darwin's Voyage on the Beagle (1831&ndash;1836)</h2>
+  <p>Charles Darwin sailed on HMS Beagle as a naturalist at age 22. The five-year voyage took him to South America, the Galapagos Islands, Australia, and back. His observations formed the basis for his theory of evolution by natural selection, published in <em>On the Origin of Species</em> (1859).</p>
+
+  <div class="card">
+    <h3>Darwin's 4 Key Observations</h3>
+    <ol>
+      <li><strong>Overproduction:</strong> Organisms produce far more offspring than can possibly survive (Malthusian principle). A single female oyster can release 500 million eggs per year.</li>
+      <li><strong>Variation:</strong> Individuals within a population vary in their traits (size, color, behavior, physiology). Some of this variation is heritable.</li>
+      <li><strong>Limited resources / Struggle for existence:</strong> Resources (food, water, mates, space) are limited. Not all offspring can survive &mdash; competition is inevitable.</li>
+      <li><strong>Differential survival and reproduction ("Survival of the Fittest"):</strong> Individuals with favorable traits are more likely to survive and reproduce, passing those traits to offspring.</li>
+    </ol>
+  </div>
+
+  <h2>2. Mechanism of Natural Selection</h2>
+  <p>Natural selection requires four conditions to operate:</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>1. Variation</h3>
+      <p>Individuals in a population differ in phenotypic traits. Without variation, natural selection cannot act.</p>
+      <p><strong>Sources of variation:</strong> Mutations, sexual recombination (crossing over, independent assortment), gene flow</p>
+    </div>
+    <div class="card card-green">
+      <h3>2. Heritability</h3>
+      <p>Variations must be heritable (passed from parent to offspring via genes). Acquired characteristics (e.g., a bodybuilder's muscles) are NOT heritable.</p>
+    </div>
+    <div class="card card-blue">
+      <h3>3. Selection Pressure</h3>
+      <p>Environmental factors that affect survival and reproduction: predators, disease, climate, food availability, competition.</p>
+    </div>
+    <div class="card card-purple">
+      <h3>4. Differential Survival</h3>
+      <p>Individuals with advantageous traits leave more offspring. Over generations, advantageous alleles increase in frequency in the population.</p>
+    </div>
+  </div>
+
+  <h2>3. Types of Natural Selection</h2>
+  <table>
+    <tr><th>Type</th><th>Description</th><th>Effect on Distribution</th><th>Example</th></tr>
+    <tr><td><strong>Directional selection</strong></td><td>One extreme phenotype is favored over others</td><td>Distribution shifts toward the favored extreme</td><td>Antibiotic resistance; peppered moths in industrial England (darker variety favored)</td></tr>
+    <tr><td><strong>Stabilizing selection</strong></td><td>Intermediate phenotypes favored; both extremes selected against</td><td>Distribution narrows around the mean</td><td>Human birth weight (very low or very high weight increases infant mortality)</td></tr>
+    <tr><td><strong>Disruptive (diversifying) selection</strong></td><td>Both extremes favored; intermediate penalized</td><td>Distribution splits into two peaks</td><td>African finches with very large or very small beaks (different food sources); some oyster populations</td></tr>
+    <tr><td><strong>Sexual selection</strong></td><td>Traits that increase mating success are favored, even if they reduce survival</td><td>Exaggerated secondary sexual characteristics</td><td>Peacock tail; deer antlers; bird of paradise plumage</td></tr>
+  </table>
+
+  <h2>4. Classic Examples of Adaptation</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Peppered Moth (Biston betularia)</h3>
+      <p>Before the Industrial Revolution, pale (peppered) moths dominated English populations &mdash; they were camouflaged on lichen-covered trees. Industrial pollution killed lichens and darkened tree bark with soot. <strong>Dark (melanic) moths</strong> now had better camouflage and were less likely to be eaten by birds. By the late 1800s, 98% of Manchester moths were dark.</p>
+      <p>After pollution controls in the 20th century, pale moths rebounded &mdash; a perfect demonstration of directional selection reversing.</p>
+    </div>
+    <div class="card card-orange">
+      <h3>Darwin's Finches (Galapagos)</h3>
+      <p>Darwin observed 13 finch species on the Galapagos, all descended from a common South American ancestor. Each species evolved a different beak shape adapted to its food source:</p>
+      <ul>
+        <li><strong>Large ground finch:</strong> Large, crushing beak for hard seeds</li>
+        <li><strong>Woodpecker finch:</strong> Long beak + uses cactus spines as tools</li>
+        <li><strong>Warbler finch:</strong> Thin beak for insects</li>
+        <li><strong>Cactus finch:</strong> Long beak for cactus flowers</li>
+      </ul>
+      <p>This is an example of <strong>adaptive radiation</strong> (one ancestor &rarr; many species filling different niches).</p>
+    </div>
+  </div>
+
+  <h2>5. Mechanisms of Evolution (Beyond Natural Selection)</h2>
+
+  <div class="card">
+    <h3>Genetic Drift</h3>
+    <p>Random changes in allele frequencies in a population, especially significant in <strong>small populations</strong>. Chance events (not fitness) determine which individuals reproduce.</p>
+    <div class="two-col" style="margin-top:12px;">
+      <div>
+        <h4>Founder Effect</h4>
+        <p>A small group breaks away from the main population and colonizes a new area. The new population's gene pool is a random, often non-representative sample of the original. Example: High frequency of certain hereditary diseases in Amish communities (founders carried those alleles).</p>
+      </div>
+      <div>
+        <h4>Bottleneck Effect</h4>
+        <p>A catastrophic event drastically reduces population size. The surviving population has reduced genetic diversity. Example: Cheetahs have extremely low genetic diversity due to ancient bottleneck event(s); northern elephant seals were reduced to ~20 individuals in the 1800s.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-green">
+    <h3>Gene Flow (Migration)</h3>
+    <p>The transfer of alleles between populations through migration of individuals. Gene flow tends to make neighboring populations more similar genetically. It introduces new alleles into a population and can counteract the effects of natural selection and genetic drift.</p>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Mutation</h3>
+    <p>The ultimate source of all new genetic variation. Mutations are random changes in DNA sequence. Most are neutral or harmful, but occasionally a beneficial mutation arises. Mutation alone is usually too slow to cause significant allele frequency changes, but it provides the raw material for evolution.</p>
+  </div>
+
+  <h2>6. Hardy-Weinberg Equilibrium</h2>
+  <p>The Hardy-Weinberg principle states that allele and genotype frequencies in a population remain <strong>constant from generation to generation</strong> in the absence of evolutionary influences.</p>
+
+  <div class="equation-box">
+    p + q = 1 &nbsp;&nbsp;&nbsp;&nbsp; p&sup2; + 2pq + q&sup2; = 1
+    <span class="label">p = frequency of dominant allele A; q = frequency of recessive allele a<br>
+    p&sup2; = frequency of AA; 2pq = frequency of Aa; q&sup2; = frequency of aa</span>
+  </div>
+
+  <div class="card">
+    <h3>Hardy-Weinberg Conditions (5 Assumptions)</h3>
+    <p>For H-W equilibrium to hold, the population must have:</p>
+    <ol>
+      <li><strong>No natural selection</strong> (all genotypes equally fit)</li>
+      <li><strong>No mutation</strong></li>
+      <li><strong>No gene flow</strong> (no migration in or out)</li>
+      <li><strong>Random mating</strong></li>
+      <li><strong>Large population size</strong> (no genetic drift)</li>
+    </ol>
+    <p><strong>Use:</strong> H-W is useful as a null hypothesis. If a population deviates from H-W predictions, evolution must be occurring.</p>
+  </div>
+
+  <div class="problem-box">
+    <h4>Hardy-Weinberg Worked Example</h4>
+    <p>In a population, 9% of individuals show the recessive phenotype (aa). Calculate: (a) q, (b) p, (c) frequency of carriers (Aa).</p>
+    <button class="btn" onclick="toggleSol('hw1')">Show Solution</button>
+    <div class="solution" id="hw1">
+      q&sup2; = 0.09 (9% recessive phenotype)<br>
+      (a) q = &radic;0.09 = <strong>0.30</strong><br>
+      (b) p = 1 &minus; q = 1 &minus; 0.30 = <strong>0.70</strong><br>
+      (c) Frequency of carriers (Aa) = 2pq = 2 &times; 0.70 &times; 0.30 = <strong>0.42 (42%)</strong>
+    </div>
+  </div>
+
+  <h2>7. Speciation</h2>
+  <p>Speciation is the formation of new species. A new species is typically defined as a group that cannot interbreed with other groups to produce fertile offspring (biological species concept).</p>
+
+  <table>
+    <tr><th>Type</th><th>Mechanism</th><th>Geographic barrier?</th><th>Examples</th></tr>
+    <tr><td><strong>Allopatric speciation</strong></td><td>Geographic isolation separates populations; they diverge independently</td><td>Yes (mountains, rivers, oceans)</td><td>Squirrel populations either side of Grand Canyon; Hawaiian honeycreepers</td></tr>
+    <tr><td><strong>Sympatric speciation</strong></td><td>New species arises within same geographic area</td><td>No</td><td>Polyploidy in plants; host shifts in insects (apple maggot fly)</td></tr>
+    <tr><td><strong>Parapatric speciation</strong></td><td>Adjacent populations diverge with some contact</td><td>Partial</td><td>Heavy metal tolerance in grass species along mine boundaries</td></tr>
+  </table>
+
+  <h2>8. Phylogenetic Trees (Cladograms)</h2>
+  <p>Phylogenetic trees show evolutionary relationships between organisms. The <strong>root</strong> is the common ancestor; <strong>nodes</strong> represent speciation events; <strong>branches</strong> show lineages.</p>
+
+  <div class="diagram-box">SIMPLIFIED VERTEBRATE PHYLOGENY
+
+           Common Ancestor
+                |
+        ________|________
+       |                 |
+    Jawless fish      Jawed vertebrates
+   (Lamprey)               |
+                    _______|_______
+                   |               |
+              Cartilaginous    Bony vertebrates
+              fish (Sharks)        |
+                            _______|_______
+                           |               |
+                      Ray-finned        Lobe-finned fish
+                      fish               |
+                                  _______|_______
+                                 |               |
+                          Amphibians         Amniotes
+                         (Frogs)                 |
+                                          _______|_______
+                                         |               |
+                                    Reptiles/Birds    Mammals
+                                    (Crocodiles,     (Humans,
+                                     Birds)           Dogs)</div>
+
+  <h2>9. Evidence for Evolution</h2>
+
+  <table>
+    <tr><th>Type of Evidence</th><th>Description</th><th>Examples</th></tr>
+    <tr><td><strong>Fossil record</strong></td><td>Preserved remains show progression from simpler to more complex forms over time; transitional fossils link major groups</td><td>Tiktaalik (fish-tetrapod transition); Archaeopteryx (reptile-bird); horse evolution sequence</td></tr>
+    <tr><td><strong>Comparative anatomy</strong></td><td>Homologous structures (same origin, different function) indicate common ancestry; analogous structures (same function, different origin) indicate convergent evolution</td><td>Homologous: human arm, bat wing, whale flipper, horse leg; Vestigial: human tailbone (coccyx), whale pelvic bones</td></tr>
+    <tr><td><strong>Biogeography</strong></td><td>Geographic distribution of species reflects their evolutionary history and past continental positions</td><td>Unique fauna of Australia; similar fossils on continents that were once joined; island colonization patterns</td></tr>
+    <tr><td><strong>Molecular evidence</strong></td><td>DNA and protein sequences are more similar in closely related species; universal genetic code</td><td>Human and chimpanzee DNA &gt;98% similar; cytochrome c similarities; molecular phylogenies match anatomical phylogenies</td></tr>
+    <tr><td><strong>Comparative embryology</strong></td><td>Embryos of different vertebrates are remarkably similar at early stages, suggesting common ancestry</td><td>All vertebrate embryos have pharyngeal slits and a post-anal tail at some stage</td></tr>
+    <tr><td><strong>Direct observation</strong></td><td>Evolution observed in real time in populations with short generation times</td><td>Bacterial antibiotic resistance; insecticide resistance; rapid beak evolution in Galapagos finches after drought</td></tr>
+  </table>
+
+  <h2>10. Human Evolution Timeline</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">~7 million years ago</div>
+      <p><strong>Split from chimpanzees</strong> &mdash; Last common ancestor of humans and chimps. Earliest hominins include <em>Sahelanthropus tchadensis</em>.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">~4 million years ago</div>
+      <p><strong>Australopithecus</strong> &mdash; Bipedal, small brain (~450cc). Famous specimen: Lucy (<em>A. afarensis</em>). Mostly quadrupedal posture when walking, used trees.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">~2.5 million years ago</div>
+      <p><strong><em>Homo habilis</em></strong> &mdash; "Handy man." First stone tools. Brain ~600cc. Coexisted with Australopithecus.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">~1.9 million years ago</div>
+      <p><strong><em>Homo erectus</em></strong> &mdash; Larger brain (~900cc), fire use, spread from Africa into Asia and Europe.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">~300,000 years ago</div>
+      <p><strong><em>Homo sapiens</em></strong> emerges in Africa. Modern brain (~1,350cc), language, complex culture, art.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">~40,000 years ago</div>
+      <p><strong>Homo sapiens spread globally</strong> &mdash; Neanderthals (<em>H. neanderthalensis</em>) go extinct. Cave paintings appear.</p>
+    </div>
+  </div>
+
+  <h2>11. Practice Questions</h2>
+
+  <div class="problem-box">
+    <h4>Question 1</h4>
+    <p>What are the four postulates of natural selection according to Darwin?</p>
+    <button class="btn" onclick="toggleSol('ev1')">Show Answer</button>
+    <div class="solution" id="ev1">(1) <strong>Variation:</strong> individuals vary in heritable traits; (2) <strong>Overproduction:</strong> more offspring are born than can survive; (3) <strong>Competition/Selection:</strong> individuals with favorable traits are more likely to survive; (4) <strong>Differential reproduction:</strong> favorable traits are passed to more offspring, increasing in frequency over generations.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 2</h4>
+    <p>A population of 500 beetles has allele frequencies of p = 0.6 (brown) and q = 0.4 (green). How many individuals are expected to be heterozygous (Bg)?</p>
+    <button class="btn" onclick="toggleSol('ev2')">Show Answer</button>
+    <div class="solution" id="ev2">Frequency of heterozygotes = 2pq = 2 &times; 0.6 &times; 0.4 = 0.48<br>Number of heterozygous individuals = 0.48 &times; 500 = <strong>240 individuals</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 3</h4>
+    <p>Explain why antibiotic resistance in bacteria is an example of natural selection, NOT directed mutation.</p>
+    <button class="btn" onclick="toggleSol('ev3')">Show Answer</button>
+    <div class="solution" id="ev3">Resistance mutations exist at low frequency in bacterial populations BEFORE antibiotic exposure &mdash; they arise randomly. When antibiotics are introduced, susceptible bacteria die; resistant bacteria survive and reproduce. The antibiotic does not <em>cause</em> the mutation &mdash; it <em>selects for</em> pre-existing resistant variants. This is natural selection (directional), not directed or Lamarckian evolution.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 4</h4>
+    <p>What is the difference between allopatric and sympatric speciation? Give an example of each.</p>
+    <button class="btn" onclick="toggleSol('ev4')">Show Answer</button>
+    <div class="solution" id="ev4"><strong>Allopatric speciation:</strong> requires geographic separation. A physical barrier (mountain range, river, ocean) divides a population; the separated groups evolve independently until they can no longer interbreed. Example: squirrels on opposite rims of the Grand Canyon. <br><strong>Sympatric speciation:</strong> occurs without geographic separation. Example: polyploidy in plants (many crop species arose this way) or host shift in apple maggot fly.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 5</h4>
+    <p>Why is the fossil record considered strong evidence for evolution?</p>
+    <button class="btn" onclick="toggleSol('ev5')">Show Answer</button>
+    <div class="solution" id="ev5">The fossil record shows: (1) organisms have changed over geological time; (2) older strata contain simpler organisms; (3) transitional fossils exist (e.g., Tiktaalik linking fish to land animals; Archaeopteryx linking dinosaurs to birds); (4) extinct species are ancestors of modern ones. The progressive sequence of horse evolution is a classic example of directional change documented in fossils.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 6</h4>
+    <p>Distinguish between homologous and analogous structures. Give an example of each.</p>
+    <button class="btn" onclick="toggleSol('ev6')">Show Answer</button>
+    <div class="solution" id="ev6"><strong>Homologous structures:</strong> same embryonic origin, different functions &mdash; evidence of common ancestry. Example: Human arm, bat wing, whale flipper, and horse leg all have the same underlying bone structure (humerus, radius, ulna, carpals, etc.).<br><strong>Analogous structures:</strong> same function, different origin &mdash; evidence of convergent evolution, NOT common ancestry. Example: Bird wing and butterfly wing (both used for flight, but completely different structures).</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 7</h4>
+    <p>A small group of 30 deer colonizes a new island. They all happen to carry a rare allele for spotted fur at frequency 0.40. In the mainland population, this allele has frequency 0.02. Name and explain this phenomenon.</p>
+    <button class="btn" onclick="toggleSol('ev7')">Show Answer</button>
+    <div class="solution" id="ev7">This is the <strong>Founder Effect</strong>, a type of genetic drift. When a small group establishes a new population, its gene pool is a non-representative sample of the original. By chance, the founders happened to carry the spotted fur allele at much higher frequency (0.40 vs 0.02). This high-frequency allele will persist and may become even more common in the small island population, regardless of whether it is advantageous.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 8</h4>
+    <p>In a Hardy-Weinberg population, 1 in 10,000 people has phenylketonuria (PKU), an autosomal recessive disease. What is the carrier frequency?</p>
+    <button class="btn" onclick="toggleSol('ev8')">Show Answer</button>
+    <div class="solution" id="ev8">q&sup2; = 1/10,000 = 0.0001<br>q = 0.01<br>p = 1 &minus; 0.01 = 0.99<br>Carrier frequency = 2pq = 2 &times; 0.99 &times; 0.01 = <strong>0.0198 (~1 in 50 people)</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 9</h4>
+    <p>What is stabilizing selection? Give an example and describe its effect on population variation.</p>
+    <button class="btn" onclick="toggleSol('ev9')">Show Answer</button>
+    <div class="solution" id="ev9"><strong>Stabilizing selection</strong> favors intermediate phenotypes and acts against both extremes. It <em>reduces</em> variation over time and keeps the population near the current optimum. Classic example: <strong>human birth weight</strong>. Babies that are very small (premature) or very large have higher mortality. Babies of intermediate weight (approximately 3.4 kg / 7.5 lb) have the highest survival rate. Over time, this selection reduces the variation in birth weight.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 10</h4>
+    <p>How does molecular evidence support evolution? Give two specific examples.</p>
+    <button class="btn" onclick="toggleSol('ev10')">Show Answer</button>
+    <div class="solution" id="ev10">(1) <strong>DNA sequence similarity:</strong> Humans and chimpanzees share &gt;98% of their DNA sequence, reflecting close common ancestry. Human and yeast DNA is ~26% similar, reflecting very distant common ancestry. The degree of molecular similarity mirrors the tree of life.<br>(2) <strong>Cytochrome c:</strong> This protein, essential for cellular respiration, has been sequenced in hundreds of species. Humans and chimps have identical cytochrome c. Humans and rhesus monkeys differ by 1 amino acid. Humans and yeast differ by 45 amino acids. These differences match phylogenies derived from other evidence.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 11</h4>
+    <p>Why does gene flow tend to reduce genetic differences between populations?</p>
+    <button class="btn" onclick="toggleSol('ev11')">Show Answer</button>
+    <div class="solution" id="ev11">Gene flow involves the migration of individuals (and their alleles) between populations. When migrants interbreed with the new population, they introduce alleles from their source population. If allele frequencies differ between populations, gene flow brings them closer together. This is why geographically adjacent populations tend to be more similar than isolated ones &mdash; gene flow homogenizes allele frequencies across populations.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 12 (Extension)</h4>
+    <p>A population is found to NOT be in Hardy-Weinberg equilibrium. List three evolutionary mechanisms that could be causing this deviation.</p>
+    <button class="btn" onclick="toggleSol('ev12')">Show Answer</button>
+    <div class="solution" id="ev12">Any three of: (1) <strong>Natural selection</strong> (some genotypes have higher fitness); (2) <strong>Genetic drift</strong> (small population, random allele frequency changes); (3) <strong>Gene flow</strong> (migration in or out bringing new alleles); (4) <strong>Non-random mating</strong> (inbreeding or assortative mating); (5) <strong>Mutation</strong> (new alleles entering the gene pool).</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 13</h4>
+    <p>What is a vestigial structure? Give two human examples and explain what they tell us about evolution.</p>
+    <button class="btn" onclick="toggleSol('ev13')">Show Answer</button>
+    <div class="solution" id="ev13"><strong>Vestigial structures</strong> are reduced or non-functional remnants of structures that were functional in ancestral species. They provide evidence of common ancestry. Human examples: (1) <strong>Coccyx (tailbone):</strong> remnant of an ancestral tail, now a small series of fused vertebrae serving only as a muscle attachment point; (2) <strong>Goosebumps (arrector pili muscles):</strong> in hairy ancestors, these raised fur for insulation or to appear larger &mdash; in humans they only produce "goosebumps" with no practical benefit; (3) <strong>Wisdom teeth:</strong> useful for our plant-eating ancestors with larger jaws.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 14</h4>
+    <p>How does the bottleneck effect differ from the founder effect? What do they have in common?</p>
+    <button class="btn" onclick="toggleSol('ev14')">Show Answer</button>
+    <div class="solution" id="ev14">Both are forms of <strong>genetic drift</strong> where a small sample of individuals does not perfectly represent the original gene pool, leading to reduced genetic diversity. <strong>Bottleneck effect:</strong> the entire existing population is dramatically reduced in size by a catastrophic event (disease, natural disaster, hunting) &mdash; e.g., cheetahs, northern elephant seals. <strong>Founder effect:</strong> a small group breaks off and establishes a new population in a new location &mdash; e.g., Amish populations, island colonization. In both cases, rare alleles may be lost and certain alleles may become disproportionately common due to chance.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 15</h4>
+    <p>Why is evolution said to act on populations, not individuals?</p>
+    <button class="btn" onclick="toggleSol('ev15')">Show Answer</button>
+    <div class="solution" id="ev15">An individual's genes do not change during its lifetime (ignoring somatic mutations). Natural selection affects which individuals survive and reproduce, but what changes is the <strong>frequency of alleles in the population's gene pool</strong> across generations. An individual can be "selected for" or "selected against," but evolution &mdash; defined as a change in allele frequency &mdash; occurs at the <strong>population level</strong>. One individual cannot evolve; only populations across generations do.</div>
+  </div>
+
+  <p style="margin-top:48px;"><a href="index.html" style="color:#e65100;">&larr; Back to Science Hub</a></p>
+</div>
+
+<script>
+function toggleSol(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+</script>
+
+</body>
+</html>

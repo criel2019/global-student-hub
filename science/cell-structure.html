@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cell Structure and Organelles - Complete Biology Guide | GlobalStudentHub</title>
+  <meta name="description" content="Complete cell structure guide: prokaryote vs eukaryote, all organelles with functions, plant vs animal cell differences, endosymbiosis, microscopy, membrane transport, and 15 practice questions.">
+  <meta name="keywords" content="cell structure, organelles, prokaryote eukaryote, mitochondria, chloroplast, nucleus, cell membrane, endosymbiosis, cell biology">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/cell-structure.html">
+  <meta property="og:title" content="Cell Structure and Organelles - Complete Biology Guide">
+  <meta property="og:description" content="Master cell biology with detailed organelle functions, plant vs animal cell comparison, and endosymbiosis theory.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/cell-structure.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #e8f5e9; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #1b5e20; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #f1f8e9; padding: 10px 24px; font-size: .88em; border-bottom: 1px solid #a5d6a7; }
+    .breadcrumb a { color: #1b5e20; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 60%, #388e3c 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #1b5e20; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #ff6f00; padding-left: 12px; }
+    h3 { color: #2e7d32; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .card { background: #fff; border-radius: 10px; padding: 22px 26px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #1b5e20; }
+    .card-orange { border-top-color: #ff6f00; }
+    .card-blue { border-top-color: #0d47a1; }
+    .card-red { border-top-color: #b71c1c; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .93em; }
+    th { background: #1b5e20; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #c8e6c9; vertical-align: top; }
+    tr:nth-child(even) td { background: #f1f8e9; }
+    .highlight { background: #fff9c4; border-left: 4px solid #ff6f00; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 18px 0; }
+    @media(max-width:640px){ .two-col,.three-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #e8f5e9; color: #1b5e20; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .diagram-box { background: #e8f5e9; border: 2px dashed #81c784; border-radius: 10px; padding: 24px; font-family: monospace; font-size: .88em; margin: 20px 0; white-space: pre; overflow-x: auto; line-height: 1.7; }
+    .organelle-card { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 4px solid #1b5e20; margin-bottom: 12px; }
+    .organelle-card h4 { color: #1b5e20; margin-bottom: 6px; font-size: 1.05em; }
+    .organelle-card .analogy { color: #ff6f00; font-style: italic; font-size: .9em; }
+    .problem-box { background: #fff; border: 2px solid #1b5e20; border-radius: 10px; padding: 20px 24px; margin: 18px 0; }
+    .problem-box h4 { color: #1b5e20; margin-bottom: 10px; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 14px 18px; margin-top: 12px; display: none; }
+    .solution.show { display: block; }
+    .btn { background: #1b5e20; color: #fff; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: .9em; margin-top: 8px; }
+    .btn:hover { background: #2e7d32; }
+    .plant-only { background: #e8f5e9; }
+    .animal-only { background: #e3f2fd; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: .8em; font-weight: 700; margin-right: 6px; }
+    .badge-plant { background: #a5d6a7; color: #1b5e20; }
+    .badge-animal { background: #90caf9; color: #0d47a1; }
+    .badge-both { background: #ffe082; color: #e65100; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="index.html">&#9883;&#65039; Science Hub</a>
+  <a href="biology.html">Biology</a>
+  <a href="genetics.html">Genetics</a>
+  <a href="evolution.html">Evolution</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Cell Structure and Organelles
+</div>
+
+<div class="hero">
+  <h1>Cell Structure and Organelles</h1>
+  <p>Complete Biology Guide: From Prokaryotes to Eukaryotes, All Organelles &amp; Transport</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Biology</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Cell Biology</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Organelles</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Microscopy</span>
+  </div>
+</div>
+
+<div class="container">
+  <p><a href="index.html" style="color:#1b5e20;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. Prokaryote vs Eukaryote</h2>
+  <p>All cells fall into one of two major categories based on whether they have a membrane-bound nucleus.</p>
+
+  <table>
+    <tr><th>Feature</th><th>Prokaryotes</th><th>Eukaryotes</th></tr>
+    <tr><td><strong>Nucleus</strong></td><td>No membrane-bound nucleus; DNA in nucleoid region</td><td>True nucleus with double membrane (nuclear envelope)</td></tr>
+    <tr><td><strong>Size</strong></td><td>1&ndash;10 &mu;m</td><td>10&ndash;100 &mu;m</td></tr>
+    <tr><td><strong>DNA</strong></td><td>Circular, in cytoplasm; often plasmids</td><td>Linear chromosomes inside nucleus</td></tr>
+    <tr><td><strong>Ribosomes</strong></td><td>70S (50S + 30S subunits)</td><td>80S (60S + 40S); 70S in organelles</td></tr>
+    <tr><td><strong>Membrane-bound organelles</strong></td><td>None</td><td>Mitochondria, chloroplast, ER, Golgi, etc.</td></tr>
+    <tr><td><strong>Cell wall</strong></td><td>Peptidoglycan (bacteria), pseudopeptidoglycan (archaea)</td><td>Cellulose (plants), chitin (fungi), absent (animals)</td></tr>
+    <tr><td><strong>Reproduction</strong></td><td>Binary fission</td><td>Mitosis and meiosis</td></tr>
+    <tr><td><strong>Examples</strong></td><td>Bacteria (E. coli), Archaea</td><td>Plants, animals, fungi, protists</td></tr>
+    <tr><td><strong>Flagella</strong></td><td>Simple protein filament (flagellin)</td><td>Complex 9+2 microtubule structure</td></tr>
+  </table>
+
+  <h2>2. Cell Diagrams</h2>
+
+  <div class="diagram-box">ANIMAL CELL (Eukaryote)
+                 ___________
+               /             \
+              / .Smooth ER.   \
+    _________/  .............  \_________
+   |  Lysosome   Rough ER        Centrioles|
+   |   [Lys]    [rER||||]          [||]   |
+   |         .-------------.             |
+   |         |   NUCLEUS   |   Golgi     |
+   |Cytoplasm|   (DNA)     |   [=====]  |
+   |         | nucleolus   |             |
+   |         '-------------'   Ribosome  |
+   |  Mitochondria                [r]   |
+   |   [====ATP====]                     |
+   |_______Cell Membrane________________|
+                  (Phospholipid bilayer)</div>
+
+  <div class="diagram-box">PLANT CELL (Eukaryote)
+ _______________________________________________
+|    CELL WALL (rigid, cellulose)               |
+| .-----------------------------------------.  |
+| |         Cell Membrane                   |  |
+| |  .---------.      .-----------.         |  |
+| |  |Chloroplast|    |  NUCLEUS   |         |  |
+| |  | (green)  |    |  (DNA)     |         |  |
+| |  '---------'    '-----------'         |  |
+| |                                        |  |
+| |   [Mitochondria]    [Vacuole (large)]  |  |
+| |                     [   ~90% water  ] |  |
+| |   [Rough ER]  [Golgi] [Plasmodesmata] |  |
+| '------------------------------------------'|
+|_______________________________________________|</div>
+
+  <h2>3. Organelles &mdash; Complete Reference</h2>
+
+  <div class="organelle-card">
+    <h4>Nucleus</h4>
+    <p><strong>Function:</strong> Control center of the cell. Contains DNA (genetic information), directs protein synthesis via transcription of mRNA. The nucleolus inside the nucleus assembles ribosomal RNA (rRNA) and ribosome subunits.</p>
+    <p><strong>Structure:</strong> Double membrane (nuclear envelope) with nuclear pores for transport. Contains chromatin (DNA + histones).</p>
+    <span class="analogy">City Analogy: City Hall (houses laws/plans)</span>
+    <span class="badge badge-both">Both</span>
+  </div>
+
+  <div class="organelle-card">
+    <h4>Mitochondria</h4>
+    <p><strong>Function:</strong> Cellular respiration &mdash; converts glucose + O<sub>2</sub> into ATP (energy currency). Also involved in apoptosis (programmed cell death) and calcium signaling.</p>
+    <p><strong>Structure:</strong> Double membrane. Outer membrane smooth; inner membrane highly folded into <strong>cristae</strong> (to maximize surface area). Matrix inside. Contains its own DNA and 70S ribosomes.</p>
+    <span class="analogy">City Analogy: Power plant (generates electricity/energy)</span>
+    <span class="badge badge-both">Both</span>
+  </div>
+
+  <div class="organelle-card">
+    <h4>Chloroplast</h4>
+    <p><strong>Function:</strong> Photosynthesis &mdash; converts light energy + CO<sub>2</sub> + H<sub>2</sub>O into glucose + O<sub>2</sub>. Light reactions in thylakoids; Calvin cycle in stroma.</p>
+    <p><strong>Structure:</strong> Double membrane plus internal membrane system (thylakoids stacked into <strong>grana</strong>). Contains its own DNA and 70S ribosomes. Green due to chlorophyll.</p>
+    <span class="analogy">City Analogy: Solar power plant (uses sunlight to make energy)</span>
+    <span class="badge badge-plant">Plant only</span>
+  </div>
+
+  <div class="organelle-card">
+    <h4>Rough Endoplasmic Reticulum (Rough ER)</h4>
+    <p><strong>Function:</strong> Synthesis and processing of secretory proteins and membrane proteins. Ribosomes on surface translate mRNA; proteins are threaded into the ER lumen and modified (e.g., glycosylation).</p>
+    <p><strong>Structure:</strong> Network of membrane-bound sacs (cisternae) studded with ribosomes (giving "rough" appearance).</p>
+    <span class="analogy">City Analogy: Factory assembly line (manufactures products)</span>
+    <span class="badge badge-both">Both</span>
+  </div>
+
+  <div class="organelle-card">
+    <h4>Smooth Endoplasmic Reticulum (Smooth ER)</h4>
+    <p><strong>Function:</strong> Lipid and steroid hormone synthesis; detoxification of drugs and poisons (especially in liver cells); calcium ion storage (in muscle cells).</p>
+    <p><strong>Structure:</strong> Similar to rough ER but no ribosomes on surface.</p>
+    <span class="analogy">City Analogy: Lipid factory / detox center</span>
+    <span class="badge badge-both">Both</span>
+  </div>
+
+  <div class="organelle-card">
+    <h4>Golgi Apparatus (Golgi Body)</h4>
+    <p><strong>Function:</strong> Receives proteins from ER; modifies, packages, and sorts proteins for secretion or delivery to organelles. Produces lysosomes. <strong>cis</strong> face receives vesicles from ER; <strong>trans</strong> face sends vesicles to destinations.</p>
+    <p><strong>Structure:</strong> Stack of flattened membrane sacs (cisternae).</p>
+    <span class="analogy">City Analogy: Post office / FedEx (packages and delivers goods)</span>
+    <span class="badge badge-both">Both</span>
+  </div>
+
+  <div class="organelle-card">
+    <h4>Lysosome</h4>
+    <p><strong>Function:</strong> Intracellular digestion. Contains hydrolytic (digestive) enzymes that break down macromolecules, worn-out organelles (autophagy), bacteria, and foreign particles. Functions at pH ~4.8 (acidic).</p>
+    <p><strong>Structure:</strong> Single membrane vesicle containing ~50 different enzymes.</p>
+    <span class="analogy">City Analogy: Recycling center / waste management</span>
+    <span class="badge badge-animal">Animal only</span>
+  </div>
+
+  <div class="organelle-card">
+    <h4>Vacuole</h4>
+    <p><strong>Function:</strong> Storage and waste disposal. In plant cells, the large central vacuole (occupies up to 90% of cell volume) maintains turgor pressure, stores nutrients, and may contain pigments or toxins. Animal cells have small vacuoles for temporary storage.</p>
+    <p><strong>Structure:</strong> Large single-membrane sac filled with cell sap (water + dissolved substances).</p>
+    <span class="analogy">City Analogy: Water tower / storage warehouse</span>
+    <span class="badge badge-plant">Large in plants</span>
+  </div>
+
+  <div class="organelle-card">
+    <h4>Ribosome</h4>
+    <p><strong>Function:</strong> Protein synthesis (translation). Reads mRNA and assembles amino acids into polypeptides. Free ribosomes in cytoplasm make proteins for cell's own use; ribosomes on rough ER make secretory proteins.</p>
+    <p><strong>Structure:</strong> Two subunits (large + small) made of rRNA and proteins. Prokaryotes: 70S; Eukaryotes: 80S. Not membrane-bound.</p>
+    <span class="analogy">City Analogy: Construction crew (builds things from blueprints)</span>
+    <span class="badge badge-both">Both</span>
+  </div>
+
+  <div class="organelle-card">
+    <h4>Cytoskeleton</h4>
+    <p><strong>Function:</strong> Structural support; cell shape maintenance; intracellular transport; cell movement; cell division.</p>
+    <p><strong>Three components:</strong><br>
+    (1) <strong>Microfilaments</strong> (actin, 7nm): muscle contraction, cell motility, cytokinesis<br>
+    (2) <strong>Intermediate filaments</strong> (10nm): structural stability, anchor organelles<br>
+    (3) <strong>Microtubules</strong> (tubulin, 25nm): chromosome movement (mitosis), intracellular transport tracks, cilia/flagella</p>
+    <span class="analogy">City Analogy: Road network + structural steel framework</span>
+    <span class="badge badge-both">Both</span>
+  </div>
+
+  <div class="organelle-card">
+    <h4>Centrioles</h4>
+    <p><strong>Function:</strong> Form the mitotic spindle (spindle fibers) during cell division to pull chromosomes apart. Involved in organizing the cell's microtubule organizing center (MTOC/centrosome).</p>
+    <p><strong>Structure:</strong> Two perpendicular cylinders, each made of 9 triplets of microtubules. Located in centrosome.</p>
+    <span class="analogy">City Analogy: Construction crane (organizes building framework during division)</span>
+    <span class="badge badge-animal">Animal only</span>
+  </div>
+
+  <div class="organelle-card">
+    <h4>Cell Membrane (Plasma Membrane)</h4>
+    <p><strong>Function:</strong> Selective permeability &mdash; controls what enters and leaves the cell. Cell signaling (receptor proteins). Cell recognition (glycoproteins). Fluid mosaic model (Singer &amp; Nicolson, 1972).</p>
+    <p><strong>Structure:</strong> Phospholipid bilayer (hydrophilic heads outside, hydrophobic tails inside) with embedded proteins (integral and peripheral). Cholesterol maintains fluidity.</p>
+    <span class="badge badge-both">Both</span>
+  </div>
+
+  <div class="organelle-card">
+    <h4>Cell Wall</h4>
+    <p><strong>Function:</strong> Provides rigidity and structural support. Prevents osmotic bursting. In plants, adjacent cell walls are connected by <strong>plasmodesmata</strong> (channels for communication).</p>
+    <p><strong>Structure:</strong> Plants: cellulose microfibrils. Fungi: chitin. Bacteria: peptidoglycan. Found <em>outside</em> the cell membrane.</p>
+    <span class="badge badge-plant">Plants, fungi, bacteria</span>
+  </div>
+
+  <h2>4. Plant vs Animal Cell Comparison</h2>
+  <table>
+    <tr><th>Feature</th><th>Plant Cell</th><th>Animal Cell</th></tr>
+    <tr class="plant-only"><td>Cell wall</td><td>Present (cellulose)</td><td>Absent</td></tr>
+    <tr class="animal-only"><td>Centrioles</td><td>Absent (most plants)</td><td>Present</td></tr>
+    <tr class="plant-only"><td>Chloroplasts</td><td>Present (photosynthetic cells)</td><td>Absent</td></tr>
+    <tr class="plant-only"><td>Central vacuole</td><td>Large, central (90% of cell)</td><td>Small, temporary</td></tr>
+    <tr><td>Cell membrane</td><td>Present</td><td>Present</td></tr>
+    <tr><td>Nucleus</td><td>Present</td><td>Present</td></tr>
+    <tr><td>Mitochondria</td><td>Present</td><td>Present</td></tr>
+    <tr><td>Endoplasmic reticulum</td><td>Present</td><td>Present</td></tr>
+    <tr><td>Golgi apparatus</td><td>Present</td><td>Present</td></tr>
+    <tr class="animal-only"><td>Lysosomes</td><td>Rare (vacuoles serve similar role)</td><td>Common</td></tr>
+    <tr><td>Ribosomes</td><td>Present</td><td>Present</td></tr>
+    <tr><td>Cytoskeleton</td><td>Present</td><td>Present</td></tr>
+    <tr class="plant-only"><td>Plasmodesmata</td><td>Present</td><td>Absent (gap junctions instead)</td></tr>
+    <tr><td>Shape</td><td>Rectangular/fixed (due to cell wall)</td><td>Irregular/flexible</td></tr>
+    <tr><td>Energy storage</td><td>Starch</td><td>Glycogen</td></tr>
+  </table>
+
+  <h2>5. Cell as a City Analogy</h2>
+  <table>
+    <tr><th>Cell Structure</th><th>City Equivalent</th><th>Reason</th></tr>
+    <tr><td>Nucleus</td><td>City Hall / Mayor's office</td><td>Contains information; gives instructions</td></tr>
+    <tr><td>DNA/Chromosomes</td><td>Laws / Blueprints</td><td>Instructions for running everything</td></tr>
+    <tr><td>Mitochondria</td><td>Power plant</td><td>Generates energy (ATP)</td></tr>
+    <tr><td>Chloroplast</td><td>Solar panels</td><td>Captures energy from sunlight</td></tr>
+    <tr><td>Ribosomes</td><td>Factories</td><td>Makes products (proteins)</td></tr>
+    <tr><td>Rough ER</td><td>Factory floor</td><td>Where products are assembled</td></tr>
+    <tr><td>Golgi apparatus</td><td>Post office / Distribution center</td><td>Sorts and ships products</td></tr>
+    <tr><td>Lysosome</td><td>Recycling &amp; waste plant</td><td>Breaks down waste</td></tr>
+    <tr><td>Vacuole</td><td>Water tower / Warehouse</td><td>Storage</td></tr>
+    <tr><td>Cell membrane</td><td>City border / Customs</td><td>Controls what enters and leaves</td></tr>
+    <tr><td>Cell wall</td><td>City walls</td><td>Structural protection</td></tr>
+    <tr><td>Cytoskeleton</td><td>Roads &amp; scaffolding</td><td>Structure and transport routes</td></tr>
+    <tr><td>Centrioles</td><td>Construction crew manager</td><td>Organizes cell division</td></tr>
+  </table>
+
+  <h2>6. Endosymbiosis Theory</h2>
+  <p>Proposed by <strong>Lynn Margulis</strong> (1967), the endosymbiotic theory explains the origin of mitochondria and chloroplasts in eukaryotic cells.</p>
+
+  <div class="card card-orange">
+    <h3>Key Evidence</h3>
+    <ul>
+      <li>Mitochondria and chloroplasts have <strong>their own circular DNA</strong> (like bacteria)</li>
+      <li>They have <strong>70S ribosomes</strong> (same as bacteria, not eukaryotic 80S)</li>
+      <li>They have a <strong>double membrane</strong> &mdash; outer from engulfment, inner original bacterial membrane</li>
+      <li>They <strong>reproduce by binary fission</strong> (like bacteria)</li>
+      <li>Size similar to modern bacteria</li>
+      <li>Genetic similarity between mitochondrial DNA and &alpha;-proteobacteria</li>
+    </ul>
+  </div>
+
+  <div class="diagram-box">ENDOSYMBIOSIS TIMELINE
+
+Ancient Host Cell (archaea-like)
+    |
+    | engulfs aerobic bacterium
+    v
+[Host cell [bacterium]] &rarr; bacterium becomes MITOCHONDRION
+    |
+    | (later) engulfs photosynthetic cyanobacterium
+    v
+[Host cell [mitochondrion] [cyanobacterium]] &rarr; cyanobacterium becomes CHLOROPLAST
+    |
+    v
+Modern Plant Cell (with both mitochondria and chloroplast)</div>
+
+  <h2>7. Microscopy</h2>
+  <table>
+    <tr><th>Type</th><th>Resolution</th><th>Magnification</th><th>Sample</th><th>Image</th></tr>
+    <tr><td>Light (Optical)</td><td>~200 nm</td><td>Up to 1,500&times;</td><td>Dead or living; can be stained</td><td>Color (with stains)</td></tr>
+    <tr><td>Transmission EM (TEM)</td><td>~0.1 nm</td><td>Up to 10,000,000&times;</td><td>Dead; ultra-thin sections</td><td>Black &amp; white (grayscale)</td></tr>
+    <tr><td>Scanning EM (SEM)</td><td>~1 nm</td><td>Up to 500,000&times;</td><td>Dead; 3D surface</td><td>3D black &amp; white (often false-colored)</td></tr>
+    <tr><td>Fluorescence</td><td>~200 nm</td><td>Up to 1,000&times;</td><td>Labeled with fluorescent markers</td><td>Fluorescent colors</td></tr>
+  </table>
+
+  <h2>8. Cell Size Scale</h2>
+  <div class="diagram-box">SIZE COMPARISON (approximate)
+  Atom             ~0.1 nm
+  DNA double helix ~2 nm diameter
+  Ribosome         ~25 nm
+  Virus            ~50&ndash;200 nm
+  Bacterium        ~1&ndash;10 &mu;m  (1,000 nm = 1 &mu;m)
+  Mitochondrion    ~1&ndash;10 &mu;m
+  Animal cell      ~10&ndash;30 &mu;m
+  Plant cell       ~10&ndash;100 &mu;m
+  Frog egg         ~1 mm
+  Chicken egg      ~30 mm (visible to naked eye)</div>
+
+  <h2>9. Transport Across the Cell Membrane</h2>
+  <table>
+    <tr><th>Type</th><th>Direction</th><th>Energy Required?</th><th>Mechanism</th><th>Examples</th></tr>
+    <tr><td>Simple diffusion</td><td>High &rarr; Low concentration</td><td>No (passive)</td><td>Through phospholipid bilayer</td><td>O<sub>2</sub>, CO<sub>2</sub>, ethanol</td></tr>
+    <tr><td>Facilitated diffusion</td><td>High &rarr; Low</td><td>No (passive)</td><td>Through protein channels or carriers</td><td>Glucose, ions via channels</td></tr>
+    <tr><td>Osmosis</td><td>High water &rarr; Low water</td><td>No (passive)</td><td>Water through semipermeable membrane</td><td>Water movement across membranes</td></tr>
+    <tr><td>Active transport</td><td>Low &rarr; High (against gradient)</td><td>Yes (ATP)</td><td>Carrier proteins (pumps)</td><td>Na<sup>+</sup>/K<sup>+</sup> pump, H<sup>+</sup> pump</td></tr>
+    <tr><td>Endocytosis</td><td>Into cell</td><td>Yes (ATP)</td><td>Membrane engulfs material</td><td>Phagocytosis, pinocytosis</td></tr>
+    <tr><td>Exocytosis</td><td>Out of cell</td><td>Yes (ATP)</td><td>Vesicle fuses with membrane</td><td>Secretion of proteins, hormones</td></tr>
+  </table>
+
+  <h2>10. Cell Fractionation</h2>
+  <p>Cell fractionation separates organelles by density using centrifugation. Cells are homogenized (disrupted) and spun at increasing speeds:</p>
+  <ol>
+    <li><strong>Low speed (~600g):</strong> Pellet contains cell debris and nuclei</li>
+    <li><strong>Medium speed (~10,000g):</strong> Pellet contains mitochondria and chloroplasts</li>
+    <li><strong>High speed (~100,000g):</strong> Pellet contains ribosomes, ER fragments</li>
+  </ol>
+
+  <h2>11. Practice Questions</h2>
+
+  <div class="problem-box">
+    <h4>Question 1</h4>
+    <p>Which organelle is responsible for packaging and modifying proteins for secretion?</p>
+    <button class="btn" onclick="toggleSol('cs1')">Show Answer</button>
+    <div class="solution" id="cs1">The <strong>Golgi apparatus</strong> (Golgi body). It receives proteins from the ER, modifies them (e.g., further glycosylation), and packages them into vesicles for secretion or delivery to other organelles.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 2</h4>
+    <p>Why do mitochondria have their own DNA? What theory does this support?</p>
+    <button class="btn" onclick="toggleSol('cs2')">Show Answer</button>
+    <div class="solution" id="cs2">Mitochondria contain circular DNA and 70S ribosomes similar to bacteria. This supports the <strong>Endosymbiotic Theory</strong>, which proposes that mitochondria originated from ancient aerobic bacteria that were engulfed by a host cell and evolved into an endosymbiont.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 3</h4>
+    <p>A cell is placed in a hypertonic solution. What happens? What is the direction of osmosis?</p>
+    <button class="btn" onclick="toggleSol('cs3')">Show Answer</button>
+    <div class="solution" id="cs3">In a hypertonic solution (more solute, less water outside), water moves <strong>out of the cell</strong> by osmosis (high water concentration inside &rarr; low water concentration outside). The cell shrinks (crenation in animal cells; plasmolysis in plant cells).</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 4</h4>
+    <p>Name THREE organelles found in plant cells but NOT in animal cells.</p>
+    <button class="btn" onclick="toggleSol('cs4')">Show Answer</button>
+    <div class="solution" id="cs4">(1) <strong>Chloroplasts</strong> &mdash; for photosynthesis<br>(2) <strong>Cell wall</strong> (cellulose) &mdash; for structural support<br>(3) <strong>Large central vacuole</strong> &mdash; for turgor pressure and storage<br>(Plasmodesmata are also plant-specific)</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 5</h4>
+    <p>What is the difference between the rough ER and smooth ER?</p>
+    <button class="btn" onclick="toggleSol('cs5')">Show Answer</button>
+    <div class="solution" id="cs5"><strong>Rough ER</strong> has ribosomes attached to its surface, giving it a "rough" appearance. It specializes in making and processing proteins destined for secretion or membrane use. <strong>Smooth ER</strong> has no ribosomes and specializes in lipid and steroid synthesis, detoxification, and calcium storage.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 6</h4>
+    <p>Which type of microscope provides the highest resolution? Why can't light microscopes match this?</p>
+    <button class="btn" onclick="toggleSol('cs6')">Show Answer</button>
+    <div class="solution" id="cs6"><strong>Transmission electron microscopes (TEM)</strong> provide the highest resolution (~0.1 nm). Light microscopes are limited to ~200 nm resolution because resolution is limited by the wavelength of light used. Electron beams have much shorter wavelengths, allowing much finer detail to be resolved.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 7</h4>
+    <p>A liver cell is expected to have more smooth ER than a muscle cell. Explain why.</p>
+    <button class="btn" onclick="toggleSol('cs7')">Show Answer</button>
+    <div class="solution" id="cs7">The liver's main roles include <strong>detoxification</strong> of drugs and toxins &mdash; a function of smooth ER. Liver cells also synthesize lipids and cholesterol. Therefore, liver cells need abundant smooth ER. Muscle cells, however, use smooth ER mainly for calcium storage needed during muscle contraction.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 8</h4>
+    <p>What is the Na<sup>+</sup>/K<sup>+</sup> pump? Why is it important?</p>
+    <button class="btn" onclick="toggleSol('cs8')">Show Answer</button>
+    <div class="solution" id="cs8">The <strong>Na<sup>+</sup>/K<sup>+</sup> ATPase pump</strong> is an active transport protein in animal cell membranes. It uses ATP to pump 3 Na<sup>+</sup> out of the cell and 2 K<sup>+</sup> into the cell per cycle. This maintains electrochemical gradients essential for nerve impulse transmission, muscle contraction, and cell volume regulation.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 9</h4>
+    <p>How does the fluid mosaic model describe the cell membrane?</p>
+    <button class="btn" onclick="toggleSol('cs9')">Show Answer</button>
+    <div class="solution" id="cs9">The <strong>Fluid Mosaic Model</strong> (Singer &amp; Nicolson, 1972) describes the membrane as a "fluid" phospholipid bilayer in which proteins float ("mosaic"). The bilayer is fluid because phospholipids can move laterally. Proteins include integral proteins (spanning the membrane) and peripheral proteins (on the surface). Cholesterol maintains fluidity by preventing phospholipids from packing too closely.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 10</h4>
+    <p>What is the difference between phagocytosis and pinocytosis?</p>
+    <button class="btn" onclick="toggleSol('cs10')">Show Answer</button>
+    <div class="solution" id="cs10"><strong>Phagocytosis</strong> ("cell eating") engulfs large solid particles (e.g., bacteria, food particles) &mdash; used by white blood cells to destroy pathogens. <strong>Pinocytosis</strong> ("cell drinking") takes in small droplets of extracellular fluid and dissolved molecules. Both are forms of endocytosis requiring ATP.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 11</h4>
+    <p>Explain the function of the nucleolus.</p>
+    <button class="btn" onclick="toggleSol('cs11')">Show Answer</button>
+    <div class="solution" id="cs11">The <strong>nucleolus</strong> is a dense region within the nucleus (not membrane-bound). It synthesizes ribosomal RNA (rRNA) and assembles ribosomal subunits, which are then exported through nuclear pores to the cytoplasm where they function in protein synthesis.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 12</h4>
+    <p>Why are there more mitochondria in muscle cells than in skin cells?</p>
+    <button class="btn" onclick="toggleSol('cs12')">Show Answer</button>
+    <div class="solution" id="cs12">Muscle cells require large amounts of ATP for contraction, so they need more mitochondria to perform cellular respiration and generate sufficient energy. Skin cells are relatively metabolically inactive and require far less ATP, so they have fewer mitochondria.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 13</h4>
+    <p>What is the role of the cytoskeleton in cell division?</p>
+    <button class="btn" onclick="toggleSol('cs13')">Show Answer</button>
+    <div class="solution" id="cs13">During cell division (mitosis), the cytoskeleton forms the <strong>mitotic spindle</strong> from microtubules, which attaches to chromosomes at their centromeres and pulls them to opposite poles of the cell. Actin microfilaments form the contractile ring during cytokinesis to pinch the cell in two.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 14</h4>
+    <p>What distinguishes a prokaryotic ribosome from a eukaryotic ribosome? Why is this medically important?</p>
+    <button class="btn" onclick="toggleSol('cs14')">Show Answer</button>
+    <div class="solution" id="cs14">Prokaryotic ribosomes are <strong>70S</strong> (50S + 30S subunits); eukaryotic are <strong>80S</strong> (60S + 40S). This structural difference is medically crucial: many antibiotics (e.g., streptomycin, erythromycin, tetracycline) specifically target 70S ribosomes, killing bacteria without harming the patient's 80S ribosomes.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Question 15</h4>
+    <p>A student says "the cell wall IS the cell membrane." What is wrong with this statement?</p>
+    <button class="btn" onclick="toggleSol('cs15')">Show Answer</button>
+    <div class="solution" id="cs15">These are two completely different structures. The <strong>cell membrane</strong> (plasma membrane) is a phospholipid bilayer that controls selective permeability and is present in ALL cells. The <strong>cell wall</strong> is a rigid outer layer made of cellulose (plants), chitin (fungi), or peptidoglycan (bacteria) that lies OUTSIDE the cell membrane. Cell walls are absent in animal cells. The cell membrane is inside the cell wall in cells that have both.</div>
+  </div>
+
+  <p style="margin-top:48px;"><a href="index.html" style="color:#1b5e20;">&larr; Back to Science Hub</a></p>
+</div>
+
+<script>
+function toggleSol(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+</script>
+
+</body>
+</html>

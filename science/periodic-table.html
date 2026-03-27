@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Periodic Table - Elements, Trends &amp; Properties Complete Guide | GlobalStudentHub</title>
+  <meta name="description" content="Complete periodic table guide: history, periodic law, element categories, groups 1-18, periodic trends (atomic radius, ionization energy, electronegativity), electron configurations, and interactive element lookup.">
+  <meta name="keywords" content="periodic table, elements, periodic trends, atomic radius, ionization energy, electronegativity, electron configuration, alkali metals, halogens, noble gases">
+  <meta name="author" content="GlobalStudentHub">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/periodic-table.html">
+  <meta property="og:title" content="Periodic Table - Elements, Trends &amp; Properties Complete Guide">
+  <meta property="og:description" content="Master the periodic table: element categories, group properties, periodic trends, electron configurations, and an interactive element lookup tool.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/periodic-table.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GlobalStudentHub">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f3e5f5; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #4a148c; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #f3e5f5; padding: 10px 24px; font-size: .85em; color: #555; }
+    .breadcrumb a { color: #4a148c; text-decoration: none; }
+    .hero { background: linear-gradient(135deg, #4a148c 0%, #6a1b9a 60%, #7b1fa2 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #4a148c; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #e65100; padding-left: 12px; }
+    h3 { color: #6a1b9a; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .card { background: #fff; border-radius: 10px; padding: 20px 24px; margin: 16px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #4a148c; }
+    .card-orange { border-top-color: #e65100; }
+    .card-blue { border-top-color: #1565c0; }
+    .card-green { border-top-color: #2e7d32; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .88em; }
+    th { background: #4a148c; color: #fff; padding: 9px 10px; text-align: left; }
+    td { padding: 7px 10px; border-bottom: 1px solid #e1bee7; vertical-align: top; font-size: .88em; }
+    tr:nth-child(even) td { background: #fce4ec; }
+    .highlight { background: #fff9c4; border-left: 4px solid #e65100; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 14px 0; }
+    @media(max-width:640px){ .two-col, .three-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #ede7f6; color: #4a148c; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .group-badge { display: inline-block; border-radius: 4px; padding: 2px 8px; font-size: .78em; font-weight: 700; margin: 2px; }
+    .practice-q { background: #fff; border-radius: 8px; padding: 16px 20px; margin: 12px 0; box-shadow: 0 1px 6px rgba(0,0,0,0.07); border-left: 4px solid #6a1b9a; }
+    .practice-q strong { color: #4a148c; }
+    details summary { cursor: pointer; color: #6a1b9a; font-weight: 600; padding: 6px 0; user-select: none; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 12px 16px; margin-top: 8px; font-size: .95em; }
+    #element-lookup { background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 4px 20px rgba(74,20,140,0.15); border: 2px solid #6a1b9a; margin: 24px 0; }
+    .lookup-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+    .lookup-row input { flex: 1; min-width: 160px; padding: 10px 14px; border: 1.5px solid #ce93d8; border-radius: 6px; font-size: 1em; }
+    .lookup-row input:focus { outline: none; border-color: #6a1b9a; }
+    .lookup-btn { background: #4a148c; color: #fff; border: none; border-radius: 8px; padding: 10px 22px; font-size: 1em; font-weight: 700; cursor: pointer; }
+    .lookup-btn:hover { background: #6a1b9a; }
+    #element-card { display: none; background: #f3e5f5; border-radius: 10px; padding: 20px; margin-top: 14px; border: 1.5px solid #ce93d8; }
+    #element-card.show { display: block; }
+    .el-symbol { font-size: 2.5em; font-weight: 900; color: #4a148c; }
+    .el-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; font-size: .95em; }
+    .el-field { background: #fff; border-radius: 6px; padding: 8px 12px; }
+    .el-field span { display: block; font-size: .75em; color: #777; font-weight: 600; }
+    .trend-row { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+    .trend-bar { height: 16px; border-radius: 8px; background: linear-gradient(to right, #7b1fa2, #e65100); }
+    footer { background: #4a148c; color: rgba(255,255,255,0.85); text-align: center; padding: 20px; font-size: .88em; margin-top: 40px; }
+    footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="index.html">Science</a>
+  <a href="chemistry.html">Chemistry</a>
+  <a href="physics.html">Physics</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Periodic Table
+</div>
+
+<div class="hero">
+  <h1>Periodic Table</h1>
+  <p>Elements, Trends, Properties, Electron Configuration &amp; Interactive Element Lookup</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Chemistry</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Elements</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Grade 8-12</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <p style="margin-bottom:8px"><a href="index.html" style="color:#4a148c;font-weight:600;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. History of the Periodic Table</h2>
+  <p>The modern periodic table emerged from the work of many scientists over 200 years of chemistry.</p>
+
+  <table>
+    <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+    <tr><td>Antoine Lavoisier</td><td>1789</td><td>First list of elements; distinguished elements from compounds</td></tr>
+    <tr><td>Johann Döbereiner</td><td>1829</td><td>"Triads" — groups of three elements with similar properties</td></tr>
+    <tr><td>John Newlands</td><td>1864</td><td>"Law of Octaves" — every 8th element has similar properties</td></tr>
+    <tr><td>Lothar Meyer</td><td>1869</td><td>Independent arrangement by atomic weight, similar to Mendeleev</td></tr>
+    <tr><td><strong>Dmitri Mendeleev</strong></td><td><strong>1869</strong></td><td>Published first widely accepted periodic table; arranged by atomic mass; <strong>predicted properties of undiscovered elements</strong> (gallium, germanium)</td></tr>
+    <tr><td>Henry Moseley</td><td>1913</td><td>Rearranged by <strong>atomic number</strong> (protons) using X-ray spectroscopy — resolved anomalies in Mendeleev's table</td></tr>
+    <tr><td>Glenn Seaborg</td><td>1940s</td><td>Synthesised transuranium elements; suggested actinide series position</td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>Mendeleev's Genius:</strong> Where gaps existed in his table, Mendeleev predicted missing elements with remarkable accuracy. His prediction for "eka-silicon" matched germanium (discovered 1886) in density, melting point, and chemical behaviour.
+  </div>
+
+  <h2>2. Periodic Law</h2>
+  <p><strong>The Periodic Law:</strong> When elements are arranged in order of increasing <em>atomic number</em>, their physical and chemical properties repeat periodically.</p>
+  <p>A <strong>period</strong> is a horizontal row — elements in the same period have the same number of electron shells.<br>
+  A <strong>group</strong> (family) is a vertical column — elements in the same group have the same number of valence electrons and similar chemical properties.</p>
+
+  <h2>3. Element Categories</h2>
+
+  <div class="three-col">
+    <div class="card">
+      <h3 style="color:#1565c0">Metals (left &amp; centre)</h3>
+      <ul>
+        <li>Good conductors of heat and electricity</li>
+        <li>Lustrous (shiny), malleable, ductile</li>
+        <li>Solid at room temperature (except Hg)</li>
+        <li>Form positive ions (cations)</li>
+        <li>React with acids to produce H₂</li>
+        <li>~80% of all elements</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <h3 style="color:#bf360c">Non-metals (top right)</h3>
+      <ul>
+        <li>Poor conductors (insulators)</li>
+        <li>Brittle when solid; many are gases at RT</li>
+        <li>Form negative ions (anions) or share electrons</li>
+        <li>Include C, N, O, F, P, S, Cl, Br, I, noble gases</li>
+        <li>Higher electronegativity than metals</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <h3 style="color:#4a148c">Metalloids (staircase)</h3>
+      <ul>
+        <li>Properties intermediate between metals and non-metals</li>
+        <li>Semiconductors: B, Si, Ge, As, Sb, Te</li>
+        <li>Si and Ge used in microchips/transistors</li>
+        <li>Can form either cations or anions depending on conditions</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>4. Groups and Their Key Properties</h2>
+
+  <table>
+    <tr><th>Group</th><th>Name</th><th>Valence e⁻</th><th>Key Elements</th><th>Key Properties</th></tr>
+    <tr><td>1</td><td>Alkali Metals</td><td>1</td><td>Li, Na, K, Rb, Cs, Fr</td><td>Highly reactive; soft; silvery; react vigorously with water to form H₂ + metal hydroxide; reactivity increases down the group</td></tr>
+    <tr><td>2</td><td>Alkaline Earth Metals</td><td>2</td><td>Be, Mg, Ca, Sr, Ba, Ra</td><td>Reactive but less so than Group 1; harder; form M²⁺ ions; Mg in chlorophyll, Ca in bones</td></tr>
+    <tr><td>3-12</td><td>Transition Metals</td><td>1-2 (d-block)</td><td>Fe, Cu, Zn, Au, Ag, Ti, Cr, Mn, Ni</td><td>High density; high melting points; variable oxidation states; coloured compounds; catalytic activity (Fe in Haber process)</td></tr>
+    <tr><td>13</td><td>Boron Group</td><td>3</td><td>B, Al, Ga, In, Tl</td><td>Al is most abundant metal in crust; lightweight and corrosion-resistant; B is a metalloid semiconductor</td></tr>
+    <tr><td>14</td><td>Carbon Group</td><td>4</td><td>C, Si, Ge, Sn, Pb</td><td>C basis of life; Si basis of semiconductors; Sn and Pb are traditional metals</td></tr>
+    <tr><td>15</td><td>Nitrogen Group (Pnictogens)</td><td>5</td><td>N, P, As, Sb, Bi</td><td>N₂ makes up 78% of air; P essential for DNA and ATP; As is a metalloid/poison</td></tr>
+    <tr><td>16</td><td>Oxygen Group (Chalcogens)</td><td>6</td><td>O, S, Se, Te, Po</td><td>O essential for aerobic life; S used in vulcanising rubber and H₂SO₄ production</td></tr>
+    <tr><td>17</td><td>Halogens</td><td>7</td><td>F, Cl, Br, I, At</td><td>Highly reactive; form -1 ions; diatomic molecules (F₂, Cl₂, etc.); reactivity decreases down the group; form salts with metals</td></tr>
+    <tr><td>18</td><td>Noble Gases</td><td>8 (He: 2)</td><td>He, Ne, Ar, Kr, Xe, Rn</td><td>Full outer shell; extremely unreactive (inert); monatomic; used in lighting, balloons, lasers</td></tr>
+    <tr><td>Lanthanides</td><td>Rare Earth Metals</td><td>2</td><td>La, Ce, Nd, Eu, Yb…</td><td>f-block; similar properties to each other; used in magnets, lasers, phosphors</td></tr>
+    <tr><td>Actinides</td><td>Actinides</td><td>2</td><td>U, Th, Pu, Am…</td><td>f-block; all radioactive; U and Pu used in nuclear fuel/weapons</td></tr>
+  </table>
+
+  <h2>5. Periodic Trends</h2>
+
+  <h3>Atomic Radius</h3>
+  <div class="two-col">
+    <div class="card">
+      <p><strong>Across a period (left → right): DECREASES</strong></p>
+      <p>More protons → stronger nuclear pull → electrons drawn closer to nucleus despite same number of shells.</p>
+    </div>
+    <div class="card card-orange">
+      <p><strong>Down a group (top → bottom): INCREASES</strong></p>
+      <p>Each new period adds an electron shell, so electrons are further from the nucleus. Shielding from inner electrons also reduces effective nuclear charge.</p>
+    </div>
+  </div>
+
+  <h3>Ionization Energy (IE)</h3>
+  <p>Energy needed to remove one mole of electrons from one mole of gaseous atoms: X(g) → X⁺(g) + e⁻</p>
+  <div class="two-col">
+    <div class="card">
+      <p><strong>Across a period: INCREASES</strong> (generally)</p>
+      <p>Smaller atomic radius + more protons = stronger grip on outer electrons. Exceptions: Group 13 &lt; Group 2 (penetration effects); Group 16 &lt; Group 15 (electron pairing).</p>
+    </div>
+    <div class="card card-orange">
+      <p><strong>Down a group: DECREASES</strong></p>
+      <p>Outer electrons are farther from the nucleus and more shielded by inner electrons, so less energy is needed to remove them.</p>
+    </div>
+  </div>
+
+  <h3>Electronegativity</h3>
+  <p>Ability of an atom to attract electrons in a covalent bond (Pauling scale: F = 4.0, highest).</p>
+  <div class="two-col">
+    <div class="card">
+      <p><strong>Across a period: INCREASES</strong></p>
+      <p>More nuclear charge with same shielding → greater pull on shared electrons.</p>
+    </div>
+    <div class="card card-orange">
+      <p><strong>Down a group: DECREASES</strong></p>
+      <p>Greater atomic radius → bonding electrons farther from nucleus → weaker attraction.</p>
+    </div>
+  </div>
+
+  <h3>Electron Affinity</h3>
+  <p>Energy released when an atom gains an electron: X(g) + e⁻ → X⁻(g)</p>
+  <p>Generally increases across a period and decreases down a group (similar pattern to IE). Halogens (Group 17) have very high electron affinity — they strongly "want" to gain one electron to complete their valence shell.</p>
+
+  <div class="highlight">
+    <strong>Trend Summary Direction Trick:</strong> Imagine a compass pointing to Fluorine (top-right). Atomic radius and metallic character point AWAY from F. Ionization energy, electronegativity, and electron affinity point TOWARD F.
+  </div>
+
+  <h2>6. Electron Configuration</h2>
+  <p>Electrons fill orbitals in order of increasing energy: <strong>1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, 4d, 5p…</strong> (Aufbau principle)</p>
+
+  <div class="card card-blue">
+    <h3>Rules for Writing Electron Configurations</h3>
+    <ul>
+      <li><strong>Aufbau principle:</strong> Fill lowest energy orbitals first</li>
+      <li><strong>Pauli exclusion principle:</strong> Max 2 electrons per orbital, must have opposite spins</li>
+      <li><strong>Hund's rule:</strong> In a subshell, fill each orbital singly before pairing electrons</li>
+    </ul>
+    <p>Orbital capacities: s = 2e⁻; p = 6e⁻; d = 10e⁻; f = 14e⁻</p>
+  </div>
+
+  <h2>7. First 36 Elements Reference Table</h2>
+
+  <table>
+    <tr><th>Z</th><th>Symbol</th><th>Name</th><th>Mass (u)</th><th>Electron Config.</th><th>Group</th><th>Period</th></tr>
+    <tr><td>1</td><td>H</td><td>Hydrogen</td><td>1.008</td><td>1s¹</td><td>1</td><td>1</td></tr>
+    <tr><td>2</td><td>He</td><td>Helium</td><td>4.003</td><td>1s²</td><td>18</td><td>1</td></tr>
+    <tr><td>3</td><td>Li</td><td>Lithium</td><td>6.941</td><td>[He] 2s¹</td><td>1</td><td>2</td></tr>
+    <tr><td>4</td><td>Be</td><td>Beryllium</td><td>9.012</td><td>[He] 2s²</td><td>2</td><td>2</td></tr>
+    <tr><td>5</td><td>B</td><td>Boron</td><td>10.811</td><td>[He] 2s² 2p¹</td><td>13</td><td>2</td></tr>
+    <tr><td>6</td><td>C</td><td>Carbon</td><td>12.011</td><td>[He] 2s² 2p²</td><td>14</td><td>2</td></tr>
+    <tr><td>7</td><td>N</td><td>Nitrogen</td><td>14.007</td><td>[He] 2s² 2p³</td><td>15</td><td>2</td></tr>
+    <tr><td>8</td><td>O</td><td>Oxygen</td><td>15.999</td><td>[He] 2s² 2p⁴</td><td>16</td><td>2</td></tr>
+    <tr><td>9</td><td>F</td><td>Fluorine</td><td>18.998</td><td>[He] 2s² 2p⁵</td><td>17</td><td>2</td></tr>
+    <tr><td>10</td><td>Ne</td><td>Neon</td><td>20.180</td><td>[He] 2s² 2p⁶</td><td>18</td><td>2</td></tr>
+    <tr><td>11</td><td>Na</td><td>Sodium</td><td>22.990</td><td>[Ne] 3s¹</td><td>1</td><td>3</td></tr>
+    <tr><td>12</td><td>Mg</td><td>Magnesium</td><td>24.305</td><td>[Ne] 3s²</td><td>2</td><td>3</td></tr>
+    <tr><td>13</td><td>Al</td><td>Aluminium</td><td>26.982</td><td>[Ne] 3s² 3p¹</td><td>13</td><td>3</td></tr>
+    <tr><td>14</td><td>Si</td><td>Silicon</td><td>28.086</td><td>[Ne] 3s² 3p²</td><td>14</td><td>3</td></tr>
+    <tr><td>15</td><td>P</td><td>Phosphorus</td><td>30.974</td><td>[Ne] 3s² 3p³</td><td>15</td><td>3</td></tr>
+    <tr><td>16</td><td>S</td><td>Sulfur</td><td>32.065</td><td>[Ne] 3s² 3p⁴</td><td>16</td><td>3</td></tr>
+    <tr><td>17</td><td>Cl</td><td>Chlorine</td><td>35.453</td><td>[Ne] 3s² 3p⁵</td><td>17</td><td>3</td></tr>
+    <tr><td>18</td><td>Ar</td><td>Argon</td><td>39.948</td><td>[Ne] 3s² 3p⁶</td><td>18</td><td>3</td></tr>
+    <tr><td>19</td><td>K</td><td>Potassium</td><td>39.098</td><td>[Ar] 4s¹</td><td>1</td><td>4</td></tr>
+    <tr><td>20</td><td>Ca</td><td>Calcium</td><td>40.078</td><td>[Ar] 4s²</td><td>2</td><td>4</td></tr>
+    <tr><td>21</td><td>Sc</td><td>Scandium</td><td>44.956</td><td>[Ar] 3d¹ 4s²</td><td>3</td><td>4</td></tr>
+    <tr><td>22</td><td>Ti</td><td>Titanium</td><td>47.867</td><td>[Ar] 3d² 4s²</td><td>4</td><td>4</td></tr>
+    <tr><td>23</td><td>V</td><td>Vanadium</td><td>50.942</td><td>[Ar] 3d³ 4s²</td><td>5</td><td>4</td></tr>
+    <tr><td>24</td><td>Cr</td><td>Chromium</td><td>51.996</td><td>[Ar] 3d⁵ 4s¹*</td><td>6</td><td>4</td></tr>
+    <tr><td>25</td><td>Mn</td><td>Manganese</td><td>54.938</td><td>[Ar] 3d⁵ 4s²</td><td>7</td><td>4</td></tr>
+    <tr><td>26</td><td>Fe</td><td>Iron</td><td>55.845</td><td>[Ar] 3d⁶ 4s²</td><td>8</td><td>4</td></tr>
+    <tr><td>27</td><td>Co</td><td>Cobalt</td><td>58.933</td><td>[Ar] 3d⁷ 4s²</td><td>9</td><td>4</td></tr>
+    <tr><td>28</td><td>Ni</td><td>Nickel</td><td>58.693</td><td>[Ar] 3d⁸ 4s²</td><td>10</td><td>4</td></tr>
+    <tr><td>29</td><td>Cu</td><td>Copper</td><td>63.546</td><td>[Ar] 3d¹⁰ 4s¹*</td><td>11</td><td>4</td></tr>
+    <tr><td>30</td><td>Zn</td><td>Zinc</td><td>65.38</td><td>[Ar] 3d¹⁰ 4s²</td><td>12</td><td>4</td></tr>
+    <tr><td>31</td><td>Ga</td><td>Gallium</td><td>69.723</td><td>[Ar] 3d¹⁰ 4s² 4p¹</td><td>13</td><td>4</td></tr>
+    <tr><td>32</td><td>Ge</td><td>Germanium</td><td>72.630</td><td>[Ar] 3d¹⁰ 4s² 4p²</td><td>14</td><td>4</td></tr>
+    <tr><td>33</td><td>As</td><td>Arsenic</td><td>74.922</td><td>[Ar] 3d¹⁰ 4s² 4p³</td><td>15</td><td>4</td></tr>
+    <tr><td>34</td><td>Se</td><td>Selenium</td><td>78.971</td><td>[Ar] 3d¹⁰ 4s² 4p⁴</td><td>16</td><td>4</td></tr>
+    <tr><td>35</td><td>Br</td><td>Bromine</td><td>79.904</td><td>[Ar] 3d¹⁰ 4s² 4p⁵</td><td>17</td><td>4</td></tr>
+    <tr><td>36</td><td>Kr</td><td>Krypton</td><td>83.798</td><td>[Ar] 3d¹⁰ 4s² 4p⁶</td><td>18</td><td>4</td></tr>
+  </table>
+  <p style="font-size:.82em;color:#666">*Cr and Cu have anomalous configurations — half-filled and fully filled d subshells are extra stable.</p>
+
+  <h2>8. Flame Test Colours</h2>
+  <table>
+    <tr><th>Element</th><th>Ion</th><th>Flame Colour</th></tr>
+    <tr><td>Lithium</td><td>Li⁺</td><td style="color:#cc0000;font-weight:700">Crimson red</td></tr>
+    <tr><td>Sodium</td><td>Na⁺</td><td style="color:#ffaa00;font-weight:700">Bright yellow/orange</td></tr>
+    <tr><td>Potassium</td><td>K⁺</td><td style="color:#9900cc;font-weight:700">Lilac / pale violet</td></tr>
+    <tr><td>Calcium</td><td>Ca²⁺</td><td style="color:#ff4400;font-weight:700">Brick red / orange-red</td></tr>
+    <tr><td>Strontium</td><td>Sr²⁺</td><td style="color:#cc0000;font-weight:700">Crimson / scarlet</td></tr>
+    <tr><td>Barium</td><td>Ba²⁺</td><td style="color:#00aa00;font-weight:700">Apple green</td></tr>
+    <tr><td>Copper</td><td>Cu²⁺</td><td style="color:#009999;font-weight:700">Blue-green</td></tr>
+  </table>
+
+  <h2>9. Interactive Element Lookup Tool</h2>
+
+  <div id="element-lookup">
+    <h3 style="color:#4a148c;margin-bottom:14px">Element Lookup</h3>
+    <div class="lookup-row">
+      <input type="text" id="elemInput" placeholder="Enter symbol (e.g. Fe) or name (e.g. Iron)" oninput="liveSearch(this.value)">
+      <button class="lookup-btn" onclick="lookupElement()">Search</button>
+      <button class="lookup-btn" style="background:#555" onclick="clearLookup()">Clear</button>
+    </div>
+    <div id="element-card">
+      <div class="el-symbol" id="el-sym"></div>
+      <div id="el-name" style="font-size:1.3em;font-weight:700;color:#4a148c;margin:4px 0"></div>
+      <div class="el-grid">
+        <div class="el-field"><span>Atomic Number</span><span id="el-z"></span></div>
+        <div class="el-field"><span>Atomic Mass</span><span id="el-mass"></span></div>
+        <div class="el-field"><span>Period</span><span id="el-period"></span></div>
+        <div class="el-field"><span>Group</span><span id="el-group"></span></div>
+        <div class="el-field" style="grid-column:span 2"><span>Electron Configuration</span><span id="el-config"></span></div>
+        <div class="el-field"><span>Category</span><span id="el-cat"></span></div>
+        <div class="el-field"><span>State at RT</span><span id="el-state"></span></div>
+      </div>
+    </div>
+    <div id="el-msg" style="font-size:.9em;color:#888;margin-top:8px"></div>
+  </div>
+
+  <h2>10. Practice Questions</h2>
+
+  <div class="practice-q">
+    <strong>Q1.</strong> How did Moseley improve on Mendeleev's periodic table?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Moseley ordered elements by <strong>atomic number</strong> (number of protons) rather than atomic mass, resolving anomalies like tellurium (higher mass than iodine but comes before it).</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q2.</strong> Write the full electron configuration for sulfur (Z=16).
+    <details><summary>Show Solution</summary>
+    <div class="solution">1s² 2s² 2p⁶ 3s² 3p⁴ (or [Ne] 3s² 3p⁴). Total: 2+2+6+2+4 = 16 electrons.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q3.</strong> Which element has the highest electronegativity and why?
+    <details><summary>Show Solution</summary>
+    <div class="solution"><strong>Fluorine (F)</strong> — it is in Period 2, Group 17 (top right of the periodic table). It has the smallest atomic radius among halogens and the highest effective nuclear charge on its outer electrons, making it the strongest electron attractor (Pauling value = 4.0).</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q4.</strong> Why does atomic radius decrease across a period?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Across a period, the number of protons increases while electrons are added to the <em>same shell</em>. The increased nuclear charge pulls all electrons closer to the nucleus, reducing the atomic radius. The number of inner shielding electrons remains approximately constant.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q5.</strong> Explain why ionisation energy drops from Group 2 to Group 13 (e.g., Mg to Al).
+    <details><summary>Show Solution</summary>
+    <div class="solution">Al's outer electron is in the 3p subshell, which is slightly higher in energy than the 3s subshell of Mg. The 3p electron is also partially shielded by the 3s electrons, making it easier to remove despite Al having one more proton.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q6.</strong> What colour flame does potassium produce, and how is this used practically?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Potassium produces a <strong>lilac/pale violet</strong> flame. Flame tests are used in analytical chemistry to identify metal ions in unknown samples. Practically, potassium compounds give purple fireworks.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q7.</strong> Why are noble gases extremely unreactive?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Noble gases have a <strong>full valence shell</strong> (8 electrons for Ne-Rn; 2 for He). They have no tendency to gain, lose, or share electrons because their outer shell is already at maximum stability (octet rule satisfied). Their ionisation energies are very high.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q8.</strong> Give the anomalous electron configuration of chromium and explain why.
+    <details><summary>Show Solution</summary>
+    <div class="solution">Cr has [Ar] 3d⁵ 4s¹ (not [Ar] 3d⁴ 4s²). A half-filled d subshell (3d⁵) provides extra stability due to symmetrical distribution and minimised electron-electron repulsion, so one 4s electron moves into the 3d subshell.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q9.</strong> How many valence electrons does a Group 16 element have, and what charge does it typically form as an ion?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Group 16 elements have <strong>6 valence electrons</strong>. They typically gain 2 electrons to achieve an octet, forming a <strong>2− ion</strong> (e.g., O²⁻, S²⁻).</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q10.</strong> Which block of the periodic table contains the lanthanides and actinides?
+    <details><summary>Show Solution</summary>
+    <div class="solution">The <strong>f-block</strong>. The lanthanides fill the 4f subshell (period 6) and the actinides fill the 5f subshell (period 7). They are placed separately at the bottom to keep the table a manageable width.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q11.</strong> Arrange in order of increasing first ionisation energy: Na, Mg, Al, Si, P, S.
+    <details><summary>Show Solution</summary>
+    <div class="solution">General trend increases across the period but with exceptions at Al and S:<br>
+    <strong>Na &lt; Mg &gt; Al &lt; Si &lt; P &gt; S</strong> (Al drops below Mg; S drops below P due to pairing in 3p⁴)</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q12.</strong> Why do transition metals have variable oxidation states?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Transition metals have closely spaced d and s subshell energies. The energy difference between removing 3d and 4s electrons is small, so different numbers of d electrons can be removed to form different oxidation states. E.g., Fe: Fe²⁺ (loses 2 from 4s) and Fe³⁺ (loses 3, 2 from 4s + 1 from 3d).</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q13.</strong> An element has the electron configuration [Ar] 4s² 3d¹⁰ 4p⁵. Identify the element and its group.
+    <details><summary>Show Solution</summary>
+    <div class="solution">Counting electrons: Ar(18) + 4s²(2) + 3d¹⁰(10) + 4p⁵(5) = 35 electrons. Z=35 = <strong>Bromine (Br)</strong>, Group 17 (halogen), Period 4.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q14.</strong> Describe the trend in reactivity of alkali metals down Group 1.
+    <details><summary>Show Solution</summary>
+    <div class="solution">Reactivity <strong>increases</strong> down Group 1. The outer electron is further from the nucleus in each successive element and is more shielded by inner electrons, requiring less energy to remove. This makes lower elements (K, Rb, Cs) react more vigorously with water than upper elements (Li, Na).</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q15.</strong> Compare the reactivity of halogens down Group 17 with the reactivity of alkali metals down Group 1.
+    <details><summary>Show Solution</summary>
+    <div class="solution">They are <strong>opposite trends</strong>. Alkali metal reactivity increases down the group (easier to lose an electron). Halogen reactivity <strong>decreases</strong> down the group (harder to gain an electron as the atom is larger and has more shielding). F is the most reactive halogen; Cs is the most reactive alkali metal.</div>
+    </details>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2025 GlobalStudentHub &mdash; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></p>
+</footer>
+
+<script>
+const elements = [
+  {z:1,sym:"H",name:"Hydrogen",mass:"1.008",period:1,group:1,config:"1s¹",cat:"Non-metal",state:"Gas"},
+  {z:2,sym:"He",name:"Helium",mass:"4.003",period:1,group:18,config:"1s²",cat:"Noble gas",state:"Gas"},
+  {z:3,sym:"Li",name:"Lithium",mass:"6.941",period:2,group:1,config:"[He] 2s¹",cat:"Alkali metal",state:"Solid"},
+  {z:4,sym:"Be",name:"Beryllium",mass:"9.012",period:2,group:2,config:"[He] 2s²",cat:"Alkaline earth metal",state:"Solid"},
+  {z:5,sym:"B",name:"Boron",mass:"10.811",period:2,group:13,config:"[He] 2s² 2p¹",cat:"Metalloid",state:"Solid"},
+  {z:6,sym:"C",name:"Carbon",mass:"12.011",period:2,group:14,config:"[He] 2s² 2p²",cat:"Non-metal",state:"Solid"},
+  {z:7,sym:"N",name:"Nitrogen",mass:"14.007",period:2,group:15,config:"[He] 2s² 2p³",cat:"Non-metal",state:"Gas"},
+  {z:8,sym:"O",name:"Oxygen",mass:"15.999",period:2,group:16,config:"[He] 2s² 2p⁴",cat:"Non-metal",state:"Gas"},
+  {z:9,sym:"F",name:"Fluorine",mass:"18.998",period:2,group:17,config:"[He] 2s² 2p⁵",cat:"Halogen",state:"Gas"},
+  {z:10,sym:"Ne",name:"Neon",mass:"20.180",period:2,group:18,config:"[He] 2s² 2p⁶",cat:"Noble gas",state:"Gas"},
+  {z:11,sym:"Na",name:"Sodium",mass:"22.990",period:3,group:1,config:"[Ne] 3s¹",cat:"Alkali metal",state:"Solid"},
+  {z:12,sym:"Mg",name:"Magnesium",mass:"24.305",period:3,group:2,config:"[Ne] 3s²",cat:"Alkaline earth metal",state:"Solid"},
+  {z:13,sym:"Al",name:"Aluminium",mass:"26.982",period:3,group:13,config:"[Ne] 3s² 3p¹",cat:"Post-transition metal",state:"Solid"},
+  {z:14,sym:"Si",name:"Silicon",mass:"28.086",period:3,group:14,config:"[Ne] 3s² 3p²",cat:"Metalloid",state:"Solid"},
+  {z:15,sym:"P",name:"Phosphorus",mass:"30.974",period:3,group:15,config:"[Ne] 3s² 3p³",cat:"Non-metal",state:"Solid"},
+  {z:16,sym:"S",name:"Sulfur",mass:"32.065",period:3,group:16,config:"[Ne] 3s² 3p⁴",cat:"Non-metal",state:"Solid"},
+  {z:17,sym:"Cl",name:"Chlorine",mass:"35.453",period:3,group:17,config:"[Ne] 3s² 3p⁵",cat:"Halogen",state:"Gas"},
+  {z:18,sym:"Ar",name:"Argon",mass:"39.948",period:3,group:18,config:"[Ne] 3s² 3p⁶",cat:"Noble gas",state:"Gas"},
+  {z:19,sym:"K",name:"Potassium",mass:"39.098",period:4,group:1,config:"[Ar] 4s¹",cat:"Alkali metal",state:"Solid"},
+  {z:20,sym:"Ca",name:"Calcium",mass:"40.078",period:4,group:2,config:"[Ar] 4s²",cat:"Alkaline earth metal",state:"Solid"},
+  {z:26,sym:"Fe",name:"Iron",mass:"55.845",period:4,group:8,config:"[Ar] 3d⁶ 4s²",cat:"Transition metal",state:"Solid"},
+  {z:29,sym:"Cu",name:"Copper",mass:"63.546",period:4,group:11,config:"[Ar] 3d¹⁰ 4s¹",cat:"Transition metal",state:"Solid"},
+  {z:30,sym:"Zn",name:"Zinc",mass:"65.38",period:4,group:12,config:"[Ar] 3d¹⁰ 4s²",cat:"Transition metal",state:"Solid"},
+  {z:35,sym:"Br",name:"Bromine",mass:"79.904",period:4,group:17,config:"[Ar] 3d¹⁰ 4s² 4p⁵",cat:"Halogen",state:"Liquid"},
+  {z:36,sym:"Kr",name:"Krypton",mass:"83.798",period:4,group:18,config:"[Ar] 3d¹⁰ 4s² 4p⁶",cat:"Noble gas",state:"Gas"},
+  {z:47,sym:"Ag",name:"Silver",mass:"107.868",period:5,group:11,config:"[Kr] 4d¹⁰ 5s¹",cat:"Transition metal",state:"Solid"},
+  {z:79,sym:"Au",name:"Gold",mass:"196.967",period:6,group:11,config:"[Xe] 4f¹⁴ 5d¹⁰ 6s¹",cat:"Transition metal",state:"Solid"},
+  {z:80,sym:"Hg",name:"Mercury",mass:"200.592",period:6,group:12,config:"[Xe] 4f¹⁴ 5d¹⁰ 6s²",cat:"Transition metal",state:"Liquid"},
+  {z:82,sym:"Pb",name:"Lead",mass:"207.2",period:6,group:14,config:"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²",cat:"Post-transition metal",state:"Solid"},
+  {z:92,sym:"U",name:"Uranium",mass:"238.029",period:7,group:3,config:"[Rn] 5f³ 6d¹ 7s²",cat:"Actinide",state:"Solid"}
+];
+
+function lookupElement() {
+  const q = document.getElementById('elemInput').value.trim().toLowerCase();
+  if (!q) return;
+  const el = elements.find(e => e.sym.toLowerCase() === q || e.name.toLowerCase() === q || e.name.toLowerCase().startsWith(q));
+  const msg = document.getElementById('el-msg');
+  const card = document.getElementById('element-card');
+  if (el) {
+    document.getElementById('el-sym').textContent = el.sym;
+    document.getElementById('el-name').textContent = el.name;
+    document.getElementById('el-z').textContent = el.z;
+    document.getElementById('el-mass').textContent = el.mass + ' u';
+    document.getElementById('el-period').textContent = el.period;
+    document.getElementById('el-group').textContent = el.group;
+    document.getElementById('el-config').textContent = el.config;
+    document.getElementById('el-cat').textContent = el.cat;
+    document.getElementById('el-state').textContent = el.state;
+    card.className = 'show';
+    msg.textContent = '';
+  } else {
+    card.className = '';
+    msg.textContent = 'Element not found in database. Try a symbol (e.g., "Fe") or full name (e.g., "Iron").';
+  }
+}
+
+function liveSearch(val) {
+  if (val.length >= 2) lookupElement();
+}
+
+function clearLookup() {
+  document.getElementById('elemInput').value = '';
+  document.getElementById('element-card').className = '';
+  document.getElementById('el-msg').textContent = '';
+}
+
+document.getElementById('elemInput').addEventListener('keydown', e => { if (e.key === 'Enter') lookupElement(); });
+</script>
+
+</body>
+</html>

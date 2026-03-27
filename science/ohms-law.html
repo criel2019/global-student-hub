@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ohm's Law and Electric Circuits - Physics Guide | GlobalStudentHub</title>
+  <meta name="description" content="Complete guide to Ohm's Law: V=IR, series and parallel circuits, Kirchhoff's laws, power equations, capacitors, AC vs DC, and household electricity. Includes 15 practice problems and interactive circuit calculator.">
+  <meta name="keywords" content="Ohm's Law, electric circuits, voltage current resistance, series parallel circuits, Kirchhoff's laws, power equations, electricity physics">
+  <meta name="author" content="GlobalStudentHub">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/ohms-law.html">
+  <meta property="og:title" content="Ohm's Law and Electric Circuits - Physics Guide">
+  <meta property="og:description" content="Master Ohm's Law V=IR, series and parallel circuits, Kirchhoff's laws, power equations and household electricity with examples and practice problems.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/ohms-law.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GlobalStudentHub">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #e8eaf6; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #1a237e; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #e8eaf6; padding: 10px 24px; font-size: .85em; color: #555; }
+    .breadcrumb a { color: #1a237e; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(135deg, #1a237e 0%, #283593 60%, #3949ab 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #1a237e; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #f57f17; padding-left: 12px; }
+    h3 { color: #283593; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .equation-box { background: #1a237e; color: #fff; border-radius: 10px; padding: 24px 32px; text-align: center; font-size: 1.6em; font-weight: 700; letter-spacing: 1px; margin: 28px 0; box-shadow: 0 4px 18px rgba(26,35,126,0.3); }
+    .equation-box .label { font-size: .55em; font-weight: 400; margin-top: 8px; opacity: .85; display: block; letter-spacing: 0; }
+    .formula-box { background: #e8eaf6; border: 1.5px solid #7986cb; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-family: 'Courier New', monospace; font-size: 1.05em; }
+    .card { background: #fff; border-radius: 10px; padding: 22px 26px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #1a237e; }
+    .card-orange { border-top-color: #f57f17; }
+    .card-green { border-top-color: #2e7d32; }
+    .card-red { border-top-color: #c62828; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .95em; }
+    th { background: #1a237e; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #c5cae9; }
+    tr:nth-child(even) td { background: #f5f5ff; }
+    .highlight { background: #fff9c4; border-left: 4px solid #f57f17; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .warning { background: #ffebee; border-left: 4px solid #c62828; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 18px 0; }
+    @media(max-width:640px){ .two-col, .three-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #e8eaf6; color: #1a237e; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .diagram-box { background: #e8eaf6; border: 2px dashed #7986cb; border-radius: 10px; padding: 24px; text-align: center; font-family: monospace; font-size: .93em; margin: 20px 0; white-space: pre; overflow-x: auto; line-height: 1.8; }
+    .practice-q { background: #fff; border-radius: 8px; padding: 18px 22px; margin: 14px 0; box-shadow: 0 1px 6px rgba(0,0,0,0.07); border-left: 4px solid #3949ab; }
+    .practice-q strong { color: #1a237e; }
+    details { margin: 8px 0; }
+    details summary { cursor: pointer; color: #3949ab; font-weight: 600; padding: 6px 0; user-select: none; }
+    details summary:hover { color: #1a237e; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 12px 16px; margin-top: 8px; font-size: .95em; }
+    #calculator { background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 4px 20px rgba(26,35,126,0.15); border: 2px solid #3949ab; margin: 24px 0; }
+    #calculator h3 { color: #1a237e; margin-bottom: 16px; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    @media(max-width:500px){ .calc-grid { grid-template-columns: 1fr; } }
+    .calc-field { display: flex; flex-direction: column; gap: 4px; }
+    .calc-field label { font-size: .85em; font-weight: 600; color: #555; }
+    .calc-field input { padding: 10px 14px; border: 1.5px solid #c5cae9; border-radius: 6px; font-size: 1em; transition: border-color .2s; }
+    .calc-field input:focus { outline: none; border-color: #3949ab; }
+    .calc-btn { background: #1a237e; color: #fff; border: none; border-radius: 8px; padding: 12px 28px; font-size: 1em; font-weight: 700; cursor: pointer; transition: background .2s; }
+    .calc-btn:hover { background: #283593; }
+    .calc-result { background: #e8eaf6; border-radius: 8px; padding: 16px 20px; margin-top: 14px; font-family: monospace; font-size: 1em; min-height: 60px; display: none; }
+    .calc-result.show { display: block; }
+    .calc-note { font-size: .82em; color: #777; margin-top: 8px; }
+    footer { background: #1a237e; color: rgba(255,255,255,0.8); text-align: center; padding: 20px; font-size: .88em; margin-top: 40px; }
+    footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="index.html">Science</a>
+  <a href="physics.html">Physics</a>
+  <a href="chemistry.html">Chemistry</a>
+  <a href="biology.html">Biology</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Ohm's Law &amp; Electric Circuits
+</div>
+
+<div class="hero">
+  <h1>Ohm's Law &amp; Electric Circuits</h1>
+  <p>Master voltage, current, resistance, series &amp; parallel circuits, Kirchhoff's laws, power equations, and household electricity</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Physics</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Electricity</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Grade 9-12</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Back link -->
+  <p style="margin-bottom:8px"><a href="index.html" style="color:#1a237e;font-weight:600;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. The Basics: Voltage, Current, and Resistance</h2>
+  <p>Every electric circuit is governed by three fundamental quantities. Understanding these three is the foundation of all electronics and electrical engineering.</p>
+
+  <div class="three-col">
+    <div class="card">
+      <h3>Voltage (V)</h3>
+      <p>Electric potential difference — the "pressure" that pushes charges through a circuit. Measured in <strong>Volts (V)</strong>.</p>
+      <p>Think of it like water pressure in a pipe. Higher voltage = stronger push.</p>
+    </div>
+    <div class="card card-orange">
+      <h3>Current (I)</h3>
+      <p>The rate of flow of electric charge — how many electrons pass a point per second. Measured in <strong>Amperes / Amps (A)</strong>.</p>
+      <p>1 Ampere = 1 Coulomb of charge per second.</p>
+    </div>
+    <div class="card card-green">
+      <h3>Resistance (R)</h3>
+      <p>Opposition to the flow of current. Measured in <strong>Ohms (&Omega;)</strong>.</p>
+      <p>Caused by collisions of electrons with atoms in a conductor. Thin, long wires have more resistance.</p>
+    </div>
+  </div>
+
+  <h2>2. Ohm's Law: V = IR</h2>
+  <p>Discovered by Georg Simon Ohm in 1827, Ohm's Law states that the voltage across a conductor is directly proportional to the current flowing through it, provided temperature remains constant.</p>
+
+  <div class="equation-box">
+    V = I &times; R
+    <span class="label">Voltage (V) = Current (A) &times; Resistance (&Omega;)</span>
+  </div>
+
+  <div class="three-col">
+    <div class="formula-box" style="text-align:center;">
+      <strong>V = IR</strong><br>Find voltage
+    </div>
+    <div class="formula-box" style="text-align:center;">
+      <strong>I = V / R</strong><br>Find current
+    </div>
+    <div class="formula-box" style="text-align:center;">
+      <strong>R = V / I</strong><br>Find resistance
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Memory Tip — Ohm's Triangle:</strong> Draw a triangle with V on top, I on bottom-left, R on bottom-right. Cover the unknown quantity to see the formula: cover V → I&times;R; cover I → V/R; cover R → V/I.
+  </div>
+
+  <h3>Worked Examples</h3>
+  <div class="card card-orange">
+    <p><strong>Example 1:</strong> A resistor has a resistance of 10&Omega; and a current of 2 A flows through it. What is the voltage across it?</p>
+    <p><strong>Solution:</strong> V = IR = 2 &times; 10 = <strong>20 V</strong></p>
+  </div>
+  <div class="card card-orange">
+    <p><strong>Example 2:</strong> A 9 V battery drives a current through a 180&Omega; resistor. What is the current?</p>
+    <p><strong>Solution:</strong> I = V/R = 9/180 = <strong>0.05 A = 50 mA</strong></p>
+  </div>
+  <div class="card card-orange">
+    <p><strong>Example 3:</strong> A lamp draws 0.5 A from a 240 V supply. What is its resistance?</p>
+    <p><strong>Solution:</strong> R = V/I = 240/0.5 = <strong>480 &Omega;</strong></p>
+  </div>
+
+  <h2>3. Series Circuits</h2>
+  <p>In a series circuit, components are connected end-to-end in a single loop. There is only one path for current to flow.</p>
+
+  <div class="diagram-box">
++--[R1]--[R2]--[R3]--+
+|                      |
++-------[Battery]------+</div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Key Rules for Series</h3>
+      <ul>
+        <li><strong>Current is the same</strong> through all components: I<sub>total</sub> = I<sub>1</sub> = I<sub>2</sub> = I<sub>3</sub></li>
+        <li><strong>Voltages add up:</strong> V<sub>total</sub> = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub></li>
+        <li><strong>Resistances add up:</strong> R<sub>total</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <h3>Series Example</h3>
+      <p>R1 = 4&Omega;, R2 = 6&Omega;, Battery = 20V</p>
+      <p>R<sub>total</sub> = 4 + 6 = 10&Omega;</p>
+      <p>I = V/R = 20/10 = 2 A</p>
+      <p>V<sub>R1</sub> = 2&times;4 = 8V; V<sub>R2</sub> = 2&times;6 = 12V</p>
+      <p>Check: 8 + 12 = 20V ✓</p>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Real-world effect:</strong> If one component in a series circuit fails (e.g., a bulb burns out), the entire circuit breaks and all components stop working — like old Christmas lights!
+  </div>
+
+  <h2>4. Parallel Circuits</h2>
+  <p>In a parallel circuit, components are connected across the same two points — each component has its own separate branch and the same voltage across it.</p>
+
+  <div class="diagram-box">
++----[R1]----+
+|             |
++----[R2]----+----[Battery]----+
+|             |                 |
++----[R3]----+                 |
+|                               |
++-------------------------------+</div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Key Rules for Parallel</h3>
+      <ul>
+        <li><strong>Voltage is the same</strong> across all branches: V<sub>total</sub> = V<sub>1</sub> = V<sub>2</sub> = V<sub>3</sub></li>
+        <li><strong>Currents add up:</strong> I<sub>total</sub> = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub></li>
+        <li><strong>Resistance formula:</strong> 1/R<sub>total</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + 1/R<sub>3</sub></li>
+        <li>For 2 resistors: R<sub>total</sub> = (R<sub>1</sub> &times; R<sub>2</sub>) / (R<sub>1</sub> + R<sub>2</sub>)</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <h3>Parallel Example</h3>
+      <p>R1 = 6&Omega;, R2 = 12&Omega;, Battery = 12V</p>
+      <p>1/R<sub>total</sub> = 1/6 + 1/12 = 2/12 + 1/12 = 3/12</p>
+      <p>R<sub>total</sub> = 4&Omega;</p>
+      <p>I<sub>total</sub> = 12/4 = 3 A</p>
+      <p>I<sub>1</sub> = 12/6 = 2 A; I<sub>2</sub> = 12/12 = 1 A</p>
+      <p>Check: 2 + 1 = 3 A ✓</p>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Key insight:</strong> Adding more resistors in parallel <em>decreases</em> total resistance and <em>increases</em> total current. This is why household circuits are wired in parallel — each appliance gets full mains voltage and can be switched independently.
+  </div>
+
+  <h2>5. Kirchhoff's Laws</h2>
+  <p>Developed by Gustav Kirchhoff in 1845, these two laws allow us to analyze complex circuits with multiple loops and branches.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Kirchhoff's Current Law (KCL)</h3>
+      <p><em>Junction Rule:</em> The total current entering a junction equals the total current leaving it.</p>
+      <div class="formula-box">&#8721;I<sub>in</sub> = &#8721;I<sub>out</sub></div>
+      <p>This is conservation of charge — charge cannot pile up at a junction.</p>
+    </div>
+    <div class="card card-orange">
+      <h3>Kirchhoff's Voltage Law (KVL)</h3>
+      <p><em>Loop Rule:</em> The sum of all voltage drops and EMFs around any closed loop in a circuit equals zero.</p>
+      <div class="formula-box">&#8721;V = 0 (around any closed loop)</div>
+      <p>This is conservation of energy — energy supplied by EMF equals energy dissipated by resistors.</p>
+    </div>
+  </div>
+
+  <div class="card card-orange">
+    <h3>KVL Example</h3>
+    <p>A circuit has a 12V battery, R1 = 2&Omega;, and R2 = 4&Omega; in series. Applying KVL going clockwise:</p>
+    <p>+12 - I&times;2 - I&times;4 = 0 &rarr; 12 = 6I &rarr; I = 2 A</p>
+    <p>V<sub>R1</sub> = 4V, V<sub>R2</sub> = 8V. Check: 12 - 4 - 8 = 0 ✓</p>
+  </div>
+
+  <h2>6. Power in Electric Circuits</h2>
+  <p>Electrical power is the rate at which energy is converted. It is measured in <strong>Watts (W)</strong>.</p>
+
+  <div class="three-col">
+    <div class="formula-box" style="text-align:center;">
+      <strong>P = IV</strong><br>Power = Current &times; Voltage
+    </div>
+    <div class="formula-box" style="text-align:center;">
+      <strong>P = I&sup2;R</strong><br>Power from current &amp; resistance
+    </div>
+    <div class="formula-box" style="text-align:center;">
+      <strong>P = V&sup2;/R</strong><br>Power from voltage &amp; resistance
+    </div>
+  </div>
+
+  <p>Energy consumed is: <strong>E = P &times; t</strong> (measured in Joules, or kWh for electricity bills)</p>
+
+  <table>
+    <tr><th>Appliance</th><th>Voltage (V)</th><th>Current (A)</th><th>Power (W)</th><th>Energy in 1 hr (kWh)</th></tr>
+    <tr><td>LED light bulb</td><td>120</td><td>0.083</td><td>10</td><td>0.01</td></tr>
+    <tr><td>Laptop charger</td><td>120</td><td>1.5</td><td>180</td><td>0.18</td></tr>
+    <tr><td>Microwave oven</td><td>120</td><td>8.3</td><td>1000</td><td>1.0</td></tr>
+    <tr><td>Hair dryer</td><td>120</td><td>12.5</td><td>1500</td><td>1.5</td></tr>
+    <tr><td>Electric oven</td><td>240</td><td>20.8</td><td>5000</td><td>5.0</td></tr>
+    <tr><td>Air conditioner</td><td>240</td><td>12.5</td><td>3000</td><td>3.0</td></tr>
+  </table>
+
+  <h2>7. Capacitors and Inductors — Basics</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Capacitors (C)</h3>
+      <p>A capacitor stores electric charge between two plates separated by an insulator (dielectric).</p>
+      <ul>
+        <li><strong>Capacitance:</strong> C = Q/V, measured in Farads (F)</li>
+        <li>In DC circuits: capacitors block steady-state current after charging</li>
+        <li>In AC circuits: capacitors pass AC (lower frequency = higher impedance)</li>
+        <li><strong>Energy stored:</strong> E = &frac12;CV&sup2;</li>
+        <li>Uses: filters, timing circuits, power supplies, flash cameras</li>
+      </ul>
+    </div>
+    <div class="card card-orange">
+      <h3>Inductors (L)</h3>
+      <p>An inductor stores energy in a magnetic field, typically a coil of wire.</p>
+      <ul>
+        <li><strong>Inductance:</strong> measured in Henries (H)</li>
+        <li>Opposes changes in current (electromagnetic induction)</li>
+        <li>In DC circuits: acts as a short circuit after initial transient</li>
+        <li>In AC circuits: opposes high-frequency AC (inductive reactance)</li>
+        <li>Uses: transformers, motors, radio tuners, power supplies</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>8. AC vs DC Electricity</h2>
+
+  <table>
+    <tr><th>Property</th><th>Direct Current (DC)</th><th>Alternating Current (AC)</th></tr>
+    <tr><td>Direction of flow</td><td>One direction only</td><td>Reverses direction periodically</td></tr>
+    <tr><td>Voltage</td><td>Constant (e.g., 1.5V, 9V, 12V)</td><td>Sinusoidal, changes over time</td></tr>
+    <tr><td>Frequency</td><td>0 Hz (no oscillation)</td><td>50 Hz (Europe/Asia) or 60 Hz (N. America)</td></tr>
+    <tr><td>Sources</td><td>Batteries, solar cells, rectifiers</td><td>Power plants, wall outlets</td></tr>
+    <tr><td>Transmission</td><td>Loses energy over long distances</td><td>Efficient long-distance via transformers</td></tr>
+    <tr><td>Uses</td><td>Electronics, phones, computers</td><td>Homes, factories, most appliances</td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>RMS Voltage:</strong> AC voltage is often given as the RMS (root mean square) value. A 120V AC supply has a peak voltage of 120 &times; &radic;2 &approx; 170V. The RMS value produces the same heating effect as equivalent DC.
+  </div>
+
+  <h2>9. Household Electricity</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>North America (120V / 240V, 60 Hz)</h3>
+      <ul>
+        <li>Standard outlets: 120V, 15A or 20A circuits</li>
+        <li>Large appliances (dryers, ovens): 240V, 30–50A</li>
+        <li>Circuit breakers protect against overload</li>
+        <li>Ground fault circuit interrupter (GFCI) outlets in bathrooms/kitchens</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <h3>Europe/International (230V, 50 Hz)</h3>
+      <ul>
+        <li>Standard outlets: 230V, 10–16A</li>
+        <li>Higher voltage = more efficient transmission, smaller wire gauges</li>
+        <li>Appliances draw less current for same power: I = P/V</li>
+        <li>Travel adapters needed for plug shape; converters for voltage</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <strong>Electrical Safety Rules:</strong>
+    <ul>
+      <li>Never touch live wires — even low currents (as little as 10 mA) can cause cardiac arrest</li>
+      <li>Always turn off power at the breaker before working on circuits</li>
+      <li>Use properly rated fuses and breakers to prevent fires</li>
+      <li>Never overload outlets — each outlet has a maximum amperage rating</li>
+      <li>Water and electricity are extremely dangerous together — keep all water away from electrical equipment</li>
+      <li>Use insulated tools and wear rubber-soled shoes when working with electricity</li>
+    </ul>
+  </div>
+
+  <h2>10. Real-World Power Calculations</h2>
+
+  <div class="card card-orange">
+    <p><strong>Problem:</strong> Your electric bill shows you used 350 kWh this month. Your electricity costs $0.13/kWh. A hair dryer (1500W) runs for 20 minutes daily. How much does the hair dryer add to your monthly bill?</p>
+    <p><strong>Step 1:</strong> Energy per day = 1500W &times; (20/60) h = 500 Wh = 0.5 kWh</p>
+    <p><strong>Step 2:</strong> Energy per month = 0.5 &times; 30 = 15 kWh</p>
+    <p><strong>Step 3:</strong> Cost = 15 &times; $0.13 = <strong>$1.95/month</strong></p>
+  </div>
+
+  <div class="card card-orange">
+    <p><strong>Problem:</strong> A 15A circuit breaker protects a circuit. How many 100W light bulbs can you safely run on a 120V circuit before tripping the breaker?</p>
+    <p><strong>Step 1:</strong> Max power = V &times; I = 120 &times; 15 = 1800W</p>
+    <p><strong>Step 2:</strong> Number of bulbs = 1800 / 100 = 18 bulbs</p>
+    <p>(In practice, run no more than 80% of rated capacity: 1800 &times; 0.8 = 1440W = 14 bulbs)</p>
+  </div>
+
+  <h2>11. Interactive Circuit Calculator</h2>
+  <p>Enter any 2 of the 4 values below. The calculator will find the remaining 2 values using Ohm's Law and power equations.</p>
+
+  <div id="calculator">
+    <h3>Ohm's Law / Power Calculator</h3>
+    <div class="calc-grid">
+      <div class="calc-field">
+        <label>Voltage V (Volts)</label>
+        <input type="number" id="calcV" placeholder="Leave blank to calculate" min="0" step="any">
+      </div>
+      <div class="calc-field">
+        <label>Current I (Amps)</label>
+        <input type="number" id="calcI" placeholder="Leave blank to calculate" min="0" step="any">
+      </div>
+      <div class="calc-field">
+        <label>Resistance R (Ohms)</label>
+        <input type="number" id="calcR" placeholder="Leave blank to calculate" min="0" step="any">
+      </div>
+      <div class="calc-field">
+        <label>Power P (Watts)</label>
+        <input type="number" id="calcP" placeholder="Leave blank to calculate" min="0" step="any">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calculateCircuit()">Calculate</button>
+    <button class="calc-btn" style="background:#555;margin-left:8px" onclick="clearCalc()">Clear</button>
+    <div class="calc-note">Enter exactly 2 values, then click Calculate. All values must be positive.</div>
+    <div class="calc-result" id="calcResult"></div>
+  </div>
+
+  <h2>12. Practice Problems</h2>
+
+  <div class="practice-q">
+    <strong>Q1.</strong> A current of 3 A flows through a 15&Omega; resistor. What is the voltage across it?
+    <details><summary>Show Solution</summary>
+    <div class="solution">V = IR = 3 &times; 15 = <strong>45 V</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q2.</strong> A 60W light bulb operates on 120V. What current does it draw, and what is its resistance?
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      I = P/V = 60/120 = <strong>0.5 A</strong><br>
+      R = V/I = 120/0.5 = <strong>240 &Omega;</strong>
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q3.</strong> Three resistors of 5&Omega;, 10&Omega;, and 20&Omega; are connected in series across a 35V battery. Find the total resistance and current.
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      R<sub>total</sub> = 5 + 10 + 20 = <strong>35 &Omega;</strong><br>
+      I = V/R = 35/35 = <strong>1 A</strong>
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q4.</strong> Two resistors, 12&Omega; and 6&Omega;, are connected in parallel. What is the combined resistance?
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      1/R = 1/12 + 1/6 = 1/12 + 2/12 = 3/12<br>
+      R<sub>total</sub> = 12/3 = <strong>4 &Omega;</strong>
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q5.</strong> A 9V battery is connected to a 2&Omega; and 7&Omega; resistor in series. Find the voltage across the 7&Omega; resistor.
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      R<sub>total</sub> = 9&Omega;; I = 9/9 = 1 A<br>
+      V<sub>7&Omega;</sub> = 1 &times; 7 = <strong>7 V</strong>
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q6.</strong> Three 30&Omega; resistors are in parallel. What is the total resistance?
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      1/R = 1/30 + 1/30 + 1/30 = 3/30 = 1/10<br>
+      R<sub>total</sub> = <strong>10 &Omega;</strong>
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q7.</strong> An electric kettle rated 2000W operates on 240V. What current does it draw?
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      I = P/V = 2000/240 = <strong>8.33 A</strong>
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q8.</strong> A resistor dissipates 18W when 3 A flows through it. Find its resistance and the voltage across it.
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      P = I&sup2;R &rarr; R = P/I&sup2; = 18/9 = <strong>2 &Omega;</strong><br>
+      V = IR = 3 &times; 2 = <strong>6 V</strong>
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q9.</strong> Using KVL: A circuit loop has a 12V source, a 3V source (opposing), and two resistors 2&Omega; and 3&Omega; in series. Find the current.
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      Net EMF = 12 - 3 = 9 V<br>
+      R<sub>total</sub> = 2 + 3 = 5&Omega;<br>
+      I = 9/5 = <strong>1.8 A</strong>
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q10.</strong> A junction in a circuit receives currents of 5A and 3A. Two branches leave the junction carrying 4A and I<sub>2</sub>. Find I<sub>2</sub>.
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      KCL: I<sub>in</sub> = I<sub>out</sub><br>
+      5 + 3 = 4 + I<sub>2</sub><br>
+      I<sub>2</sub> = <strong>4 A</strong>
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q11.</strong> How many kWh does a 1500W space heater use in 8 hours? At $0.12/kWh, what is the cost?
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      Energy = 1500 &times; 8 = 12,000 Wh = <strong>12 kWh</strong><br>
+      Cost = 12 &times; $0.12 = <strong>$1.44</strong>
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q12.</strong> A capacitor of 100 &mu;F is charged to 50V. How much energy is stored?
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      E = &frac12;CV&sup2; = &frac12; &times; 100&times;10<sup>-6</sup> &times; 50&sup2;<br>
+      E = &frac12; &times; 100&times;10<sup>-6</sup> &times; 2500 = <strong>0.125 J</strong>
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q13.</strong> A 240V appliance has a resistance of 480&Omega;. How much power does it consume?
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      P = V&sup2;/R = 240&sup2;/480 = 57600/480 = <strong>120 W</strong>
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q14.</strong> A parallel circuit has R1 = 4&Omega; and R2 = 12&Omega; connected to 12V. Find the current through each branch and total current.
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      I<sub>1</sub> = 12/4 = <strong>3 A</strong>; I<sub>2</sub> = 12/12 = <strong>1 A</strong><br>
+      I<sub>total</sub> = 3 + 1 = <strong>4 A</strong>
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q15.</strong> A 15A circuit breaker is on a 120V circuit. What is the maximum power and how many 60W bulbs can run before it trips?
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      Max power = 120 &times; 15 = <strong>1800 W</strong><br>
+      Number of 60W bulbs = 1800/60 = <strong>30 bulbs</strong><br>
+      (At 80% safety: 1440/60 = 24 bulbs recommended maximum)
+    </div>
+    </details>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2025 GlobalStudentHub &mdash; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></p>
+  <p style="margin-top:6px;font-size:.82em">Educational content for students worldwide</p>
+</footer>
+
+<script>
+function calculateCircuit() {
+  const V = parseFloat(document.getElementById('calcV').value);
+  const I = parseFloat(document.getElementById('calcI').value);
+  const R = parseFloat(document.getElementById('calcR').value);
+  const P = parseFloat(document.getElementById('calcP').value);
+
+  const vKnown = !isNaN(V) && V > 0;
+  const iKnown = !isNaN(I) && I > 0;
+  const rKnown = !isNaN(R) && R > 0;
+  const pKnown = !isNaN(P) && P > 0;
+
+  const known = [vKnown, iKnown, rKnown, pKnown].filter(Boolean).length;
+  const resultDiv = document.getElementById('calcResult');
+
+  if (known < 2) {
+    resultDiv.className = 'calc-result show';
+    resultDiv.style.background = '#ffebee';
+    resultDiv.innerHTML = 'Please enter at least 2 known values (all must be positive).';
+    return;
+  }
+
+  let calcV = vKnown ? V : NaN;
+  let calcI = iKnown ? I : NaN;
+  let calcR = rKnown ? R : NaN;
+  let calcP = pKnown ? P : NaN;
+
+  // Solve using combinations
+  if (vKnown && iKnown) { calcR = calcV / calcI; calcP = calcV * calcI; }
+  else if (vKnown && rKnown) { calcI = calcV / calcR; calcP = calcV * calcI; }
+  else if (vKnown && pKnown) { calcI = calcP / calcV; calcR = calcV / calcI; }
+  else if (iKnown && rKnown) { calcV = calcI * calcR; calcP = calcV * calcI; }
+  else if (iKnown && pKnown) { calcV = calcP / calcI; calcR = calcV / calcI; }
+  else if (rKnown && pKnown) { calcV = Math.sqrt(calcP * calcR); calcI = calcV / calcR; }
+
+  if (isNaN(calcV) || isNaN(calcI) || isNaN(calcR) || isNaN(calcP)) {
+    resultDiv.className = 'calc-result show';
+    resultDiv.style.background = '#ffebee';
+    resultDiv.innerHTML = 'Could not solve. Please check your inputs.';
+    return;
+  }
+
+  resultDiv.className = 'calc-result show';
+  resultDiv.style.background = '#e8eaf6';
+  resultDiv.innerHTML =
+    '<strong>Results:</strong><br>' +
+    'Voltage (V): <strong>' + calcV.toFixed(4) + ' V</strong><br>' +
+    'Current (I): <strong>' + calcI.toFixed(4) + ' A</strong><br>' +
+    'Resistance (R): <strong>' + calcR.toFixed(4) + ' &Omega;</strong><br>' +
+    'Power (P): <strong>' + calcP.toFixed(4) + ' W</strong><br><br>' +
+    '<em>Energy in 1 hour: ' + (calcP / 1000).toFixed(4) + ' kWh</em>';
+}
+
+function clearCalc() {
+  ['calcV','calcI','calcR','calcP'].forEach(id => document.getElementById(id).value = '');
+  const r = document.getElementById('calcResult');
+  r.className = 'calc-result';
+  r.innerHTML = '';
+}
+</script>
+
+</body>
+</html>

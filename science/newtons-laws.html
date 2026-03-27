@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newton's Laws of Motion - Complete Physics Guide | GlobalStudentHub</title>
+  <meta name="description" content="Complete Newton's Laws guide: inertia, F=ma, action-reaction, free body diagrams, friction, inclined planes, Atwood machine, circular motion, momentum, impulse, and 20 practice problems.">
+  <meta name="keywords" content="Newton's laws, F=ma, inertia, friction, free body diagram, momentum, impulse, circular motion, centripetal force, Atwood machine, inclined plane">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/newtons-laws.html">
+  <meta property="og:title" content="Newton's Laws of Motion - Complete Physics Guide">
+  <meta property="og:description" content="Master all three Newton's laws with free body diagrams, worked problems, and interactive force calculator.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/newtons-laws.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #fafafa; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #37474f; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #eceff1; padding: 10px 24px; font-size: .88em; border-bottom: 1px solid #b0bec5; }
+    .breadcrumb a { color: #37474f; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(135deg, #37474f 0%, #455a64 60%, #546e7a 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #37474f; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #ff6f00; padding-left: 12px; }
+    h3 { color: #455a64; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .law-box { border-radius: 10px; padding: 24px 28px; margin: 22px 0; color: #fff; }
+    .law-box h3 { color: #fff; margin-top: 0; font-size: 1.25em; }
+    .law1 { background: linear-gradient(135deg, #0d47a1, #1565c0); }
+    .law2 { background: linear-gradient(135deg, #1b5e20, #2e7d32); }
+    .law3 { background: linear-gradient(135deg, #b71c1c, #c62828); }
+    .equation-box { background: #37474f; color: #fff; border-radius: 10px; padding: 22px 28px; text-align: center; font-size: 1.6em; font-weight: 700; margin: 24px 0; box-shadow: 0 4px 18px rgba(55,71,79,0.2); }
+    .equation-box .label { font-size: .6em; font-weight: 400; margin-top: 10px; opacity: .85; display: block; }
+    .formula-box { background: #eceff1; border: 1.5px solid #78909c; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-family: 'Courier New', monospace; font-size: 1.05em; }
+    .card { background: #fff; border-radius: 10px; padding: 22px 26px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #37474f; }
+    .card-orange { border-top-color: #ff6f00; }
+    .card-blue { border-top-color: #0d47a1; }
+    .card-red { border-top-color: #b71c1c; }
+    .card-green { border-top-color: #1b5e20; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .95em; }
+    th { background: #37474f; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #cfd8dc; vertical-align: top; }
+    tr:nth-child(even) td { background: #eceff1; }
+    .highlight { background: #fff9c4; border-left: 4px solid #ff6f00; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .misconception { background: #ffebee; border: 1.5px solid #f44336; border-radius: 8px; padding: 14px 18px; margin: 12px 0; }
+    .misconception strong { color: #b71c1c; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    @media(max-width:640px){ .two-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #eceff1; color: #37474f; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .diagram-box { background: #eceff1; border: 2px dashed #78909c; border-radius: 10px; padding: 24px; font-family: monospace; font-size: .9em; margin: 20px 0; white-space: pre; overflow-x: auto; line-height: 1.8; text-align: center; }
+    .fbd { background: #263238; color: #80cbc4; border-radius: 10px; padding: 20px; font-family: monospace; font-size: .92em; margin: 18px 0; white-space: pre; overflow-x: auto; line-height: 1.9; text-align: center; }
+    .problem-box { background: #fff; border: 2px solid #37474f; border-radius: 10px; padding: 20px 24px; margin: 18px 0; }
+    .problem-box h4 { color: #37474f; margin-bottom: 10px; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 14px 18px; margin-top: 12px; display: none; }
+    .solution.show { display: block; }
+    .btn { background: #37474f; color: #fff; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: .9em; margin-top: 8px; }
+    .btn:hover { background: #455a64; }
+    .calculator-box { background: #fff; border: 2px solid #37474f; border-radius: 12px; padding: 24px; margin: 24px 0; }
+    .calculator-box input, .calculator-box select { width: 100%; padding: 10px 14px; border: 1.5px solid #b0bec5; border-radius: 6px; font-size: 1em; margin: 6px 0 12px; }
+    .calc-result { background: #eceff1; border-radius: 6px; padding: 12px 16px; margin-top: 12px; font-weight: 700; font-size: 1.05em; min-height: 44px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">&#127968; Home</a>
+  <a href="index.html">&#9883;&#65039; Science Hub</a>
+  <a href="physics.html">Physics</a>
+  <a href="gravity.html">Gravity</a>
+  <a href="chemistry.html">Chemistry</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Newton's Laws of Motion
+</div>
+
+<div class="hero">
+  <h1>Newton's Laws of Motion</h1>
+  <p>Complete Physics Guide: Inertia, F=ma, Action-Reaction, Free Body Diagrams &amp; 20 Problems</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Physics</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Newton</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Forces</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Mechanics</span>
+  </div>
+</div>
+
+<div class="container">
+  <p><a href="index.html" style="color:#37474f;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. Historical Context</h2>
+
+  <div class="card">
+    <h3>Before Newton: Aristotle's Incorrect Ideas (350 BCE)</h3>
+    <p>Aristotle believed: (1) Heavier objects fall faster. (2) Objects need a continuous force to maintain motion &mdash; if you stop pushing, objects stop. (3) Earthly objects naturally move toward the center of the Earth. These ideas dominated for nearly 2,000 years.</p>
+  </div>
+
+  <div class="card card-orange">
+    <h3>Galileo's Experiments (1589&ndash;1638)</h3>
+    <p>Galileo challenged Aristotle through experiment: (1) He rolled balls of different masses down ramps &mdash; they accelerated equally, disproving the faster-heavier idea. (2) He observed that on smooth surfaces, objects slide farther before stopping, and extrapolated: <em>without friction, an object would continue forever</em> (the concept of inertia). (3) Famously (possibly apocryphal) dropped objects from the Leaning Tower of Pisa.</p>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Isaac Newton's Principia Mathematica (1687)</h3>
+    <p>Newton unified terrestrial and celestial mechanics in three laws, plus his law of universal gravitation. Legend has it that watching an apple fall prompted his thinking about gravity. Newton built on Galileo's work, acknowledging "If I have seen further it is by standing on the shoulders of Giants."</p>
+  </div>
+
+  <h2>2. Newton's First Law &mdash; Law of Inertia</h2>
+
+  <div class="law-box law1">
+    <h3>Newton's First Law</h3>
+    <p>"An object at rest stays at rest, and an object in motion stays in motion with the same speed and direction, unless acted upon by an unbalanced (net) force."</p>
+  </div>
+
+  <p><strong>Inertia</strong> is the tendency of objects to resist changes in their motion. More massive objects have greater inertia &mdash; they are harder to start moving or stop.</p>
+
+  <h3>Real-World Applications of Newton's First Law</h3>
+  <table>
+    <tr><th>Example</th><th>Explanation</th></tr>
+    <tr><td>Seatbelts in cars</td><td>When a car stops suddenly, passengers continue forward (inertia) &mdash; the seatbelt provides the force to stop them</td></tr>
+    <tr><td>Tablecloth trick</td><td>A tablecloth pulled quickly leaves dishes in place &mdash; dishes have inertia resisting motion</td></tr>
+    <tr><td>Satellites orbiting Earth</td><td>Once in orbit, a satellite doesn't need engines &mdash; no air resistance in space, so it continues at constant velocity</td></tr>
+    <tr><td>Bumpy airplane ride</td><td>Turbulence changes the plane's motion; passengers' bodies continue on the original path briefly</td></tr>
+    <tr><td>Coin on a card over a cup</td><td>Flick the card away; coin drops into cup because its inertia keeps it in place while the card moves</td></tr>
+  </table>
+
+  <div class="misconception">
+    <strong>Common Misconception:</strong> "A moving object needs a continuous force to keep moving." FALSE. Objects in motion continue at constant velocity WITHOUT a force &mdash; it is changes in motion that require force. Friction is what usually slows objects in everyday life, but friction is a force.
+  </div>
+
+  <h2>3. Newton's Second Law &mdash; F = ma</h2>
+
+  <div class="law-box law2">
+    <h3>Newton's Second Law</h3>
+    <p>"The acceleration of an object is directly proportional to the net force acting on it and inversely proportional to its mass."</p>
+  </div>
+
+  <div class="equation-box">
+    F<sub>net</sub> = ma
+    <span class="label">F = net force (Newtons, N) &nbsp;|&nbsp; m = mass (kilograms, kg) &nbsp;|&nbsp; a = acceleration (m/s&sup2;)<br>
+    1 Newton = 1 kg&middot;m/s&sup2;</span>
+  </div>
+
+  <div class="formula-box">
+    F = ma &nbsp;&nbsp;&nbsp;&nbsp; a = F/m &nbsp;&nbsp;&nbsp;&nbsp; m = F/a<br><br>
+    If multiple forces act: F<sub>net</sub> = F<sub>1</sub> + F<sub>2</sub> + ... (vector sum)<br>
+    x-direction: &Sigma;F<sub>x</sub> = ma<sub>x</sub><br>
+    y-direction: &Sigma;F<sub>y</sub> = ma<sub>y</sub>
+  </div>
+
+  <div class="card">
+    <h3>Unit Analysis</h3>
+    <table>
+      <tr><th>Quantity</th><th>Symbol</th><th>SI Unit</th><th>Equivalent</th></tr>
+      <tr><td>Force</td><td>F</td><td>Newton (N)</td><td>kg&middot;m/s&sup2;</td></tr>
+      <tr><td>Mass</td><td>m</td><td>kilogram (kg)</td><td>&mdash;</td></tr>
+      <tr><td>Acceleration</td><td>a</td><td>m/s&sup2;</td><td>&mdash;</td></tr>
+      <tr><td>Weight</td><td>W</td><td>Newton (N)</td><td>kg&middot;m/s&sup2;</td></tr>
+    </table>
+  </div>
+
+  <div class="problem-box">
+    <h4>Worked Example: F = ma</h4>
+    <p>A 5.0 kg box is pushed with a net force of 20 N horizontally. What is its acceleration?</p>
+    <button class="btn" onclick="toggleSol('fx1')">Show Solution</button>
+    <div class="solution" id="fx1">
+      a = F/m = 20 N / 5.0 kg = <strong>4.0 m/s&sup2;</strong><br>
+      Free body diagram: Net force arrow pointing right, acceleration arrow pointing right.
+    </div>
+  </div>
+
+  <h2>4. Newton's Third Law &mdash; Action-Reaction</h2>
+
+  <div class="law-box law3">
+    <h3>Newton's Third Law</h3>
+    <p>"For every action, there is an equal and opposite reaction. Forces always occur in pairs &mdash; when object A exerts a force on object B, object B exerts an equal and opposite force on object A."</p>
+  </div>
+
+  <h3>5 Real-World Action-Reaction Pairs</h3>
+  <table>
+    <tr><th>Action</th><th>Reaction</th><th>Notes</th></tr>
+    <tr><td>Foot pushes backward on ground</td><td>Ground pushes foot forward</td><td>Enables walking &mdash; reaction force propels you forward</td></tr>
+    <tr><td>Rocket expels gas downward</td><td>Gas pushes rocket upward</td><td>Works in vacuum of space (no air needed)</td></tr>
+    <tr><td>Swimmer pushes water backward</td><td>Water pushes swimmer forward</td><td>Propulsion in swimming</td></tr>
+    <tr><td>Earth pulls moon toward center</td><td>Moon pulls Earth toward moon</td><td>Both objects accelerate, but Earth barely moves due to huge mass</td></tr>
+    <tr><td>You push down on chair</td><td>Chair pushes up on you (normal force)</td><td>This is the normal force</td></tr>
+  </table>
+
+  <div class="misconception">
+    <strong>Common Misconception:</strong> "Action-reaction forces cancel out." They do NOT cancel because they act on DIFFERENT objects. Newton's 1st and 2nd laws apply to forces on a SINGLE object. The action-reaction pair acts on two different objects.
+  </div>
+  <div class="misconception">
+    <strong>Another Misconception:</strong> "A heavier object pulls harder on a lighter one." The force the Moon exerts on Earth is exactly equal to the force Earth exerts on the Moon (Newton's 3rd Law) &mdash; but Earth's enormous mass means its acceleration is negligible.
+  </div>
+
+  <h2>5. Free Body Diagrams (FBDs)</h2>
+  <p>A free body diagram shows all forces acting on a single object as arrows (vectors). The object is represented as a dot or box. Arrow length represents force magnitude; arrow direction shows force direction.</p>
+
+  <div class="card">
+    <h3>Steps to Draw a Free Body Diagram</h3>
+    <ol>
+      <li>Identify the object of interest (isolate it)</li>
+      <li>Draw the object as a box or dot</li>
+      <li>Identify ALL forces: weight (down), normal (perpendicular to surface), friction (opposing motion), applied force, tension, etc.</li>
+      <li>Draw arrows from the center of the object in the direction of each force</li>
+      <li>Label each arrow with the force name and symbol</li>
+    </ol>
+  </div>
+
+  <div class="fbd">FBD 1: Box on flat surface (stationary)
+                  &uarr; N (Normal force)
+                  |
+    &larr; [BOX] &rarr;
+                  |
+                  &darr; W = mg (Weight)
+
+  Since stationary: &Sigma;F = 0
+  N = mg (vertically)
+  No friction needed (no applied force)
+
+
+FBD 2: Box being pushed on rough surface (constant velocity)
+                  &uarr; N
+    F<sub>app</sub>&rarr;   [BOX]   &larr;f (friction)
+                  &darr; mg
+
+  Since constant velocity (a=0): &Sigma;F = 0
+  F<sub>app</sub> = f (horizontally)
+  N = mg (vertically)
+
+
+FBD 3: Box on rough surface being pushed (accelerating)
+                  &uarr; N
+    F<sub>app</sub>&rarr;&rarr; [BOX] &larr;f
+                  &darr; mg
+
+  F<sub>net</sub> = F<sub>app</sub> - f = ma (net force to right)
+  a = (F<sub>app</sub> - f) / m
+
+
+FBD 4: Object hanging from two ropes
+              T1&nearr;  &nwarr;T2
+                  [OBJ]
+                    &darr; mg
+
+  T1 cos&theta;1 + T2 cos&theta;2 = mg (vertical)
+  T1 sin&theta;1 = T2 sin&theta;2 (horizontal)
+
+
+FBD 5: Block on inclined plane (sliding down)
+         &nearr; N (perpendicular to ramp)
+         |
+  f&nearr;  [BLOCK]  &swarr; mg sin&theta; (along ramp down)
+         &darr; mg cos&theta; (perpendicular to ramp)
+
+  &Sigma;F along ramp: mg sin&theta; - f = ma
+  &Sigma;F perpendicular: N - mg cos&theta; = 0</div>
+
+  <h2>6. Friction</h2>
+  <p>Friction is a force that opposes the sliding of two surfaces against each other. It acts parallel to the surfaces in contact.</p>
+
+  <div class="formula-box">
+    Static friction (maximum): f<sub>s,max</sub> = &mu;<sub>s</sub> N<br>
+    Kinetic friction: f<sub>k</sub> = &mu;<sub>k</sub> N<br><br>
+    N = normal force (perpendicular to surface)<br>
+    &mu;<sub>s</sub> = coefficient of static friction (larger)<br>
+    &mu;<sub>k</sub> = coefficient of kinetic friction (smaller)<br>
+    &mu;<sub>k</sub> &lt; &mu;<sub>s</sub> always<br><br>
+    On flat surface: N = mg<br>
+    On inclined plane at angle &theta;: N = mg cos&theta;
+  </div>
+
+  <table>
+    <tr><th>Surface Combination</th><th>&mu;<sub>s</sub></th><th>&mu;<sub>k</sub></th></tr>
+    <tr><td>Rubber on dry concrete</td><td>0.6&ndash;0.8</td><td>0.5&ndash;0.7</td></tr>
+    <tr><td>Steel on steel (dry)</td><td>0.74</td><td>0.57</td></tr>
+    <tr><td>Wood on wood</td><td>0.25&ndash;0.5</td><td>0.2</td></tr>
+    <tr><td>Ice on ice</td><td>0.1</td><td>0.03</td></tr>
+    <tr><td>Teflon on Teflon</td><td>0.04</td><td>0.04</td></tr>
+  </table>
+
+  <h2>7. Inclined Plane Problems</h2>
+
+  <div class="diagram-box">INCLINED PLANE SETUP
+
+         /|
+        / |
+       /  |  h
+      /&theta;  |
+     /____|
+
+  Forces on object (mass m) on frictionless incline:
+  - Weight: mg (straight down)
+  - Normal force N: perpendicular to ramp surface
+  - N = mg cos&theta;
+
+  Component of weight along ramp (downslope) = mg sin&theta;
+
+  If frictionless: a = g sin&theta;
+  If friction: a = g sin&theta; - &mu;k g cos&theta; = g(sin&theta; - &mu;k cos&theta;)</div>
+
+  <div class="problem-box">
+    <h4>Worked Inclined Plane Problem</h4>
+    <p>A 10 kg box slides down a 30&deg; frictionless ramp. Find (a) the normal force and (b) the acceleration.</p>
+    <button class="btn" onclick="toggleSol('inc1')">Show Solution</button>
+    <div class="solution" id="inc1">
+      (a) N = mg cos30&deg; = 10 &times; 9.81 &times; cos30&deg; = 10 &times; 9.81 &times; 0.866 = <strong>84.9 N</strong><br>
+      (b) a = g sin30&deg; = 9.81 &times; 0.500 = <strong>4.91 m/s&sup2;</strong>
+    </div>
+  </div>
+
+  <h2>8. Atwood Machine</h2>
+  <p>An Atwood machine consists of two masses connected by a string over a frictionless pulley. Used to measure acceleration and demonstrate Newton's Second Law.</p>
+
+  <div class="diagram-box">ATWOOD MACHINE
+       ___
+      /   \   (pulley)
+     |  O  |
+      \___/
+        |
+     ---|---
+     |     |
+    [m1]  [m2]
+  (lighter) (heavier)
+
+  If m2 > m1:
+  a = (m2 - m1)g / (m1 + m2)
+  T = 2m1m2g / (m1 + m2)</div>
+
+  <h2>9. Circular Motion and Centripetal Force</h2>
+  <p>For an object moving in a circle, a net force must always point toward the center (centripetal = "center-seeking"). This force changes direction, not speed.</p>
+
+  <div class="formula-box">
+    Centripetal acceleration: a<sub>c</sub> = v&sup2;/r<br>
+    Centripetal force: F<sub>c</sub> = mv&sup2;/r = m&omega;&sup2;r<br><br>
+    Period T = 2&pi;r/v &rarr; v = 2&pi;r/T<br>
+    Angular velocity &omega; = 2&pi;/T = v/r<br><br>
+    Centripetal force is PROVIDED by: tension (circular swing), gravity (orbit), friction (car on curved road), normal force (loop-the-loop).
+  </div>
+
+  <h2>10. Momentum and Impulse</h2>
+
+  <div class="formula-box">
+    Momentum: p = mv (kg&middot;m/s)<br>
+    Impulse: J = F&Delta;t = &Delta;p = m&Delta;v<br><br>
+    Conservation of momentum (no external forces):<br>
+    p<sub>before</sub> = p<sub>after</sub><br>
+    m<sub>1</sub>v<sub>1i</sub> + m<sub>2</sub>v<sub>2i</sub> = m<sub>1</sub>v<sub>1f</sub> + m<sub>2</sub>v<sub>2f</sub><br><br>
+    Newton's 2nd Law (impulse form): F = &Delta;p/&Delta;t
+  </div>
+
+  <div class="highlight">
+    <strong>Impulse and safety:</strong> Airbags and crumple zones increase the time (&Delta;t) of collision. Since J = F&Delta;t = constant impulse, a larger &Delta;t means a smaller force F &mdash; reducing injury.
+  </div>
+
+  <h2>11. Interactive Force Calculator</h2>
+  <div class="calculator-box">
+    <h3 style="color:#37474f; margin-bottom:16px;">Force Calculator (F = ma)</h3>
+    <label><strong>Calculate:</strong></label>
+    <select id="calcWhat" onchange="calcForce()">
+      <option value="F">Force F (given m and a)</option>
+      <option value="a">Acceleration a (given F and m)</option>
+      <option value="m">Mass m (given F and a)</option>
+    </select>
+    <div id="inputF" style="display:none"><label>Force F (N):</label><input type="number" id="forceVal" step="any" oninput="calcForce()"></div>
+    <div id="inputM"><label>Mass m (kg):</label><input type="number" id="massVal" step="any" oninput="calcForce()"></div>
+    <div id="inputA"><label>Acceleration a (m/s&sup2;):</label><input type="number" id="accVal" step="any" oninput="calcForce()"></div>
+    <button class="btn" onclick="calcForce()" style="margin-top:4px;">Calculate</button>
+    <div class="calc-result" id="force-result">Select what to calculate and enter values...</div>
+  </div>
+
+  <h2>12. Practice Problems</h2>
+
+  <div class="problem-box">
+    <h4>Problem 1 (First Law)</h4>
+    <p>A hockey puck slides on a frictionless ice surface at 5 m/s. What happens if no forces act on it?</p>
+    <button class="btn" onclick="toggleSol('nl1')">Show Answer</button>
+    <div class="solution" id="nl1">By Newton's First Law (inertia), the puck continues at <strong>5 m/s in the same direction forever</strong>. No force is needed to maintain motion; only a force could change its velocity.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 2 (Second Law)</h4>
+    <p>A net force of 45 N acts on a 9 kg object. What is the acceleration?</p>
+    <button class="btn" onclick="toggleSol('nl2')">Show Answer</button>
+    <div class="solution" id="nl2">a = F/m = 45/9 = <strong>5 m/s&sup2;</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 3 (Weight)</h4>
+    <p>What force (weight) does gravity exert on a 70 kg person? (g = 9.81 m/s&sup2;)</p>
+    <button class="btn" onclick="toggleSol('nl3')">Show Answer</button>
+    <div class="solution" id="nl3">W = mg = 70 &times; 9.81 = <strong>686.7 N</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 4 (Third Law)</h4>
+    <p>A 2 kg book rests on a table. The book exerts a 19.6 N force on the table. What force does the table exert on the book?</p>
+    <button class="btn" onclick="toggleSol('nl4')">Show Answer</button>
+    <div class="solution" id="nl4">By Newton's Third Law, the table exerts an <strong>equal and opposite force of 19.6 N upward</strong> on the book (this is the normal force). The two forces are equal but act on different objects.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 5 (Friction)</h4>
+    <p>A 20 kg box sits on a surface with &mu;<sub>k</sub> = 0.30. What is the kinetic friction force when sliding?</p>
+    <button class="btn" onclick="toggleSol('nl5')">Show Answer</button>
+    <div class="solution" id="nl5">N = mg = 20 &times; 9.81 = 196.2 N<br>f<sub>k</sub> = &mu;<sub>k</sub>N = 0.30 &times; 196.2 = <strong>58.9 N</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 6 (Net Force)</h4>
+    <p>A 3 kg block is pushed with 25 N. Friction of 10 N opposes motion. What is the acceleration?</p>
+    <button class="btn" onclick="toggleSol('nl6')">Show Answer</button>
+    <div class="solution" id="nl6">F<sub>net</sub> = 25 &minus; 10 = 15 N<br>a = F<sub>net</sub>/m = 15/3 = <strong>5.0 m/s&sup2;</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 7 (Inclined Plane)</h4>
+    <p>A 5 kg box is on a 37&deg; frictionless incline. Find the acceleration. (sin37&deg; = 0.6)</p>
+    <button class="btn" onclick="toggleSol('nl7')">Show Answer</button>
+    <div class="solution" id="nl7">a = g sin&theta; = 9.81 &times; 0.6 = <strong>5.89 m/s&sup2;</strong> (down the incline)</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 8 (Atwood Machine)</h4>
+    <p>In an Atwood machine, m<sub>1</sub> = 3 kg and m<sub>2</sub> = 5 kg. Find the acceleration.</p>
+    <button class="btn" onclick="toggleSol('nl8')">Show Answer</button>
+    <div class="solution" id="nl8">a = (m<sub>2</sub>&minus;m<sub>1</sub>)g / (m<sub>1</sub>+m<sub>2</sub>) = (5&minus;3)&times;9.81 / (3+5) = 2&times;9.81/8 = 19.62/8 = <strong>2.45 m/s&sup2;</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 9 (Centripetal Force)</h4>
+    <p>A 0.5 kg ball moves in a circle of radius 2 m at 4 m/s. What centripetal force is required?</p>
+    <button class="btn" onclick="toggleSol('nl9')">Show Answer</button>
+    <div class="solution" id="nl9">F<sub>c</sub> = mv&sup2;/r = 0.5 &times; 4&sup2; / 2 = 0.5 &times; 16 / 2 = <strong>4.0 N</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 10 (Momentum)</h4>
+    <p>A 2 kg ball moves at 10 m/s. What is its momentum? If it hits a wall and bounces back at 8 m/s, what is the change in momentum?</p>
+    <button class="btn" onclick="toggleSol('nl10')">Show Answer</button>
+    <div class="solution" id="nl10">Initial p = mv = 2 &times; 10 = <strong>20 kg&middot;m/s</strong> (let's say positive direction toward wall)<br>Final p = 2 &times; (&minus;8) = &minus;16 kg&middot;m/s (away from wall)<br>&Delta;p = &minus;16 &minus; 20 = <strong>&minus;36 kg&middot;m/s</strong> (magnitude 36 kg&middot;m/s)</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 11 (Impulse)</h4>
+    <p>A 1200 kg car accelerates from 0 to 20 m/s in 8 seconds. What is the average net force?</p>
+    <button class="btn" onclick="toggleSol('nl11')">Show Answer</button>
+    <div class="solution" id="nl11">F = &Delta;p/&Delta;t = m&Delta;v/&Delta;t = 1200 &times; 20 / 8 = <strong>3000 N</strong><br>(Or: a = 20/8 = 2.5 m/s&sup2;; F = ma = 1200&times;2.5 = 3000 N)</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 12 (Two Forces)</h4>
+    <p>A 4 kg object is acted on by two horizontal forces: F<sub>1</sub> = 30 N east and F<sub>2</sub> = 10 N west. Find the acceleration.</p>
+    <button class="btn" onclick="toggleSol('nl12')">Show Answer</button>
+    <div class="solution" id="nl12">F<sub>net</sub> = 30 &minus; 10 = 20 N east<br>a = F<sub>net</sub>/m = 20/4 = <strong>5 m/s&sup2; east</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 13 (Friction + Push)</h4>
+    <p>A 15 kg box is pushed at constant velocity with 30 N. What is &mu;<sub>k</sub>?</p>
+    <button class="btn" onclick="toggleSol('nl13')">Show Answer</button>
+    <div class="solution" id="nl13">Constant velocity means a = 0, so F<sub>push</sub> = f<sub>k</sub> = 30 N<br>N = mg = 15 &times; 9.81 = 147.15 N<br>&mu;<sub>k</sub> = f<sub>k</sub>/N = 30/147.15 = <strong>0.204</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 14 (Normal Force on Incline)</h4>
+    <p>A 10 kg box is on a 45&deg; ramp. What is the normal force?</p>
+    <button class="btn" onclick="toggleSol('nl14')">Show Answer</button>
+    <div class="solution" id="nl14">N = mg cos45&deg; = 10 &times; 9.81 &times; 0.707 = <strong>69.4 N</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 15 (Collision Momentum)</h4>
+    <p>A 1000 kg car (10 m/s) collides with a stationary 1500 kg car. They stick together. What is the final velocity?</p>
+    <button class="btn" onclick="toggleSol('nl15')">Show Answer</button>
+    <div class="solution" id="nl15">Conservation of momentum:<br>m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = (m<sub>1</sub>+m<sub>2</sub>)v<sub>f</sub><br>1000&times;10 + 1500&times;0 = 2500&times;v<sub>f</sub><br>v<sub>f</sub> = 10000/2500 = <strong>4.0 m/s</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 16 (Third Law Analysis)</h4>
+    <p>If you push a wall with 100 N, the wall pushes back 100 N. Why don't you accelerate toward the wall?</p>
+    <button class="btn" onclick="toggleSol('nl16')">Show Answer</button>
+    <div class="solution" id="nl16">The 100 N you exert acts ON THE WALL. The 100 N the wall exerts acts ON YOU (backward, not forward). You don't accelerate toward the wall because the wall's reaction force acts on YOU in the direction AWAY from the wall, plus your feet push backward on the floor and the floor pushes you forward. The net force on you equals your push force plus the reaction from the floor.</div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 17 (Vertical Force)</h4>
+    <p>An elevator of mass 800 kg accelerates upward at 2 m/s&sup2;. What is the tension in the cable?</p>
+    <button class="btn" onclick="toggleSol('nl17')">Show Answer</button>
+    <div class="solution" id="nl17">Taking up as positive:<br>T &minus; mg = ma<br>T = m(g+a) = 800&times;(9.81+2) = 800&times;11.81 = <strong>9,448 N</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 18 (Car Circular Motion)</h4>
+    <p>A 1200 kg car rounds a flat circular turn of radius 50 m at 20 m/s. What friction force is needed?</p>
+    <button class="btn" onclick="toggleSol('nl18')">Show Answer</button>
+    <div class="solution" id="nl18">Friction provides centripetal force:<br>f = mv&sup2;/r = 1200 &times; 400 / 50 = <strong>9,600 N</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 19 (Tension in String)</h4>
+    <p>Two blocks, 4 kg and 6 kg, are connected by a string on a frictionless surface. A 20 N force is applied to the 6 kg block. Find the tension in the string.</p>
+    <button class="btn" onclick="toggleSol('nl19')">Show Answer</button>
+    <div class="solution" id="nl19">Total mass = 10 kg; a = F/m<sub>total</sub> = 20/10 = 2 m/s&sup2;<br>For 4 kg block: T = m<sub>4</sub> &times; a = 4 &times; 2 = <strong>8 N</strong></div>
+  </div>
+
+  <div class="problem-box">
+    <h4>Problem 20 (Projectile + Newton)</h4>
+    <p>A 0.5 kg ball is thrown horizontally. In the air, ignoring air resistance, what is the net force on it?</p>
+    <button class="btn" onclick="toggleSol('nl20')">Show Answer</button>
+    <div class="solution" id="nl20">In the air with no air resistance, the only force is <strong>gravity</strong>: F = mg = 0.5 &times; 9.81 = <strong>4.91 N downward</strong>. The horizontal force is zero (no air resistance), so horizontal velocity is constant (First Law). Only vertical motion accelerates (Second Law).</div>
+  </div>
+
+  <p style="margin-top:48px;"><a href="index.html" style="color:#37474f;">&larr; Back to Science Hub</a></p>
+</div>
+
+<script>
+function toggleSol(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+function calcForce() {
+  const what = document.getElementById('calcWhat').value;
+  document.getElementById('inputF').style.display = (what === 'F') ? 'none' : 'block';
+  document.getElementById('inputM').style.display = (what === 'm') ? 'none' : 'block';
+  document.getElementById('inputA').style.display = (what === 'a') ? 'none' : 'block';
+
+  const F = parseFloat(document.getElementById('forceVal').value);
+  const m = parseFloat(document.getElementById('massVal').value);
+  const a = parseFloat(document.getElementById('accVal').value);
+  const result = document.getElementById('force-result');
+
+  try {
+    if (what === 'F') {
+      if (!m || !a || m <= 0) { result.textContent = 'Enter mass and acceleration.'; return; }
+      const force = m * a;
+      result.innerHTML = 'F = ma = ' + m + ' &times; ' + a + ' = <strong>' + force.toFixed(3) + ' N</strong>';
+    } else if (what === 'a') {
+      if (!F || !m || m <= 0) { result.textContent = 'Enter force and mass.'; return; }
+      const acc = F / m;
+      result.innerHTML = 'a = F/m = ' + F + ' / ' + m + ' = <strong>' + acc.toFixed(3) + ' m/s&sup2;</strong>';
+    } else if (what === 'm') {
+      if (!F || !a || a === 0) { result.textContent = 'Enter force and acceleration (non-zero).'; return; }
+      const mass = F / a;
+      result.innerHTML = 'm = F/a = ' + F + ' / ' + a + ' = <strong>' + mass.toFixed(3) + ' kg</strong>';
+    }
+  } catch(e) {
+    result.textContent = 'Error. Check values.';
+  }
+}
+
+// Initialize UI
+document.getElementById('calcWhat').dispatchEvent(new Event('change'));
+</script>
+
+</body>
+</html>

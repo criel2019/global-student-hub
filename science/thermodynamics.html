@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thermodynamics - Laws, Entropy &amp; Heat Transfer | GlobalStudentHub</title>
+  <meta name="description" content="Complete thermodynamics guide: zeroth, first, second, third laws; heat transfer methods; specific heat capacity; calorimetry; Carnot efficiency; enthalpy; entropy; Gibbs free energy. 15 practice problems and interactive heat calculator.">
+  <meta name="keywords" content="thermodynamics, laws of thermodynamics, entropy, heat transfer, specific heat capacity, Carnot efficiency, enthalpy, Gibbs free energy, calorimetry, conduction convection radiation">
+  <meta name="author" content="GlobalStudentHub">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/thermodynamics.html">
+  <meta property="og:title" content="Thermodynamics - Laws, Entropy &amp; Heat Transfer">
+  <meta property="og:description" content="Master the four laws of thermodynamics, heat transfer, entropy, Gibbs free energy, and Carnot efficiency with worked examples and 15 practice problems.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/thermodynamics.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GlobalStudentHub">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff3e0; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #bf360c; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #fff3e0; padding: 10px 24px; font-size: .85em; color: #555; }
+    .breadcrumb a { color: #bf360c; text-decoration: none; }
+    .hero { background: linear-gradient(135deg, #bf360c 0%, #d84315 60%, #e64a19 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #bf360c; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #1565c0; padding-left: 12px; }
+    h3 { color: #d84315; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .law-box { background: linear-gradient(135deg, #bf360c, #e64a19); color: #fff; border-radius: 12px; padding: 22px 26px; margin: 20px 0; box-shadow: 0 4px 16px rgba(191,54,12,0.3); }
+    .law-box h3 { color: #fff; margin-top: 0; }
+    .law-box .eq { font-size: 1.3em; font-weight: 700; margin: 10px 0; font-family: 'Courier New', monospace; }
+    .formula-box { background: #fff3e0; border: 1.5px solid #ffab91; border-radius: 8px; padding: 12px 18px; margin: 12px 0; font-family: 'Courier New', monospace; font-size: 1.05em; }
+    .card { background: #fff; border-radius: 10px; padding: 20px 24px; margin: 16px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #bf360c; }
+    .card-blue { border-top-color: #1565c0; }
+    .card-green { border-top-color: #2e7d32; }
+    .card-purple { border-top-color: #6a1b9a; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .93em; }
+    th { background: #bf360c; color: #fff; padding: 10px 12px; text-align: left; }
+    td { padding: 9px 12px; border-bottom: 1px solid #ffe0b2; }
+    tr:nth-child(even) td { background: #fff8f4; }
+    .highlight { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .worked { background: #e8f5e9; border-radius: 8px; padding: 16px 20px; margin: 14px 0; border-left: 4px solid #2e7d32; }
+    .worked strong { color: #2e7d32; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 14px 0; }
+    @media(max-width:640px){ .two-col, .three-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #fff3e0; color: #bf360c; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .practice-q { background: #fff; border-radius: 8px; padding: 16px 20px; margin: 12px 0; box-shadow: 0 1px 6px rgba(0,0,0,0.07); border-left: 4px solid #d84315; }
+    .practice-q strong { color: #bf360c; }
+    details summary { cursor: pointer; color: #d84315; font-weight: 600; padding: 6px 0; user-select: none; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 12px 16px; margin-top: 8px; font-size: .95em; }
+    #heat-calc { background: #fff; border-radius: 12px; padding: 26px; box-shadow: 0 4px 20px rgba(191,54,12,0.12); border: 2px solid #e64a19; margin: 24px 0; }
+    .hc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    @media(max-width:500px){ .hc-grid { grid-template-columns: 1fr; } }
+    .hc-field { display: flex; flex-direction: column; gap: 4px; }
+    .hc-field label { font-size: .85em; font-weight: 600; color: #555; }
+    .hc-field input, .hc-field select { padding: 10px 14px; border: 1.5px solid #ffab91; border-radius: 6px; font-size: 1em; }
+    .calc-btn { background: #bf360c; color: #fff; border: none; border-radius: 8px; padding: 11px 26px; font-size: 1em; font-weight: 700; cursor: pointer; margin-right: 8px; }
+    .calc-btn:hover { background: #d84315; }
+    .calc-result { background: #fff3e0; border-radius: 8px; padding: 16px 20px; margin-top: 14px; font-size: .97em; display: none; }
+    .calc-result.show { display: block; }
+    footer { background: #bf360c; color: rgba(255,255,255,0.85); text-align: center; padding: 20px; font-size: .88em; margin-top: 40px; }
+    footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="index.html">Science</a>
+  <a href="physics.html">Physics</a>
+  <a href="chemistry.html">Chemistry</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Thermodynamics
+</div>
+
+<div class="hero">
+  <h1>Thermodynamics</h1>
+  <p>Laws of Thermodynamics, Heat Transfer, Entropy, Enthalpy, Gibbs Free Energy &amp; Carnot Efficiency</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Physics</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Chemistry</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Grade 10-University</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <p style="margin-bottom:8px"><a href="index.html" style="color:#bf360c;font-weight:600;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. The Four Laws of Thermodynamics</h2>
+
+  <div class="law-box">
+    <h3>Zeroth Law — Thermal Equilibrium</h3>
+    <p>If system A is in thermal equilibrium with system B, and B is in equilibrium with C, then A is in equilibrium with C.</p>
+    <p>This defines temperature as a measurable quantity. It's the justification for using thermometers — a thermometer reaches thermal equilibrium with what it measures.</p>
+  </div>
+
+  <div class="law-box" style="background: linear-gradient(135deg, #1565c0, #1976d2);">
+    <h3>First Law — Conservation of Energy</h3>
+    <div class="eq">&Delta;U = Q - W</div>
+    <p>The change in internal energy of a system equals the heat added to the system minus the work done by the system. Energy cannot be created or destroyed, only converted between forms.</p>
+    <ul>
+      <li>Q > 0: heat flows into the system (endothermic)</li>
+      <li>Q &lt; 0: heat flows out (exothermic)</li>
+      <li>W > 0: system does work on surroundings (expansion)</li>
+      <li>W &lt; 0: surroundings do work on system (compression)</li>
+    </ul>
+  </div>
+
+  <div class="law-box" style="background: linear-gradient(135deg, #2e7d32, #388e3c);">
+    <h3>Second Law — Entropy Always Increases</h3>
+    <p>In any spontaneous process, the total entropy of the universe increases.</p>
+    <p><strong>Clausius statement:</strong> Heat never spontaneously flows from a colder body to a hotter body.</p>
+    <p><strong>Kelvin statement:</strong> It is impossible to construct a heat engine that converts heat entirely into work with no other effect.</p>
+    <div class="eq">&Delta;S<sub>universe</sub> = &Delta;S<sub>system</sub> + &Delta;S<sub>surroundings</sub> &ge; 0</div>
+    <p>Entropy is a measure of <em>disorder</em> or the number of possible microscopic arrangements (microstates) of a system: <strong>S = k ln W</strong> (Boltzmann, where k = 1.38×10⁻²³ J/K).</p>
+  </div>
+
+  <div class="law-box" style="background: linear-gradient(135deg, #4a148c, #6a1b9a);">
+    <h3>Third Law — Absolute Zero</h3>
+    <p>The entropy of a perfect crystal approaches zero as temperature approaches absolute zero (0 K = −273.15°C).</p>
+    <p>This means absolute zero is unattainable in practice — you can get arbitrarily close but never reach 0 K.</p>
+    <p>Provides an absolute reference point for entropy calculations: entropy values are measured from 0 K.</p>
+  </div>
+
+  <h2>2. Heat Transfer Methods</h2>
+
+  <div class="three-col">
+    <div class="card">
+      <h3>Conduction</h3>
+      <p>Heat transfer through direct contact — molecular collisions transfer kinetic energy.</p>
+      <p><strong>Equation:</strong> Q/t = kA(ΔT/d)</p>
+      <p>k = thermal conductivity (W/m·K); A = area; d = thickness</p>
+      <ul>
+        <li>Best conductors: metals (copper k=400, iron k=80)</li>
+        <li>Poor conductors (insulators): wood, air, polystyrene</li>
+        <li>Examples: touching a hot stove, heat traveling through a cooking pot</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <h3>Convection</h3>
+      <p>Heat transfer through fluid motion — warmer, less dense fluid rises; cooler fluid sinks.</p>
+      <p><strong>Natural convection:</strong> driven by density differences (e.g., ocean currents, atmospheric circulation)</p>
+      <p><strong>Forced convection:</strong> driven by fans or pumps (e.g., central heating, CPU cooling)</p>
+      <ul>
+        <li>Examples: boiling water, sea breeze, radiators</li>
+      </ul>
+    </div>
+    <div class="card card-purple">
+      <h3>Radiation</h3>
+      <p>Heat transfer via electromagnetic waves (infrared) — requires NO medium.</p>
+      <p><strong>Stefan-Boltzmann law:</strong> P = &sigma;AT⁴</p>
+      <p>&sigma; = 5.67×10⁻⁸ W/m²K⁴; A = surface area; T = absolute temperature (K)</p>
+      <ul>
+        <li>All objects above 0 K emit radiation</li>
+        <li>Examples: Sun heating Earth, fire warmth, thermal cameras</li>
+        <li>Dark/matt surfaces absorb and emit better than shiny surfaces</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>3. Specific Heat Capacity: Q = mc&Delta;T</h2>
+
+  <div class="formula-box">Q = mc&Delta;T<br>Q = heat energy (J); m = mass (kg); c = specific heat capacity (J/kg·K); &Delta;T = temperature change (K or °C)</div>
+
+  <table>
+    <tr><th>Substance</th><th>Specific Heat Capacity (J/kg·K)</th><th>Notes</th></tr>
+    <tr><td>Water (liquid)</td><td>4,186</td><td>Highest of common substances — great moderator of temperature</td></tr>
+    <tr><td>Ice</td><td>2,090</td><td>Half that of liquid water</td></tr>
+    <tr><td>Steam</td><td>2,010</td><td>Water vapour</td></tr>
+    <tr><td>Aluminium</td><td>900</td><td>Good for cookware</td></tr>
+    <tr><td>Iron/Steel</td><td>450</td><td>Common structural material</td></tr>
+    <tr><td>Copper</td><td>385</td><td>Excellent electrical and thermal conductor</td></tr>
+    <tr><td>Glass</td><td>840</td><td>Moderate heat capacity</td></tr>
+    <tr><td>Air</td><td>1,005</td><td>At constant pressure</td></tr>
+    <tr><td>Sand/Soil</td><td>~800</td><td>Heats and cools much faster than water (explains sea breezes)</td></tr>
+  </table>
+
+  <h3>Worked Problems</h3>
+
+  <div class="worked">
+    <strong>Example 1:</strong> How much heat is needed to raise 2 kg of water from 20°C to 100°C?<br>
+    Q = mc&Delta;T = 2 &times; 4186 &times; (100-20) = 2 &times; 4186 &times; 80 = <strong>669,760 J ≈ 670 kJ</strong>
+  </div>
+
+  <div class="worked">
+    <strong>Example 2:</strong> A 0.5 kg iron block cools from 300°C to 50°C. How much heat is released?<br>
+    Q = mc&Delta;T = 0.5 &times; 450 &times; (300-50) = 0.5 &times; 450 &times; 250 = <strong>56,250 J = 56.25 kJ</strong>
+  </div>
+
+  <div class="worked">
+    <strong>Example 3:</strong> A 300 W heater heats 3 kg of water. How long to raise temperature by 40°C?<br>
+    Q = mc&Delta;T = 3 &times; 4186 &times; 40 = 502,320 J<br>
+    t = Q/P = 502,320 / 300 = <strong>1,674 s ≈ 27.9 min</strong>
+  </div>
+
+  <div class="worked">
+    <strong>Example 4:</strong> Calorimetry — 100 g of hot metal (c=500 J/kg·K) at 80°C is placed in 200 g of water at 20°C. Find the equilibrium temperature.<br>
+    Heat lost by metal = Heat gained by water<br>
+    0.1 &times; 500 &times; (80-T) = 0.2 &times; 4186 &times; (T-20)<br>
+    50(80-T) = 837.2(T-20)<br>
+    4000 - 50T = 837.2T - 16744<br>
+    20744 = 887.2T &rarr; T = <strong>23.4°C</strong>
+  </div>
+
+  <div class="worked">
+    <strong>Example 5:</strong> How much heat is absorbed when 2 kg of ice at -10°C is heated to steam at 110°C? (use L<sub>fus</sub>=334 kJ/kg, L<sub>vap</sub>=2257 kJ/kg)<br>
+    1) Heat ice to 0°C: Q₁ = 2 &times; 2090 &times; 10 = 41,800 J<br>
+    2) Melt ice: Q₂ = 2 &times; 334,000 = 668,000 J<br>
+    3) Heat water 0→100°C: Q₃ = 2 &times; 4186 &times; 100 = 837,200 J<br>
+    4) Vaporise water: Q₄ = 2 &times; 2,257,000 = 4,514,000 J<br>
+    5) Heat steam to 110°C: Q₅ = 2 &times; 2010 &times; 10 = 40,200 J<br>
+    <strong>Total: Q = 6,101,200 J ≈ 6,101 kJ</strong>
+  </div>
+
+  <h2>4. Heat Engines and Carnot Efficiency</h2>
+  <p>A heat engine converts heat into work by operating between two temperature reservoirs (hot and cold). The <strong>thermal efficiency</strong> is the ratio of work output to heat input:</p>
+
+  <div class="formula-box">&eta; = W/Q<sub>H</sub> = 1 - Q<sub>C</sub>/Q<sub>H</sub></div>
+
+  <p>The <strong>Carnot engine</strong> is an idealised, perfectly reversible heat engine that achieves the maximum possible efficiency between two temperatures:</p>
+
+  <div class="formula-box" style="font-size:1.1em;text-align:center;">
+    &eta;<sub>Carnot</sub> = 1 - T<sub>C</sub>/T<sub>H</sub>
+    <br><small>(temperatures must be in Kelvin)</small>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Carnot Example</h3>
+    <p>A steam turbine operates between 600°C (873 K) and 40°C (313 K). What is the maximum (Carnot) efficiency?</p>
+    <p>&eta; = 1 - T<sub>C</sub>/T<sub>H</sub> = 1 - 313/873 = 1 - 0.359 = <strong>64.1%</strong></p>
+    <p>Real engines always have lower efficiency due to friction, heat losses, and irreversibilities. A typical coal power plant runs at ~33-40%; a gas turbine combined cycle reaches ~60%.</p>
+  </div>
+
+  <h2>5. Enthalpy (H)</h2>
+  <p>Enthalpy is a measure of the total heat content of a system at constant pressure. The change in enthalpy &Delta;H represents heat transferred in a reaction at constant pressure (typical laboratory conditions).</p>
+
+  <div class="formula-box">&Delta;H = H<sub>products</sub> - H<sub>reactants</sub></div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Exothermic Reactions (&Delta;H &lt; 0)</h3>
+      <p>Products have lower enthalpy than reactants. Heat is released to surroundings. Temperature of reaction mixture increases.</p>
+      <p><strong>Examples:</strong> Combustion, neutralisation, respiration, condensation</p>
+    </div>
+    <div class="card card-blue">
+      <h3>Endothermic Reactions (&Delta;H &gt; 0)</h3>
+      <p>Products have higher enthalpy than reactants. Heat is absorbed from surroundings. Temperature of reaction mixture decreases.</p>
+      <p><strong>Examples:</strong> Photosynthesis, dissolving ammonium nitrate, thermal decomposition</p>
+    </div>
+  </div>
+
+  <h3>Hess's Law</h3>
+  <p>The total enthalpy change for a reaction is the same regardless of the route taken. This allows calculation of &Delta;H for reactions that cannot be measured directly.</p>
+  <div class="formula-box">&Delta;H<sub>reaction</sub> = &sum;&Delta;H<sub>f</sub>°(products) - &sum;&Delta;H<sub>f</sub>°(reactants)</div>
+
+  <h3>Bond Enthalpy</h3>
+  <p>The energy required to break one mole of a particular bond in gaseous molecules (always positive — bond breaking is endothermic).</p>
+  <div class="formula-box">&Delta;H<sub>reaction</sub> = &sum;(Bond enthalpies broken) - &sum;(Bond enthalpies formed)</div>
+
+  <h2>6. Entropy (S)</h2>
+  <p>Entropy is a measure of the disorder or randomness of a system. The more disordered a system, the higher its entropy.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Qualitative Entropy Rules</h3>
+      <ul>
+        <li>Gases have higher entropy than liquids, which have higher entropy than solids</li>
+        <li>More moles of gas = higher entropy</li>
+        <li>Mixing substances increases entropy</li>
+        <li>Higher temperature = higher entropy</li>
+        <li>More complex molecules generally have higher entropy</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <h3>Quantitative Entropy</h3>
+      <p>For a reversible process at temperature T:</p>
+      <div class="formula-box">&Delta;S = Q<sub>rev</sub> / T</div>
+      <p>For phase changes (at constant T and P):</p>
+      <div class="formula-box">&Delta;S<sub>fus</sub> = &Delta;H<sub>fus</sub>/T<sub>mp</sub> &nbsp;&nbsp; &Delta;S<sub>vap</sub> = &Delta;H<sub>vap</sub>/T<sub>bp</sub></div>
+      <p><strong>Example:</strong> Water vaporises at 100°C (373 K), &Delta;H<sub>vap</sub> = 40.7 kJ/mol<br>
+      &Delta;S<sub>vap</sub> = 40,700/373 = <strong>109 J/mol·K</strong></p>
+    </div>
+  </div>
+
+  <h2>7. Gibbs Free Energy (&Delta;G)</h2>
+  <p>Gibbs free energy predicts whether a reaction is spontaneous (thermodynamically favourable) at constant temperature and pressure.</p>
+
+  <div class="formula-box" style="font-size:1.1em;text-align:center;">
+    &Delta;G = &Delta;H - T&Delta;S
+    <br><small>T = temperature in Kelvin; &Delta;H in J/mol; &Delta;S in J/mol·K</small>
+  </div>
+
+  <table>
+    <tr><th>&Delta;H</th><th>&Delta;S</th><th>&Delta;G</th><th>Spontaneity</th><th>Example</th></tr>
+    <tr><td>&lt; 0 (exothermic)</td><td>&gt; 0 (disorder increases)</td><td>Always &lt; 0</td><td>Always spontaneous</td><td>Combustion, explosive reactions</td></tr>
+    <tr><td>&lt; 0 (exothermic)</td><td>&lt; 0 (disorder decreases)</td><td>Depends on T</td><td>Spontaneous at low T</td><td>Water freezing (spontaneous below 0°C)</td></tr>
+    <tr><td>&gt; 0 (endothermic)</td><td>&gt; 0 (disorder increases)</td><td>Depends on T</td><td>Spontaneous at high T</td><td>Melting ice (spontaneous above 0°C)</td></tr>
+    <tr><td>&gt; 0 (endothermic)</td><td>&lt; 0 (disorder decreases)</td><td>Always &gt; 0</td><td>Never spontaneous</td><td>No natural process in this category</td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>Equilibrium:</strong> When &Delta;G = 0, the reaction is at equilibrium. The relationship to equilibrium constant K: &Delta;G° = -RT ln K.
+  </div>
+
+  <h2>8. Interactive Heat Calculator</h2>
+
+  <div id="heat-calc">
+    <h3 style="color:#bf360c;margin-bottom:16px">Heat Energy Calculator (Q = mc&Delta;T)</h3>
+    <div class="hc-grid">
+      <div class="hc-field">
+        <label>Mass (kg)</label>
+        <input type="number" id="hcM" placeholder="e.g. 2.0" min="0" step="any">
+      </div>
+      <div class="hc-field">
+        <label>Substance</label>
+        <select id="hcSubst" onchange="setC()">
+          <option value="">-- Select or enter c manually --</option>
+          <option value="4186">Water (4186 J/kg·K)</option>
+          <option value="2090">Ice (2090 J/kg·K)</option>
+          <option value="900">Aluminium (900 J/kg·K)</option>
+          <option value="450">Iron/Steel (450 J/kg·K)</option>
+          <option value="385">Copper (385 J/kg·K)</option>
+          <option value="840">Glass (840 J/kg·K)</option>
+          <option value="1005">Air (1005 J/kg·K)</option>
+          <option value="800">Sand/Soil (800 J/kg·K)</option>
+        </select>
+      </div>
+      <div class="hc-field">
+        <label>Specific Heat Capacity c (J/kg·K)</label>
+        <input type="number" id="hcC" placeholder="e.g. 4186" min="0" step="any">
+      </div>
+      <div class="hc-field">
+        <label>Temperature Change &Delta;T (°C or K)</label>
+        <input type="number" id="hcDT" placeholder="e.g. 80" step="any">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcHeat()">Calculate Q</button>
+    <button class="calc-btn" style="background:#555" onclick="clearHC()">Clear</button>
+    <div class="calc-result" id="hcResult"></div>
+  </div>
+
+  <h2>9. Practice Problems</h2>
+
+  <div class="practice-q">
+    <strong>Q1.</strong> State the First Law of Thermodynamics and give the equation.
+    <details><summary>Show Solution</summary>
+    <div class="solution">Energy cannot be created or destroyed. <strong>&Delta;U = Q - W</strong>. The change in internal energy equals heat added minus work done by the system.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q2.</strong> Calculate the heat needed to raise 5 kg of water from 15°C to 95°C. (c = 4186 J/kg·K)
+    <details><summary>Show Solution</summary>
+    <div class="solution">Q = mc&Delta;T = 5 &times; 4186 &times; (95-15) = 5 &times; 4186 &times; 80 = <strong>1,674,400 J ≈ 1,674 kJ</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q3.</strong> A Carnot engine operates between 500 K and 300 K. What is its maximum efficiency?
+    <details><summary>Show Solution</summary>
+    <div class="solution">&eta; = 1 - T<sub>C</sub>/T<sub>H</sub> = 1 - 300/500 = 1 - 0.6 = <strong>40%</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q4.</strong> Which has higher entropy: ice at 0°C or water at 0°C? Explain.
+    <details><summary>Show Solution</summary>
+    <div class="solution"><strong>Water (liquid)</strong> has higher entropy. Liquid water molecules have much more freedom of movement and more possible microstates than the rigid crystal lattice of ice. The entropy change of melting ice (&Delta;S<sub>fus</sub>) is always positive.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q5.</strong> A reaction has &Delta;H = -200 kJ/mol and &Delta;S = -100 J/mol·K. At what temperature does it become non-spontaneous?
+    <details><summary>Show Solution</summary>
+    <div class="solution">&Delta;G = &Delta;H - T&Delta;S = 0 at the crossover temperature.<br>T = &Delta;H/&Delta;S = -200,000 / -100 = <strong>2000 K</strong><br>Below 2000 K: &Delta;G &lt; 0 (spontaneous). Above 2000 K: &Delta;G &gt; 0 (non-spontaneous).</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q6.</strong> A metal block of mass 0.2 kg (c = 900 J/kg·K) is heated with a 50 W heater for 3 minutes. What is the temperature rise? (Assume no heat loss.)
+    <details><summary>Show Solution</summary>
+    <div class="solution">Q = P &times; t = 50 &times; 180 = 9000 J<br>&Delta;T = Q/(mc) = 9000 / (0.2 &times; 900) = 9000/180 = <strong>50°C</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q7.</strong> Explain why heat flows spontaneously from hot to cold, using entropy.
+    <details><summary>Show Solution</summary>
+    <div class="solution">When heat Q flows from hot body (T<sub>H</sub>) to cold body (T<sub>C</sub>): &Delta;S<sub>hot</sub> = -Q/T<sub>H</sub>; &Delta;S<sub>cold</sub> = +Q/T<sub>C</sub>. Since T<sub>C</sub> &lt; T<sub>H</sub>, |&Delta;S<sub>cold</sub>| &gt; |&Delta;S<sub>hot</sub>|, so &Delta;S<sub>total</sub> &gt; 0. The Second Law is satisfied — entropy increases, so the process is spontaneous.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q8.</strong> The enthalpy of vaporisation of ethanol is 38.6 kJ/mol and its boiling point is 78.4°C (351.5 K). Calculate &Delta;S<sub>vap</sub>.
+    <details><summary>Show Solution</summary>
+    <div class="solution">&Delta;S<sub>vap</sub> = &Delta;H<sub>vap</sub>/T<sub>bp</sub> = 38,600/351.5 = <strong>109.8 J/mol·K</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q9.</strong> What is Hess's Law? Why is it useful?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Hess's Law states that the total enthalpy change for a reaction is the same regardless of the route taken (enthalpy is a state function). It is useful because many reactions cannot be measured directly (too slow, dangerous, or side reactions occur), but &Delta;H can be calculated from known &Delta;H values of related reactions.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q10.</strong> Describe the three methods of heat transfer with one example each.
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      <strong>Conduction:</strong> Heat through direct contact/molecular collisions. Example: a metal spoon in a hot drink gets warm.<br>
+      <strong>Convection:</strong> Heat via fluid circulation. Example: warm air rising from a radiator heats a room.<br>
+      <strong>Radiation:</strong> Heat via electromagnetic waves (no medium needed). Example: feeling warmth from the Sun or an open fire.
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q11.</strong> 50 g of copper (c = 385 J/kg·K) at 200°C is placed in 100 g of water at 25°C. Find the final temperature.
+    <details><summary>Show Solution</summary>
+    <div class="solution">Heat lost by Cu = heat gained by water<br>0.05 &times; 385 &times; (200-T) = 0.1 &times; 4186 &times; (T-25)<br>19.25(200-T) = 418.6(T-25)<br>3850 - 19.25T = 418.6T - 10465<br>14315 = 437.85T &rarr; T = <strong>32.7°C</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q12.</strong> A heat engine absorbs 1000 J from a hot reservoir and exhausts 600 J to a cold reservoir. What is its efficiency?
+    <details><summary>Show Solution</summary>
+    <div class="solution">W = Q<sub>H</sub> - Q<sub>C</sub> = 1000 - 600 = 400 J<br>&eta; = W/Q<sub>H</sub> = 400/1000 = <strong>40%</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q13.</strong> Why is it impossible to build a 100% efficient heat engine?
+    <details><summary>Show Solution</summary>
+    <div class="solution">The Second Law of Thermodynamics (Kelvin statement) states that no heat engine can convert all input heat to work without some heat being rejected to a cold reservoir. Entropy must not decrease, so some energy must always be discarded as waste heat. Even the ideal Carnot engine only approaches 100% efficiency as T<sub>C</sub> → 0 K (absolute zero), which is unattainable (Third Law).</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q14.</strong> A reaction has &Delta;H = +50 kJ/mol and &Delta;S = +200 J/mol·K. Is this reaction spontaneous at 25°C (298 K)?
+    <details><summary>Show Solution</summary>
+    <div class="solution">&Delta;G = &Delta;H - T&Delta;S = 50,000 - (298 &times; 200) = 50,000 - 59,600 = <strong>-9,600 J/mol</strong><br>Since &Delta;G &lt; 0, the reaction is <strong>spontaneous at 25°C</strong>. The positive entropy term overcomes the unfavourable positive enthalpy at this temperature.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q15.</strong> What is the significance of the Zeroth Law in practical measurement?
+    <details><summary>Show Solution</summary>
+    <div class="solution">The Zeroth Law justifies the use of thermometers. Because thermal equilibrium is transitive (if A=B and B=C in temperature, then A=C), a thermometer can act as the intermediate body (B) to compare temperatures. It ensures that "temperature" is a consistent, well-defined measurable quantity across all systems.</div>
+    </details>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2025 GlobalStudentHub &mdash; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></p>
+</footer>
+
+<script>
+function setC() {
+  const v = document.getElementById('hcSubst').value;
+  if (v) document.getElementById('hcC').value = v;
+}
+
+function calcHeat() {
+  const m = parseFloat(document.getElementById('hcM').value);
+  const c = parseFloat(document.getElementById('hcC').value);
+  const dT = parseFloat(document.getElementById('hcDT').value);
+  const res = document.getElementById('hcResult');
+
+  if (isNaN(m) || m <= 0 || isNaN(c) || c <= 0 || isNaN(dT)) {
+    res.className = 'calc-result show'; res.style.background = '#ffebee';
+    res.innerHTML = 'Please enter valid values for mass, specific heat capacity, and temperature change.';
+    return;
+  }
+
+  const Q = m * c * dT;
+  const sign = Q >= 0 ? 'absorbed (endothermic)' : 'released (exothermic)';
+
+  res.className = 'calc-result show';
+  res.style.background = '#fff3e0';
+  res.innerHTML =
+    '<strong>Calculation:</strong> Q = mc&Delta;T<br>' +
+    'Q = ' + m.toFixed(3) + ' kg &times; ' + c.toFixed(1) + ' J/kg·K &times; ' + dT.toFixed(2) + ' K<br>' +
+    '<strong>Q = ' + Q.toFixed(2) + ' J = ' + (Q/1000).toFixed(4) + ' kJ</strong><br>' +
+    'Heat is <strong>' + sign + '</strong><br><br>' +
+    '<em>Power needed for 1 min: ' + (Math.abs(Q)/60).toFixed(1) + ' W | for 10 min: ' + (Math.abs(Q)/600).toFixed(1) + ' W</em>';
+}
+
+function clearHC() {
+  ['hcM','hcC','hcDT'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('hcSubst').value = '';
+  const r = document.getElementById('hcResult');
+  r.className = 'calc-result'; r.innerHTML = '';
+}
+</script>
+
+</body>
+</html>

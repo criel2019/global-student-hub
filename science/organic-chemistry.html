@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organic Chemistry - Functional Groups, Reactions &amp; Nomenclature | GlobalStudentHub</title>
+  <meta name="description" content="Complete organic chemistry guide: carbon bonding, IUPAC nomenclature, functional groups, isomers, key reactions (SN1, SN2, addition, elimination), polymers, and 15 practice problems.">
+  <meta name="keywords" content="organic chemistry, functional groups, IUPAC nomenclature, alkanes alkenes alkynes, isomers, SN1 SN2, addition reaction, elimination, polymers">
+  <meta name="author" content="GlobalStudentHub">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/organic-chemistry.html">
+  <meta property="og:title" content="Organic Chemistry - Functional Groups, Reactions &amp; Nomenclature">
+  <meta property="og:description" content="Master organic chemistry: carbon hybridization, IUPAC naming, all major functional groups, reaction types, and mechanisms explained clearly.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/organic-chemistry.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GlobalStudentHub">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff8e1; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #bf360c; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #fff8e1; padding: 10px 24px; font-size: .85em; color: #555; }
+    .breadcrumb a { color: #bf360c; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(135deg, #bf360c 0%, #d84315 60%, #f4511e 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #bf360c; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #1565c0; padding-left: 12px; }
+    h3 { color: #d84315; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .equation-box { background: #bf360c; color: #fff; border-radius: 10px; padding: 20px 28px; text-align: center; font-size: 1.3em; font-weight: 700; margin: 24px 0; box-shadow: 0 4px 18px rgba(191,54,12,0.3); }
+    .formula-box { background: #fff3e0; border: 1.5px solid #ffb74d; border-radius: 8px; padding: 12px 18px; margin: 12px 0; font-family: 'Courier New', monospace; font-size: 1em; }
+    .card { background: #fff; border-radius: 10px; padding: 20px 24px; margin: 16px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #bf360c; }
+    .card-blue { border-top-color: #1565c0; }
+    .card-green { border-top-color: #2e7d32; }
+    .card-purple { border-top-color: #6a1b9a; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .92em; }
+    th { background: #bf360c; color: #fff; padding: 10px 12px; text-align: left; }
+    td { padding: 8px 12px; border-bottom: 1px solid #ffe0b2; vertical-align: top; }
+    tr:nth-child(even) td { background: #fff8f0; }
+    .highlight { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 14px 0; }
+    @media(max-width:640px){ .two-col, .three-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #fff3e0; color: #bf360c; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .practice-q { background: #fff; border-radius: 8px; padding: 16px 20px; margin: 12px 0; box-shadow: 0 1px 6px rgba(0,0,0,0.07); border-left: 4px solid #d84315; }
+    .practice-q strong { color: #bf360c; }
+    details summary { cursor: pointer; color: #d84315; font-weight: 600; padding: 6px 0; user-select: none; }
+    details summary:hover { color: #bf360c; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 12px 16px; margin-top: 8px; font-size: .95em; }
+    .prefix-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 14px 0; }
+    .prefix-cell { background: #fff3e0; border: 1px solid #ffb74d; border-radius: 6px; padding: 8px; text-align: center; font-size: .88em; }
+    .prefix-cell strong { display: block; color: #bf360c; font-size: 1.1em; }
+    .rxn-arrow { font-size: 1.4em; color: #bf360c; font-weight: 700; }
+    footer { background: #bf360c; color: rgba(255,255,255,0.85); text-align: center; padding: 20px; font-size: .88em; margin-top: 40px; }
+    footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="index.html">Science</a>
+  <a href="chemistry.html">Chemistry</a>
+  <a href="biology.html">Biology</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Organic Chemistry
+</div>
+
+<div class="hero">
+  <h1>Organic Chemistry</h1>
+  <p>Functional Groups, IUPAC Nomenclature, Reactions, Mechanisms &amp; Common Molecules</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Chemistry</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Organic</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Grade 10-12</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <p style="margin-bottom:8px"><a href="index.html" style="color:#bf360c;font-weight:600;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. Carbon's Unique Bonding</h2>
+  <p>Organic chemistry is the study of carbon-containing compounds. Carbon is uniquely suited for forming the backbone of life because it can form 4 stable covalent bonds with itself and other atoms, creating chains, rings, and complex 3D structures.</p>
+
+  <div class="three-col">
+    <div class="card">
+      <h3>sp³ Hybridization</h3>
+      <p>4 single bonds, tetrahedral geometry, bond angle <strong>109.5°</strong></p>
+      <p>Found in: alkanes (methane, ethane)</p>
+      <p>All bonds are sigma (&sigma;) bonds</p>
+    </div>
+    <div class="card card-blue">
+      <h3>sp² Hybridization</h3>
+      <p>3 sigma bonds + 1 pi bond, trigonal planar, bond angle <strong>120°</strong></p>
+      <p>Found in: alkenes, aldehydes, ketones, carboxylic acids</p>
+    </div>
+    <div class="card card-green">
+      <h3>sp Hybridization</h3>
+      <p>2 sigma bonds + 2 pi bonds, linear geometry, bond angle <strong>180°</strong></p>
+      <p>Found in: alkynes (e.g., ethyne/acetylene)</p>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Why carbon?</strong> Carbon forms strong C-C bonds (347 kJ/mol), can bond with H, O, N, S, halogens, and can form chains of hundreds of thousands of atoms — creating the millions of organic compounds known today.
+  </div>
+
+  <h2>2. Homologous Series</h2>
+  <p>A homologous series is a family of compounds with the same functional group and general formula, differing by -CH₂- units. Members show gradual trends in physical properties (boiling point, density) as chain length increases.</p>
+
+  <h2>3. IUPAC Nomenclature</h2>
+
+  <h3>IUPAC Prefixes (Chain Length)</h3>
+  <div class="prefix-grid">
+    <div class="prefix-cell"><strong>meth-</strong>1 C</div>
+    <div class="prefix-cell"><strong>eth-</strong>2 C</div>
+    <div class="prefix-cell"><strong>prop-</strong>3 C</div>
+    <div class="prefix-cell"><strong>but-</strong>4 C</div>
+    <div class="prefix-cell"><strong>pent-</strong>5 C</div>
+    <div class="prefix-cell"><strong>hex-</strong>6 C</div>
+    <div class="prefix-cell"><strong>hept-</strong>7 C</div>
+    <div class="prefix-cell"><strong>oct-</strong>8 C</div>
+    <div class="prefix-cell"><strong>non-</strong>9 C</div>
+    <div class="prefix-cell"><strong>dec-</strong>10 C</div>
+  </div>
+
+  <table>
+    <tr><th>Class</th><th>General Formula</th><th>Suffix</th><th>Example</th><th>IUPAC Name</th></tr>
+    <tr><td>Alkane</td><td>C<sub>n</sub>H<sub>2n+2</sub></td><td>-ane</td><td>CH₃CH₃</td><td>Ethane</td></tr>
+    <tr><td>Alkene</td><td>C<sub>n</sub>H<sub>2n</sub></td><td>-ene</td><td>CH₂=CH₂</td><td>Ethene</td></tr>
+    <tr><td>Alkyne</td><td>C<sub>n</sub>H<sub>2n-2</sub></td><td>-yne</td><td>CH≡CH</td><td>Ethyne</td></tr>
+    <tr><td>Alcohol</td><td>R-OH</td><td>-ol</td><td>CH₃OH</td><td>Methanol</td></tr>
+    <tr><td>Aldehyde</td><td>R-CHO</td><td>-al</td><td>CH₃CHO</td><td>Ethanal</td></tr>
+    <tr><td>Ketone</td><td>R-CO-R'</td><td>-one</td><td>CH₃COCH₃</td><td>Propanone</td></tr>
+    <tr><td>Carboxylic acid</td><td>R-COOH</td><td>-oic acid</td><td>CH₃COOH</td><td>Ethanoic acid</td></tr>
+    <tr><td>Ester</td><td>R-COO-R'</td><td>-yl -oate</td><td>CH₃COOCH₂CH₃</td><td>Ethyl ethanoate</td></tr>
+    <tr><td>Amine</td><td>R-NH₂</td><td>-amine</td><td>CH₃NH₂</td><td>Methylamine</td></tr>
+    <tr><td>Amide</td><td>R-CONH₂</td><td>-amide</td><td>CH₃CONH₂</td><td>Ethanamide</td></tr>
+  </table>
+
+  <h3>Naming Rules for Alkanes</h3>
+  <ol>
+    <li>Find the longest continuous carbon chain — this is the parent chain (gives the prefix)</li>
+    <li>Number the chain to give substituents the lowest possible numbers</li>
+    <li>Name substituents as prefixes: methyl-, ethyl-, propyl-, etc.</li>
+    <li>List substituents alphabetically; use di-, tri- for multiples</li>
+    <li>For branched names: (position number)-(substituent)-(parent chain)</li>
+  </ol>
+  <div class="formula-box">Example: 2-methylbutane = butane (4C chain) with a methyl group on carbon 2</div>
+
+  <h2>4. Functional Groups — Complete Reference Table</h2>
+
+  <table>
+    <tr><th>Functional Group</th><th>Structure</th><th>Class</th><th>Example</th><th>Key Properties</th></tr>
+    <tr><td>Hydroxyl</td><td>-OH</td><td>Alcohol</td><td>Ethanol (C₂H₅OH)</td><td>Polar, H-bonding, miscible with water</td></tr>
+    <tr><td>Carbonyl (end)</td><td>-CHO</td><td>Aldehyde</td><td>Methanal (HCHO)</td><td>Easily oxidised, reacts with Tollens'</td></tr>
+    <tr><td>Carbonyl (middle)</td><td>&gt;C=O</td><td>Ketone</td><td>Propanone (acetone)</td><td>Polar solvent, not easily oxidised</td></tr>
+    <tr><td>Carboxyl</td><td>-COOH</td><td>Carboxylic acid</td><td>Ethanoic acid (vinegar)</td><td>Acidic, forms esters, sour taste</td></tr>
+    <tr><td>Ester linkage</td><td>-COO-</td><td>Ester</td><td>Ethyl ethanoate</td><td>Sweet smell, solvents, flavourings</td></tr>
+    <tr><td>Amino</td><td>-NH₂</td><td>Amine</td><td>Methylamine</td><td>Basic, fishy smell, forms salts with acids</td></tr>
+    <tr><td>Amide linkage</td><td>-CONH-</td><td>Amide</td><td>Nylon (polyamide)</td><td>Strong H-bonding, in proteins (peptide bond)</td></tr>
+    <tr><td>Halogen</td><td>-X (F,Cl,Br,I)</td><td>Haloalkane</td><td>Chloromethane (CH₃Cl)</td><td>Polar C-X bond, good leaving group</td></tr>
+    <tr><td>Double bond</td><td>-C=C-</td><td>Alkene</td><td>Ethene (CH₂=CH₂)</td><td>Unsaturated, undergoes addition reactions</td></tr>
+    <tr><td>Triple bond</td><td>-C≡C-</td><td>Alkyne</td><td>Ethyne (HC≡CH)</td><td>Very unsaturated, highly reactive</td></tr>
+    <tr><td>Benzene ring</td><td>C₆H₅- (Ph-)</td><td>Arene</td><td>Toluene (C₆H₅CH₃)</td><td>Aromatic, delocalised electrons, stable</td></tr>
+    <tr><td>Thiol</td><td>-SH</td><td>Thiol</td><td>Ethanethiol</td><td>Very strong odour, S analogue of alcohols</td></tr>
+  </table>
+
+  <h2>5. Isomers</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Structural Isomers</h3>
+      <p>Same molecular formula, different connectivity of atoms.</p>
+      <p><strong>Types:</strong></p>
+      <ul>
+        <li><em>Chain isomers:</em> different carbon chain arrangement</li>
+        <li><em>Position isomers:</em> same functional group in different positions</li>
+        <li><em>Functional group isomers:</em> different functional group (e.g., alcohol vs ether)</li>
+      </ul>
+      <p><strong>Example:</strong> C₄H₁₀ has 2 structural isomers: butane (straight) and 2-methylpropane (branched)</p>
+    </div>
+    <div class="card card-blue">
+      <h3>Stereoisomers</h3>
+      <p>Same connectivity but different spatial arrangement.</p>
+      <p><strong>Types:</strong></p>
+      <ul>
+        <li><em>Geometric (cis/trans) isomers:</em> restricted rotation around C=C. Cis: same side; Trans: opposite sides</li>
+        <li><em>Optical isomers (enantiomers):</em> non-superimposable mirror images around a chiral carbon (4 different groups attached)</li>
+      </ul>
+      <p><strong>Example:</strong> But-2-ene has cis and trans isomers. Amino acids exist as L- and D- enantiomers.</p>
+    </div>
+  </div>
+
+  <h2>6. Key Organic Reactions</h2>
+
+  <table>
+    <tr><th>Reaction Type</th><th>Description</th><th>Typical Substrates</th><th>Example</th></tr>
+    <tr><td><strong>Addition</strong></td><td>Two molecules combine to form one; a double/triple bond is broken</td><td>Alkenes, alkynes</td><td>CH₂=CH₂ + H₂ → CH₃CH₃ (hydrogenation)</td></tr>
+    <tr><td><strong>Substitution</strong></td><td>One atom/group replaced by another</td><td>Alkanes (radical), haloalkanes (nucleophilic)</td><td>CH₄ + Cl₂ → CH₃Cl + HCl</td></tr>
+    <tr><td><strong>Elimination</strong></td><td>Small molecule removed; double bond formed</td><td>Haloalkanes, alcohols</td><td>CH₃CH₂Br + KOH (alc.) → CH₂=CH₂ + KBr + H₂O</td></tr>
+    <tr><td><strong>Condensation</strong></td><td>Two molecules join, releasing small molecule (H₂O)</td><td>Acids + alcohols; amino acids</td><td>RCOOH + R'OH → RCOOR' + H₂O (esterification)</td></tr>
+    <tr><td><strong>Hydrolysis</strong></td><td>Bond broken by addition of water</td><td>Esters, amides, polymers</td><td>RCOOR' + H₂O → RCOOH + R'OH</td></tr>
+    <tr><td><strong>Oxidation</strong></td><td>Loss of hydrogen or gain of oxygen</td><td>Alcohols, aldehydes</td><td>Primary alcohol → aldehyde → carboxylic acid</td></tr>
+    <tr><td><strong>Reduction</strong></td><td>Gain of hydrogen or loss of oxygen</td><td>Aldehydes, ketones, acids</td><td>Aldehyde + H₂ → primary alcohol</td></tr>
+  </table>
+
+  <h3>Addition Reaction Details</h3>
+  <div class="two-col">
+    <div class="card card-green">
+      <p><strong>Hydrogenation:</strong> C=C + H₂ → C-C (Ni catalyst, 150°C)<br>Used to harden vegetable oils into margarine.</p>
+    </div>
+    <div class="card card-green">
+      <p><strong>Halogenation:</strong> C=C + Br₂ → C(Br)-C(Br)<br>Bromine water turns from orange to colourless — test for unsaturation.</p>
+    </div>
+    <div class="card card-green">
+      <p><strong>Hydration:</strong> C=C + H₂O → C-C-OH (H₃PO₄ catalyst)<br>Industrial production of ethanol from ethene.</p>
+    </div>
+    <div class="card card-green">
+      <p><strong>HX addition:</strong> C=C + HBr → C(Br)-CH<br>Markovnikov's rule: H adds to C with most H's already.</p>
+    </div>
+  </div>
+
+  <h2>7. Reaction Mechanisms: SN1 and SN2</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>SN1 — Unimolecular Nucleophilic Substitution</h3>
+      <ul>
+        <li><strong>Two steps:</strong> (1) C-X bond breaks, forming carbocation; (2) Nucleophile attacks carbocation</li>
+        <li>Rate depends only on [substrate]: Rate = k[RX]</li>
+        <li>Favoured by: tertiary substrates, polar protic solvents (water, ethanol)</li>
+        <li>Produces <strong>racemic mixture</strong> (both enantiomers equally)</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <h3>SN2 — Bimolecular Nucleophilic Substitution</h3>
+      <ul>
+        <li><strong>One concerted step:</strong> Nucleophile attacks C from back while C-X breaks simultaneously</li>
+        <li>Rate depends on [substrate] and [nucleophile]: Rate = k[RX][Nu]</li>
+        <li>Favoured by: primary substrates, polar aprotic solvents (acetone, DMSO)</li>
+        <li>Produces <strong>inverted stereochemistry</strong> (Walden inversion)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>8. Polymers</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Addition Polymers</h3>
+      <p>Monomers with double bonds join together; no byproduct formed.</p>
+      <table>
+        <tr><th>Monomer</th><th>Polymer</th><th>Use</th></tr>
+        <tr><td>Ethene (CH₂=CH₂)</td><td>Polyethene (HDPE/LDPE)</td><td>Bags, bottles</td></tr>
+        <tr><td>Propene (CH₃CH=CH₂)</td><td>Polypropene</td><td>Ropes, containers</td></tr>
+        <tr><td>Chloroethene (CH₂=CHCl)</td><td>PVC</td><td>Pipes, flooring</td></tr>
+        <tr><td>Styrene (C₆H₅CH=CH₂)</td><td>Polystyrene</td><td>Packaging, insulation</td></tr>
+        <tr><td>Tetrafluoroethene</td><td>PTFE (Teflon)</td><td>Non-stick coatings</td></tr>
+      </table>
+    </div>
+    <div class="card card-purple">
+      <h3>Condensation Polymers</h3>
+      <p>Monomers join with loss of small molecule (usually H₂O or HCl) from each monomer pair.</p>
+      <table>
+        <tr><th>Polymer</th><th>Monomer types</th><th>Linkage</th></tr>
+        <tr><td>Nylon-6,6</td><td>Diamine + diacid</td><td>Amide (-CONH-)</td></tr>
+        <tr><td>Polyester (PET)</td><td>Diol + diacid</td><td>Ester (-COO-)</td></tr>
+        <tr><td>Proteins</td><td>Amino acids</td><td>Peptide (-CONH-)</td></tr>
+        <tr><td>DNA</td><td>Nucleotides</td><td>Phosphodiester</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>9. Important Organic Molecules</h2>
+
+  <table>
+    <tr><th>Molecule</th><th>Formula</th><th>Class</th><th>Key Facts</th></tr>
+    <tr><td>Glucose</td><td>C₆H₁₂O₆</td><td>Monosaccharide (aldehyde + polyol)</td><td>Primary cellular fuel; exists as &alpha; and &beta; forms; used in respiration</td></tr>
+    <tr><td>Ethanol</td><td>C₂H₅OH</td><td>Alcohol</td><td>Alcoholic beverages; biofuel; solvent; antiseptic; b.p. 78.4°C</td></tr>
+    <tr><td>Aspirin</td><td>C₉H₈O₄</td><td>Ester (acetylsalicylic acid)</td><td>Anti-inflammatory, pain relief; made by esterification of salicylic acid with acetic anhydride</td></tr>
+    <tr><td>Glycine</td><td>H₂NCH₂COOH</td><td>Amino acid (simplest)</td><td>Building block of proteins; has both amino and carboxyl groups; no chiral centre</td></tr>
+    <tr><td>Methane</td><td>CH₄</td><td>Alkane</td><td>Natural gas; greenhouse gas; sp³ carbon; tetrahedral</td></tr>
+    <tr><td>Ethanoic acid</td><td>CH₃COOH</td><td>Carboxylic acid</td><td>Vinegar (5% solution); weak acid; forms esters by condensation</td></tr>
+    <tr><td>Benzene</td><td>C₆H₆</td><td>Arene</td><td>Aromatic ring; delocalised &pi; electrons; undergoes electrophilic substitution</td></tr>
+    <tr><td>Urea</td><td>(NH₂)₂CO</td><td>Diamide</td><td>Waste product of protein metabolism; first organic compound synthesised (Wöhler, 1828)</td></tr>
+  </table>
+
+  <h2>10. Practice Problems</h2>
+
+  <div class="practice-q">
+    <strong>Q1.</strong> Name the compound CH₃CH₂CH₂CH₂CH₃ using IUPAC nomenclature.
+    <details><summary>Show Solution</summary>
+    <div class="solution">5 carbons in a straight chain + no functional group = <strong>Pentane</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q2.</strong> What is the molecular formula for propene?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Alkene general formula: C<sub>n</sub>H<sub>2n</sub>. n=3: <strong>C₃H₆</strong></div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q3.</strong> Draw/write the structural formula of 2-methylpropan-1-ol.
+    <details><summary>Show Solution</summary>
+    <div class="solution">(CH₃)₂CHCH₂OH — propan-1-ol with a methyl branch on carbon 2. The -OH is on carbon 1.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q4.</strong> How many structural isomers does C₄H₁₀ have? Name them.
+    <details><summary>Show Solution</summary>
+    <div class="solution"><strong>2 isomers:</strong> Butane (n-butane, straight chain) and 2-methylpropane (isobutane, branched).</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q5.</strong> Ethanol is oxidised with acidified potassium dichromate. What products can form?
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      First: ethanol → <strong>ethanal</strong> (partial oxidation with limited oxidant, distil off product)<br>
+      Then: ethanal → <strong>ethanoic acid</strong> (full oxidation with excess oxidant under reflux)<br>
+      K₂Cr₂O₇ changes from orange to green.
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q6.</strong> Write the equation for the esterification of ethanoic acid with methanol.
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      CH₃COOH + CH₃OH ⇌ CH₃COOCH₃ + H₂O<br>
+      (Methyl ethanoate + water; H₂SO₄ catalyst, reversible reaction)
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q7.</strong> What is the test for an alkene? Describe the observation.
+    <details><summary>Show Solution</summary>
+    <div class="solution">Add <strong>bromine water</strong> (orange/brown). An alkene <strong>decolourises the bromine water to colourless</strong> via an addition reaction across the double bond. Alkanes do not react in the dark.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q8.</strong> What type of hybridisation does the carbon in CO₂ have?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Carbon in CO₂ is <strong>sp hybridised</strong> — it forms two double bonds (two &sigma; and two &pi; bonds), and the molecule is linear (180°).</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q9.</strong> A primary haloalkane reacts with NaOH in ethanol at high temperature. What type of reaction occurs and what is the product?
+    <details><summary>Show Solution</summary>
+    <div class="solution"><strong>Elimination reaction</strong>. NaOH in ethanolic solution acts as a base. The product is an <strong>alkene</strong> (+ NaX + H₂O). E.g., CH₃CH₂Br + NaOH (ethanolic) → CH₂=CH₂ + NaBr + H₂O</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q10.</strong> Name the monomer of PVC and the type of polymerisation used.
+    <details><summary>Show Solution</summary>
+    <div class="solution"><strong>Monomer:</strong> chloroethene (vinyl chloride, CH₂=CHCl)<br><strong>Type:</strong> Addition polymerisation (the C=C double bond opens to form the polymer chain)</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q11.</strong> Why is propanone (a ketone) resistant to oxidation, while propanal (an aldehyde) is easily oxidised?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Propanal has a C-H bond on the carbonyl carbon (CHO group), which can be broken to form a carboxylic acid. Propanone has no such hydrogen (carbonyl C bonded to two carbon groups), so it <strong>cannot be further oxidised under mild conditions</strong>.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q12.</strong> What is the general formula for a carboxylic acid, and why is it acidic?
+    <details><summary>Show Solution</summary>
+    <div class="solution"><strong>General formula:</strong> R-COOH (or CₙH₂ₙO₂ for straight-chain acids). It is acidic because the -COOH group can donate its hydrogen as H⁺ ion: RCOOH ⇌ RCOO⁻ + H⁺. The resulting carboxylate ion is stabilised by resonance delocalisation over both oxygens.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q13.</strong> Give one difference between SN1 and SN2 reactions in terms of stereochemistry.
+    <details><summary>Show Solution</summary>
+    <div class="solution">SN1 produces a <strong>racemic mixture</strong> (both enantiomers, equal amounts) because the planar carbocation can be attacked from either face. SN2 produces <strong>inversion of configuration</strong> (Walden inversion) because the nucleophile attacks from the opposite side to the leaving group.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q14.</strong> What functional group linkage holds amino acid monomers together in a protein?
+    <details><summary>Show Solution</summary>
+    <div class="solution">The <strong>peptide bond</strong> (amide linkage, -CO-NH-), formed by condensation reaction between the -COOH of one amino acid and the -NH₂ of the next, releasing water.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q15.</strong> Identify the class of organic compound for each: (a) CH₃OCH₃, (b) C₆H₅OH, (c) (CH₃)₂C=O, (d) CH₃CH₂NH₂.
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      (a) CH₃OCH₃ — <strong>Ether</strong> (dimethyl ether)<br>
+      (b) C₆H₅OH — <strong>Phenol</strong> (aromatic alcohol)<br>
+      (c) (CH₃)₂C=O — <strong>Ketone</strong> (propanone / acetone)<br>
+      (d) CH₃CH₂NH₂ — <strong>Primary amine</strong> (ethanamine/ethylamine)
+    </div>
+    </details>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2025 GlobalStudentHub &mdash; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></p>
+  <p style="margin-top:6px;font-size:.82em">Educational content for students worldwide</p>
+</footer>
+
+</body>
+</html>

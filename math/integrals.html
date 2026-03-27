@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Integrals - Techniques, Applications &amp; Solved Examples | GlobalStudentHub</title>
+  <meta name="description" content="Complete integrals guide: definite and indefinite integrals, Fundamental Theorem of Calculus, u-substitution, integration by parts, partial fractions, improper integrals, area and volume applications, and 20 practice problems.">
+  <meta name="keywords" content="integrals calculus, integration techniques, u-substitution, integration by parts, definite integral, indefinite integral, fundamental theorem of calculus, area under curve, volume of revolution">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/math/integrals.html">
+  <meta property="og:title" content="Integrals - Techniques, Applications &amp; Solved Examples | GlobalStudentHub">
+  <meta property="og:description" content="Master integration: u-substitution, integration by parts, partial fractions, area/volume applications, and 20 practice problems with full solutions.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/math/integrals.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GlobalStudentHub">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;color:#212121;line-height:1.8}
+    .container{max-width:960px;margin:0 auto;padding:28px 16px}
+    h1{color:#1a237e;font-size:2.1em;margin-bottom:8px}
+    h2{color:#1a237e;font-size:1.4em;margin:34px 0 12px;border-bottom:2px solid #1a237e;padding-bottom:6px}
+    h3{color:#ff6f00;font-size:1.1em;margin:14px 0 6px}
+    h4{color:#1a237e;font-size:1em;margin:10px 0 5px}
+    p{margin-bottom:10px}
+    .lead{font-size:1.07em;color:#555;margin-bottom:20px}
+    .breadcrumb{font-size:.88em;color:#777;margin-bottom:18px}
+    .breadcrumb a{color:#1a237e;text-decoration:none}
+    .breadcrumb a:hover{text-decoration:underline}
+    .formula-box{background:#e8eaf6;border:2px solid #1a237e;border-radius:8px;padding:14px 20px;text-align:center;font-size:1.15em;font-weight:700;margin:14px 0;color:#1a237e}
+    .example-box{background:#e8f5e9;border-left:4px solid #2e7d32;border-radius:0 6px 6px 0;padding:14px 18px;margin:12px 0}
+    .step-box{background:#f9f9f9;border-left:4px solid #1a237e;border-radius:0 6px 6px 0;padding:12px 16px;margin:8px 0}
+    .note{background:#fff3e0;border-left:4px solid #ff6f00;padding:10px 16px;margin:10px 0;border-radius:0 6px 6px 0}
+    .warn{background:#fce4ec;border-left:4px solid #c62828;padding:10px 16px;margin:10px 0;border-radius:0 6px 6px 0}
+    .tip{background:#e0f7fa;border-left:4px solid #00bcd4;padding:10px 16px;margin:10px 0;border-radius:0 6px 6px 0}
+    table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94em}
+    th{background:#1a237e;color:#fff;padding:8px 12px;text-align:center}
+    td{padding:8px 12px;border-bottom:1px solid #ddd;text-align:center}
+    td.left{text-align:left}
+    tr:nth-child(even){background:#f0f0f0}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+    @media(max-width:680px){.grid-2{grid-template-columns:1fr}}
+    .card{background:#fff;border:1px solid #c5cae9;border-radius:8px;padding:14px;border-top:3px solid #1a237e}
+    .card h4{color:#1a237e;margin-bottom:6px}
+    .practice-item{background:#fff;border-radius:8px;padding:14px 18px;margin:10px 0;border:1px solid #ddd;counter-increment:practice}
+    .practice-list{counter-reset:practice}
+    .practice-item::before{content:"Q" counter(practice) ". ";font-weight:700;color:#1a237e}
+    .answer{background:#e8f5e9;border-left:3px solid #2e7d32;padding:10px 14px;margin-top:10px;border-radius:0 4px 4px 0;font-size:.93em}
+    details summary{cursor:pointer;color:#2e7d32;font-weight:600;margin-top:6px}
+    ul,ol{margin:8px 0 8px 24px}
+    li{margin-bottom:5px}
+    em.ex{color:#2e7d32;font-style:italic}
+    .ftc-box{background:#1a237e;color:#fff;border-radius:10px;padding:20px 24px;margin:16px 0;text-align:center}
+    .ftc-box .big{font-size:1.4em;font-weight:700;margin:8px 0}
+    .worked{background:#fff;border:1px solid #c5cae9;border-radius:8px;padding:16px;margin:12px 0}
+    .worked h4{color:#ff6f00;margin-bottom:8px}
+    .worked .problem{font-size:1.1em;font-weight:700;color:#1a237e;margin-bottom:10px}
+    .calc-box{background:#fff;border:2px solid #1a237e;border-radius:10px;padding:20px;margin:20px 0;box-shadow:0 2px 8px rgba(26,35,126,.1)}
+    .calc-box h3{color:#1a237e;margin-bottom:12px}
+    .calc-box label{display:block;font-weight:600;margin:8px 0 4px}
+    .calc-box input{padding:8px 12px;border:1px solid #aaa;border-radius:5px;font-size:1em;width:100%;max-width:200px}
+    .calc-box button{background:#ff6f00;color:#fff;border:none;border-radius:6px;padding:10px 22px;font-size:1em;cursor:pointer;margin:8px 6px 0 0;font-weight:600}
+    .calc-box button:hover{background:#e65100}
+    .calc-result{margin-top:14px;font-size:1em;color:#1a237e;background:#e8eaf6;border-radius:6px;padding:12px;min-height:20px;white-space:pre-line}
+    .poly-row{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+    .poly-row input{width:70px}
+    .poly-row span{font-weight:600;color:#1a237e}
+  </style>
+</head>
+<body>
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> &rsaquo;
+    <a href="index.html">Math</a> &rsaquo;
+    <span>Integrals</span>
+  </nav>
+
+  <h1>Integrals</h1>
+  <p class="lead">Techniques, applications, and worked examples — from basic rules to integration by parts, applications to area and volume, and 20 practice problems with full solutions.</p>
+
+  <!-- ============================================================ -->
+  <h2>1. Definite vs. Indefinite Integrals</h2>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Indefinite Integral</h4>
+      <p>Finds the general antiderivative of a function. Result includes a constant of integration <strong>+ C</strong>.</p>
+      <div class="formula-box" style="font-size:1em">∫ f(x) dx = F(x) + C</div>
+      <p>where F'(x) = f(x). The constant C represents any constant that might have been lost during differentiation.</p>
+      <div class="example-box"><em class="ex">∫ 3x² dx = x³ + C</em></div>
+    </div>
+    <div class="card">
+      <h4>Definite Integral</h4>
+      <p>Finds the net area between the function and the x-axis over an interval [a, b]. Result is a <strong>number</strong> (no + C).</p>
+      <div class="formula-box" style="font-size:1em">∫[a to b] f(x) dx = F(b) − F(a)</div>
+      <p>where F is any antiderivative of f. The result represents signed area (negative below x-axis).</p>
+      <div class="example-box"><em class="ex">∫[0 to 2] 3x² dx = [x³]₀² = 8 − 0 = 8</em></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>2. Fundamental Theorem of Calculus</h2>
+
+  <div class="ftc-box">
+    <div style="font-size:1em;opacity:.8">Part 1 — Differentiation of an Integral</div>
+    <div class="big">d/dx [∫[a to x] f(t) dt] = f(x)</div>
+    <p style="font-size:.9em;opacity:.85">If f is continuous on [a, b], the function F(x) = ∫[a to x] f(t) dt is differentiable and F'(x) = f(x).</p>
+  </div>
+
+  <div class="ftc-box" style="background:#283593;margin-top:8px">
+    <div style="font-size:1em;opacity:.8">Part 2 — Evaluation Theorem</div>
+    <div class="big">∫[a to b] f(x) dx = F(b) − F(a)</div>
+    <p style="font-size:.9em;opacity:.85">If f is continuous on [a, b] and F is any antiderivative of f, then the definite integral equals F(b) − F(a). This links differentiation and integration.</p>
+  </div>
+
+  <div class="note"><strong>FTC in words:</strong> Part 1 says that differentiation and integration are inverse processes. Part 2 gives a practical method to evaluate definite integrals by finding an antiderivative and evaluating at the bounds.</div>
+
+  <!-- ============================================================ -->
+  <h2>3. Basic Integration Rules</h2>
+
+  <table>
+    <thead><tr><th>Rule</th><th>Formula</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td class="left"><strong>Power Rule</strong></td><td>∫ xⁿ dx = xⁿ⁺¹/(n+1) + C &nbsp;&nbsp;(n ≠ −1)</td><td>∫ x⁴ dx = x⁵/5 + C</td></tr>
+      <tr><td class="left"><strong>Constant Rule</strong></td><td>∫ k dx = kx + C</td><td>∫ 7 dx = 7x + C</td></tr>
+      <tr><td class="left"><strong>Constant Multiple</strong></td><td>∫ k·f(x) dx = k ∫ f(x) dx</td><td>∫ 5x² dx = 5·(x³/3) + C</td></tr>
+      <tr><td class="left"><strong>Sum/Difference</strong></td><td>∫ [f(x) ± g(x)] dx = ∫f dx ± ∫g dx</td><td>∫ (x² + 3x) dx = x³/3 + 3x²/2 + C</td></tr>
+      <tr><td class="left"><strong>1/x Rule</strong></td><td>∫ (1/x) dx = ln|x| + C</td><td>∫ (1/x) dx = ln|x| + C</td></tr>
+      <tr><td class="left"><strong>Exponential (eˣ)</strong></td><td>∫ eˣ dx = eˣ + C</td><td>∫ 3eˣ dx = 3eˣ + C</td></tr>
+      <tr><td class="left"><strong>Exponential (aˣ)</strong></td><td>∫ aˣ dx = aˣ/ln(a) + C</td><td>∫ 2ˣ dx = 2ˣ/ln(2) + C</td></tr>
+      <tr><td class="left"><strong>sin x</strong></td><td>∫ sin x dx = −cos x + C</td><td>∫ sin x dx = −cos x + C</td></tr>
+      <tr><td class="left"><strong>cos x</strong></td><td>∫ cos x dx = sin x + C</td><td>∫ cos x dx = sin x + C</td></tr>
+      <tr><td class="left"><strong>sec²x</strong></td><td>∫ sec²x dx = tan x + C</td><td>∫ sec²x dx = tan x + C</td></tr>
+      <tr><td class="left"><strong>csc²x</strong></td><td>∫ csc²x dx = −cot x + C</td><td>∫ csc²x dx = −cot x + C</td></tr>
+      <tr><td class="left"><strong>sec x tan x</strong></td><td>∫ sec x tan x dx = sec x + C</td><td>∫ sec x tan x dx = sec x + C</td></tr>
+      <tr><td class="left"><strong>1/√(1−x²)</strong></td><td>∫ 1/√(1−x²) dx = arcsin x + C</td><td>Inverse trig integral</td></tr>
+      <tr><td class="left"><strong>1/(1+x²)</strong></td><td>∫ 1/(1+x²) dx = arctan x + C</td><td>Inverse trig integral</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============================================================ -->
+  <h2>4. U-Substitution</h2>
+
+  <div class="formula-box">If u = g(x), then du = g'(x) dx → ∫ f(g(x))·g'(x) dx = ∫ f(u) du</div>
+
+  <p>Use u-substitution when you can identify an inner function and its derivative in the integrand. Steps: (1) Choose u; (2) Compute du; (3) Substitute; (4) Integrate; (5) Back-substitute.</p>
+
+  <div class="worked">
+    <h4>Worked Example 1</h4>
+    <div class="problem">∫ 2x(x² + 1)⁵ dx</div>
+    <div class="step-box">Let u = x² + 1 → du = 2x dx</div>
+    <div class="step-box">Substitute: ∫ u⁵ du = u⁶/6 + C</div>
+    <div class="step-box">Back-substitute: = (x² + 1)⁶/6 + C</div>
+  </div>
+
+  <div class="worked">
+    <h4>Worked Example 2</h4>
+    <div class="problem">∫ cos(3x) dx</div>
+    <div class="step-box">Let u = 3x → du = 3 dx → dx = du/3</div>
+    <div class="step-box">∫ cos(u)·(du/3) = (1/3)sin(u) + C</div>
+    <div class="step-box">Back-substitute: = (1/3)sin(3x) + C</div>
+  </div>
+
+  <div class="worked">
+    <h4>Worked Example 3</h4>
+    <div class="problem">∫ e^(x²) · 2x dx</div>
+    <div class="step-box">Let u = x² → du = 2x dx</div>
+    <div class="step-box">∫ eᵘ du = eᵘ + C</div>
+    <div class="step-box">Back-substitute: = e^(x²) + C</div>
+  </div>
+
+  <div class="worked">
+    <h4>Worked Example 4 — Definite Integral</h4>
+    <div class="problem">∫[0 to 1] x·√(1+x²) dx</div>
+    <div class="step-box">Let u = 1 + x²; du = 2x dx; when x=0, u=1; when x=1, u=2</div>
+    <div class="step-box">∫[1 to 2] √u · (du/2) = (1/2)·[u^(3/2)/(3/2)] from 1 to 2 = (1/3)[u^(3/2)] from 1 to 2</div>
+    <div class="step-box">= (1/3)(2^(3/2) − 1) = (1/3)(2√2 − 1) ≈ (1/3)(1.828) ≈ 0.609</div>
+  </div>
+
+  <div class="worked">
+    <h4>Worked Example 5</h4>
+    <div class="problem">∫ tan x dx</div>
+    <div class="step-box">Write as ∫ sin x/cos x dx. Let u = cos x → du = −sin x dx</div>
+    <div class="step-box">∫ (−du)/u = −ln|u| + C</div>
+    <div class="step-box">= −ln|cos x| + C = ln|sec x| + C</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>5. Integration by Parts (IBP)</h2>
+
+  <div class="formula-box">∫ u dv = uv − ∫ v du</div>
+
+  <div class="note"><strong>LIATE Rule</strong> — Choose u in this priority order: <strong>L</strong>ogarithmic, <strong>I</strong>nverse trig, <strong>A</strong>lgebraic (polynomials), <strong>T</strong>rigonometric, <strong>E</strong>xponential. Choose dv to be the remaining factor.</div>
+
+  <div class="worked">
+    <h4>IBP Example 1</h4>
+    <div class="problem">∫ x·eˣ dx</div>
+    <div class="step-box">u = x (algebraic), dv = eˣ dx → du = dx, v = eˣ</div>
+    <div class="step-box">= x·eˣ − ∫ eˣ dx = x·eˣ − eˣ + C = eˣ(x − 1) + C</div>
+  </div>
+
+  <div class="worked">
+    <h4>IBP Example 2</h4>
+    <div class="problem">∫ x·sin x dx</div>
+    <div class="step-box">u = x, dv = sin x dx → du = dx, v = −cos x</div>
+    <div class="step-box">= −x·cos x − ∫ (−cos x) dx = −x·cos x + sin x + C</div>
+  </div>
+
+  <div class="worked">
+    <h4>IBP Example 3</h4>
+    <div class="problem">∫ ln x dx</div>
+    <div class="step-box">u = ln x, dv = dx → du = (1/x) dx, v = x</div>
+    <div class="step-box">= x·ln x − ∫ x·(1/x) dx = x·ln x − ∫ 1 dx = x·ln x − x + C</div>
+  </div>
+
+  <div class="worked">
+    <h4>IBP Example 4 — Repeated IBP</h4>
+    <div class="problem">∫ x²·eˣ dx</div>
+    <div class="step-box">First IBP: u = x², dv = eˣ dx → x²·eˣ − ∫ 2x·eˣ dx</div>
+    <div class="step-box">Second IBP on ∫ 2x·eˣ dx: 2(x·eˣ − eˣ)</div>
+    <div class="step-box">Result: x²·eˣ − 2x·eˣ + 2eˣ + C = eˣ(x² − 2x + 2) + C</div>
+  </div>
+
+  <div class="worked">
+    <h4>IBP Example 5 — Cyclic (Tabular)</h4>
+    <div class="problem">∫ eˣ·cos x dx</div>
+    <div class="step-box">Let I = ∫ eˣ·cos x dx. IBP: u=cos x, dv=eˣ dx → eˣ·cos x + ∫ eˣ·sin x dx</div>
+    <div class="step-box">Apply IBP again: u=sin x, dv=eˣ dx → eˣ·cos x + eˣ·sin x − ∫ eˣ·cos x dx</div>
+    <div class="step-box">So I = eˣ·cos x + eˣ·sin x − I → 2I = eˣ(cos x + sin x) → I = (eˣ/2)(cos x + sin x) + C</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>6. Trigonometric Integrals</h2>
+  <table>
+    <thead><tr><th>Form</th><th>Strategy</th><th>Example Result</th></tr></thead>
+    <tbody>
+      <tr><td>∫ sinⁿx dx (n odd)</td><td>Factor one sin x, use cos²x = 1 − sin²x, then u = cos x</td><td>∫ sin³x dx = −cos x + cos³x/3 + C</td></tr>
+      <tr><td>∫ cosⁿx dx (n odd)</td><td>Factor one cos x, use sin²x = 1 − cos²x, then u = sin x</td><td>∫ cos³x dx = sin x − sin³x/3 + C</td></tr>
+      <tr><td>∫ sin²x dx</td><td>Use half-angle: sin²x = (1 − cos 2x)/2</td><td>∫ sin²x dx = x/2 − sin(2x)/4 + C</td></tr>
+      <tr><td>∫ cos²x dx</td><td>Use half-angle: cos²x = (1 + cos 2x)/2</td><td>∫ cos²x dx = x/2 + sin(2x)/4 + C</td></tr>
+      <tr><td>∫ tanⁿx sec²x dx</td><td>u = tan x, du = sec²x dx</td><td>∫ tan³x sec²x dx = tan⁴x/4 + C</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============================================================ -->
+  <h2>7. Partial Fractions</h2>
+  <p>Used to integrate rational functions P(x)/Q(x) where degree(P) &lt; degree(Q).</p>
+
+  <div class="step-box">
+    <strong>Steps:</strong>
+    <ol>
+      <li>Factor the denominator Q(x) completely.</li>
+      <li>Write the partial fraction decomposition (assign A, B, C… to each factor).</li>
+      <li>Multiply both sides by Q(x) and solve for A, B, C.</li>
+      <li>Integrate each simpler fraction.</li>
+    </ol>
+  </div>
+
+  <div class="example-box">
+    <strong>Example:</strong> ∫ (2x + 3)/[(x+1)(x+2)] dx<br><br>
+    Decompose: (2x + 3)/[(x+1)(x+2)] = A/(x+1) + B/(x+2)<br>
+    → 2x + 3 = A(x+2) + B(x+1)<br>
+    x = −1: 1 = A(1) → A = 1<br>
+    x = −2: −1 = B(−1) → B = 1<br>
+    So: ∫ [1/(x+1) + 1/(x+2)] dx = ln|x+1| + ln|x+2| + C = ln|(x+1)(x+2)| + C
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>8. Improper Integrals</h2>
+  <p>Improper integrals have infinite limits of integration or integrands with infinite discontinuities. Evaluated using limits.</p>
+
+  <div class="formula-box">∫[a to ∞] f(x) dx = lim[t→∞] ∫[a to t] f(x) dx</div>
+
+  <table>
+    <thead><tr><th>Type</th><th>Example</th><th>Evaluation</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>∞ upper bound</td><td>∫[1 to ∞] 1/x² dx</td><td>lim[t→∞] [−1/x]₁ᵗ = lim (−1/t + 1)</td><td><strong>Converges to 1</strong></td></tr>
+      <tr><td>∞ upper bound</td><td>∫[1 to ∞] 1/x dx</td><td>lim[t→∞] [ln x]₁ᵗ = lim ln t</td><td><strong>Diverges</strong></td></tr>
+      <tr><td>−∞ lower bound</td><td>∫[−∞ to 0] eˣ dx</td><td>lim[t→−∞] [eˣ]ₜ⁰ = 1 − 0</td><td><strong>Converges to 1</strong></td></tr>
+      <tr><td>Both ∞</td><td>∫[−∞ to ∞] e^(−x²) dx</td><td>Split at 0; evaluate each half</td><td><strong>Converges to √π</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>p-Test:</strong> ∫[1 to ∞] 1/xᵖ dx converges if p &gt; 1, diverges if p ≤ 1.</div>
+
+  <!-- ============================================================ -->
+  <h2>9. Applications of Integration</h2>
+
+  <h3>Area Under a Curve</h3>
+  <div class="formula-box">A = ∫[a to b] f(x) dx</div>
+  <p>For area between two curves f(x) ≥ g(x) on [a, b]:</p>
+  <div class="formula-box">A = ∫[a to b] [f(x) − g(x)] dx</div>
+
+  <div class="example-box"><strong>Example:</strong> Area between y = x² and y = x: Set equal → x² = x → x = 0 or x = 1. f(x) = x ≥ g(x) = x² on [0,1].<br>
+  A = ∫[0 to 1] (x − x²) dx = [x²/2 − x³/3]₀¹ = 1/2 − 1/3 = 1/6</div>
+
+  <h3>Volume of Revolution — Disk Method</h3>
+  <p>Rotating y = f(x) around the x-axis on [a, b]:</p>
+  <div class="formula-box">V = π ∫[a to b] [f(x)]² dx</div>
+
+  <h3>Washer Method</h3>
+  <p>When rotating the region between f(x) (outer) and g(x) (inner) around the x-axis:</p>
+  <div class="formula-box">V = π ∫[a to b] {[f(x)]² − [g(x)]²} dx</div>
+
+  <div class="example-box"><strong>Volume Example:</strong> Rotate y = √x about x-axis from x=0 to x=4.<br>
+  V = π ∫[0 to 4] (√x)² dx = π ∫[0 to 4] x dx = π [x²/2]₀⁴ = π · 8 = 8π ≈ 25.13</div>
+
+  <!-- ============================================================ -->
+  <h2>10. Numerical Integration</h2>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Trapezoidal Rule</h4>
+      <p>Approximates the area using trapezoids.</p>
+      <div class="formula-box" style="font-size:.9em">∫[a to b] f(x) dx ≈ (h/2)[f(x₀) + 2f(x₁) + ... + 2f(xₙ₋₁) + f(xₙ)]</div>
+      <p>where h = (b−a)/n is the width of each subinterval.</p>
+    </div>
+    <div class="card">
+      <h4>Simpson's Rule</h4>
+      <p>More accurate; uses parabolas. n must be even.</p>
+      <div class="formula-box" style="font-size:.9em">∫[a to b] f(x) dx ≈ (h/3)[f(x₀) + 4f(x₁) + 2f(x₂) + 4f(x₃) + ... + f(xₙ)]</div>
+      <p>Alternating coefficients: 1, 4, 2, 4, 2, ..., 4, 1 times h/3.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>11. Practice Problems</h2>
+  <div class="practice-list">
+
+    <div class="practice-item">∫ (5x⁴ − 3x² + 7) dx
+      <details><summary>Show Answer</summary><div class="answer">= x⁵ − x³ + 7x + C<br>(Power rule applied to each term: 5x⁴ → x⁵, −3x² → −x³, 7 → 7x)</div></details>
+    </div>
+
+    <div class="practice-item">∫[0 to 3] (2x + 1) dx
+      <details><summary>Show Answer</summary><div class="answer">= [x² + x]₀³ = (9 + 3) − (0 + 0) = <strong>12</strong></div></details>
+    </div>
+
+    <div class="practice-item">∫ x·√(x² + 4) dx (use u-substitution)
+      <details><summary>Show Answer</summary><div class="answer">Let u = x² + 4; du = 2x dx; so x dx = du/2<br>∫ √u · (du/2) = (1/2)·(2/3)u^(3/2) + C = <strong>(1/3)(x² + 4)^(3/2) + C</strong></div></details>
+    </div>
+
+    <div class="practice-item">∫ sin²(x) dx
+      <details><summary>Show Answer</summary><div class="answer">Use half-angle: sin²x = (1 − cos 2x)/2<br>∫ (1 − cos 2x)/2 dx = x/2 − sin(2x)/4 + C</div></details>
+    </div>
+
+    <div class="practice-item">∫ x²·ln x dx (use IBP)
+      <details><summary>Show Answer</summary><div class="answer">u = ln x (log), dv = x² dx → du = dx/x, v = x³/3<br>= (x³/3)·ln x − ∫ (x³/3)·(1/x) dx = (x³/3)ln x − (1/3)∫ x² dx<br>= (x³/3)ln x − x³/9 + C = <strong>(x³/9)(3 ln x − 1) + C</strong></div></details>
+    </div>
+
+    <div class="practice-item">∫ e^(5x) dx
+      <details><summary>Show Answer</summary><div class="answer">Let u = 5x; du = 5 dx; dx = du/5<br>∫ eᵘ (du/5) = (1/5)eᵘ + C = <strong>(1/5)e^(5x) + C</strong></div></details>
+    </div>
+
+    <div class="practice-item">∫[1 to e] (ln x)/x dx
+      <details><summary>Show Answer</summary><div class="answer">Let u = ln x; du = (1/x)dx<br>When x=1, u=0; when x=e, u=1<br>∫[0 to 1] u du = [u²/2]₀¹ = <strong>1/2</strong></div></details>
+    </div>
+
+    <div class="practice-item">∫ 1/(x² + 4x + 3) dx (use partial fractions)
+      <details><summary>Show Answer</summary><div class="answer">Factor: (x+1)(x+3)<br>1/[(x+1)(x+3)] = A/(x+1) + B/(x+3) → A=1/2, B=−1/2<br>∫ [(1/2)/(x+1) − (1/2)/(x+3)] dx = <strong>(1/2)ln|x+1| − (1/2)ln|x+3| + C = (1/2)ln|(x+1)/(x+3)| + C</strong></div></details>
+    </div>
+
+    <div class="practice-item">Determine if ∫[1 to ∞] 1/x^(1/2) dx converges or diverges.
+      <details><summary>Show Answer</summary><div class="answer">p = 1/2 &lt; 1 → <strong>Diverges</strong> by the p-test. Verify: lim[t→∞] [2√x]₁ᵗ = lim 2√t − 2 = ∞.</div></details>
+    </div>
+
+    <div class="practice-item">Find the area between y = x² and y = 4.
+      <details><summary>Show Answer</summary><div class="answer">Intersection: x² = 4 → x = ±2. On [−2, 2], y=4 ≥ y=x².<br>A = ∫[−2 to 2] (4 − x²) dx = [4x − x³/3]₋₂² = (8 − 8/3) − (−8 + 8/3) = 16 − 16/3 = <strong>32/3</strong></div></details>
+    </div>
+
+    <div class="practice-item">∫ x·cos x dx (IBP)
+      <details><summary>Show Answer</summary><div class="answer">u = x, dv = cos x dx → du = dx, v = sin x<br>= x·sin x − ∫ sin x dx = <strong>x·sin x + cos x + C</strong></div></details>
+    </div>
+
+    <div class="practice-item">∫ (3x − 5)/(x² − 3x + 2) dx
+      <details><summary>Show Answer</summary><div class="answer">Factor: (x−1)(x−2). (3x−5)/[(x−1)(x−2)] = A/(x−1) + B/(x−2)<br>3x−5 = A(x−2) + B(x−1); x=1: −2=−A → A=2; x=2: 1=B → B=1<br>∫ [2/(x−1) + 1/(x−2)] dx = <strong>2ln|x−1| + ln|x−2| + C</strong></div></details>
+    </div>
+
+    <div class="practice-item">Find the volume when y = x² is rotated about the x-axis from x=0 to x=2 (disk method).
+      <details><summary>Show Answer</summary><div class="answer">V = π ∫[0 to 2] (x²)² dx = π ∫[0 to 2] x⁴ dx = π [x⁵/5]₀² = π · 32/5 = <strong>32π/5 ≈ 20.1</strong></div></details>
+    </div>
+
+    <div class="practice-item">Use Part 1 of FTC: d/dx [∫[0 to x] sin(t²) dt] = ?
+      <details><summary>Show Answer</summary><div class="answer">By FTC Part 1: <strong>sin(x²)</strong>. Simply substitute t = x into the integrand. No integration needed.</div></details>
+    </div>
+
+    <div class="practice-item">∫ sec²(3x) dx
+      <details><summary>Show Answer</summary><div class="answer">Let u = 3x; du = 3 dx<br>∫ sec²(u) (du/3) = (1/3)tan u + C = <strong>(1/3)tan(3x) + C</strong></div></details>
+    </div>
+
+    <div class="practice-item">∫[0 to π/2] sin x · cos x dx
+      <details><summary>Show Answer</summary><div class="answer">Method 1 (u-sub): u=sin x, du=cos x dx → ∫[0 to 1] u du = [u²/2]₀¹ = <strong>1/2</strong><br>Method 2: sin x cos x = (1/2)sin(2x) → ∫[0 to π/2] (1/2)sin(2x) dx = [−cos(2x)/4]₀^(π/2) = (1/4 + 1/4) = 1/2 ✓</div></details>
+    </div>
+
+    <div class="practice-item">∫ arctan x dx (IBP)
+      <details><summary>Show Answer</summary><div class="answer">u = arctan x, dv = dx → du = 1/(1+x²) dx, v = x<br>= x·arctan x − ∫ x/(1+x²) dx<br>For ∫ x/(1+x²) dx: let u=1+x², du=2x dx → (1/2)ln(1+x²)<br>Result: <strong>x·arctan x − (1/2)ln(1+x²) + C</strong></div></details>
+    </div>
+
+    <div class="practice-item">Apply Trapezoidal Rule to estimate ∫[0 to 1] x² dx with n=4.
+      <details><summary>Show Answer</summary><div class="answer">h = 1/4 = 0.25. x values: 0, 0.25, 0.5, 0.75, 1. f(x) = x²: 0, 0.0625, 0.25, 0.5625, 1.<br>T = (0.25/2)[0 + 2(0.0625) + 2(0.25) + 2(0.5625) + 1] = 0.125[0 + 0.125 + 0.5 + 1.125 + 1] = 0.125 × 2.75 = <strong>0.34375</strong>. (Exact = 1/3 ≈ 0.3333)</div></details>
+    </div>
+
+    <div class="practice-item">∫ (x+1)/(x² + 2x + 5) dx
+      <details><summary>Show Answer</summary><div class="answer">Notice d/dx(x²+2x+5) = 2x+2 = 2(x+1). So:<br>∫ (x+1)/(x²+2x+5) dx = (1/2)∫ (2x+2)/(x²+2x+5) dx = <strong>(1/2)ln(x²+2x+5) + C</strong></div></details>
+    </div>
+
+    <div class="practice-item">∫ x³·eˣ dx (tabular IBP)
+      <details><summary>Show Answer</summary><div class="answer">Tabular method — differentiate x³ repeatedly, integrate eˣ repeatedly:<br>Signs: + − + − ; Derivatives: x³, 3x², 6x, 6, 0 ; Integrals: eˣ, eˣ, eˣ, eˣ<br>= x³eˣ − 3x²eˣ + 6xeˣ − 6eˣ + C = <strong>eˣ(x³ − 3x² + 6x − 6) + C</strong></div></details>
+    </div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>12. Definite Integral Calculator</h2>
+  <p>Calculate the definite integral of a polynomial. Enter coefficients for terms: ax³ + bx² + cx + d.</p>
+
+  <div class="calc-box">
+    <h3>Polynomial Definite Integral Calculator</h3>
+    <p>Integrand: f(x) = ax³ + bx² + cx + d</p>
+    <div class="poly-row">
+      <input type="number" id="coA" value="1" step="any" placeholder="a"> <span>x³ +</span>
+      <input type="number" id="coB" value="0" step="any" placeholder="b"> <span>x² +</span>
+      <input type="number" id="coC" value="0" step="any" placeholder="c"> <span>x +</span>
+      <input type="number" id="coD" value="0" step="any" placeholder="d">
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px">
+      <div><label>Lower bound (a):</label><input type="number" id="lowerB" value="0" step="any"></div>
+      <div><label>Upper bound (b):</label><input type="number" id="upperB" value="1" step="any"></div>
+    </div>
+    <button onclick="calcIntegral()">Calculate ∫[a to b] f(x) dx</button>
+    <div class="calc-result" id="integralResult">Enter values above and click Calculate.</div>
+  </div>
+
+  <script>
+    function calcIntegral(){
+      const a = parseFloat(document.getElementById('coA').value)||0;
+      const b = parseFloat(document.getElementById('coB').value)||0;
+      const c = parseFloat(document.getElementById('coC').value)||0;
+      const d = parseFloat(document.getElementById('coD').value)||0;
+      const lo = parseFloat(document.getElementById('lowerB').value);
+      const hi = parseFloat(document.getElementById('upperB').value);
+      if(isNaN(lo)||isNaN(hi)){document.getElementById('integralResult').textContent='Please enter valid bounds.';return;}
+      // Antiderivative: ax⁴/4 + bx³/3 + cx²/2 + dx
+      const F = x => a*Math.pow(x,4)/4 + b*Math.pow(x,3)/3 + c*Math.pow(x,2)/2 + d*x;
+      const result = F(hi) - F(lo);
+      // Build antiderivative string
+      let parts = [];
+      if(a!==0) parts.push((a===1?'':a+'')+'x⁴/4');
+      if(b!==0) parts.push((b===1?'':b+'')+'x³/3');
+      if(c!==0) parts.push((c===1?'':c+'')+'x²/2');
+      if(d!==0) parts.push(d+'x');
+      const antider = parts.length ? parts.join(' + ') + ' + C' : 'C';
+      document.getElementById('integralResult').textContent =
+        'Antiderivative F(x) = ' + antider + '\n' +
+        'F('+hi+') = ' + F(hi).toFixed(6) + '\n' +
+        'F('+lo+') = ' + F(lo).toFixed(6) + '\n' +
+        '∫['+lo+' to '+hi+'] f(x) dx = ' + result.toFixed(6);
+    }
+  </script>
+
+  <div class="tip" style="margin-top:28px">
+    <strong>More Calculus:</strong> See our
+    <a href="calculus.html">Calculus Derivatives Guide</a> and
+    <a href="../exam-prep/ap-calculus.html">AP Calculus AB/BC Study Guide</a>.
+  </div>
+</div>
+</body>
+</html>

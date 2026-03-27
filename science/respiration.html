@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cellular Respiration - Glycolysis, Krebs Cycle &amp; ATP Production | GlobalStudentHub</title>
+  <meta name="description" content="Complete guide to cellular respiration: glycolysis, pyruvate decarboxylation, Krebs cycle, electron transport chain, ATP yield, anaerobic fermentation, and comparison with photosynthesis. Includes 15 practice problems.">
+  <meta name="keywords" content="cellular respiration, glycolysis, Krebs cycle, TCA cycle, electron transport chain, ATP synthesis, aerobic respiration, anaerobic fermentation, chemiosmosis">
+  <meta name="author" content="GlobalStudentHub">
+  <link rel="canonical" href="https://criel2019.github.io/global-student-hub/science/respiration.html">
+  <meta property="og:title" content="Cellular Respiration - Glycolysis, Krebs Cycle &amp; ATP Production">
+  <meta property="og:description" content="Step-by-step guide to cellular respiration: all 4 stages, ATP yield table, anaerobic fermentation, and comparison with photosynthesis.">
+  <meta property="og:url" content="https://criel2019.github.io/global-student-hub/science/respiration.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GlobalStudentHub">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #fce4ec; color: #1a1a1a; line-height: 1.7; }
+    nav { background: #880e4f; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 4px; font-size: .88em; }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+    .breadcrumb { background: #fce4ec; padding: 10px 24px; font-size: .85em; color: #555; }
+    .breadcrumb a { color: #880e4f; text-decoration: none; }
+    .hero { background: linear-gradient(135deg, #880e4f 0%, #ad1457 60%, #c2185b 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    .hero h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 1.1em; opacity: .9; max-width: 700px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+    h2 { color: #880e4f; font-size: 1.5em; margin: 40px 0 14px; border-left: 5px solid #1565c0; padding-left: 12px; }
+    h3 { color: #ad1457; font-size: 1.15em; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .equation-box { background: #880e4f; color: #fff; border-radius: 10px; padding: 22px 28px; text-align: center; font-size: 1.3em; font-weight: 700; margin: 24px 0; box-shadow: 0 4px 18px rgba(136,14,79,0.3); }
+    .equation-box .label { font-size: .55em; font-weight: 400; margin-top: 8px; opacity: .85; display: block; }
+    .formula-box { background: #fce4ec; border: 1.5px solid #f48fb1; border-radius: 8px; padding: 12px 18px; margin: 12px 0; font-family: 'Courier New', monospace; font-size: 1em; }
+    .card { background: #fff; border-radius: 10px; padding: 20px 24px; margin: 16px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid #880e4f; }
+    .card-blue { border-top-color: #1565c0; }
+    .card-green { border-top-color: #2e7d32; }
+    .card-orange { border-top-color: #e65100; }
+    .stage-box { background: #fff; border-radius: 12px; padding: 22px 26px; margin: 20px 0; box-shadow: 0 3px 14px rgba(0,0,0,0.09); }
+    .stage-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .stage-num { background: #880e4f; color: #fff; border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.1em; flex-shrink: 0; }
+    .stage-title { font-size: 1.2em; font-weight: 700; color: #880e4f; }
+    .stage-loc { font-size: .82em; color: #888; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .93em; }
+    th { background: #880e4f; color: #fff; padding: 10px 12px; text-align: left; }
+    td { padding: 9px 12px; border-bottom: 1px solid #fce4ec; }
+    tr:nth-child(even) td { background: #fff9fb; }
+    .highlight { background: #fff9c4; border-left: 4px solid #1565c0; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    @media(max-width:640px){ .two-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.5em; } }
+    .tag { display: inline-block; background: #fce4ec; color: #880e4f; border-radius: 20px; padding: 2px 12px; font-size: .82em; font-weight: 600; margin: 2px; }
+    .atp-badge { display: inline-block; background: #880e4f; color: #fff; border-radius: 6px; padding: 3px 10px; font-size: .88em; font-weight: 700; margin: 2px; }
+    .practice-q { background: #fff; border-radius: 8px; padding: 16px 20px; margin: 12px 0; box-shadow: 0 1px 6px rgba(0,0,0,0.07); border-left: 4px solid #ad1457; }
+    .practice-q strong { color: #880e4f; }
+    details summary { cursor: pointer; color: #ad1457; font-weight: 600; padding: 6px 0; user-select: none; }
+    .solution { background: #e8f5e9; border-radius: 6px; padding: 12px 16px; margin-top: 8px; font-size: .95em; }
+    footer { background: #880e4f; color: rgba(255,255,255,0.85); text-align: center; padding: 20px; font-size: .88em; margin-top: 40px; }
+    footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
+    .flow-arrow { text-align: center; font-size: 1.8em; color: #880e4f; margin: 4px 0; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="index.html">Science</a>
+  <a href="biology.html">Biology</a>
+  <a href="chemistry.html">Chemistry</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> &rsaquo; <a href="index.html">Science</a> &rsaquo; Cellular Respiration
+</div>
+
+<div class="hero">
+  <h1>Cellular Respiration</h1>
+  <p>Glycolysis, Pyruvate Decarboxylation, Krebs Cycle, Electron Transport Chain &amp; ATP Production</p>
+  <div style="margin-top:16px">
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Biology</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Biochemistry</span>
+    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">Grade 10-University</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <p style="margin-bottom:8px"><a href="index.html" style="color:#880e4f;font-weight:600;">&larr; Back to Science Hub</a></p>
+
+  <h2>1. Overview</h2>
+  <p>Cellular respiration is the process by which cells break down glucose (and other organic molecules) to produce <strong>ATP (adenosine triphosphate)</strong> — the universal cellular energy currency. Every living cell performs some form of cellular respiration.</p>
+
+  <div class="equation-box">
+    C&#x2086;H&#x2081;&#x2082;O&#x2086; + 6O&#x2082; &rarr; 6CO&#x2082; + 6H&#x2082;O + ~30-32 ATP
+    <span class="label">Glucose + Oxygen &rarr; Carbon Dioxide + Water + Energy (ATP)</span>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Aerobic Respiration</h3>
+      <ul>
+        <li>Requires oxygen</li>
+        <li>Produces ~30-32 ATP per glucose</li>
+        <li>Complete oxidation of glucose</li>
+        <li>Products: CO₂ and H₂O</li>
+        <li>4 stages: glycolysis, pyruvate decarboxylation, Krebs cycle, ETC</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <h3>Anaerobic Respiration</h3>
+      <ul>
+        <li>Does NOT require oxygen</li>
+        <li>Produces only 2 ATP per glucose</li>
+        <li>Partial oxidation of glucose</li>
+        <li>Products: lactate OR ethanol + CO₂</li>
+        <li>2 stages: glycolysis + fermentation</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>2. Stage 1: Glycolysis</h2>
+
+  <div class="stage-box">
+    <div class="stage-header">
+      <div class="stage-num">1</div>
+      <div>
+        <div class="stage-title">Glycolysis</div>
+        <div class="stage-loc">Location: Cytoplasm (cytosol) — occurs in ALL living cells</div>
+      </div>
+    </div>
+
+    <p>Glycolysis ("glucose splitting") is a 10-step metabolic pathway that converts one molecule of glucose (6C) into two molecules of pyruvate (3C).</p>
+
+    <div class="two-col">
+      <div>
+        <h3>Inputs</h3>
+        <ul>
+          <li>1 glucose (6C)</li>
+          <li>2 ATP (energy investment phase)</li>
+          <li>2 NAD⁺</li>
+          <li>4 ADP + 4 Pi</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outputs (net)</h3>
+        <ul>
+          <li><span class="atp-badge">2 ATP net</span> (4 produced - 2 invested)</li>
+          <li><span class="atp-badge">2 NADH</span></li>
+          <li>2 Pyruvate (C₃H₃O₃⁻)</li>
+          <li>2 H₂O</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Key Steps Overview</h3>
+    <ol>
+      <li><strong>Phosphorylation:</strong> Glucose phosphorylated to glucose-6-phosphate (uses 1 ATP)</li>
+      <li><strong>Isomerisation:</strong> Glucose-6-phosphate → fructose-6-phosphate</li>
+      <li><strong>Second phosphorylation:</strong> Fructose-6-phosphate → fructose-1,6-bisphosphate (uses 1 ATP)</li>
+      <li><strong>Cleavage:</strong> 6C molecule splits into 2 × G3P (glyceraldehyde-3-phosphate, 3C each)</li>
+      <li><strong>Oxidation &amp; phosphorylation (×2):</strong> Each G3P → 1,3-bisphosphoglycerate + 1 NADH</li>
+      <li><strong>ATP synthesis (×2 twice):</strong> 4 ATP produced by substrate-level phosphorylation</li>
+      <li><strong>Pyruvate formation:</strong> 2 pyruvate molecules produced from 2 × 3-phosphoglycerate</li>
+    </ol>
+  </div>
+
+  <h2>3. Stage 2: Pyruvate Decarboxylation (Link Reaction)</h2>
+
+  <div class="stage-box">
+    <div class="stage-header">
+      <div class="stage-num">2</div>
+      <div>
+        <div class="stage-title">Pyruvate Decarboxylation (Pyruvate Oxidation)</div>
+        <div class="stage-loc">Location: Mitochondrial matrix</div>
+      </div>
+    </div>
+
+    <p>Each pyruvate (3C) is converted to Acetyl-CoA (2C) before entering the Krebs cycle.</p>
+
+    <div class="formula-box">Pyruvate (3C) + CoA + NAD⁺ → Acetyl-CoA (2C) + CO₂ + NADH</div>
+
+    <p>Per glucose molecule (2 pyruvates): <span class="atp-badge">0 ATP</span> <span class="atp-badge">2 NADH</span> + 2 CO₂ released</p>
+
+    <p>The enzyme complex performing this is <strong>pyruvate dehydrogenase complex</strong> — a multi-enzyme complex inhibited by its own products (NADH, Acetyl-CoA) and activated by NAD⁺ and ADP (feedback regulation).</p>
+  </div>
+
+  <h2>4. Stage 3: Krebs Cycle (Citric Acid Cycle / TCA Cycle)</h2>
+
+  <div class="stage-box">
+    <div class="stage-header">
+      <div class="stage-num">3</div>
+      <div>
+        <div class="stage-title">Krebs Cycle (TCA / Citric Acid Cycle)</div>
+        <div class="stage-loc">Location: Mitochondrial matrix — cycle turns TWICE per glucose (once per acetyl-CoA)</div>
+      </div>
+    </div>
+
+    <p>The Krebs cycle (named after Hans Krebs, who discovered it in 1937) is an 8-step cyclic pathway that completely oxidises the acetyl group to CO₂, transferring electrons to electron carriers (NADH, FADH₂).</p>
+
+    <h3>One Turn of the Krebs Cycle</h3>
+    <ol>
+      <li>Acetyl-CoA (2C) + oxaloacetate (4C) → citrate (6C) [condensation; enzyme: citrate synthase]</li>
+      <li>Citrate → isocitrate [isomerisation]</li>
+      <li>Isocitrate → α-ketoglutarate (5C) + CO₂ + NADH [oxidative decarboxylation]</li>
+      <li>α-ketoglutarate → succinyl-CoA (4C) + CO₂ + NADH [oxidative decarboxylation]</li>
+      <li>Succinyl-CoA → succinate + GTP (ATP equivalent) [substrate-level phosphorylation]</li>
+      <li>Succinate → fumarate + FADH₂ [oxidation; enzyme: succinate dehydrogenase]</li>
+      <li>Fumarate → malate [hydration]</li>
+      <li>Malate → oxaloacetate + NADH [oxidation — regenerates starting material; cycle continues]</li>
+    </ol>
+
+    <div class="two-col">
+      <div>
+        <h3>Per Turn (1 Acetyl-CoA)</h3>
+        <ul>
+          <li><span class="atp-badge">3 NADH</span></li>
+          <li><span class="atp-badge">1 FADH₂</span></li>
+          <li><span class="atp-badge">1 GTP</span> (= 1 ATP)</li>
+          <li>2 CO₂ released</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Per Glucose (×2)</h3>
+        <ul>
+          <li><span class="atp-badge">6 NADH</span></li>
+          <li><span class="atp-badge">2 FADH₂</span></li>
+          <li><span class="atp-badge">2 GTP/ATP</span></li>
+          <li>4 CO₂ released</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h2>5. Stage 4: Electron Transport Chain (ETC) &amp; Oxidative Phosphorylation</h2>
+
+  <div class="stage-box">
+    <div class="stage-header">
+      <div class="stage-num">4</div>
+      <div>
+        <div class="stage-title">Electron Transport Chain &amp; ATP Synthase</div>
+        <div class="stage-loc">Location: Inner mitochondrial membrane</div>
+      </div>
+    </div>
+
+    <p>The ETC is where most ATP is made. NADH and FADH₂ donate electrons to protein complexes, which pump H⁺ ions across the inner mitochondrial membrane. ATP synthase uses this electrochemical gradient (proton motive force) to make ATP.</p>
+
+    <h3>The Four Protein Complexes</h3>
+    <table>
+      <tr><th>Complex</th><th>Name</th><th>Function</th><th>Pumps H⁺?</th></tr>
+      <tr><td>Complex I</td><td>NADH dehydrogenase</td><td>Accepts electrons from NADH; transfers to ubiquinone (CoQ)</td><td>Yes (4 H⁺)</td></tr>
+      <tr><td>Complex II</td><td>Succinate dehydrogenase</td><td>Accepts electrons from FADH₂; transfers to ubiquinone (CoQ)</td><td>No</td></tr>
+      <tr><td>Complex III</td><td>Cytochrome bc₁ complex</td><td>Transfers electrons from CoQ to cytochrome c</td><td>Yes (4 H⁺)</td></tr>
+      <tr><td>Complex IV</td><td>Cytochrome c oxidase</td><td>Transfers electrons to O₂ (final acceptor) → H₂O</td><td>Yes (2 H⁺)</td></tr>
+    </table>
+
+    <h3>Chemiosmosis &amp; ATP Synthase</h3>
+    <p>As electrons flow down the ETC, H⁺ ions are pumped from the matrix into the intermembrane space, creating:</p>
+    <ul>
+      <li>A <strong>concentration gradient</strong> (more H⁺ outside)</li>
+      <li>An <strong>electrical gradient</strong> (positive outside, negative inside)</li>
+      <li>Together: the <strong>proton motive force (PMF)</strong></li>
+    </ul>
+    <p>H⁺ ions flow back through <strong>ATP synthase</strong> (Complex V) down the gradient. This flow rotates the ATP synthase "rotor," driving the synthesis of ATP from ADP + Pi (by rotary catalysis). This process is called <strong>chemiosmosis</strong> (Mitchell, 1961).</p>
+    <p>Each NADH yields ~2.5 ATP; each FADH₂ yields ~1.5 ATP (modern estimates).</p>
+  </div>
+
+  <h2>6. ATP Yield Summary</h2>
+
+  <table>
+    <tr><th>Stage</th><th>Location</th><th>ATP (direct)</th><th>NADH</th><th>FADH₂</th><th>ATP from ETC</th><th>Total ATP</th></tr>
+    <tr><td>Glycolysis</td><td>Cytoplasm</td><td>2</td><td>2</td><td>0</td><td>~5</td><td>~7</td></tr>
+    <tr><td>Pyruvate decarboxylation</td><td>Mitochondrial matrix</td><td>0</td><td>2</td><td>0</td><td>~5</td><td>~5</td></tr>
+    <tr><td>Krebs cycle (×2)</td><td>Mitochondrial matrix</td><td>2</td><td>6</td><td>2</td><td>~18</td><td>~20</td></tr>
+    <tr><td><strong>TOTAL</strong></td><td></td><td><strong>4</strong></td><td><strong>10</strong></td><td><strong>2</strong></td><td><strong>~28</strong></td><td><strong>~30-32 ATP</strong></td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>Older textbooks</strong> quote 36-38 ATP per glucose. Modern measurements give ~30-32 ATP, reflecting actual H⁺ ratios and membrane leakage. The exact number varies by cell type.
+  </div>
+
+  <h2>7. Anaerobic Respiration</h2>
+  <p>When oxygen is unavailable, cells regenerate NAD⁺ from NADH (needed to keep glycolysis running) by reducing pyruvate.</p>
+
+  <div class="two-col">
+    <div class="card card-orange">
+      <h3>Lactic Acid Fermentation</h3>
+      <p>Used by: animal muscle cells during intense exercise, red blood cells, Lactobacillus bacteria (yogurt, cheese)</p>
+      <div class="formula-box">Pyruvate + NADH → Lactate + NAD⁺</div>
+      <p><strong>Enzyme:</strong> Lactate dehydrogenase (LDH)</p>
+      <p><strong>Net yield:</strong> 2 ATP per glucose</p>
+      <p>Lactic acid buildup causes the burning sensation in muscles during sprinting. Lactate is recycled in the liver (Cori cycle) when oxygen is restored.</p>
+    </div>
+    <div class="card card-blue">
+      <h3>Alcoholic Fermentation</h3>
+      <p>Used by: yeast, some plant cells in waterlogged conditions</p>
+      <div class="formula-box">Pyruvate → Acetaldehyde + CO₂ [pyruvate decarboxylase]<br>Acetaldehyde + NADH → Ethanol + NAD⁺ [alcohol dehydrogenase]</div>
+      <p><strong>Net yield:</strong> 2 ATP per glucose</p>
+      <p>Basis of brewing (beer, wine) and bread-making (CO₂ causes dough to rise). Ethanol is toxic to yeast at &gt;12-15% concentration.</p>
+    </div>
+  </div>
+
+  <h2>8. Comparison: Cellular Respiration vs Photosynthesis</h2>
+
+  <table>
+    <tr><th>Feature</th><th>Cellular Respiration</th><th>Photosynthesis</th></tr>
+    <tr><td>Overall process</td><td>Glucose breakdown → ATP</td><td>CO₂ + H₂O → Glucose (+ O₂)</td></tr>
+    <tr><td>Reactants</td><td>Glucose + O₂</td><td>CO₂ + H₂O + light energy</td></tr>
+    <tr><td>Products</td><td>CO₂ + H₂O + ATP</td><td>Glucose + O₂</td></tr>
+    <tr><td>Location (eukaryotes)</td><td>Cytoplasm + mitochondria</td><td>Chloroplasts</td></tr>
+    <tr><td>Energy change</td><td>Exergonic (releases energy)</td><td>Endergonic (stores energy)</td></tr>
+    <tr><td>Occurs in</td><td>All living organisms</td><td>Plants, algae, cyanobacteria</td></tr>
+    <tr><td>Light requirement</td><td>Not required</td><td>Required (light-dependent stage)</td></tr>
+    <tr><td>NADH/NADPH role</td><td>NADH → electron donor to ETC</td><td>NADPH → reducing power for Calvin cycle</td></tr>
+    <tr><td>ATP role</td><td>ATP produced (output)</td><td>ATP consumed in Calvin cycle (input)</td></tr>
+    <tr><td>Occurs when</td><td>Continuously (24/7)</td><td>During daylight hours</td></tr>
+  </table>
+
+  <h2>9. Practice Questions</h2>
+
+  <div class="practice-q">
+    <strong>Q1.</strong> Where in the cell does glycolysis take place?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Glycolysis takes place in the <strong>cytoplasm (cytosol)</strong> of the cell. It does not require mitochondria, which is why even prokaryotes can perform glycolysis.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q2.</strong> How many ATP are directly produced by glycolysis (gross and net)?
+    <details><summary>Show Solution</summary>
+    <div class="solution"><strong>Gross: 4 ATP</strong> produced. <strong>Net: 2 ATP</strong> (since 2 ATP are invested in the initial phosphorylation steps).</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q3.</strong> What is the role of NAD⁺ in cellular respiration?
+    <details><summary>Show Solution</summary>
+    <div class="solution">NAD⁺ is an electron carrier (coenzyme). It accepts electrons (and H⁺) from oxidation reactions, becoming NADH. NADH then donates electrons to the ETC to drive ATP synthesis via chemiosmosis. NAD⁺ must be regenerated to allow respiration to continue.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q4.</strong> How many times does the Krebs cycle turn per glucose molecule, and why?
+    <details><summary>Show Solution</summary>
+    <div class="solution">The Krebs cycle turns <strong>twice per glucose</strong> because one glucose produces two pyruvate molecules (in glycolysis), each of which produces one Acetyl-CoA, and each Acetyl-CoA requires one turn of the cycle.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q5.</strong> What is the final electron acceptor in the electron transport chain?
+    <details><summary>Show Solution</summary>
+    <div class="solution"><strong>Oxygen (O₂)</strong>. At Complex IV (cytochrome c oxidase), electrons are transferred to O₂, which combines with H⁺ ions to form water (H₂O). This is why aerobic respiration requires oxygen.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q6.</strong> Explain what happens to pyruvate when no oxygen is available in human muscle cells.
+    <details><summary>Show Solution</summary>
+    <div class="solution"><strong>Lactic acid fermentation</strong> occurs. Pyruvate is reduced to lactate by lactate dehydrogenase, using the NADH from glycolysis to regenerate NAD⁺. This allows glycolysis to continue producing ATP even without oxygen. Only 2 ATP are produced per glucose.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q7.</strong> What is chemiosmosis?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Chemiosmosis is the process by which ATP is synthesised using the <strong>proton motive force</strong> — the electrochemical gradient created by H⁺ ions pumped across the inner mitochondrial membrane by the ETC. H⁺ ions flow back through ATP synthase, driving the rotation of its rotor and phosphorylation of ADP to ATP.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q8.</strong> How many NADH are produced in total per glucose molecule through all aerobic stages?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Glycolysis: 2 NADH + Pyruvate decarboxylation: 2 NADH + Krebs cycle (×2): 6 NADH = <strong>10 NADH total per glucose</strong>.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q9.</strong> What is produced when FADH₂ donates its electrons to the ETC, and how much ATP does it produce?
+    <details><summary>Show Solution</summary>
+    <div class="solution">FADH₂ donates electrons to Complex II (succinate dehydrogenase), bypassing Complex I. Since fewer H⁺ are pumped, each FADH₂ yields approximately <strong>1.5 ATP</strong> (compared to ~2.5 for NADH).</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q10.</strong> Compare and contrast aerobic respiration and alcoholic fermentation.
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      <strong>Similarities:</strong> Both start with glycolysis and require glucose; both produce ATP.<br>
+      <strong>Differences:</strong> Aerobic needs O₂, fermentation does not. Aerobic produces ~30-32 ATP; fermentation produces only 2. Aerobic produces CO₂ + H₂O; fermentation produces ethanol + CO₂. Aerobic uses mitochondria; fermentation is entirely in the cytoplasm.
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q11.</strong> In the Krebs cycle, what molecule is regenerated at the end of each turn to allow the cycle to continue?
+    <details><summary>Show Solution</summary>
+    <div class="solution"><strong>Oxaloacetate (OAA)</strong> — a 4-carbon molecule. It accepts a 2-carbon acetyl group from Acetyl-CoA to form citrate (6C) at the start of each turn, and is regenerated when malate is oxidised in the final step.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q12.</strong> Why is glucose considered a "high-energy" molecule?
+    <details><summary>Show Solution</summary>
+    <div class="solution">Glucose has many C-H and C-C bonds, which are relatively high in chemical potential energy. When these bonds are broken through oxidation (electron removal), the released energy is used to phosphorylate ADP → ATP. The electrons ultimately reduce O₂ to form the lower-energy product H₂O, releasing a large free-energy difference (&Delta;G° = −2870 kJ/mol for complete oxidation).</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q13.</strong> What do the terms "substrate-level phosphorylation" and "oxidative phosphorylation" mean?
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      <strong>Substrate-level phosphorylation:</strong> Direct transfer of a phosphate group from a high-energy substrate molecule to ADP, forming ATP. Occurs in glycolysis (2 ATP) and Krebs cycle (2 GTP). Does not require the ETC or O₂.<br>
+      <strong>Oxidative phosphorylation:</strong> ATP synthesis driven by the electron transport chain and chemiosmosis — the majority of ATP produced in aerobic respiration (~28 ATP).
+    </div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q14.</strong> Why do cancer cells often rely heavily on glycolysis even in the presence of oxygen (Warburg effect)?
+    <details><summary>Show Solution</summary>
+    <div class="solution">The <strong>Warburg effect</strong> (aerobic glycolysis) occurs because rapidly dividing cancer cells need biosynthetic precursors (from glycolytic intermediates) for membrane and nucleotide synthesis, not just ATP. High glycolytic flux also creates an acidic microenvironment that promotes tumour invasion. It may also relate to dysfunctional mitochondria in some cancers.</div>
+    </details>
+  </div>
+
+  <div class="practice-q">
+    <strong>Q15.</strong> Write the full equation for aerobic cellular respiration and identify where each product comes from.
+    <details><summary>Show Solution</summary>
+    <div class="solution">
+      C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ~30-32 ATP<br><br>
+      <strong>CO₂:</strong> Released in pyruvate decarboxylation (2 CO₂) and Krebs cycle (4 CO₂).<br>
+      <strong>H₂O:</strong> Formed at Complex IV when electrons reduce O₂, and small amounts in glycolysis.<br>
+      <strong>O₂:</strong> Consumed entirely at Complex IV as the final electron acceptor.<br>
+      <strong>ATP:</strong> Glycolysis (2), Krebs cycle (2 GTP), and oxidative phosphorylation (~26-28).
+    </div>
+    </details>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2025 GlobalStudentHub &mdash; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></p>
+</footer>
+
+</body>
+</html>
